@@ -483,49 +483,39 @@
               </span>
             </div>
             <p class="text-[11px] mt-0.5 hidden sm:block" style="color: var(--text-muted);">
-              정보처리기사 · 정보관리기술사 · 정보보안기사 · 빅데이터분석기사 · SQLD · ADsP · AWS 클라우드 대표 5종 통합 RDB
+              국가 자격증 5대 등급 (114종 Live) · 공인 민간자격 (SQLD · ADsP) · AWS 대표 5종 통합 RDB
             </p>
           </div>
         </div>
 
         <!-- Direct Quick-Launch Buttons + Theme Toggle -->
         <div class="hub-quick-strip flex flex-wrap items-center gap-1.5">
-          <a href="./certs/eip/index.html"
-             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-practical hover:opacity-90">
-            <span>💻 정처기 실기</span>
-            <span class="opacity-80">460</span>
+          <a href="./certs/national/index.html"
+             class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-written hover:opacity-90">
+            <span>🏛️ 국가 자격증</span>
+            <span id="headerNatCount" class="opacity-80">114</span>
           </a>
-          <a href="./certs/eip-written/index.html"
-             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-written hover:opacity-90">
-            <span>📝 정처기 필기</span>
-            <span class="opacity-80">313</span>
-          </a>
-          <a href="./certs/itpe/index.html"
-             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-written hover:opacity-90">
-            <span>🏛️ 기술사</span>
-            <span class="opacity-80">690</span>
-          </a>
-          <a href="./certs/isec/index.html"
-             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-practical hover:opacity-90">
-            <span>🛡️ 보안기사</span>
-            <span class="opacity-80">175</span>
-          </a>
+          <button type="button" onclick="jumpToStudyPillar('민간자격')"
+             class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-practical hover:opacity-90">
+            <span>📘 민간자격</span>
+            <span class="opacity-80">2</span>
+          </button>
           <a href="./certs/aws/index.html"
-             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-amber hover:opacity-90">
+             class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-amber hover:opacity-90">
             <span>☁️ AWS 5종</span>
             <span class="opacity-80">565</span>
           </a>
           <a href="./calendar/index.html"
-             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-accent hover:opacity-90">
+             class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-accent hover:opacity-90">
             <span>📅 2027 달력</span>
           </a>
           <button type="button" id="themeToggleBtn" onclick="toggleTheme()"
-             class="px-2 py-1 rounded-lg text-[11px] font-semibold pill-btn transition"
+             class="px-2.5 py-1 rounded-lg text-[11px] font-semibold pill-btn transition"
              aria-label="화면 테마 전환">
             🌙 다크 모드
           </button>
           <a href="https://github.com/rlaguswls13/k-cert-hub" target="_blank" rel="noopener"
-             class="px-2 py-1 rounded-lg text-[11px] font-semibold pill-btn transition">
+             class="px-2.5 py-1 rounded-lg text-[11px] font-semibold pill-btn transition">
             GitHub ↗
           </a>
         </div>
@@ -962,9 +952,10 @@
   <footer class="border-t py-5 px-4 mt-8 text-xs" style="border-color: var(--border); background: var(--bg-card); color: var(--text-muted);">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div>
-        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가기술자격(정처기·기술사·보안기사·빅분기) &amp; 민간자격(SQLD·ADsP) &amp; AWS 5종 통합 RDB 학습 플랫폼
+        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가 자격증 5대 등급 (114종 Live) · 공인 민간자격 (SQLD·ADsP) · AWS 5종 통합 RDB 학습 플랫폼
       </div>
       <div class="flex flex-wrap gap-3">
+        <a href="./certs/national/index.html" class="hover:underline" style="color: var(--written);">국가 자격증 허브</a>
         <a href="./certs/eip/index.html" class="hover:underline" style="color: var(--accent);">정처기 실기</a>
         <a href="./certs/eip-written/index.html" class="hover:underline" style="color: var(--written);">정처기 필기</a>
         <a href="./certs/itpe/index.html" class="hover:underline" style="color: var(--written);">기술사</a>
@@ -1519,6 +1510,14 @@
       });
       syncStudyVisibility();
       renderCertCards();
+    }
+
+    function jumpToStudyPillar(pillar) {
+      switchHubTab('study');
+      filterCertCards(pillar);
+      const targetId = (pillar === '민간자격' || pillar === 'AWS') ? 'otherCertsSection' : 'national-directory';
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function filterStageCards(stage) {
@@ -2115,10 +2114,14 @@
 
       const kpiCnt = document.getElementById('kpiCertCount');
       const kpiSub = document.getElementById('kpiCertSub');
-      if (kpiCnt && NATIONAL_DATA?.meta?.live_rdb_items) {
-        const totalLive = NATIONAL_DATA.meta.live_rdb_items + 7; // + SQLD, ADsP, AWS 5종
-        kpiCnt.textContent = `${totalLive}종`;
-        if (kpiSub) kpiSub.textContent = `국가 ${NATIONAL_DATA.meta.live_rdb_items} · 민간 2 · AWS 5 RDB`;
+      const hdrNat = document.getElementById('headerNatCount');
+      if (NATIONAL_DATA?.meta?.live_rdb_items) {
+        if (hdrNat) hdrNat.textContent = NATIONAL_DATA.meta.live_rdb_items;
+        if (kpiCnt) {
+          const totalLive = NATIONAL_DATA.meta.live_rdb_items + 7; // + SQLD, ADsP, AWS 5종
+          kpiCnt.textContent = `${totalLive}종`;
+          if (kpiSub) kpiSub.textContent = `국가 ${NATIONAL_DATA.meta.live_rdb_items} · 민간 2 · AWS 5 RDB`;
+        }
       }
 
       renderNationalAccordion();
