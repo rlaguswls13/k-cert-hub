@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PATH = ROOT / "data" / "national_certs.json"
+MANIFEST_PATH = ROOT / "data" / "national_banks" / "manifest.json"
 QNET_SEARCH_URL = "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId="
 
 def qnet_item_url(jmcd: str) -> str:
@@ -479,6 +480,25 @@ def build_catalog() -> dict:
         },
     ]
 
+    # Merge newly collected national past-exam banks without overriding flagship dedicated RDBs
+    FLAGSHIP_IDS = {"itpe", "eip", "isec", "bda"}
+    if MANIFEST_PATH.exists():
+        bank_manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get("certs", {})
+        for g in grades:
+            for item in g["items"]:
+                cid = item["id"]
+                if cid in FLAGSHIP_IDS or cid not in bank_manifest:
+                    continue
+                m = bank_manifest[cid]
+                item["rdb_status"] = "live"
+                if not item.get("note"):
+                    item["note"] = m["source_label"]
+                for st in item["stages"]:
+                    if st["type"] == "written":
+                        st["url"] = m["url"]
+                        st["question_count"] = m["question_count"]
+                        st["rdb_status"] = "live"
+
     total_items = sum(len(g["items"]) for g in grades)
     live_items = sum(1 for g in grades for item in g["items"] if item["rdb_status"] == "live")
 
@@ -487,8 +507,8 @@ def build_catalog() -> dict:
             "top_category_id": "national",
             "top_category_name": "국가 자격증",
             "primary_agency": "한국산업인력공단 (Q-Net)",
-            "version": "2.2.0",
-            "updated_at": "2026-11-30",
+            "version": "2.3.0",
+            "updated_at": "2026-12-01",
             "qnet_portal_url": QNET_SEARCH_URL,
             "field_count": len(OCCUPATIONAL_FIELDS),
             "grade_count": len(grades),

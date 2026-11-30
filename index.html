@@ -572,8 +572,8 @@
       <div class="surface-card rounded-xl p-4 flex flex-col justify-between gap-1">
         <span class="text-xs font-semibold" style="color: var(--text-muted);">수록 자격증 종목</span>
         <div class="flex items-baseline justify-between gap-2">
-          <span class="text-2xl font-extrabold" style="color: var(--text-main);" id="kpiCertCount">11종</span>
-          <span class="text-xs font-semibold" style="color: var(--accent);">국내 6 · AWS 5 (13개 RDB)</span>
+          <span class="text-2xl font-extrabold" style="color: var(--text-main);" id="kpiCertCount">11종+</span>
+          <span class="text-xs font-semibold" style="color: var(--accent);" id="kpiCertSub">대표 11 · 국가자격 RDB</span>
         </div>
       </div>
       <div class="surface-card rounded-xl p-4 flex flex-col justify-between gap-1">
@@ -1188,11 +1188,12 @@
       renderCommunityPosts();
       handleHashNavigation();
 
-      // Background fetch all 13 RDB datasets in parallel for Cross-Cert Unified Search
+      // Background fetch all 13 flagship RDB datasets + unified national exam search index in parallel
       const [
         eipData, eipWrittenData, itpeData, isecData, isecWrittenData,
         bdaData, sqldData, adspData,
-        awsClfData, awsSaaData, awsDvaData, awsSoaData, awsSapData
+        awsClfData, awsSaaData, awsDvaData, awsSoaData, awsSapData,
+        natSearchIndex
       ] = await Promise.all([
         fetchJson('./certs/eip/data/eip_rdb_export.json'),
         fetchJson('./certs/eip-written/data/eip_written_rdb_export.json'),
@@ -1206,12 +1207,14 @@
         fetchJson('./certs/aws/saa-c03/data/saa_c03_rdb_export.json'),
         fetchJson('./certs/aws/dva-c02/data/dva_c02_rdb_export.json'),
         fetchJson('./certs/aws/soa-c02/data/soa_c02_rdb_export.json'),
-        fetchJson('./certs/aws/sap-c02/data/sap_c02_rdb_export.json')
+        fetchJson('./certs/aws/sap-c02/data/sap_c02_rdb_export.json'),
+        fetchJson('./data/national_banks/search_index.json')
       ]);
 
       buildUnifiedSearchIndex({
         eipData, eipWrittenData, itpeData, isecData, isecWrittenData,
         bdaData, sqldData, adspData,
+        natSearchIndex,
         awsSets: [
           { code: 'CLF-C02', data: awsClfData, link: './certs/aws/clf-c02/index.html' },
           { code: 'SAA-C03', data: awsSaaData, link: './certs/aws/saa-c03/index.html' },
@@ -1261,7 +1264,7 @@
 
     function buildUnifiedSearchIndex(packs) {
       UNIFIED_INDEX = [];
-      const { eipData, eipWrittenData, itpeData, isecData, isecWrittenData, bdaData, sqldData, adspData, awsSets } = packs;
+      const { eipData, eipWrittenData, itpeData, isecData, isecWrittenData, bdaData, sqldData, adspData, natSearchIndex, awsSets } = packs;
 
       // 1. 정보처리기사 실기 (440 기출 + 20 예상) & 필기 (313 기출)
       if (eipData && Array.isArray(eipData.questions)) {
@@ -1388,11 +1391,73 @@
         });
       }
 
+      // 7. National Certifications Unified Index (기술사 · 기능장 · 기사 · 산업기사 · 기능사 110종)
+      if (natSearchIndex && Array.isArray(natSearchIndex.rows)) {
+        const natCertSeen = new Map();
+        natSearchIndex.rows.forEach(row => {
+          const [cid, gid, gname, cname, stage, round, period, qno, qid, stem, ans, acc] = row;
+          if (!natCertSeen.has(cid)) natCertSeen.set(cid, { cid, gid, gname, cname });
+          const cleanTitle = stem.length > 110 ? `${stem.slice(0, 110)}...` : stem;
+          UNIFIED_INDEX.push({
+            cert: cname,
+            subCode: cid,
+            gradeTag: gid,
+            exam_stage: stage || '필기',
+            badge: `${round} ${period && period !== 'CBT' ? period + ' ' : ''}#${qno}`.trim(),
+            category: `[${gname}] ${cname} · ${stage}`,
+            title: cleanTitle,
+            question: stem,
+            answer: ans || '',
+            explanation: (acc !== null && acc !== undefined)
+              ? `수험생 정답률: ${acc}% (도타비 국가기술자격 CBT 기출)`
+              : `Q-Net 공식 공개 기출문제 (${round} ${period})`,
+            link: `./certs/national/index.html?cert=${encodeURIComponent(cid)}&qid=${encodeURIComponent(qid)}`
+          });
+        });
+
+        // Dynamically append Grade & Collected Cert scopes to Unified Search dropdown
+        const scopeSel = document.getElementById('searchCertScope');
+        if (scopeSel && !scopeSel.querySelector('optgroup[data-nat-group="1"]')) {
+          const gradeGrp = document.createElement('optgroup');
+          gradeGrp.dataset.natGroup = '1';
+          gradeGrp.label = '🏛️ 국가자격 5대 등급 전체 필터';
+          [
+            ['GRADE:pe', '기술사 기출 전체'],
+            ['GRADE:mc', '기능장 기출 전체'],
+            ['GRADE:eng', '기사 기출 전체'],
+            ['GRADE:ind', '산업기사 기출 전체'],
+            ['GRADE:tech', '기능사 기출 전체']
+          ].forEach(([val, lbl]) => {
+            const o = document.createElement('option');
+            o.value = val;
+            o.textContent = lbl;
+            gradeGrp.appendChild(o);
+          });
+          scopeSel.appendChild(gradeGrp);
+
+          const certGrp = document.createElement('optgroup');
+          certGrp.dataset.natGroup = '1';
+          certGrp.label = `📚 신규 수집 국가자격 (${natCertSeen.size}종목)`;
+          Array.from(natCertSeen.values())
+            .sort((a, b) => a.cname.localeCompare(b.cname, 'ko'))
+            .forEach(c => {
+              const o = document.createElement('option');
+              o.value = c.cid;
+              o.textContent = `[${c.gname}] ${c.cname}`;
+              certGrp.appendChild(o);
+            });
+          scopeSel.appendChild(certGrp);
+        }
+      }
+
       const writtenCnt = UNIFIED_INDEX.filter(i => i.exam_stage === '필기').length;
       const practicalCnt = UNIFIED_INDEX.filter(i => i.exam_stage === '실기').length;
-      document.getElementById('totalIndexedCount').textContent = `${UNIFIED_INDEX.length}`;
-      document.getElementById('kpiQuestionCount').textContent = `${UNIFIED_INDEX.length}문항`;
-      document.getElementById('kpiStageBreakdown').textContent = `필기 ${writtenCnt} · 실기 ${practicalCnt}`;
+      document.getElementById('totalIndexedCount').textContent = `${UNIFIED_INDEX.length.toLocaleString()}`;
+      document.getElementById('kpiQuestionCount').textContent = `${UNIFIED_INDEX.length.toLocaleString()}문항`;
+      document.getElementById('kpiStageBreakdown').textContent = `필기 ${writtenCnt.toLocaleString()} · 실기 ${practicalCnt.toLocaleString()}`;
+      if (!document.getElementById('section-search').classList.contains('hidden')) {
+        renderCrossSearchResults(document.getElementById('mainCrossSearchInput').value || '');
+      }
     }
 
     function switchHubTab(tab) {
@@ -1746,8 +1811,12 @@
 
       const matches = UNIFIED_INDEX.filter(item => {
         if (scope !== 'ALL') {
-          const scopeMatch = item.cert.includes(scope) || (item.subCode && item.subCode === scope);
-          if (!scopeMatch) return false;
+          if (scope.startsWith('GRADE:')) {
+            if (item.gradeTag !== scope.slice(6)) return false;
+          } else {
+            const scopeMatch = (item.subCode && item.subCode === scope) || (!item.subCode && item.cert.includes(scope));
+            if (!scopeMatch) return false;
+          }
         }
         if (stageScope !== 'ALL' && item.exam_stage !== stageScope) return false;
         if (!q) return true;
@@ -1999,6 +2068,14 @@
             toggleBtn.setAttribute('aria-expanded', String(expand));
           });
         }
+      }
+
+      const kpiCnt = document.getElementById('kpiCertCount');
+      const kpiSub = document.getElementById('kpiCertSub');
+      if (kpiCnt && NATIONAL_DATA?.meta?.live_rdb_items) {
+        const totalLive = NATIONAL_DATA.meta.live_rdb_items + 7; // + SQLD, ADsP, AWS 5종
+        kpiCnt.textContent = `${totalLive}종`;
+        if (kpiSub) kpiSub.textContent = `국가 ${NATIONAL_DATA.meta.live_rdb_items} · 민간 2 · AWS 5 RDB`;
       }
 
       renderNationalAccordion();

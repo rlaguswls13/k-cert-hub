@@ -50,7 +50,7 @@ def verify_all() -> int:
                 seen_ids.add(cid)
                 for st in item.get("stages", []):
                     if st.get("rdb_status") == "live":
-                        url = st.get("url", "").split("#")[0].lstrip("./")
+                        url = st.get("url", "").split("#")[0].split("?")[0].lstrip("./")
                         if not url or not (ROOT / url).exists():
                             errors.append(f"Broken live RDB URL on {cid}: {st.get('url')}")
 

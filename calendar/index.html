@@ -1116,16 +1116,19 @@
       const relatedLiveCerts = getAllCerts().filter(c =>
         c.rdb_status === 'live' && (ev.schedule_groups || []).includes(c.schedule_group)
       );
+      const shownLiveCerts = relatedLiveCerts.slice(0, 10);
+      const remainLive = relatedLiveCerts.length - shownLiveCerts.length;
       const liveLinksHtml = relatedLiveCerts.length
         ? `<div class="p-3 rounded-xl flex flex-col gap-2" style="background: var(--bg-elevated); border: 1px solid var(--border);">
-             <div class="text-xs font-extrabold" style="color: var(--text-main);">📚 바로 학습 가능한 전용 RDB 종목</div>
+             <div class="text-xs font-extrabold" style="color: var(--text-main);">📚 바로 학습 가능한 전용 RDB 종목 (${relatedLiveCerts.length}종)</div>
              <div class="flex flex-wrap gap-1.5">
-               ${relatedLiveCerts.map(c => {
+               ${shownLiveCerts.map(c => {
                  const stageMatch = c.stages.find(s => s.label === ev.stage) || c.stages[0];
                  const rawUrl = stageMatch?.url || '';
                  const href = rawUrl.startsWith('./') ? `../${rawUrl.slice(2)}` : rawUrl;
                  return href ? `<a href="${escapeHtml(href)}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition" style="background: var(--accent);">${escapeHtml(c.name)} ${escapeHtml(stageMatch.label)} RDB →</a>` : '';
                }).join('')}
+               ${remainLive > 0 ? `<a href="../index.html#national-directory" class="px-2.5 py-1 rounded-lg text-xs font-bold pill-btn transition">외 ${remainLive}종 전체 보기 →</a>` : ''}
              </div>
            </div>`
         : '';

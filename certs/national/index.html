@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>
+    try {
+      const saved = localStorage.getItem('kcert_theme');
+      const scheme = saved === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = scheme;
+      document.querySelector('meta[name="color-scheme"]').content = scheme;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <title>국가기술자격 전 종목 RDB · CBT 학습관 — K-Cert Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-main: #f6f5f0;
+      --bg-card: #ffffff;
+      --bg-elevated: #efece6;
+      --bg-input: #fcfbf8;
+      --text-main: #1f2933;
+      --text-secondary: #374151;
+      --text-muted: #525c68;
+      --border: #d8d5cc;
+      --border-strong: #bdb8ac;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --written: #4338ca;
+      --written-soft: #eef2ff;
+      --written-border: #c7d2fe;
+      --practical: #0f766e;
+      --practical-soft: #f0fdfa;
+      --practical-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --shadow-sm: 0 1px 3px rgba(31, 41, 51, 0.06);
+      --shadow-md: 0 6px 18px rgba(31, 41, 51, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-main: #141820;
+      --bg-card: #1c222d;
+      --bg-elevated: #242b38;
+      --bg-input: #171c26;
+      --text-main: #eaeff5;
+      --text-secondary: #cbd5e1;
+      --text-muted: #9aa5b5;
+      --border: #323c4e;
+      --border-strong: #475569;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --written: #a5b4fc;
+      --written-soft: rgba(99, 102, 241, 0.16);
+      --written-border: rgba(165, 180, 252, 0.35);
+      --practical: #5eead4;
+      --practical-soft: rgba(20, 184, 166, 0.16);
+      --practical-border: rgba(94, 234, 212, 0.35);
+      --amber: #fcd34d;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(252, 211, 77, 0.35);
+      --rose: #fda4af;
+      --rose-soft: rgba(225, 29, 72, 0.18);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    html, body { overflow-x: clip; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      padding-bottom: 72px;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button, a, .pill-btn { word-break: keep-all; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .surface-card { background: var(--bg-card); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .surface-elevated { background: var(--bg-elevated); border: 1px solid var(--border); }
+    .pill-btn { background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border); }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn-active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); font-weight: 700; }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-written { background: var(--written-soft); color: var(--written); border: 1px solid var(--written-border); }
+    .badge-practical { background: var(--practical-soft); color: var(--practical); border: 1px solid var(--practical-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      transition: border-color 0.15s, background-color 0.15s;
+      cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-correct {
+      background: var(--practical-soft) !important;
+      border-color: var(--practical) !important;
+      color: var(--practical) !important;
+      font-weight: 700;
+    }
+    .opt-wrong {
+      background: var(--rose-soft) !important;
+      border-color: var(--rose) !important;
+      color: var(--rose) !important;
+      font-weight: 700;
+    }
+
+    .target-highlight {
+      outline: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    /* MWG defer-rendering-heavy-content: off-screen cards only (idx >= 4) */
+    .heavy-section-deferred {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 220px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    @media (max-width: 768px) {
+      header.nat-sticky-header { position: static !important; }
+      .hub-quick-strip {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .hub-quick-strip::-webkit-scrollbar { display: none; }
+      .hub-quick-strip > * { flex-shrink: 0; white-space: nowrap; }
+    }
+
+    .kcert-scroll-sentinel { height: 1px; width: 1px; position: absolute; top: 0; left: 0; pointer-events: none; }
+    .kcert-back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: visibility 0.25s, opacity 0.25s ease, transform 0.25s ease;
+    }
+    html.kcert-scrolled .kcert-back-to-top { visibility: visible; opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="kcert-scroll-sentinel" aria-hidden="true"></div>
+  <div id="studyLiveRegion" class="visually-hidden" aria-live="polite"></div>
+
+  <header class="nat-sticky-header sticky top-0 z-30 border-b" style="background: var(--bg-card); border-color: var(--border); box-shadow: var(--shadow-sm);">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-bold pill-btn transition shrink-0">← 허브 홈</a>
+        <a href="../../index.html#national-directory" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold pill-btn transition shrink-0">🏛️ 4계층 디렉토리</a>
+        <div class="min-w-0">
+          <h1 id="pageHeaderTitle" class="text-sm sm:text-base font-extrabold truncate" style="color: var(--text-main);">국가기술자격 통합 RDB 학습관</h1>
+          <p id="pageHeaderSub" class="text-[11px] truncate hidden sm:block" style="color: var(--text-muted);">Q-Net · 5대 등급 기출문제 은행</p>
+        </div>
+      </div>
+
+      <div class="hub-quick-strip flex flex-wrap items-center gap-1.5">
+        <label for="certQuickSelect" class="sr-only">종목 빠른 전환</label>
+        <select id="certQuickSelect" onchange="switchCert(this.value)"
+          class="px-2.5 py-1 rounded-lg text-xs font-bold max-w-[210px]"
+          style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+          <option value="">종목 선택...</option>
+        </select>
+        <a id="calendarJumpLink" href="../../calendar/index.html" class="px-2.5 py-1 rounded-lg text-xs font-bold badge-practical transition">📅 2027 일정</a>
+        <a id="qnetJumpLink" href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">Q-Net ↗</a>
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition" aria-label="화면 테마 전환">🌙 다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex flex-col gap-5">
+    <!-- Cert Hero Summary & Scoreboard -->
+    <section id="certHeroSection" class="surface-card rounded-2xl p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-1.5" id="heroBadges"></div>
+          <h2 id="heroTitle" class="text-lg sm:text-xl font-extrabold" style="color: var(--text-main);">로딩 중...</h2>
+          <p id="heroDesc" class="text-xs" style="color: var(--text-secondary);"></p>
+        </div>
+        <div id="heroStatsBox" class="p-3 rounded-xl surface-elevated flex items-center gap-4 text-xs shrink-0"></div>
+      </div>
+    </section>
+
+    <!-- Study Controls Bar -->
+    <section id="controlsSection" class="surface-card rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="modeButtons" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="학습 모드"></div>
+        <button type="button" id="resetProgressBtn" onclick="resetCertProgress()" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">↺ 풀이 기록 초기화</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+        <select id="roundFilterSelect" onchange="state.page=1; renderQuestions()" aria-label="회차 필터"
+          class="w-full px-3 py-1.5 text-xs font-semibold rounded-lg"
+          style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+          <option value="ALL">전체 회차</option>
+        </select>
+        <select id="subFilterSelect" onchange="state.page=1; renderQuestions()" aria-label="세부 필터"
+          class="w-full px-3 py-1.5 text-xs font-semibold rounded-lg"
+          style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+          <option value="ALL">전체 문항</option>
+        </select>
+        <input type="search" id="questionSearchInput" oninput="state.page=1; renderQuestions()"
+          placeholder="키워드 검색 (예: 전압, 안전, 알고리즘, 포인터...)"
+          aria-label="문항 키워드 검색"
+          class="w-full px-3 py-1.5 text-xs rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+          style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);" />
+      </div>
+    </section>
+
+    <!-- Questions Container or Picker -->
+    <section id="questionsContainer" class="flex flex-col gap-3.5" aria-label="기출문제 목록"></section>
+
+    <!-- Pagination Bar -->
+    <nav id="paginationBar" class="hidden items-center justify-between gap-2 surface-card rounded-xl p-3 text-xs" aria-label="문항 페이지 이동"></nav>
+  </main>
+
+  <footer class="border-t py-5 px-4 mt-8 text-xs" style="border-color: var(--border); background: var(--bg-card); color: var(--text-muted);">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div><strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가기술자격 5대 등급 기출문제 통합 학습관</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="../../index.html" class="hover:underline" style="color: var(--accent);">통합 허브</a>
+        <a href="../../calendar/index.html" class="hover:underline" style="color: var(--practical);">2027 달력</a>
+        <a href="../../data/national_certs.json" target="_blank" class="hover:underline">국가자격 마스터 JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="kcertBackToTop" class="kcert-back-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로 이동">↑ 맨 위로</button>
+
+  <script>
+    const PAGE_SIZE = 30;
+    let MANIFEST = null;
+    let BANK = null;
+    let userAnswers = {};   // mcq4: { [qid]: 1..4 }
+    let peMastered = {};    // essay: { [qid]: true }
+
+    const state = {
+      certId: '',
+      mode: 'solve', // 'solve' | 'reveal' | 'killer' (mcq4) or 'study' | 'unmastered' (essay)
+      page: 1,
+      highlightQid: ''
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function announceStatus(msg) {
+      const el = document.getElementById('studyLiveRegion');
+      if (el) el.textContent = msg;
+    }
+
+    function updateThemeBtnLabel() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      btn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️ 밝은 학습 모드' : '🌙 다크 모드';
+    }
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = next;
+      try { localStorage.setItem('kcert_theme', next); } catch (e) {}
+      updateThemeBtnLabel();
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'kcert_theme' && e.newValue) {
+        document.documentElement.dataset.theme = e.newValue;
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = e.newValue;
+        updateThemeBtnLabel();
+      }
+    });
+
+    function storageKey() {
+      return `kcert_nat_state_v1_${state.certId}`;
+    }
+    function loadSavedProgress() {
+      userAnswers = {};
+      peMastered = {};
+      if (!state.certId) return;
+      try {
+        const raw = localStorage.getItem(storageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          userAnswers = parsed.answers || {};
+          peMastered = parsed.mastered || {};
+        }
+      } catch (e) {}
+    }
+    function saveProgress() {
+      if (!state.certId) return;
+      try {
+        localStorage.setItem(storageKey(), JSON.stringify({ answers: userAnswers, mastered: peMastered }));
+      } catch (e) {}
+    }
+    function resetCertProgress() {
+      userAnswers = {};
+      peMastered = {};
+      try { localStorage.removeItem(storageKey()); } catch (e) {}
+      renderHeroStats();
+      renderQuestions();
+      announceStatus('풀이 기록이 초기화되었습니다.');
+    }
+
+    function populateCertQuickSelect() {
+      const sel = document.getElementById('certQuickSelect');
+      if (!sel || !MANIFEST) return;
+      const byGrade = { pe: [], mc: [], eng: [], ind: [], tech: [] };
+      Object.values(MANIFEST.certs || {}).forEach(c => {
+        if (byGrade[c.grade_id]) byGrade[c.grade_id].push(c);
+      });
+      const gradeNames = { pe: '기술사', mc: '기능장', eng: '기사', ind: '산업기사', tech: '기능사' };
+      sel.innerHTML = '<option value="">종목 목록 보기...</option>';
+      ['pe', 'mc', 'eng', 'ind', 'tech'].forEach(gid => {
+        const list = (byGrade[gid] || []).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+        if (!list.length) return;
+        const grp = document.createElement('optgroup');
+        grp.label = `${gradeNames[gid]} (${list.length}종목)`;
+        list.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = `${c.name} (${c.question_count}문항)`;
+          grp.appendChild(opt);
+        });
+        sel.appendChild(grp);
+      });
+      sel.value = state.certId;
+    }
+
+    function switchCert(cid) {
+      if (!cid) {
+        location.href = './index.html';
+        return;
+      }
+      location.href = `./index.html?cert=${encodeURIComponent(cid)}`;
+    }
+
+    function renderCertPicker() {
+      document.title = '국가기술자격 전 종목 RDB · CBT 학습관 — K-Cert Hub';
+      document.getElementById('heroBadges').innerHTML = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-accent">전체 수집 종목</span>';
+      document.getElementById('heroTitle').textContent = `국가기술자격 5대 등급 기출문제 통합 학습관 (${MANIFEST.meta.total_certs}종목 · ${MANIFEST.meta.total_questions.toLocaleString()}문항)`;
+      document.getElementById('heroDesc').textContent = '아래에서 학습할 국가기술자격 종목을 선택하시면 즉시 실전 CBT 풀이 및 기술사 논술 학습이 시작됩니다.';
+      document.getElementById('heroStatsBox').innerHTML = `<div class="text-center"><div class="font-bold" style="color:var(--text-muted)">수록 문항</div><div class="text-base font-extrabold" style="color:var(--practical)">${MANIFEST.meta.total_questions.toLocaleString()}</div></div>`;
+      document.getElementById('controlsSection').classList.add('hidden');
+      document.getElementById('paginationBar').classList.add('hidden');
+
+      const gradeOrder = [
+        ['pe', '기술사 (Q-Net 공공누리 PDF)'],
+        ['mc', '기능장 (CBT 기출)'],
+        ['eng', '기사 (CBT 기출)'],
+        ['ind', '산업기사 (CBT 기출)'],
+        ['tech', '기능사 (CBT 기출)']
+      ];
+      const all = Object.values(MANIFEST.certs || {});
+      document.getElementById('questionsContainer').innerHTML = gradeOrder.map(([gid, title]) => {
+        const list = all.filter(c => c.grade_id === gid).sort((a, b) => a.field_code.localeCompare(b.field_code) || a.name.localeCompare(b.name, 'ko'));
+        if (!list.length) return '';
+        return `
+          <div class="surface-card rounded-xl p-4 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-base font-extrabold" style="color: var(--text-main);">🏛️ ${escapeHtml(title)} <span class="text-xs font-bold" style="color: var(--accent);">(${list.length}종목)</span></h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${list.map(c => `
+                <a href="./index.html?cert=${encodeURIComponent(c.id)}" class="surface-elevated rounded-xl p-3 flex items-center justify-between gap-2 hover:border-blue-400 transition">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold" style="color: var(--accent);">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</div>
+                    <div class="text-xs font-extrabold truncate" style="color: var(--text-main);">${escapeHtml(c.name)}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-practical shrink-0">${c.question_count}문항 →</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHeroStats() {
+      const box = document.getElementById('heroStatsBox');
+      if (!BANK) return;
+      const total = BANK.questions.length;
+      if (BANK.meta.question_mode === 'mcq4') {
+        const answeredIds = Object.keys(userAnswers);
+        const solved = answeredIds.length;
+        let correct = 0;
+        const qMap = new Map(BANK.questions.map(q => [q.qid, q]));
+        answeredIds.forEach(qid => {
+          const q = qMap.get(qid);
+          if (q && userAnswers[qid] === q.answer) correct++;
+        });
+        const rate = solved ? Math.round((correct / solved) * 100) : 0;
+        box.innerHTML = `
+          <div><div class="font-bold" style="color:var(--text-muted)">수록 문항</div><div class="text-base font-extrabold" style="color:var(--accent)">${total}</div></div>
+          <div><div class="font-bold" style="color:var(--text-muted)">풀이 진행</div><div class="text-base font-extrabold" style="color:var(--text-main)">${solved}/${total}</div></div>
+          <div><div class="font-bold" style="color:var(--text-muted)">정답률</div><div class="text-base font-extrabold" style="color:var(--practical)">${rate}%</div></div>
+        `;
+      } else {
+        const done = Object.keys(peMastered).filter(k => peMastered[k]).length;
+        box.innerHTML = `
+          <div><div class="font-bold" style="color:var(--text-muted)">공개 기출</div><div class="text-base font-extrabold" style="color:var(--accent)">${total}</div></div>
+          <div><div class="font-bold" style="color:var(--text-muted)">구상 완료</div><div class="text-base font-extrabold" style="color:var(--practical)">${done}/${total}</div></div>
+        `;
+      }
+    }
+
+    function setupControls() {
+      const modeDiv = document.getElementById('modeButtons');
+      const roundSel = document.getElementById('roundFilterSelect');
+      const subSel = document.getElementById('subFilterSelect');
+
+      const rounds = BANK.meta.rounds || [];
+      roundSel.innerHTML = `<option value="ALL">전체 회차 (${rounds.length}개 회차 · ${BANK.questions.length}문항)</option>` +
+        rounds.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+
+      if (BANK.meta.question_mode === 'mcq4') {
+        state.mode = 'solve';
+        modeDiv.innerHTML = `
+          <button type="button" onclick="setMode('solve')" id="mBtn-solve" class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">✏️ 실전 풀이 (즉시 채점)</button>
+          <button type="button" onclick="setMode('reveal')" id="mBtn-reveal" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">👁️ 정답 바로보기</button>
+          <button type="button" onclick="setMode('killer')" id="mBtn-killer" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🔥 오답률 높은 문항만 (&lt;55%)</button>
+        `;
+        subSel.innerHTML = `
+          <option value="ALL">풀이 상태 전체</option>
+          <option value="unsolved">미풀이 문항만</option>
+          <option value="wrong">틀린 문항만</option>
+        `;
+      } else {
+        state.mode = 'study';
+        modeDiv.innerHTML = `
+          <button type="button" onclick="setMode('study')" id="mBtn-study" class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">📝 교시별 기출 + 4단 구상</button>
+          <button type="button" onclick="setMode('unmastered')" id="mBtn-unmastered" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">⏳ 미완료 토픽만</button>
+        `;
+        subSel.innerHTML = `
+          <option value="ALL">전체 교시 (1~4교시)</option>
+          <option value="1교시">1교시 (단답형 10문항 선택)</option>
+          <option value="2교시">2교시 (서술형 4문항 선택)</option>
+          <option value="3교시">3교시 (서술형 4문항 선택)</option>
+          <option value="4교시">4교시 (서술형 4문항 선택)</option>
+        `;
+      }
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      state.page = 1;
+      document.querySelectorAll('#modeButtons button').forEach(b => {
+        b.className = b.id === `mBtn-${m}`
+          ? 'px-3 py-1.5 rounded-lg text-xs pill-btn-active transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition';
+      });
+      renderQuestions();
+    }
+
+    function getFilteredQuestions() {
+      if (!BANK) return [];
+      const roundVal = document.getElementById('roundFilterSelect').value;
+      const subVal = document.getElementById('subFilterSelect').value;
+      const query = (document.getElementById('questionSearchInput').value || '').trim().toLowerCase();
+
+      return BANK.questions.filter(q => {
+        if (roundVal !== 'ALL' && q.round_label !== roundVal) return false;
+        if (BANK.meta.question_mode === 'mcq4') {
+          if (state.mode === 'killer' && (q.accuracy === null || q.accuracy >= 55)) return false;
+          if (subVal === 'unsolved' && userAnswers[q.qid] !== undefined) return false;
+          if (subVal === 'wrong' && (userAnswers[q.qid] === undefined || userAnswers[q.qid] === q.answer)) return false;
+        } else {
+          if (subVal !== 'ALL' && q.period !== subVal) return false;
+          if (state.mode === 'unmastered' && peMastered[q.qid]) return false;
+        }
+        if (query) {
+          const hay = `${q.stem} ${(q.options || []).join(' ')} ${q.round_label} ${q.period}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function chooseOption(qid, optIdx) {
+      userAnswers[qid] = optIdx;
+      saveProgress();
+      renderHeroStats();
+      const q = BANK.questions.find(x => x.qid === qid);
+      if (q) {
+        announceStatus(optIdx === q.answer ? `${q.q_no}번 정답입니다.` : `${q.q_no}번 오답입니다. 정답은 ${q.answer}번입니다.`);
+      }
+      renderQuestions();
+    }
+
+    function togglePeMastered(qid) {
+      peMastered[qid] = !peMastered[qid];
+      saveProgress();
+      renderHeroStats();
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const pagBar = document.getElementById('paginationBar');
+      if (!BANK) return;
+
+      const filtered = getFilteredQuestions();
+      if (state.highlightQid) {
+        const targetIdx = filtered.findIndex(q => q.qid === state.highlightQid);
+        if (targetIdx >= 0) {
+          state.page = Math.floor(targetIdx / PAGE_SIZE) + 1;
+        }
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      if (!slice.length) {
+        container.innerHTML = '<div class="surface-card rounded-xl p-8 text-center text-sm" style="color: var(--text-muted);">조건에 일치하는 문항이 없습니다. 필터를 조정해 보세요.</div>';
+        pagBar.classList.add('hidden');
+        return;
+      }
+
+      container.innerHTML = slice.map((q, idx) => {
+        const deferredCls = idx >= 4 ? 'heavy-section-deferred' : '';
+        const highlightCls = q.qid === state.highlightQid ? 'target-highlight' : '';
+
+        if (q.question_type === 'mcq4') {
+          const picked = userAnswers[q.qid];
+          const showAnswer = state.mode === 'reveal' || picked !== undefined;
+          const accBadge = q.accuracy !== null ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold badge-amber">정답률 ${q.accuracy}%</span>` : '';
+
+          const optsHtml = q.options.map((opt, oIdx) => {
+            const num = oIdx + 1;
+            const symbols = ['①', '②', '③', '④'];
+            let cls = 'opt-btn';
+            if (showAnswer) {
+              if (num === q.answer) cls += ' opt-correct';
+              else if (picked === num) cls += ' opt-wrong';
+            }
+            return `
+              <button type="button" onclick="chooseOption('${escapeHtml(q.qid)}', ${num})"
+                class="${cls}" aria-pressed="${picked === num}">
+                <span class="font-bold mr-1">${symbols[oIdx]}</span>${escapeHtml(opt)}
+              </button>
+            `;
+          }).join('');
+
+          const feedbackHtml = showAnswer
+            ? `<div class="mt-1 px-3 py-2 rounded-lg text-xs font-bold ${picked === undefined ? 'badge-accent' : (picked === q.answer ? 'badge-practical' : 'badge-rose')}">
+                 ${picked === undefined ? `정답: ${q.answer}번` : (picked === q.answer ? `✅ 정답입니다! (${q.answer}번)` : `❌ 오답 (선택: ${picked}번 / 정답: ${q.answer}번)`)}
+               </div>`
+            : '';
+
+          return `
+            <article id="card-${escapeHtml(q.qid)}" class="${deferredCls} ${highlightCls} surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-written">${escapeHtml(q.round_label)}</span>
+                  <span class="text-sm font-extrabold" style="color: var(--accent);">${q.q_no}번</span>
+                  ${accBadge}
+                </div>
+                <span class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(q.source)}</span>
+              </div>
+              <div class="text-sm font-bold leading-relaxed whitespace-pre-line" style="color: var(--text-main);">${escapeHtml(q.stem)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+              ${feedbackHtml}
+            </article>
+          `;
+        }
+
+        // 기술사 논술·단답 카드
+        const done = !!peMastered[q.qid];
+        return `
+          <article id="card-${escapeHtml(q.qid)}" class="${deferredCls} ${highlightCls} surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-written">${escapeHtml(q.round_label)} · ${escapeHtml(q.period)}</span>
+                <span class="text-sm font-extrabold" style="color: var(--accent);">문항 ${q.q_no}</span>
+              </div>
+              <button type="button" onclick="togglePeMastered('${escapeHtml(q.qid)}')"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${done ? 'badge-practical' : 'pill-btn'}">
+                ${done ? '✅ 구상 완료' : '☐ 구상 체크'}
+              </button>
+            </div>
+            <div class="text-sm font-bold leading-relaxed whitespace-pre-line" style="color: var(--text-main);">${escapeHtml(q.stem)}</div>
+            <div class="p-3 rounded-xl surface-elevated text-xs flex flex-col gap-1" style="color: var(--text-secondary);">
+              <strong style="color: var(--text-main);">📐 기술사 4단 답안 구상 가이드 (${q.period === '1교시' ? '10점 · 10분 목표' : '25점 · 25분 목표'})</strong>
+              <div>I. 개요(정의·등장배경) → II. 아키텍처·구성도(도해) → III. 비교표·기술요소 → IV. 실무 제언·보안/표준 연계</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      pagBar.classList.remove('hidden');
+      pagBar.classList.add('flex');
+      pagBar.innerHTML = `
+        <span style="color: var(--text-muted);">검색 결과 ${filtered.length}문항 (${state.page} / ${totalPages} 페이지)</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="changePage(${state.page - 1})" ${state.page <= 1 ? 'disabled' : ''} class="px-3 py-1 rounded-lg font-bold pill-btn disabled:opacity-40">◀ 이전</button>
+          <button type="button" onclick="changePage(${state.page + 1})" ${state.page >= totalPages ? 'disabled' : ''} class="px-3 py-1 rounded-lg font-bold pill-btn disabled:opacity-40">다음 ▶</button>
+        </div>
+      `;
+
+      if (state.highlightQid) {
+        const targetEl = document.getElementById(`card-${state.highlightQid}`);
+        if (targetEl) {
+          setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+          state.highlightQid = '';
+        }
+      }
+    }
+
+    function changePage(p) {
+      state.page = Math.max(1, p);
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function initNationalApp() {
+      updateThemeBtnLabel();
+      const params = new URLSearchParams(location.search);
+      state.certId = params.get('cert') || '';
+      state.highlightQid = params.get('qid') || '';
+
+      try {
+        const manRes = await fetch('../../data/national_banks/manifest.json');
+        MANIFEST = await manRes.json();
+      } catch (e) {
+        document.getElementById('questionsContainer').innerHTML = '<div class="surface-card rounded-xl p-6 text-sm">기출문제 매니페스트를 불러오지 못했습니다.</div>';
+        return;
+      }
+
+      populateCertQuickSelect();
+
+      if (!state.certId || !MANIFEST.certs[state.certId]) {
+        renderCertPicker();
+        return;
+      }
+
+      try {
+        const bankRes = await fetch(`../../data/national_banks/${encodeURIComponent(state.certId)}.json`);
+        BANK = await bankRes.json();
+      } catch (e) {
+        document.getElementById('questionsContainer').innerHTML = '<div class="surface-card rounded-xl p-6 text-sm">해당 종목 기출 JSON을 불러오지 못했습니다.</div>';
+        return;
+      }
+
+      const c = BANK.cert;
+      document.title = `${c.name} (${c.grade_name}) 기출 RDB — K-Cert Hub`;
+      document.getElementById('pageHeaderTitle').textContent = `${c.name} (${c.grade_name})`;
+      document.getElementById('pageHeaderSub').textContent = `${c.field_code}. ${c.field_name} · ${BANK.meta.source_label}`;
+      document.getElementById('calendarJumpLink').href = `../../calendar/index.html?grade=${encodeURIComponent(c.grade_id)}&cert=${encodeURIComponent(c.id)}`;
+      document.getElementById('qnetJumpLink').href = c.qnet_url || 'https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=';
+
+      document.getElementById('heroBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-accent">${escapeHtml(c.grade_name)}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-written">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-practical">✅ RDB Live (${BANK.meta.question_count}문항)</span>
+      `;
+      document.getElementById('heroTitle').textContent = `${c.name}${c.alias ? ` (${c.alias})` : ''} 기출문제 은행`;
+      document.getElementById('heroDesc').textContent = `출처: ${BANK.meta.source_label} · 시행기관: ${c.agency}`;
+
+      loadSavedProgress();
+      setupControls();
+      renderHeroStats();
+      renderQuestions();
+    }
+
+    initNationalApp();
+
+    (function initBackToTop() {
+      const sentinel = document.querySelector('.kcert-scroll-sentinel');
+      const btn = document.getElementById('kcertBackToTop');
+      if (sentinel && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          document.documentElement.classList.toggle('kcert-scrolled', !entries[0].isIntersecting);
+        }, { root: null, rootMargin: '320px 0px 0px 0px', threshold: 0 });
+        io.observe(sentinel);
+      }
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

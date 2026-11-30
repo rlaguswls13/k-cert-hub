@@ -3,13 +3,13 @@
     "top_category_id": "national",
     "top_category_name": "국가 자격증",
     "primary_agency": "한국산업인력공단 (Q-Net)",
-    "version": "2.2.0",
-    "updated_at": "2026-11-30",
+    "version": "2.3.0",
+    "updated_at": "2026-12-01",
     "qnet_portal_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
     "field_count": 26,
     "grade_count": 5,
     "total_items": 219,
-    "live_rdb_items": 4
+    "live_rdb_items": 114
   },
   "occupational_fields": [
     {
@@ -197,7 +197,7 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "정보관리기술사 2~4교시와 다수 IT 아키텍처 토픽 연계",
           "stages": [
@@ -205,9 +205,9 @@
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=csa-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -259,17 +259,17 @@
           "field_name": "사업관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=qm-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -290,17 +290,17 @@
           "field_name": "사업관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=pack-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -321,17 +321,17 @@
           "field_name": "교육·자연과학·사회과학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=met-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -352,7 +352,7 @@
           "field_name": "법률·경찰·소방·교도·국방",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "화재공학·소화설비·방재 설계 최상위 자격",
           "stages": [
@@ -360,9 +360,9 @@
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=fire-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -383,17 +383,17 @@
           "field_name": "문화·예술·디자인·방송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=pd-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -414,17 +414,17 @@
           "field_name": "운전·운송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=rail-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -445,17 +445,17 @@
           "field_name": "운전·운송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제137회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=aero-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -476,17 +476,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=arch-str-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -507,17 +507,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=arch-con-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -538,17 +538,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=civil-con-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -569,17 +569,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=survey-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -631,17 +631,17 @@
           "field_name": "광업자원",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=exp-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -693,17 +693,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=hvac-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -724,17 +724,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=veh-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -755,17 +755,17 @@
           "field_name": "재료",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=metal-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -786,17 +786,17 @@
           "field_name": "재료",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=surface-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -817,17 +817,17 @@
           "field_name": "재료",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=ndt-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -848,17 +848,17 @@
           "field_name": "화학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=chem-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -879,17 +879,17 @@
           "field_name": "섬유·의복",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=tex-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -910,17 +910,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=pwr-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -941,17 +941,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elec-arch-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -972,17 +972,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elx-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1003,17 +1003,17 @@
           "field_name": "식품가공",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=food-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1034,17 +1034,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=seed-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1065,17 +1065,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=forest-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1096,17 +1096,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=live-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1127,17 +1127,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=aqua-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1158,17 +1158,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=safe-mech-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1189,17 +1189,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=safe-elec-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1220,17 +1220,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=safe-chem-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1251,17 +1251,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=safe-con-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1282,17 +1282,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=ergo-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1313,17 +1313,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=gas-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1344,17 +1344,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=hyg-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1375,17 +1375,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=air-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1406,17 +1406,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=water-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1437,17 +1437,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회, 제137회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=waste-pe&stage=written",
+              "question_count": 62,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1468,17 +1468,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "Q-Net 공식 기출문제 PDF (제140회 · 공공누리)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=noise-pe&stage=written",
+              "question_count": 31,
+              "rdb_status": "live"
             },
             {
               "type": "interview",
@@ -1545,17 +1545,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2018년 63회, 2017년 62회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elec-mc&stage=written",
+              "question_count": 91,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -1731,17 +1731,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2018년 63회, 2017년 62회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=pipe-mc&stage=written",
+              "question_count": 109,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -1979,17 +1979,17 @@
           "field_name": "화학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2018년 63회, 2017년 62회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=haz-mc&stage=written",
+              "question_count": 115,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -2041,17 +2041,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2018년 63회, 2017년 62회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=gas-mc&stage=written",
+              "question_count": 119,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -2072,17 +2072,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2018년 63회, 2017년 62회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=energy-mc&stage=written",
+              "question_count": 117,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -2521,17 +2521,17 @@
           "field_name": "법률·경찰·소방·교도·국방",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=fire-el-eng&stage=written",
+              "question_count": 138,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -2552,17 +2552,17 @@
           "field_name": "법률·경찰·소방·교도·국방",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=fire-me-eng&stage=written",
+              "question_count": 146,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -2676,17 +2676,17 @@
           "field_name": "문화·예술·디자인·방송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=color-eng&stage=written",
+              "question_count": 196,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -2800,17 +2800,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=arch-eng&stage=written",
+              "question_count": 179,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3141,17 +3141,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=auto-eng&stage=written",
+              "question_count": 176,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3389,17 +3389,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elec-eng&stage=written",
+              "question_count": 132,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3420,17 +3420,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=eleccon-eng&stage=written",
+              "question_count": 148,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3637,17 +3637,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=forest-eng&stage=written",
+              "question_count": 196,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3730,17 +3730,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=indsafe-eng&stage=written",
+              "question_count": 228,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3761,17 +3761,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=consafe-eng&stage=written",
+              "question_count": 233,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3792,17 +3792,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=gas-eng&stage=written",
+              "question_count": 186,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -3885,17 +3885,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=air-eng&stage=written",
+              "question_count": 192,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4040,17 +4040,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=solar-eng&stage=written",
+              "question_count": 150,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4086,17 +4086,17 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=2290&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=eip-ind&stage=written",
+              "question_count": 189,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4241,17 +4241,17 @@
           "field_name": "경영·회계·사무",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=oa-ind&stage=written",
+              "question_count": 156,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4303,17 +4303,17 @@
           "field_name": "법률·경찰·소방·교도·국방",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=fire-el-ind&stage=written",
+              "question_count": 150,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4334,17 +4334,17 @@
           "field_name": "법률·경찰·소방·교도·국방",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=fire-me-ind&stage=written",
+              "question_count": 154,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4427,17 +4427,17 @@
           "field_name": "문화·예술·디자인·방송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=color-ind&stage=written",
+              "question_count": 197,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4551,17 +4551,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=arch-ind&stage=written",
+              "question_count": 176,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4644,17 +4644,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=land-ind&stage=written",
+              "question_count": 147,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4706,17 +4706,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=mdes-ind&stage=written",
+              "question_count": 127,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4768,17 +4768,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=hvac-ind&stage=written",
+              "question_count": 132,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4799,17 +4799,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=auto-ind&stage=written",
+              "question_count": 149,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4830,17 +4830,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=weld-ind&stage=written",
+              "question_count": 108,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4923,17 +4923,17 @@
           "field_name": "화학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=haz-ind&stage=written",
+              "question_count": 117,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -4985,17 +4985,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elec-ind&stage=written",
+              "question_count": 146,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5016,17 +5016,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=eleccon-ind&stage=written",
+              "question_count": 161,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5202,17 +5202,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=forest-ind&stage=written",
+              "question_count": 156,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5264,17 +5264,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=indsafe-ind&stage=written",
+              "question_count": 192,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5295,17 +5295,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=consafe-ind&stage=written",
+              "question_count": 191,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5326,17 +5326,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=gas-ind&stage=written",
+              "question_count": 158,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5357,17 +5357,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=air-ind&stage=written",
+              "question_count": 155,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5450,17 +5450,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2020년 4회, 2020년 6월 신재생에너지발전설비산업기사(태양광) 필기 기출문제 CBT)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=solar-ind&stage=written",
+              "question_count": 156,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5496,7 +5496,7 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026년 '정보처리기능사'→'프로그래밍기능사' 명칭 개편 · 2027년 실기 필답형 재전환",
           "stages": [
@@ -5504,9 +5504,9 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=prog-tech&stage=written",
+              "question_count": 115,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5527,17 +5527,17 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=ieo-tech&stage=written",
+              "question_count": 118,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5682,17 +5682,17 @@
           "field_name": "문화·예술·디자인·방송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=cg-tech&stage=written",
+              "question_count": 116,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5713,17 +5713,17 @@
           "field_name": "문화·예술·디자인·방송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=web-tech&stage=written",
+              "question_count": 118,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5744,17 +5744,17 @@
           "field_name": "운전·운송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=fork-tech&stage=written",
+              "question_count": 114,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5775,17 +5775,17 @@
           "field_name": "운전·운송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=excav-tech&stage=written",
+              "question_count": 117,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5837,17 +5837,17 @@
           "field_name": "운전·운송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 1회, 2015년 5회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=aero-tech&stage=written",
+              "question_count": 111,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5868,17 +5868,17 @@
           "field_name": "이용·숙박·여행·오락·스포츠",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=hair-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5899,17 +5899,17 @@
           "field_name": "이용·숙박·여행·오락·스포츠",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=bar-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5930,17 +5930,17 @@
           "field_name": "이용·숙박·여행·오락·스포츠",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=flower-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -5961,17 +5961,17 @@
           "field_name": "음식서비스",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 1회, 2015년 5회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=kcook-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6023,17 +6023,17 @@
           "field_name": "음식서비스",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=bakery-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6054,17 +6054,17 @@
           "field_name": "음식서비스",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=bread-tech&stage=written",
+              "question_count": 119,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6085,17 +6085,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=cadarch-tech&stage=written",
+              "question_count": 118,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6116,17 +6116,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=int-tech&stage=written",
+              "question_count": 114,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6147,17 +6147,17 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2021년 CBT-2 조경기능사 필기 기출문제 CBT, 2021년 CBT-1 조경기능사 필기 기출문제 CBT)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=land-tech&stage=written",
+              "question_count": 117,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6271,17 +6271,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=cadmech-tech&stage=written",
+              "question_count": 96,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6302,17 +6302,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=lathe-tech&stage=written",
+              "question_count": 105,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6333,17 +6333,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=mill-tech&stage=written",
+              "question_count": 101,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6364,17 +6364,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=auto-tech&stage=written",
+              "question_count": 118,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6395,17 +6395,17 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=weld-tech&stage=written",
+              "question_count": 109,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6457,17 +6457,17 @@
           "field_name": "재료",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=ut-tech&stage=written",
+              "question_count": 117,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6488,17 +6488,17 @@
           "field_name": "화학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=haz-tech&stage=written",
+              "question_count": 119,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6581,17 +6581,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elec-tech&stage=written",
+              "question_count": 106,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6612,17 +6612,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elx-tech&stage=written",
+              "question_count": 102,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6643,17 +6643,17 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elev-tech&stage=written",
+              "question_count": 114,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6798,17 +6798,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 1회, 2015년 4회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=seed-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6829,17 +6829,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=forest-tech&stage=written",
+              "question_count": 119,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6860,17 +6860,17 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=org-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6891,17 +6891,17 @@
           "field_name": "안전관리",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=gas-tech&stage=written",
+              "question_count": 120,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6922,17 +6922,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=energy-tech&stage=written",
+              "question_count": 119,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6953,17 +6953,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=env-tech&stage=written",
+              "question_count": 119,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
@@ -6984,17 +6984,17 @@
           "field_name": "환경·에너지",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "국가기술자격 CBT 기출 (2016년 2회, 2015년 5회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=solar-tech&stage=written",
+              "question_count": 116,
+              "rdb_status": "live"
             },
             {
               "type": "practical",
