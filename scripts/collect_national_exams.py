@@ -686,6 +686,10 @@ def main() -> None:
     print("3/3 Building master SQLite RDB data/national_exams.db...")
     write_sqlite_db(banks)
 
+    # Also merge the 4 dedicated flagship national certs (itpe, eip, isec, bda) into DB + manifest
+    import merge_flagships_into_national
+    merge_flagships_into_national.main()
+
     print(
         f"DONE: Collected {len(banks)} certs, {len(search_rows)} questions\n"
         f"  Certs by grade: {grade_counts}\n"

@@ -1,20 +1,20 @@
 {
   "meta": {
-    "version": "2.3.0",
-    "total_certs": 110,
-    "total_questions": 11656,
+    "version": "2.4.0",
+    "total_certs": 114,
+    "total_questions": 13557,
     "by_grade_certs": {
-      "eng": 13,
+      "eng": 16,
       "ind": 20,
       "mc": 5,
-      "pe": 39,
+      "pe": 40,
       "tech": 33
     },
     "by_grade_questions": {
-      "eng": 2300,
+      "eng": 3508,
       "ind": 3117,
       "mc": 551,
-      "pe": 1891,
+      "pe": 2584,
       "tech": 3797
     }
   },
@@ -1761,6 +1761,134 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2015년 5회)",
       "url": "./certs/national/index.html?cert=solar-tech&stage=written"
+    },
+    "itpe": {
+      "id": "itpe",
+      "name": "정보관리기술사",
+      "grade_id": "pe",
+      "grade_name": "기술사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "agency": "한국산업인력공단 (Q-Net)",
+      "question_mode": "multi_stage",
+      "question_count": 693,
+      "rounds": [
+        "제120~140회 전 교시 (670+20)",
+        "구술 면접 (3)"
+      ],
+      "source_label": "★ 심화 전용 RDB (논술 690 + 면접 3)",
+      "url": "./certs/itpe/index.html",
+      "is_flagship": true,
+      "stages": [
+        {
+          "label": "필기",
+          "url": "./certs/itpe/index.html",
+          "question_count": 690,
+          "rdb_status": "live"
+        },
+        {
+          "label": "면접",
+          "url": "./index.html#mini-itpe",
+          "question_count": 3,
+          "rdb_status": "mini"
+        }
+      ]
+    },
+    "eip": {
+      "id": "eip",
+      "name": "정보처리기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "agency": "한국산업인력공단 (Q-Net)",
+      "question_mode": "multi_stage",
+      "question_count": 773,
+      "rounds": [
+        "필기 CBT 4회차 (313)",
+        "실기 2020~2026 전 회차 (440+20)"
+      ],
+      "source_label": "★ 심화 전용 RDB (필기 CBT 313 + 실기 460)",
+      "url": "./certs/eip/index.html",
+      "is_flagship": true,
+      "stages": [
+        {
+          "label": "필기",
+          "url": "./certs/eip-written/index.html",
+          "question_count": 313,
+          "rdb_status": "live"
+        },
+        {
+          "label": "실기",
+          "url": "./certs/eip/index.html",
+          "question_count": 460,
+          "rdb_status": "live"
+        }
+      ]
+    },
+    "isec": {
+      "id": "isec",
+      "name": "정보보안기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "agency": "한국방송통신전파진흥원 (KCA 위탁)",
+      "question_mode": "multi_stage",
+      "question_count": 325,
+      "rounds": [
+        "필기 5과목 (150)",
+        "실기 제10~26회 (160+15)"
+      ],
+      "source_label": "★ 심화 전용 RDB (필기 150 + 실기 175)",
+      "url": "./certs/isec/index.html",
+      "is_flagship": true,
+      "stages": [
+        {
+          "label": "필기",
+          "url": "./certs/isec-written/index.html",
+          "question_count": 150,
+          "rdb_status": "live"
+        },
+        {
+          "label": "실기",
+          "url": "./certs/isec/index.html",
+          "question_count": 175,
+          "rdb_status": "live"
+        }
+      ]
+    },
+    "bda": {
+      "id": "bda",
+      "name": "빅데이터분석기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "agency": "한국데이터산업진흥원 (K-Data 위탁)",
+      "question_mode": "multi_stage",
+      "question_count": 110,
+      "rounds": [
+        "필기 4과목 (64)",
+        "실기 작업형 1~3유형 (46)"
+      ],
+      "source_label": "★ 심화 전용 RDB (필기 64 + 실기 46)",
+      "url": "./certs/bda/index.html",
+      "is_flagship": true,
+      "stages": [
+        {
+          "label": "필기",
+          "url": "./certs/bda/index.html",
+          "question_count": 64,
+          "rdb_status": "live"
+        },
+        {
+          "label": "실기",
+          "url": "./certs/bda/index.html#practical",
+          "question_count": 46,
+          "rdb_status": "live"
+        }
+      ]
     }
   }
 }

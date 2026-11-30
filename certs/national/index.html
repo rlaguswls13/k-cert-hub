@@ -357,6 +357,20 @@
       announceStatus('풀이 기록이 초기화되었습니다.');
     }
 
+    function flagshipTargetUrl(c, preferredStage = '') {
+      if (!c) return './index.html';
+      if (Array.isArray(c.stages) && c.stages.length) {
+        const match = preferredStage
+          ? c.stages.find(s => (preferredStage === 'written' && s.label === '필기') || (preferredStage === 'practical' && s.label !== '필기'))
+          : null;
+        const chosen = match || c.stages.find(s => s.rdb_status === 'live') || c.stages[0];
+        if (chosen && chosen.url) {
+          return chosen.url.startsWith('./') ? `../../${chosen.url.slice(2)}` : chosen.url;
+        }
+      }
+      return c.url && c.url.startsWith('./') ? `../../${c.url.slice(2)}` : (c.url || './index.html');
+    }
+
     function populateCertQuickSelect() {
       const sel = document.getElementById('certQuickSelect');
       if (!sel || !MANIFEST) return;
@@ -367,14 +381,14 @@
       const gradeNames = { pe: '기술사', mc: '기능장', eng: '기사', ind: '산업기사', tech: '기능사' };
       sel.innerHTML = '<option value="">종목 목록 보기...</option>';
       ['pe', 'mc', 'eng', 'ind', 'tech'].forEach(gid => {
-        const list = (byGrade[gid] || []).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+        const list = (byGrade[gid] || []).sort((a, b) => (b.is_flagship ? 1 : 0) - (a.is_flagship ? 1 : 0) || a.name.localeCompare(b.name, 'ko'));
         if (!list.length) return;
         const grp = document.createElement('optgroup');
         grp.label = `${gradeNames[gid]} (${list.length}종목)`;
         list.forEach(c => {
           const opt = document.createElement('option');
           opt.value = c.id;
-          opt.textContent = `${c.name} (${c.question_count}문항)`;
+          opt.textContent = `${c.is_flagship ? '★ ' : ''}${c.name} (${c.question_count}문항)`;
           grp.appendChild(opt);
         });
         sel.appendChild(grp);
@@ -387,6 +401,11 @@
         location.href = './index.html';
         return;
       }
+      const c = MANIFEST?.certs?.[cid];
+      if (c && c.is_flagship) {
+        location.href = flagshipTargetUrl(c);
+        return;
+      }
       location.href = `./index.html?cert=${encodeURIComponent(cid)}`;
     }
 
@@ -394,35 +413,54 @@
       document.title = '국가기술자격 전 종목 RDB · CBT 학습관 — K-Cert Hub';
       document.getElementById('heroBadges').innerHTML = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-accent">전체 수집 종목</span>';
       document.getElementById('heroTitle').textContent = `국가기술자격 5대 등급 기출문제 통합 학습관 (${MANIFEST.meta.total_certs}종목 · ${MANIFEST.meta.total_questions.toLocaleString()}문항)`;
-      document.getElementById('heroDesc').textContent = '아래에서 학습할 국가기술자격 종목을 선택하시면 즉시 실전 CBT 풀이 및 기술사 논술 학습이 시작됩니다.';
+      document.getElementById('heroDesc').textContent = '기존 심화 전용 RDB 4종(정처기·정보관리기술사·정보보안기사·빅데이터분석기사)을 포함한 국가기술자격 전체 Live RDB를 바로 실행할 수 있습니다.';
       document.getElementById('heroStatsBox').innerHTML = `<div class="text-center"><div class="font-bold" style="color:var(--text-muted)">수록 문항</div><div class="text-base font-extrabold" style="color:var(--practical)">${MANIFEST.meta.total_questions.toLocaleString()}</div></div>`;
       document.getElementById('controlsSection').classList.add('hidden');
       document.getElementById('paginationBar').classList.add('hidden');
 
       const gradeOrder = [
-        ['pe', '기술사 (Q-Net 공공누리 PDF)'],
+        ['pe', '기술사 (전용 심화 RDB + Q-Net 공공누리 PDF)'],
         ['mc', '기능장 (CBT 기출)'],
-        ['eng', '기사 (CBT 기출)'],
+        ['eng', '기사 (전용 심화 RDB + CBT 기출)'],
         ['ind', '산업기사 (CBT 기출)'],
         ['tech', '기능사 (CBT 기출)']
       ];
       const all = Object.values(MANIFEST.certs || {});
       document.getElementById('questionsContainer').innerHTML = gradeOrder.map(([gid, title]) => {
-        const list = all.filter(c => c.grade_id === gid).sort((a, b) => a.field_code.localeCompare(b.field_code) || a.name.localeCompare(b.name, 'ko'));
+        const list = all.filter(c => c.grade_id === gid).sort((a, b) => (b.is_flagship ? 1 : 0) - (a.is_flagship ? 1 : 0) || a.field_code.localeCompare(b.field_code) || a.name.localeCompare(b.name, 'ko'));
         if (!list.length) return '';
         return `
           <div class="surface-card rounded-xl p-4 flex flex-col gap-3">
             <h3 class="text-sm sm:text-base font-extrabold" style="color: var(--text-main);">🏛️ ${escapeHtml(title)} <span class="text-xs font-bold" style="color: var(--accent);">(${list.length}종목)</span></h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              ${list.map(c => `
-                <a href="./index.html?cert=${encodeURIComponent(c.id)}" class="surface-elevated rounded-xl p-3 flex items-center justify-between gap-2 hover:border-blue-400 transition">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-bold" style="color: var(--accent);">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</div>
-                    <div class="text-xs font-extrabold truncate" style="color: var(--text-main);">${escapeHtml(c.name)}</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-practical shrink-0">${c.question_count}문항 →</span>
-                </a>
-              `).join('')}
+              ${list.map(c => {
+                if (c.is_flagship && Array.isArray(c.stages)) {
+                  const stageLinks = c.stages.map(s => {
+                    const href = s.url && s.url.startsWith('./') ? `../../${s.url.slice(2)}` : (s.url || './index.html');
+                    const bcls = s.label === '필기' ? 'badge-written' : 'badge-practical';
+                    return `<a href="${escapeHtml(href)}" class="px-2 py-0.5 rounded text-[10px] font-bold ${bcls} hover:opacity-90">${escapeHtml(s.label)} (${s.question_count}) →</a>`;
+                  }).join('');
+                  return `
+                    <div class="surface-elevated rounded-xl p-3 flex flex-col gap-2" style="border-color: var(--accent-border);">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold" style="color: var(--accent);">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-amber">★ 심화 전용 RDB</span>
+                      </div>
+                      <div class="text-xs font-extrabold" style="color: var(--text-main);">${escapeHtml(c.name)} (${c.question_count}문항)</div>
+                      <div class="flex flex-wrap gap-1.5">${stageLinks}</div>
+                    </div>
+                  `;
+                }
+                return `
+                  <a href="./index.html?cert=${encodeURIComponent(c.id)}" class="surface-elevated rounded-xl p-3 flex items-center justify-between gap-2 hover:border-blue-400 transition">
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold" style="color: var(--accent);">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</div>
+                      <div class="text-xs font-extrabold truncate" style="color: var(--text-main);">${escapeHtml(c.name)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-practical shrink-0">${c.question_count}문항 →</span>
+                  </a>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -685,6 +723,11 @@
 
       if (!state.certId || !MANIFEST.certs[state.certId]) {
         renderCertPicker();
+        return;
+      }
+
+      if (MANIFEST.certs[state.certId].is_flagship) {
+        location.replace(flagshipTargetUrl(MANIFEST.certs[state.certId], params.get('stage') || ''));
         return;
       }
 

@@ -613,11 +613,11 @@
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="자격증 분류 필터">
             <button type="button" onclick="filterCertCards('ALL')" id="certFilter-ALL"
-              class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">전체 (국내 6 · AWS 5)</button>
+              class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">전체 (국가 114 Live · 민간 2 · AWS 5)</button>
             <button type="button" onclick="filterCertCards('국가기술자격')" id="certFilter-국가기술자격"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">국가기술자격 (4종)</button>
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🏛️ 국가 자격증 (219종)</button>
             <button type="button" onclick="filterCertCards('민간자격')" id="certFilter-민간자격"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">공인 민간자격 (2종)</button>
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">📘 공인 민간자격 (2종)</button>
             <button type="button" onclick="filterCertCards('AWS')" id="certFilter-AWS"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">☁️ AWS 클라우드 (1레벨 · 5종)</button>
           </div>
@@ -637,10 +637,7 @@
         </div>
       </div>
 
-      <!-- Certification Cards Grid -->
-      <div id="certCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-      <!-- 4-Level National Certification Directory (C-Option: 5 Grades x 26 Occupational Fields) -->
+      <!-- 4-Level National Certification Directory (Lv.0 Unified: 4 Flagship + 110 Collected = 114 Live / 219 Catalog) -->
       <section id="national-directory" class="surface-card rounded-2xl p-5 flex flex-col gap-4" aria-labelledby="nationalDirectoryHeading">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -650,10 +647,10 @@
               <span id="nationalDirectoryStats" class="text-[11px] font-semibold" style="color: var(--text-muted);">로딩 중...</span>
             </div>
             <h3 id="nationalDirectoryHeading" class="text-base sm:text-lg font-extrabold mt-1" style="color: var(--text-main);">
-              🏛️ 국가 자격증 (Q-Net 중심) 4계층 전체 종목 디렉토리
+              🏛️ 국가 자격증 (Q-Net · KCA · K-Data 통합) 4계층 학습 디렉토리
             </h3>
             <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong> 계층으로 탐색하고 2027 시험일정을 바로 확인할 수 있습니다.
+              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong>으로 통일해, 정처기·정보관리기술사·보안기사·빅분기 포함 <strong>114종 Live RDB</strong>를 한곳에서 제공합니다.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -666,6 +663,17 @@
               <span class="collapse">모두 접기</span>
             </button>
           </div>
+        </div>
+
+        <!-- Flagship Quick Strip inside Unified Lv.0 National Certs -->
+        <div class="p-3 rounded-xl flex flex-wrap items-center gap-2" style="background: var(--bg-elevated); border: 1px solid var(--border);">
+          <span class="text-[11px] font-extrabold" style="color: var(--amber);">★ 대표 심화 전용 RDB:</span>
+          <a href="./certs/eip-written/index.html" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-written hover:opacity-90 transition">정보처리기사 필기 (313)</a>
+          <a href="./certs/eip/index.html" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-practical hover:opacity-90 transition">정보처리기사 실기 (460)</a>
+          <a href="./certs/itpe/index.html" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-written hover:opacity-90 transition">정보관리기술사 논술 (690)</a>
+          <a href="./certs/isec-written/index.html" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-written hover:opacity-90 transition">정보보안기사 필기 (150)</a>
+          <a href="./certs/isec/index.html" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-practical hover:opacity-90 transition">정보보안기사 실기 (175)</a>
+          <a href="./certs/bda/index.html" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-practical hover:opacity-90 transition">빅데이터분석기사 필·실기 (110)</a>
         </div>
 
         <!-- 4-Level Filters -->
@@ -700,7 +708,7 @@
             </div>
             <div>
               <input type="search" id="natCertSearchInput" oninput="renderNationalAccordion()"
-                placeholder="국가자격증 종목명·직무분야 검색 (예: 정보처리산업기사, 전기, 안전...)"
+                placeholder="국가자격증 종목명·직무분야 검색 (예: 정보처리기사, 정보처리산업기사, 전기...)"
                 aria-label="국가자격증 종목명 검색"
                 class="w-full px-3 py-1.5 text-xs rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                 style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);" />
@@ -712,6 +720,15 @@
 
         <!-- Lv.1 Accordion Container -->
         <div id="nationalGradeAccordion" class="accordion flex flex-col gap-3"></div>
+      </section>
+
+      <!-- Certified Private & Global Cloud Section (No duplicate National Cert cards) -->
+      <section id="otherCertsSection" class="flex flex-col gap-3" aria-label="공인 민간자격 및 AWS 클라우드">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h3 class="text-sm sm:text-base font-extrabold" style="color: var(--text-main);">📘 공인 민간자격 (SQLD · ADsP) &amp; ☁️ AWS 클라우드 (1레벨 · 5종)</h3>
+          <span class="text-xs font-semibold" style="color: var(--text-muted);">비국가기술자격 전담 RDB 7종</span>
+        </div>
+        <div id="certCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
       <!-- Cross-Level Concept Bridge Preview -->
@@ -1225,7 +1242,7 @@
       });
     }
 
-    function pushStandardRdbItems(data, { cert, defaultStage, link, subCode = '' }) {
+    function pushStandardRdbItems(data, { cert, defaultStage, link, subCode = '', gradeTag = '' }) {
       if (!data || !Array.isArray(data.questions)) return;
       data.questions.forEach(q => {
         const bodyParts = [q.question_text || q.question_body, q.architecture_context, q.code_or_log || q.code_snippet].filter(Boolean).join('\n\n');
@@ -1250,6 +1267,7 @@
         UNIFIED_INDEX.push({
           cert,
           subCode,
+          gradeTag,
           exam_stage: q.exam_stage || defaultStage,
           badge: `${roundLabel} #${noLabel}`.trim(),
           category,
@@ -1266,13 +1284,14 @@
       UNIFIED_INDEX = [];
       const { eipData, eipWrittenData, itpeData, isecData, isecWrittenData, bdaData, sqldData, adspData, natSearchIndex, awsSets } = packs;
 
-      // 1. 정보처리기사 실기 (440 기출 + 20 예상) & 필기 (313 기출)
+      // 1. 정보처리기사 실기 (440 기출 + 20 예상) & 필기 (313 기출) -> gradeTag: 'eng'
       if (eipData && Array.isArray(eipData.questions)) {
         eipData.questions.forEach(q => {
           const bodyParts = [q.question_body, q.code_snippet].filter(Boolean).join('\n\n');
           UNIFIED_INDEX.push({
             cert: '정보처리기사',
             subCode: '',
+            gradeTag: 'eng',
             exam_stage: '실기',
             badge: `${q.round_title || ''} ${q.question_num || ''}번`,
             category: `${q.major_name || ''} > ${q.minor_name || ''}`,
@@ -1290,6 +1309,7 @@
           UNIFIED_INDEX.push({
             cert: '정보처리기사',
             subCode: '',
+            gradeTag: 'eng',
             exam_stage: '실기',
             badge: `적중 예상 #${p.pred_id || ''}`,
             category: `${p.major_name || ''} > ${p.minor_name || ''}`,
@@ -1301,9 +1321,9 @@
           });
         });
       }
-      pushStandardRdbItems(eipWrittenData, { cert: '정보처리기사', defaultStage: '필기', link: './certs/eip-written/index.html' });
+      pushStandardRdbItems(eipWrittenData, { cert: '정보처리기사', defaultStage: '필기', link: './certs/eip-written/index.html', gradeTag: 'eng' });
 
-      // 2. 정보관리기술사 필기 논술 (670 기출 + 20 예상)
+      // 2. 정보관리기술사 필기 논술 (670 기출 + 20 예상) -> gradeTag: 'pe'
       if (itpeData && Array.isArray(itpeData.questions)) {
         itpeData.questions.forEach(q => {
           const outlineStr = Array.isArray(q.standard_outline) ? q.standard_outline.join(' → ') : (q.standard_outline || '');
@@ -1311,6 +1331,7 @@
           UNIFIED_INDEX.push({
             cert: '정보관리기술사',
             subCode: '',
+            gradeTag: 'pe',
             exam_stage: '필기',
             badge: `${q.round_title || ''} · ${q.period_name || ''}`,
             category: q.domain_name || '기술사 서브노트',
@@ -1328,6 +1349,7 @@
           UNIFIED_INDEX.push({
             cert: '정보관리기술사',
             subCode: '',
+            gradeTag: 'pe',
             exam_stage: '필기',
             badge: `예상 #${p.pred_id || ''} (${p.target_period || ''})`,
             category: p.domain_name || '기술사 예상',
@@ -1340,13 +1362,14 @@
         });
       }
 
-      // 3. 정보보안기사 실기 (160 기출 + 15 예상) & 필기 (150 기출)
-      pushStandardRdbItems(isecData, { cert: '정보보안기사', defaultStage: '실기', link: './certs/isec/index.html' });
+      // 3. 정보보안기사 실기 (160 기출 + 15 예상) & 필기 (150 기출) -> gradeTag: 'eng'
+      pushStandardRdbItems(isecData, { cert: '정보보안기사', defaultStage: '실기', link: './certs/isec/index.html', gradeTag: 'eng' });
       if (isecData && Array.isArray(isecData.predicted)) {
         isecData.predicted.forEach(p => {
           UNIFIED_INDEX.push({
             cert: '정보보안기사',
             subCode: '',
+            gradeTag: 'eng',
             exam_stage: '실기',
             badge: `예상 #${p.pred_id || ''} (${p.probability || ''})`,
             category: `${p.domain_name || ''} (${p.qtype_name || ''})`,
@@ -1358,10 +1381,10 @@
           });
         });
       }
-      pushStandardRdbItems(isecWrittenData, { cert: '정보보안기사', defaultStage: '필기', link: './certs/isec-written/index.html' });
+      pushStandardRdbItems(isecWrittenData, { cert: '정보보안기사', defaultStage: '필기', link: './certs/isec-written/index.html', gradeTag: 'eng' });
 
-      // 4. 데이터 3종 RDB (빅데이터분석기사 필·실기 110, SQLD 110, ADsP 137)
-      pushStandardRdbItems(bdaData, { cert: '빅데이터분석기사', defaultStage: '필기', link: './certs/bda/index.html' });
+      // 4. 데이터 3종 RDB (빅데이터분석기사 필·실기 110 -> gradeTag: 'eng', SQLD 110, ADsP 137)
+      pushStandardRdbItems(bdaData, { cert: '빅데이터분석기사', defaultStage: '필기', link: './certs/bda/index.html', gradeTag: 'eng' });
       pushStandardRdbItems(sqldData, { cert: 'SQLD', defaultStage: '필기', link: './certs/sqld/index.html' });
       pushStandardRdbItems(adspData, { cert: 'ADsP', defaultStage: '필기', link: './certs/adsp/index.html' });
 
@@ -1370,7 +1393,7 @@
         pushStandardRdbItems(s.data, { cert: `AWS ${s.code}`, subCode: s.code, defaultStage: '필기', link: s.link });
       });
 
-      // 6. Hub Catalog remaining Mini Packs (e.g. 기술사 구술 면접)
+      // 6. Hub Catalog remaining Mini Packs (e.g. 기술사 구술 면접 -> gradeTag: 'pe')
       if (HUB_DATA && Array.isArray(HUB_DATA.certifications)) {
         HUB_DATA.certifications.forEach(c => {
           const allMini = [...(c.written_questions || []), ...(c.practical_questions || [])];
@@ -1378,6 +1401,7 @@
             UNIFIED_INDEX.push({
               cert: c.name,
               subCode: '',
+              gradeTag: c.id === 'itpe' ? 'pe' : '',
               exam_stage: qq.exam_stage || '실기',
               badge: qq.q_no,
               category: `${qq.domain} (${qq.type})`,
@@ -1475,6 +1499,15 @@
       }
     }
 
+    function syncStudyVisibility() {
+      const natSec = document.getElementById('national-directory');
+      const otherSec = document.getElementById('otherCertsSection');
+      const showNat = (currentCertFilter === 'ALL' || currentCertFilter === '국가기술자격') && currentStageFilter !== '단일';
+      const showOther = currentCertFilter === 'ALL' || currentCertFilter === '민간자격' || currentCertFilter === 'AWS';
+      if (natSec) natSec.classList.toggle('hidden', !showNat);
+      if (otherSec) otherSec.classList.toggle('hidden', !showOther);
+    }
+
     function filterCertCards(filter) {
       currentCertFilter = filter;
       ['ALL', '국가기술자격', '민간자격', 'AWS'].forEach(f => {
@@ -1484,6 +1517,7 @@
           ? 'px-3 py-1.5 rounded-lg text-xs pill-btn-active transition'
           : 'px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition';
       });
+      syncStudyVisibility();
       renderCertCards();
     }
 
@@ -1495,6 +1529,10 @@
           ? 'px-2.5 py-1 rounded-md text-xs pill-btn-active transition'
           : 'px-2.5 py-1 rounded-md text-xs font-semibold pill-btn transition';
       });
+      if (stage === 'ALL' || stage === '필기' || stage === '실기') {
+        setNatStageFilter(stage);
+      }
+      syncStudyVisibility();
       renderCertCards();
     }
 
@@ -1583,8 +1621,11 @@
     }
 
     function renderCertCards() {
+      syncStudyVisibility();
       const grid = document.getElementById('certCardsGrid');
       const certs = (HUB_DATA.certifications || []).filter(c => {
+        // National technical certs live solely inside #national-directory (zero duplicate cards)
+        if ((c.category || '').includes('국가기술자격')) return false;
         if (currentCertFilter !== 'ALL' && !c.category.includes(currentCertFilter)) return false;
         if (currentStageFilter === '필기' && !(c.available_stages || []).includes('필기')) return false;
         if (currentStageFilter === '실기' && !(c.available_stages || []).includes('실기')) return false;
@@ -1777,7 +1818,9 @@
       searchResultLimit = 40;
       switchHubTab('search');
       const scopeEl = document.getElementById('searchCertScope');
-      const matchOpt = Array.from(scopeEl.options).find(o => o.value !== 'ALL' && certName.includes(o.value));
+      const opts = Array.from(scopeEl.options);
+      const matchOpt = opts.find(o => o.value === certName)
+        || opts.find(o => o.value !== 'ALL' && !o.value.startsWith('GRADE:') && certName.includes(o.value));
       scopeEl.value = matchOpt ? matchOpt.value : 'ALL';
       document.getElementById('searchStageScope').value = 'ALL';
       syncDualSearchInputs('');
@@ -2135,6 +2178,7 @@
       let matchedTotal = 0;
       let liveMatchedTotal = 0;
 
+      const FLAGSHIP_NAT_IDS = new Set(['itpe', 'eip', 'isec', 'bda']);
       const grades = (NATIONAL_DATA.grades || []).filter(g => natGradeFilter === 'ALL' || g.id === natGradeFilter);
       const blocks = grades.map(g => {
         const filteredItems = (g.items || []).filter(item => {
@@ -2146,6 +2190,10 @@
             if (!hay.includes(query)) return false;
           }
           return true;
+        }).sort((a, b) => {
+          const af = FLAGSHIP_NAT_IDS.has(a.id) ? 2 : (a.rdb_status === 'live' ? 1 : 0);
+          const bf = FLAGSHIP_NAT_IDS.has(b.id) ? 2 : (b.rdb_status === 'live' ? 1 : 0);
+          return bf - af;
         });
 
         matchedTotal += filteredItems.length;
@@ -2154,24 +2202,31 @@
 
         const openAttr = (hasActiveFilter || g.id === 'eng') ? ' open' : '';
         const cardsHtml = filteredItems.map(item => {
+          const isFlagship = FLAGSHIP_NAT_IDS.has(item.id);
           const stageChips = (item.stages || []).map(st => {
             const cls = st.type === 'written' ? 'badge-written' : 'badge-practical';
             const icon = st.type === 'written' ? '📝' : (st.type === 'interview' ? '🎤' : '⚙️');
             if (st.rdb_status === 'live' && st.url) {
               return `<a href="${escapeHtml(st.url)}" class="px-2 py-1 rounded-md text-[11px] font-bold ${cls} hover:opacity-90 transition">${icon} ${escapeHtml(st.label)} RDB (${st.question_count}) →</a>`;
             }
+            if (st.rdb_status === 'mini') {
+              return `<button type="button" onclick="openMiniStudyPack('${escapeHtml(item.id)}', '실기')" class="px-2 py-1 rounded-md text-[11px] font-bold ${cls} hover:opacity-90 transition">${icon} ${escapeHtml(st.label)} 미니팩 (${st.question_count}) →</button>`;
+            }
             return `<span class="px-2 py-1 rounded-md text-[11px] font-semibold ${cls}" title="${escapeHtml(st.format)}">${icon} ${escapeHtml(st.label)}</span>`;
           }).join('');
 
           const stageDesc = (item.stages || []).map(st => `${st.label}: ${st.format}`).join(' / ');
+          const statusChip = isFlagship
+            ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-amber">★ 심화 전용 RDB</span>'
+            : (item.rdb_status === 'live'
+                ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-practical">✅ RDB Live</span>'
+                : `<span class="text-[10px] font-semibold" style="color: var(--text-muted);">${escapeHtml(item.agency.replace('한국산업인력공단 ', '').replace('한국방송통신전파진흥원 ', '').replace('한국데이터산업진흥원 ', ''))}</span>`);
           return `
-            <article class="surface-elevated rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+            <article class="surface-elevated rounded-xl p-3.5 flex flex-col justify-between gap-2.5" style="${isFlagship ? 'border-color: var(--accent-border);' : ''}">
               <div class="flex flex-col gap-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-md badge-accent">${escapeHtml(item.field_code)}. ${escapeHtml(item.field_name)}</span>
-                  ${item.rdb_status === 'live'
-                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-practical">✅ RDB Live</span>'
-                    : `<span class="text-[10px] font-semibold" style="color: var(--text-muted);">${escapeHtml(item.agency.replace('한국산업인력공단 ', '').replace('한국방송통신전파진흥원 ', '').replace('한국데이터산업진흥원 ', ''))}</span>`}
+                  ${statusChip}
                 </div>
                 <div class="text-sm font-extrabold" style="color: var(--text-main);">
                   ${escapeHtml(item.name)}${item.alias ? ` <span class="text-[11px] font-normal" style="color: var(--text-muted);">(${escapeHtml(item.alias)})</span>` : ''}
@@ -2182,6 +2237,7 @@
               <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t" style="border-color: var(--border);">
                 <div class="flex flex-wrap gap-1">${stageChips}</div>
                 <div class="flex items-center gap-1.5 ml-auto">
+                  ${item.rdb_status === 'live' ? `<button type="button" onclick="jumpToCertSearch('${escapeHtml(isFlagship ? item.name : item.id)}')" class="px-2 py-1 rounded-md text-[11px] font-semibold pill-btn transition" title="통합 검색">🔍</button>` : ''}
                   <a href="./calendar/index.html?grade=${escapeHtml(g.id)}&cert=${escapeHtml(item.id)}" class="px-2 py-1 rounded-md text-[11px] font-bold pill-btn transition">📅 2027 일정</a>
                   <a href="${escapeHtml(item.qnet_url)}" target="_blank" rel="noopener" class="px-1.5 py-1 rounded-md text-[10px] font-semibold pill-btn transition" title="Q-Net 상세정보">Q-Net ↗</a>
                 </div>
