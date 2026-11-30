@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>
+    try {
+      const saved = localStorage.getItem('kcert_theme');
+      const scheme = saved === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = scheme;
+      document.querySelector('meta[name="color-scheme"]').content = scheme;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <title>국가자격증 시험일정 캘린더 (2027 Q-Net · KCA · K-Data) — K-Cert Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      /* Calm Study Paper — Light Default */
+      --bg-main: #f6f5f0;
+      --bg-card: #ffffff;
+      --bg-elevated: #efece6;
+      --bg-input: #fcfbf8;
+      --text-main: #1f2933;
+      --text-secondary: #374151;
+      --text-muted: #525c68;
+      --border: #d8d5cc;
+      --border-strong: #bdb8ac;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --written: #4338ca;
+      --written-soft: #eef2ff;
+      --written-border: #c7d2fe;
+      --practical: #0f766e;
+      --practical-soft: #f0fdfa;
+      --practical-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --shadow-sm: 0 1px 3px rgba(31, 41, 51, 0.06);
+      --shadow-md: 0 6px 18px rgba(31, 41, 51, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-main: #141820;
+      --bg-card: #1c222d;
+      --bg-elevated: #242b38;
+      --bg-input: #171c26;
+      --text-main: #eaeff5;
+      --text-secondary: #cbd5e1;
+      --text-muted: #9aa5b5;
+      --border: #323c4e;
+      --border-strong: #475569;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --written: #a5b4fc;
+      --written-soft: rgba(99, 102, 241, 0.16);
+      --written-border: rgba(165, 180, 252, 0.35);
+      --practical: #5eead4;
+      --practical-soft: rgba(20, 184, 166, 0.16);
+      --practical-border: rgba(94, 234, 212, 0.35);
+      --amber: #fcd34d;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(252, 211, 77, 0.35);
+      --rose: #fda4af;
+      --rose-soft: rgba(225, 29, 72, 0.18);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(196, 181, 253, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    html, body {
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      padding-bottom: 72px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, a, th, .pill-btn, .nav-btn {
+      word-break: keep-all;
+    }
+
+    h1, h2, h3, h4, th {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-elevated {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-btn-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-written { background: var(--written-soft); color: var(--written); border: 1px solid var(--written-border); }
+    .badge-practical { background: var(--practical-soft); color: var(--practical); border: 1px solid var(--practical-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    /* 5-Color Schedule Event Tags */
+    .ev-w-apply { background: var(--written-soft); color: var(--written); border-left: 3px solid var(--written); }
+    .ev-w-exam  { background: var(--practical-soft); color: var(--practical); border-left: 3px solid var(--practical); }
+    .ev-p-apply { background: var(--amber-soft); color: var(--amber); border-left: 3px solid var(--amber); }
+    .ev-p-exam  { background: var(--rose-soft); color: var(--rose); border-left: 3px solid var(--rose); }
+    .ev-result  { background: var(--purple-soft); color: var(--purple); border-left: 3px solid var(--purple); }
+
+    .dot-w-apply { background: var(--written); }
+    .dot-w-exam  { background: var(--practical); }
+    .dot-p-apply { background: var(--amber); }
+    .dot-p-exam  { background: var(--rose); }
+    .dot-result  { background: var(--purple); }
+
+    /* Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .cal-dow {
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.45rem 0.25rem;
+      color: var(--text-muted);
+    }
+    .cal-cell {
+      min-height: 112px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      text-align: left;
+      transition: background-color 0.15s;
+    }
+    .cal-cell-outside {
+      background: var(--bg-elevated);
+      opacity: 0.55;
+    }
+    .cal-cell-selected {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      background: var(--accent-soft);
+    }
+    .cal-chip {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-size: 0.67rem;
+      line-height: 1.25;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .cal-chip:hover {
+      filter: brightness(0.95);
+    }
+
+    @media (max-width: 768px) {
+      header.cal-sticky-header {
+        position: static !important;
+      }
+      .hub-quick-strip {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .hub-quick-strip::-webkit-scrollbar { display: none; }
+      .hub-quick-strip > * { flex-shrink: 0; white-space: nowrap; }
+      .cal-cell {
+        min-height: 58px;
+        padding: 0.25rem 0.2rem;
+        align-items: center;
+      }
+      .cal-desktop-chips {
+        display: none;
+      }
+      .cal-mobile-dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3px;
+        margin-top: 2px;
+      }
+    }
+    @media (min-width: 769px) {
+      .cal-mobile-dots {
+        display: none;
+      }
+    }
+
+    /* Native Dialog scroll containment (MWG dialog) */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Accordion disclosure (MWG accordion) */
+    summary.update-guide-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    summary.update-guide-summary::-webkit-details-marker { display: none; }
+    summary.update-guide-summary::before {
+      content: "";
+      inline-size: 0.95em;
+      block-size: 0.95em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details[open] > summary.update-guide-summary::before { rotate: 0deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      summary.update-guide-summary::before { transition: rotate 0.2s; }
+      details.guide-disclosure::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.26s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    details.guide-disclosure::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    details.guide-disclosure:not([open])::details-content { block-size: 0; }
+
+    .kcert-scroll-sentinel {
+      height: 1px; width: 1px; position: absolute; top: 0; left: 0; pointer-events: none;
+    }
+    .kcert-back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: visibility 0.25s, opacity 0.25s ease, transform 0.25s ease, border-color 0.15s;
+    }
+    .kcert-back-to-top:hover { border-color: var(--accent); color: var(--accent); }
+    html.kcert-scrolled .kcert-back-to-top { visibility: visible; opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="kcert-scroll-sentinel" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="cal-sticky-header sticky top-0 z-30 border-b" style="background: var(--bg-card); border-color: var(--border); box-shadow: var(--shadow-sm);">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-bold pill-btn transition shrink-0">
+          ← K-Cert Hub 홈
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight" style="color: var(--text-main);">
+            📅 국가자격증 시험일정 캘린더
+          </h1>
+          <p class="text-[11px] hidden sm:block" style="color: var(--text-muted);">
+            Q-Net 정기검정 (기술사·기능장·기사·산업기사·기능사) + KCA · K-Data 위탁 국가자격 연간 일정
+          </p>
+        </div>
+      </div>
+
+      <div class="hub-quick-strip flex flex-wrap items-center gap-1.5">
+        <label class="sr-only" for="yearSelect">시행 연도 선택</label>
+        <select id="yearSelect" onchange="onYearChange(this.value)"
+          class="px-2.5 py-1 rounded-lg text-xs font-bold"
+          style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+          <option value="2027">2027년 시행계획</option>
+        </select>
+        <a href="../index.html#national-directory" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">
+          🏛️ 4계층 디렉토리
+        </a>
+        <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=" target="_blank" rel="noopener"
+          class="px-2.5 py-1 rounded-lg text-xs font-bold badge-accent transition">
+          Q-Net 공식 일정 확인 ↗
+        </a>
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()"
+          class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition"
+          aria-label="화면 테마 전환">
+          🌙 다크 모드
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 flex flex-col gap-5">
+
+    <!-- Q-Net Verification & System Outage Notice Banner -->
+    <section class="surface-card rounded-xl p-4 flex flex-col gap-3" aria-label="Q-Net 공식 일정 안내 및 주의사항">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-practical" id="sourceBadge">2027 Q-Net 공식 공고 적재 완료</span>
+          <span class="text-xs font-semibold" style="color: var(--text-muted);" id="verifiedAtLabel">확인 기준일: 2026-11-30 · Asia/Seoul (KST)</span>
+        </div>
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full badge-rose">
+          ⚠️ 2027.10.08 18:00 ~ 10.18 09:00 큐넷 차세대 시스템 중단
+        </span>
+      </div>
+
+      <ul id="scheduleNotesList" class="text-xs flex flex-col gap-1 list-disc pl-5" style="color: var(--text-secondary);"></ul>
+
+      <details class="guide-disclosure">
+        <summary class="update-guide-summary">
+          <span>매년 Q-Net 공식 사이트 기준 시험일정 업데이트 방법 (OpenAPI · 공고 직접 확인)</span>
+        </summary>
+        <div class="p-3.5 mt-2 rounded-xl text-xs leading-relaxed flex flex-col gap-2" style="background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-secondary);">
+          <p>
+            <strong>1. 매년 11~12월 Q-Net 공고 직접 확인:</strong>
+            <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=" target="_blank" rel="noopener" class="underline font-bold" style="color: var(--accent);">큐넷(q-net.or.kr) 자격정보 → 연간 시험일정</a>과 공지사항의 <em>차년도 국가기술자격검정 시행계획 공고</em>를 확인합니다.
+          </p>
+          <p>
+            <strong>2. 연도 파일 추가 &amp; 검증 스크립트 실행:</strong>
+            <code>py scripts/sync_qnet_schedule.py --scaffold-year 2028</code> 로 새 연도 JSON 템플릿을 생성하거나, 공공데이터포털(<code>data.go.kr</code>) Q-Net OpenAPI 키로 <code>QNET_API_KEY=... py scripts/sync_qnet_schedule.py --fetch-openapi --year 2028</code> 실행 후 <code>data/schedule_manifest.json</code>에 등록하고 <code>--verify</code>로 무결성을 검증합니다.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- D-Day Countdown Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="ddayCardsGrid" aria-label="다가오는 주요 시험 D-Day"></section>
+
+    <!-- 4-Level Cascading Filters + View Switcher + .ics Export -->
+    <section class="surface-card rounded-xl p-4 flex flex-col gap-3.5" aria-label="자격증 분류 및 일정 필터">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="국가자격증 구분(등급) 필터">
+          <span class="text-xs font-extrabold mr-1" style="color: var(--text-muted);">등급 구분:</span>
+          <button type="button" onclick="setGradeFilter('ALL')" id="gradeBtn-ALL" class="px-2.5 py-1 rounded-lg text-xs pill-btn-active transition">전체 (5대 등급)</button>
+          <button type="button" onclick="setGradeFilter('pe')" id="gradeBtn-pe" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기술사</button>
+          <button type="button" onclick="setGradeFilter('mc')" id="gradeBtn-mc" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기능장</button>
+          <button type="button" onclick="setGradeFilter('eng')" id="gradeBtn-eng" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기사</button>
+          <button type="button" onclick="setGradeFilter('ind')" id="gradeBtn-ind" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">산업기사</button>
+          <button type="button" onclick="setGradeFilter('tech')" id="gradeBtn-tech" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기능사</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg p-0.5" style="background: var(--bg-elevated); border: 1px solid var(--border);" role="group" aria-label="달력 보기 방식">
+            <button type="button" onclick="setViewMode('month')" id="viewBtn-month" class="px-2.5 py-1 rounded-md text-xs font-bold pill-btn-active transition">🗓️ 월간 달력</button>
+            <button type="button" onclick="setViewMode('agenda')" id="viewBtn-agenda" class="px-2.5 py-1 rounded-md text-xs font-semibold pill-btn transition" style="border:none;">📋 연간 아젠다</button>
+          </div>
+          <button type="button" onclick="exportFilteredIcs()"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-white transition"
+            style="background: var(--practical);">
+            📥 .ics 내보내기
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <div class="flex flex-col gap-1">
+          <label for="fieldSelect" class="text-[11px] font-bold" style="color: var(--text-muted);">직무분야 (26개 법정 분야)</label>
+          <select id="fieldSelect" onchange="onFieldChange(this.value)"
+            class="w-full px-3 py-2 text-xs font-semibold rounded-xl"
+            style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+            <option value="ALL">전체 26개 직무분야</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="certSelect" class="text-[11px] font-bold" style="color: var(--text-muted);">세부 종목 (Lv.2)</label>
+          <select id="certSelect" onchange="onCertChange(this.value)"
+            class="w-full px-3 py-2 text-xs font-semibold rounded-xl"
+            style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+            <option value="ALL">전체 종목</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-[11px] font-bold" style="color: var(--text-muted);">시험 단계 (Lv.3) &amp; 일정 유형</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setStageFilter('ALL')" id="stageBtn-ALL" class="px-2.5 py-1.5 rounded-lg text-xs pill-btn-active transition">전체</button>
+            <button type="button" onclick="setStageFilter('필기')" id="stageBtn-필기" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">📝 필기</button>
+            <button type="button" onclick="setStageFilter('실기')" id="stageBtn-실기" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">⚙️ 실기</button>
+            <button type="button" onclick="setStageFilter('면접')" id="stageBtn-면접" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🎤 면접</button>
+            <label class="inline-flex items-center gap-1 text-xs font-semibold ml-1 cursor-pointer">
+              <input type="checkbox" id="chkApply" checked onchange="renderAll()" /> 접수
+            </label>
+            <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" id="chkExam" checked onchange="renderAll()" /> 시험
+            </label>
+            <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" id="chkResult" checked onchange="renderAll()" /> 발표
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Cert Context Banner (appears when a specific cert is selected) -->
+      <div id="selectedCertBanner" class="hidden rounded-xl p-3.5 flex-wrap items-center justify-between gap-3"
+        style="background: var(--bg-elevated); border: 1px solid var(--border);"></div>
+
+      <!-- Color Legend -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t text-[11px] font-bold" style="border-color: var(--border);">
+        <span style="color: var(--text-muted);">범례:</span>
+        <span class="px-2 py-0.5 rounded ev-w-apply">필기 원서접수</span>
+        <span class="px-2 py-0.5 rounded ev-w-exam">필기 시험일</span>
+        <span class="px-2 py-0.5 rounded ev-p-apply">실기·면접 접수</span>
+        <span class="px-2 py-0.5 rounded ev-p-exam">실기·면접 시험일</span>
+        <span class="px-2 py-0.5 rounded ev-result">합격자 발표</span>
+        <span id="filteredEventCountBadge" class="ml-auto px-2.5 py-0.5 rounded-full badge-accent">표시 중: 0건</span>
+      </div>
+    </section>
+
+    <!-- MONTH VIEW CONTAINER -->
+    <section id="monthViewSection" class="surface-card rounded-xl p-4 flex flex-col gap-3.5" aria-label="월간 시험일정 달력">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shiftMonth(-1)" class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn transition" aria-label="이전 달">◀ 이전 달</button>
+          <h2 id="currentMonthHeading" class="text-base sm:text-lg font-extrabold px-2" style="color: var(--text-main);">2027년 1월</h2>
+          <button type="button" onclick="shiftMonth(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn transition" aria-label="다음 달">다음 달 ▶</button>
+        </div>
+        <button type="button" onclick="jumpToNearestMonth()" class="px-3 py-1.5 rounded-lg text-xs font-bold badge-accent transition">
+          🎯 가장 가까운 일정으로 이동
+        </button>
+      </div>
+
+      <!-- 1~12 Month Quick Strip -->
+      <div id="monthQuickStrip" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5" role="group" aria-label="월 빠른 선택"></div>
+
+      <!-- 7-Column Calendar Grid -->
+      <div id="calendarGrid" class="cal-grid"></div>
+
+      <!-- Mobile Selected-Day Event List + Month Event Summary -->
+      <div id="selectedDayPanel" class="rounded-xl p-4 flex flex-col gap-2.5" style="background: var(--bg-elevated); border: 1px solid var(--border);"></div>
+    </section>
+
+    <!-- AGENDA VIEW CONTAINER -->
+    <section id="agendaViewSection" class="hidden flex-col gap-4" aria-label="연간 회차별 시험일정 아젠다"></section>
+
+  </main>
+
+  <footer class="border-t py-5 px-4 mt-8 text-xs" style="border-color: var(--border); background: var(--bg-card); color: var(--text-muted);">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 2027 국가기술자격 Q-Net · KCA · K-Data 통합 시험일정 캘린더
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="../index.html" class="hover:underline" style="color: var(--accent);">통합 학습 허브</a>
+        <a href="../certs/eip/index.html" class="hover:underline" style="color: var(--practical);">정처기 실기</a>
+        <a href="../certs/eip-written/index.html" class="hover:underline" style="color: var(--written);">정처기 필기</a>
+        <a href="../certs/itpe/index.html" class="hover:underline" style="color: var(--written);">정보관리기술사</a>
+        <a href="../data/qnet_schedule_2027.json" target="_blank" class="hover:underline">2027 일정 JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL: Event Detail & Day Overflow Viewer (MWG dialog) -->
+  <dialog id="eventDetailDialog" closedby="any" aria-labelledby="eventDetailTitle"
+    class="w-full max-w-xl rounded-2xl p-0 shadow-2xl"
+    style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);">
+    <div class="p-4 sm:p-5 border-b flex items-center justify-between gap-3" style="border-color: var(--border);">
+      <h2 id="eventDetailTitle" class="text-base font-extrabold" style="color: var(--text-main);">일정 상세 정보</h2>
+      <form method="dialog">
+        <button value="close" autofocus class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn">
+          닫기 (Esc)
+        </button>
+      </form>
+    </div>
+    <div id="eventDetailBody" class="p-4 sm:p-5 max-h-[75vh] overflow-y-auto flex flex-col gap-3 text-xs sm:text-sm"></div>
+  </dialog>
+
+  <button type="button" id="kcertBackToTop" class="kcert-back-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로 이동">↑ 맨 위로</button>
+
+  <script>
+    let CATALOG = null;
+    let SCHEDULE = null;
+    let MANIFEST = null;
+
+    const state = {
+      year: 2027,
+      grade: 'ALL',
+      field: 'ALL',
+      cert: 'ALL',
+      stage: 'ALL',
+      view: 'month',
+      month: 1, // 1..12
+      selectedDay: '2027-01-05'
+    };
+
+    const GRADE_LABELS = {
+      pe: '기술사',
+      mc: '기능장',
+      eng: '기사',
+      ind: '산업기사',
+      tech: '기능사'
+    };
+
+    // Pure Gregorian integer-day fallback if Temporal polyfill cannot load (e.g., offline)
+    function daysInMonthFallback(y, m) {
+      return new Date(Date.UTC(y, m, 0)).getUTCDate();
+    }
+    function toEpochDaysFallback(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    }
+    function addDaysIso(iso, delta) {
+      if (typeof Temporal !== 'undefined') {
+        return Temporal.PlainDate.from(iso).add({ days: delta }).toString();
+      }
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return dt.toISOString().slice(0, 10);
+    }
+    function getKstTodayIso() {
+      if (typeof Temporal !== 'undefined') {
+        try {
+          return Temporal.Now.zonedDateTimeISO('Asia/Seoul').toPlainDate().toString();
+        } catch (e) {}
+      }
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+      return kst.toISOString().slice(0, 10);
+    }
+    function diffDays(fromIso, toIso) {
+      if (typeof Temporal !== 'undefined') {
+        try {
+          const a = Temporal.PlainDate.from(fromIso);
+          const b = Temporal.PlainDate.from(toIso);
+          return a.until(b, { largestUnit: 'day' }).days;
+        } catch (e) {}
+      }
+      return toEpochDaysFallback(toIso) - toEpochDaysFallback(fromIso);
+    }
+    function getMonthMeta(year, month) {
+      if (typeof Temporal !== 'undefined') {
+        try {
+          const first = Temporal.PlainDate.from({ year, month, day: 1, calendar: 'iso8601' });
+          // dayOfWeek: 1=Mon..7=Sun -> convert to 0=Sun..6=Sat
+          const startDow = first.dayOfWeek % 7;
+          return { daysInMonth: first.daysInMonth, startDow };
+        } catch (e) {}
+      }
+      const startDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+      return { daysInMonth: daysInMonthFallback(year, month), startDow };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateThemeBtnLabel() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = isDark ? '☀️ 밝은 학습 모드' : '🌙 다크 모드';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = next;
+      try { localStorage.setItem('kcert_theme', next); } catch (e) {}
+      updateThemeBtnLabel();
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'kcert_theme' && e.newValue) {
+        document.documentElement.dataset.theme = e.newValue;
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = e.newValue;
+        updateThemeBtnLabel();
+      }
+    });
+
+    function getAllCerts() {
+      if (!CATALOG) return [];
+      const out = [];
+      (CATALOG.grades || []).forEach(g => {
+        (g.items || []).forEach(item => out.push({ ...item, grade_id: g.id, grade_name: g.name }));
+      });
+      return out;
+    }
+
+    function getCertById(cid) {
+      return getAllCerts().find(c => c.id === cid) || null;
+    }
+
+    function eventStyleClass(ev) {
+      if (ev.event_type === 'result') return { chip: 'ev-result', dot: 'dot-result', badge: 'badge-purple', label: '합격 발표' };
+      if (ev.stage === '필기' && ev.event_type === 'apply') return { chip: 'ev-w-apply', dot: 'dot-w-apply', badge: 'badge-written', label: '필기 접수' };
+      if (ev.stage === '필기' && ev.event_type === 'exam')  return { chip: 'ev-w-exam',  dot: 'dot-w-exam',  badge: 'badge-practical', label: '필기 시험' };
+      if (ev.event_type === 'apply') return { chip: 'ev-p-apply', dot: 'dot-p-apply', badge: 'badge-amber', label: `${ev.stage} 접수` };
+      return { chip: 'ev-p-exam', dot: 'dot-p-exam', badge: 'badge-rose', label: `${ev.stage} 시험` };
+    }
+
+    function getMatchingCertsForFilters() {
+      return getAllCerts().filter(c => {
+        if (state.grade !== 'ALL' && c.grade_id !== state.grade) return false;
+        if (state.field !== 'ALL' && c.field_code !== state.field) return false;
+        return true;
+      });
+    }
+
+    function getFilteredEvents() {
+      if (!SCHEDULE || !Array.isArray(SCHEDULE.events)) return [];
+      const showApply = document.getElementById('chkApply')?.checked ?? true;
+      const showExam = document.getElementById('chkExam')?.checked ?? true;
+      const showResult = document.getElementById('chkResult')?.checked ?? true;
+      const selectedCertObj = state.cert !== 'ALL' ? getCertById(state.cert) : null;
+      const matchingCerts = getMatchingCertsForFilters();
+      const allowedScheduleGroups = new Set(matchingCerts.map(c => c.schedule_group));
+
+      return SCHEDULE.events.filter(ev => {
+        if (ev.event_type === 'apply' && !showApply) return false;
+        if (ev.event_type === 'exam' && !showExam) return false;
+        if (ev.event_type === 'result' && !showResult) return false;
+        if (state.stage !== 'ALL' && ev.stage !== state.stage) return false;
+        if (state.grade !== 'ALL' && !(ev.grade_ids || []).includes(state.grade)) return false;
+
+        if (selectedCertObj) {
+          if (!(ev.schedule_groups || []).includes(selectedCertObj.schedule_group)) return false;
+        } else if (state.field !== 'ALL') {
+          if (!(ev.schedule_groups || []).some(sg => allowedScheduleGroups.has(sg))) return false;
+        }
+        return true;
+      });
+    }
+
+    function syncDropdownOptions() {
+      const fieldSel = document.getElementById('fieldSelect');
+      if (fieldSel && fieldSel.options.length <= 1 && CATALOG) {
+        (CATALOG.occupational_fields || []).forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.code;
+          opt.textContent = `${f.code}. ${f.name}`;
+          fieldSel.appendChild(opt);
+        });
+      }
+      if (fieldSel) fieldSel.value = state.field;
+
+      const certSel = document.getElementById('certSelect');
+      if (certSel && CATALOG) {
+        const list = getMatchingCertsForFilters();
+        certSel.innerHTML = `<option value="ALL">전체 종목 (${list.length}종)</option>`;
+        list.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          const liveTag = c.rdb_status === 'live' ? ' [RDB]' : '';
+          opt.textContent = `[${c.grade_name}] ${c.name}${liveTag}`;
+          certSel.appendChild(opt);
+        });
+        if (state.cert !== 'ALL' && !list.some(c => c.id === state.cert)) {
+          state.cert = 'ALL';
+        }
+        certSel.value = state.cert;
+      }
+
+      ['ALL', 'pe', 'mc', 'eng', 'ind', 'tech'].forEach(g => {
+        const btn = document.getElementById(`gradeBtn-${g}`);
+        if (!btn) return;
+        btn.className = g === state.grade
+          ? 'px-2.5 py-1 rounded-lg text-xs pill-btn-active transition'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition';
+      });
+      ['ALL', '필기', '실기', '면접'].forEach(st => {
+        const btn = document.getElementById(`stageBtn-${st}`);
+        if (!btn) return;
+        btn.className = st === state.stage
+          ? 'px-2.5 py-1.5 rounded-lg text-xs pill-btn-active transition'
+          : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold pill-btn transition';
+      });
+
+      const banner = document.getElementById('selectedCertBanner');
+      const certObj = state.cert !== 'ALL' ? getCertById(state.cert) : null;
+      if (banner) {
+        if (!certObj) {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        } else {
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
+          const stageButtons = (certObj.stages || []).map(st => {
+            if (st.rdb_status === 'live' && st.url) {
+              const targetUrl = st.url.startsWith('./') ? `../${st.url.slice(2)}` : st.url;
+              return `<a href="${escapeHtml(targetUrl)}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition" style="background: ${st.type === 'written' ? 'var(--written)' : 'var(--practical)'};">📚 ${escapeHtml(st.label)} RDB (${st.question_count}) →</a>`;
+            }
+            return `<span class="px-2 py-1 rounded-lg text-[11px] font-semibold" style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);">${escapeHtml(st.label)}: ${escapeHtml(st.format)}</span>`;
+          }).join('');
+          banner.innerHTML = `
+            <div class="flex flex-col gap-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-accent">${escapeHtml(certObj.grade_name)}</span>
+                <span class="text-sm font-extrabold" style="color: var(--text-main);">${escapeHtml(certObj.name)}${certObj.alias ? ` (${escapeHtml(certObj.alias)})` : ''}</span>
+                <span class="text-[11px]" style="color: var(--text-muted);">· ${escapeHtml(certObj.field_code)}. ${escapeHtml(certObj.field_name)} · ${escapeHtml(certObj.agency)}</span>
+              </div>
+              ${certObj.note ? `<div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(certObj.note)}</div>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${stageButtons}
+              <a href="${escapeHtml(certObj.qnet_url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">Q-Net 상세 ↗</a>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function updateUrlParams() {
+      const p = new URLSearchParams();
+      if (state.year !== 2027) p.set('year', String(state.year));
+      if (state.grade !== 'ALL') p.set('grade', state.grade);
+      if (state.field !== 'ALL') p.set('field', state.field);
+      if (state.cert !== 'ALL') p.set('cert', state.cert);
+      if (state.stage !== 'ALL') p.set('stage', state.stage);
+      if (state.view !== 'month') p.set('view', state.view);
+      p.set('month', `${state.year}-${String(state.month).padStart(2, '0')}`);
+      const qs = p.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    }
+
+    function setGradeFilter(g) { state.grade = g; renderAll(); }
+    function onFieldChange(f) { state.field = f; renderAll(); }
+    function onCertChange(c) {
+      state.cert = c;
+      if (c !== 'ALL') {
+        const obj = getCertById(c);
+        if (obj) state.grade = obj.grade_id;
+      }
+      renderAll();
+    }
+    function setStageFilter(s) { state.stage = s; renderAll(); }
+
+    function setViewMode(v) {
+      state.view = v;
+      document.getElementById('monthViewSection').classList.toggle('hidden', v !== 'month');
+      document.getElementById('agendaViewSection').classList.toggle('hidden', v !== 'agenda');
+      document.getElementById('agendaViewSection').classList.toggle('flex', v === 'agenda');
+      const mb = document.getElementById('viewBtn-month');
+      const ab = document.getElementById('viewBtn-agenda');
+      mb.className = v === 'month' ? 'px-2.5 py-1 rounded-md text-xs font-bold pill-btn-active transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold pill-btn transition';
+      ab.className = v === 'agenda' ? 'px-2.5 py-1 rounded-md text-xs font-bold pill-btn-active transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold pill-btn transition';
+      if (v === 'agenda') { mb.style.border = 'none'; ab.style.border = ''; }
+      else { ab.style.border = 'none'; mb.style.border = ''; }
+      renderAll();
+    }
+
+    function shiftMonth(delta) {
+      let m = state.month + delta;
+      if (m < 1) m = 12;
+      if (m > 12) m = 1;
+      state.month = m;
+      state.selectedDay = `${state.year}-${String(m).padStart(2, '0')}-01`;
+      renderAll();
+    }
+
+    function jumpToMonth(m) {
+      state.month = m;
+      const evs = getFilteredEvents();
+      const prefix = `${state.year}-${String(m).padStart(2, '0')}`;
+      const hit = evs.find(e => e.start_date.startsWith(prefix) || (e.start_date <= `${prefix}-28` && e.end_date >= `${prefix}-01`));
+      state.selectedDay = hit ? (hit.start_date.startsWith(prefix) ? hit.start_date : `${prefix}-01`) : `${prefix}-01`;
+      renderAll();
+    }
+
+    function jumpToNearestMonth() {
+      const today = getKstTodayIso();
+      const evs = [...getFilteredEvents()].sort((a, b) => a.start_date.localeCompare(b.start_date));
+      const next = evs.find(e => e.end_date >= today) || evs[0];
+      if (!next) return;
+      const d = next.start_date >= today ? next.start_date : today;
+      const parts = d.split('-').map(Number);
+      if (parts[0] === state.year) {
+        state.month = parts[1];
+        state.selectedDay = d;
+      } else {
+        state.month = Number(next.start_date.slice(5, 7));
+        state.selectedDay = next.start_date;
+      }
+      renderAll();
+    }
+
+    function renderDdayCards(events) {
+      const today = getKstTodayIso();
+      const slots = [
+        { title: '📝 가장 가까운 필기 원서접수', match: e => e.stage === '필기' && e.event_type === 'apply', color: 'var(--written)' },
+        { title: '💻 가장 가까운 필기 시험일', match: e => e.stage === '필기' && e.event_type === 'exam', color: 'var(--practical)' },
+        { title: '⚙️ 가장 가까운 실기·면접 접수', match: e => e.stage !== '필기' && e.event_type === 'apply', color: 'var(--amber)' },
+        { title: '🎯 가장 가까운 실기·면접 시험', match: e => e.stage !== '필기' && e.event_type === 'exam', color: 'var(--rose)' }
+      ];
+      const grid = document.getElementById('ddayCardsGrid');
+      grid.innerHTML = slots.map(slot => {
+        const list = events.filter(slot.match).sort((a, b) => a.start_date.localeCompare(b.start_date));
+        const upcoming = list.find(e => e.end_date >= today) || list[list.length - 1];
+        if (!upcoming) {
+          return `
+            <div class="surface-card rounded-xl p-3.5 flex flex-col justify-between gap-1">
+              <span class="text-[11px] font-bold" style="color: var(--text-muted);">${slot.title}</span>
+              <span class="text-sm font-bold" style="color: var(--text-secondary);">해당 조건 일정 없음</span>
+            </div>
+          `;
+        }
+        const dStart = diffDays(today, upcoming.start_date);
+        const dEnd = diffDays(today, upcoming.end_date);
+        let dLabel = '';
+        if (dStart > 0) dLabel = `D-${dStart}`;
+        else if (dEnd >= 0) dLabel = '진행 중';
+        else dLabel = `종료 (D+${Math.abs(dEnd)})`;
+
+        return `
+          <button type="button" onclick="openEventModal('${escapeHtml(upcoming.id)}')"
+            class="surface-card rounded-xl p-3.5 flex flex-col justify-between gap-1 text-left hover:border-blue-400 transition">
+            <span class="text-[11px] font-bold" style="color: var(--text-muted);">${slot.title}</span>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xl font-extrabold" style="color: ${slot.color};">${escapeHtml(dLabel)}</span>
+              <span class="text-[11px] font-semibold" style="color: var(--text-muted);">${escapeHtml(upcoming.start_date)}</span>
+            </div>
+            <span class="text-xs font-bold truncate" style="color: var(--text-main);">${escapeHtml(upcoming.title)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMonthQuickStrip(events) {
+      const strip = document.getElementById('monthQuickStrip');
+      const months = Array.from({ length: 12 }, (_, i) => i + 1);
+      strip.innerHTML = months.map(m => {
+        const prefix = `${state.year}-${String(m).padStart(2, '0')}`;
+        const mStart = `${prefix}-01`;
+        const mEnd = `${prefix}-${String(getMonthMeta(state.year, m).daysInMonth).padStart(2, '0')}`;
+        const cnt = events.filter(ev => ev.start_date <= mEnd && ev.end_date >= mStart).length;
+        const active = m === state.month;
+        return `
+          <button type="button" onclick="jumpToMonth(${m})"
+            class="px-2 py-1.5 rounded-lg text-xs flex items-center justify-between gap-1 transition ${active ? 'pill-btn-active' : 'pill-btn font-semibold'}">
+            <span>${m}월</span>
+            <span class="text-[10px] opacity-80">${cnt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function eventsOnIsoDate(events, iso) {
+      return events.filter(ev => ev.start_date <= iso && ev.end_date >= iso);
+    }
+
+    function renderCalendarGrid(events) {
+      const { daysInMonth, startDow } = getMonthMeta(state.year, state.month);
+      document.getElementById('currentMonthHeading').textContent = `${state.year}년 ${state.month}월`;
+
+      const prevMonth = state.month === 1 ? 12 : state.month - 1;
+      const prevYear = state.month === 1 ? state.year - 1 : state.year;
+      const prevDays = getMonthMeta(prevYear, prevMonth).daysInMonth;
+
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      const html = [];
+      dows.forEach((d, idx) => {
+        const color = idx === 0 ? 'color: var(--rose);' : (idx === 6 ? 'color: var(--accent);' : '');
+        html.push(`<div class="cal-dow" style="${color}">${d}</div>`);
+      });
+
+      const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+      const todayIso = getKstTodayIso();
+
+      for (let i = 0; i < totalCells; i++) {
+        let cellYear = state.year, cellMonth = state.month, cellDay = 1, outside = false;
+        if (i < startDow) {
+          outside = true;
+          cellYear = prevYear;
+          cellMonth = prevMonth;
+          cellDay = prevDays - startDow + 1 + i;
+        } else if (i >= startDow + daysInMonth) {
+          outside = true;
+          cellMonth = state.month === 12 ? 1 : state.month + 1;
+          cellYear = state.month === 12 ? state.year + 1 : state.year;
+          cellDay = i - (startDow + daysInMonth) + 1;
+        } else {
+          cellDay = i - startDow + 1;
+        }
+
+        const iso = `${cellYear}-${String(cellMonth).padStart(2, '0')}-${String(cellDay).padStart(2, '0')}`;
+        const dayEvs = eventsOnIsoDate(events, iso);
+        const dowIdx = i % 7;
+        const isToday = iso === todayIso;
+        const isSelected = iso === state.selectedDay;
+
+        const dayNumStyle = isToday
+          ? 'background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 6px;'
+          : (dowIdx === 0 ? 'color: var(--rose);' : (dowIdx === 6 ? 'color: var(--accent);' : 'color: var(--text-main);'));
+
+        const maxChips = 3;
+        const visibleChips = dayEvs.slice(0, maxChips).map(ev => {
+          const st = eventStyleClass(ev);
+          const shortTitle = ev.title.replace(/^정기\s+/, '').replace(/^\[KCA\]\s+/, 'KCA ').replace(/^\[K-Data\]\s+/, 'BDA ');
+          return `<span role="button" tabindex="0" onclick="event.stopPropagation(); openEventModal('${escapeHtml(ev.id)}')" onkeydown="if(event.key==='Enter'){event.stopPropagation(); openEventModal('${escapeHtml(ev.id)}');}" class="cal-chip ${st.chip}" title="${escapeHtml(ev.title)}">${escapeHtml(shortTitle)}</span>`;
+        }).join('');
+        const moreBtn = dayEvs.length > maxChips
+          ? `<span role="button" tabindex="0" onclick="event.stopPropagation(); openDayModal('${iso}')" class="text-[10px] font-bold px-1 cursor-pointer hover:underline" style="color: var(--accent);">+${dayEvs.length - maxChips}건 더보기</span>`
+          : '';
+
+        const dotsHtml = dayEvs.slice(0, 5).map(ev => {
+          const st = eventStyleClass(ev);
+          return `<span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>`;
+        }).join('');
+
+        html.push(`
+          <div role="button" tabindex="0" onclick="selectDay('${iso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); selectDay('${iso}');}"
+            class="cal-cell cursor-pointer ${outside ? 'cal-cell-outside' : ''} ${isSelected ? 'cal-cell-selected' : ''}"
+            aria-label="${iso} (${dayEvs.length}건 일정)">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-extrabold" style="${dayNumStyle}">${cellDay}</span>
+              ${dayEvs.length ? `<span class="hidden sm:inline text-[10px] font-bold" style="color: var(--text-muted);">${dayEvs.length}</span>` : ''}
+            </div>
+            <div class="cal-desktop-chips w-full flex flex-col gap-0.5">${visibleChips}${moreBtn}</div>
+            <div class="cal-mobile-dots">${dotsHtml}</div>
+          </div>
+        `);
+      }
+
+      document.getElementById('calendarGrid').innerHTML = html.join('');
+      renderSelectedDayPanel(events);
+    }
+
+    function selectDay(iso) {
+      state.selectedDay = iso;
+      const parts = iso.split('-').map(Number);
+      if (parts[0] === state.year && parts[1] !== state.month) {
+        state.month = parts[1];
+      }
+      renderAll();
+    }
+
+    function renderSelectedDayPanel(events) {
+      const panel = document.getElementById('selectedDayPanel');
+      const dayEvs = eventsOnIsoDate(events, state.selectedDay);
+      if (!dayEvs.length) {
+        panel.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold" style="color: var(--text-main);">📌 ${escapeHtml(state.selectedDay)} 선택됨</span>
+            <span class="text-xs" style="color: var(--text-muted);">이 날짜에 해당하는 일정이 없습니다. 색상이 표시된 날짜를 눌러 보세요.</span>
+          </div>
+        `;
+        return;
+      }
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-extrabold" style="color: var(--text-main);">📌 ${escapeHtml(state.selectedDay)} 일정 (${dayEvs.length}건)</span>
+          <span class="text-[11px]" style="color: var(--text-muted);">카드를 클릭하면 상세 및 .ics 저장 창이 열립니다</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          ${dayEvs.map(ev => {
+            const st = eventStyleClass(ev);
+            return `
+              <button type="button" onclick="openEventModal('${escapeHtml(ev.id)}')"
+                class="surface-card rounded-xl p-3 flex flex-col gap-1 text-left hover:border-blue-400 transition">
+                <div class="flex items-center justify-between gap-2 w-full">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${st.badge}">${escapeHtml(st.label)}</span>
+                  <span class="text-[11px] font-semibold" style="color: var(--text-muted);">${escapeHtml(ev.start_date)} ~ ${escapeHtml(ev.end_date)}</span>
+                </div>
+                <div class="text-xs font-extrabold" style="color: var(--text-main);">${escapeHtml(ev.title)}</div>
+                <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(ev.time_note)} · ${escapeHtml(ev.detail_note)}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAgendaView(events) {
+      const sec = document.getElementById('agendaViewSection');
+      if (!events.length) {
+        sec.innerHTML = `<div class="surface-card rounded-xl p-8 text-center text-sm" style="color: var(--text-muted);">선택한 필터에 해당하는 2027년 시험 일정이 없습니다.</div>`;
+        return;
+      }
+      const grouped = new Map();
+      events.forEach(ev => {
+        const key = ev.round_label || '기타 일정';
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(ev);
+      });
+
+      const today = getKstTodayIso();
+      sec.innerHTML = Array.from(grouped.entries()).map(([round, list]) => {
+        const sorted = [...list].sort((a, b) => a.start_date.localeCompare(b.start_date));
+        const rows = sorted.map(ev => {
+          const st = eventStyleClass(ev);
+          const dStart = diffDays(today, ev.start_date);
+          const dEnd = diffDays(today, ev.end_date);
+          const status = dStart > 0 ? `D-${dStart}` : (dEnd >= 0 ? '진행 중' : '종료');
+          return `
+            <button type="button" onclick="openEventModal('${escapeHtml(ev.id)}')"
+              class="w-full p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-left transition hover:border-blue-400"
+              style="background: var(--bg-elevated); border: 1px solid var(--border);">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${st.badge} shrink-0">${escapeHtml(st.label)}</span>
+                <span class="text-xs font-bold" style="color: var(--text-main);">${escapeHtml(ev.title)}</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs shrink-0">
+                <span class="font-semibold" style="color: var(--text-secondary);">${escapeHtml(ev.start_date)}${ev.end_date !== ev.start_date ? ` ~ ${escapeHtml(ev.end_date)}` : ''}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-accent">${escapeHtml(status)}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="surface-card rounded-xl p-4 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold" style="color: var(--text-main);">📌 ${escapeHtml(round)}</h3>
+              <button type="button" onclick="exportRoundIcs('${escapeHtml(round)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold pill-btn transition">
+                📥 이 회차 .ics 저장
+              </button>
+            </div>
+            <div class="flex flex-col gap-1.5">${rows}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openEventModal(evId) {
+      const ev = (SCHEDULE?.events || []).find(e => e.id === evId);
+      if (!ev) return;
+      const st = eventStyleClass(ev);
+      const today = getKstTodayIso();
+      const dStart = diffDays(today, ev.start_date);
+      const dEnd = diffDays(today, ev.end_date);
+      const dText = dStart > 0 ? `D-${dStart}` : (dEnd >= 0 ? '진행 중' : `종료 (D+${Math.abs(dEnd)})`);
+
+      const relatedLiveCerts = getAllCerts().filter(c =>
+        c.rdb_status === 'live' && (ev.schedule_groups || []).includes(c.schedule_group)
+      );
+      const liveLinksHtml = relatedLiveCerts.length
+        ? `<div class="p-3 rounded-xl flex flex-col gap-2" style="background: var(--bg-elevated); border: 1px solid var(--border);">
+             <div class="text-xs font-extrabold" style="color: var(--text-main);">📚 바로 학습 가능한 전용 RDB 종목</div>
+             <div class="flex flex-wrap gap-1.5">
+               ${relatedLiveCerts.map(c => {
+                 const stageMatch = c.stages.find(s => s.label === ev.stage) || c.stages[0];
+                 const rawUrl = stageMatch?.url || '';
+                 const href = rawUrl.startsWith('./') ? `../${rawUrl.slice(2)}` : rawUrl;
+                 return href ? `<a href="${escapeHtml(href)}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition" style="background: var(--accent);">${escapeHtml(c.name)} ${escapeHtml(stageMatch.label)} RDB →</a>` : '';
+               }).join('')}
+             </div>
+           </div>`
+        : '';
+
+      document.getElementById('eventDetailTitle').textContent = ev.title;
+      document.getElementById('eventDetailBody').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold ${st.badge}">${escapeHtml(st.label)}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-accent">${escapeHtml(ev.round_label)}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-amber">${escapeHtml(dText)}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl surface-elevated">
+            <div class="font-bold" style="color: var(--text-muted);">일정 기간</div>
+            <div class="text-sm font-extrabold mt-0.5" style="color: var(--text-main);">${escapeHtml(ev.start_date)}${ev.end_date !== ev.start_date ? ` ~ ${escapeHtml(ev.end_date)}` : ''}</div>
+          </div>
+          <div class="p-3 rounded-xl surface-elevated">
+            <div class="font-bold" style="color: var(--text-muted);">시간 · 진행 안내</div>
+            <div class="text-sm font-bold mt-0.5" style="color: var(--text-main);">${escapeHtml(ev.time_note)}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl surface-elevated text-xs leading-relaxed" style="color: var(--text-secondary);">
+          <strong style="color: var(--text-main);">세부 비고:</strong> ${escapeHtml(ev.detail_note)}
+        </div>
+        ${liveLinksHtml}
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border);">
+          <a href="${escapeHtml(SCHEDULE.meta.source_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn transition">
+            Q-Net 공식 페이지에서 확인 ↗
+          </a>
+          <button type="button" onclick="downloadIcs([ '${escapeHtml(ev.id)}' ], 'kcert_${escapeHtml(ev.id)}.ics')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white transition"
+            style="background: var(--practical);">
+            📥 이 일정만 .ics 다운로드
+          </button>
+        </div>
+      `;
+      document.getElementById('eventDetailDialog').showModal();
+    }
+
+    function openDayModal(iso) {
+      const evs = eventsOnIsoDate(getFilteredEvents(), iso);
+      document.getElementById('eventDetailTitle').textContent = `${iso} 전체 시험 일정 (${evs.length}건)`;
+      document.getElementById('eventDetailBody').innerHTML = evs.map(ev => {
+        const st = eventStyleClass(ev);
+        return `
+          <button type="button" onclick="openEventModal('${escapeHtml(ev.id)}')"
+            class="p-3 rounded-xl surface-elevated flex flex-col gap-1 text-left hover:border-blue-400 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${st.badge}">${escapeHtml(st.label)}</span>
+              <span class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(ev.time_note)}</span>
+            </div>
+            <div class="text-xs font-extrabold" style="color: var(--text-main);">${escapeHtml(ev.title)}</div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('eventDetailDialog').showModal();
+    }
+
+    function icsEscape(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    }
+    function downloadIcs(eventIds, filename) {
+      const evMap = new Map((SCHEDULE?.events || []).map(e => [e.id, e]));
+      const chosen = eventIds.map(id => evMap.get(id)).filter(Boolean);
+      if (!chosen.length) return;
+
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//K-Cert Hub//Q-Net Schedule Calendar//KO',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH'
+      ];
+      chosen.forEach(ev => {
+        const dtStart = ev.start_date.replace(/-/g, '');
+        // RFC 5545 all-day DTEND is exclusive (end_date + 1 day)
+        const dtEnd = addDaysIso(ev.end_date, 1).replace(/-/g, '');
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${ev.id}@k-cert-hub`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${dtStart}`,
+          `DTEND;VALUE=DATE:${dtEnd}`,
+          `SUMMARY:${icsEscape(ev.title)}`,
+          `DESCRIPTION:${icsEscape(`${ev.time_note}\n${ev.detail_note}\n출처: Q-Net`)}`,
+          'END:VEVENT'
+        );
+      });
+      lines.push('END:VCALENDAR');
+
+      const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportFilteredIcs() {
+      const evs = getFilteredEvents();
+      downloadIcs(evs.map(e => e.id), `kcert_${state.year}_schedule_${state.grade}.ics`);
+    }
+    function exportRoundIcs(roundLabel) {
+      const evs = (SCHEDULE?.events || []).filter(e => e.round_label === roundLabel);
+      downloadIcs(evs.map(e => e.id), `kcert_${state.year}_${roundLabel.replace(/\s+/g, '_')}.ics`);
+    }
+
+    function renderAll() {
+      syncDropdownOptions();
+      const events = getFilteredEvents();
+      document.getElementById('filteredEventCountBadge').textContent = `표시 중: ${events.length}건`;
+      renderDdayCards(events);
+      renderMonthQuickStrip(events);
+      if (state.view === 'month') {
+        renderCalendarGrid(events);
+      } else {
+        renderAgendaView(events);
+      }
+      updateUrlParams();
+    }
+
+    async function loadYearSchedule(year) {
+      const entry = (MANIFEST?.years || []).find(y => y.year === Number(year)) || MANIFEST?.years?.[0];
+      const rel = entry?.file ? (entry.file.startsWith('./') ? `../${entry.file.slice(2)}` : entry.file) : `../data/qnet_schedule_${year}.json`;
+      const res = await fetch(rel);
+      SCHEDULE = await res.json();
+      state.year = SCHEDULE.meta.year;
+      document.getElementById('verifiedAtLabel').textContent = `확인 기준일: ${SCHEDULE.meta.verified_at} · ${SCHEDULE.meta.timezone}`;
+      document.getElementById('scheduleNotesList').innerHTML = (SCHEDULE.meta.notes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('');
+    }
+
+    async function onYearChange(y) {
+      await loadYearSchedule(Number(y));
+      state.selectedDay = `${state.year}-${String(state.month).padStart(2, '0')}-01`;
+      renderAll();
+    }
+
+    function applyInitialQueryParams() {
+      const p = new URLSearchParams(location.search);
+      if (p.get('year')) state.year = Number(p.get('year')) || 2027;
+      if (p.get('grade')) state.grade = p.get('grade');
+      if (p.get('field')) state.field = p.get('field');
+      if (p.get('cert')) state.cert = p.get('cert');
+      if (p.get('stage')) state.stage = p.get('stage');
+      if (p.get('view') === 'agenda') state.view = 'agenda';
+      if (p.get('month')) {
+        const m = p.get('month').match(/^(\d{4})-(\d{2})$/);
+        if (m) {
+          state.year = Number(m[1]);
+          state.month = Math.max(1, Math.min(12, Number(m[2])));
+          state.selectedDay = `${m[1]}-${m[2]}-01`;
+        }
+      }
+    }
+
+    async function initCalendarApp() {
+      updateThemeBtnLabel();
+      applyInitialQueryParams();
+
+      // MWG capture-location-agnostic-data: feature-detect Temporal, conditionally import polyfill
+      if (typeof Temporal === 'undefined') {
+        try {
+          const mod = await Promise.race([
+            import('https://esm.sh/temporal-polyfill'),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2200))
+          ]);
+          if (mod && mod.Temporal) {
+            globalThis.Temporal = mod.Temporal;
+            if (mod.toTemporalInstant) Date.prototype.toTemporalInstant = mod.toTemporalInstant;
+          }
+        } catch (e) {
+          // Pure integer Gregorian fallback active automatically
+        }
+      }
+
+      const [catRes, manRes] = await Promise.all([
+        fetch('../data/national_certs.json'),
+        fetch('../data/schedule_manifest.json')
+      ]);
+      CATALOG = await catRes.json();
+      MANIFEST = await manRes.json();
+
+      const yearSel = document.getElementById('yearSelect');
+      yearSel.innerHTML = (MANIFEST.years || []).map(y => `<option value="${y.year}">${escapeHtml(y.label)}</option>`).join('');
+      yearSel.value = String(state.year);
+
+      await loadYearSchedule(state.year);
+      if (!new URLSearchParams(location.search).get('month')) {
+        jumpToNearestMonth();
+      }
+      setViewMode(state.view);
+
+      // MWG dialog: returnValue reset + Safari closedBy light-dismiss fallback
+      const dlg = document.getElementById('eventDetailDialog');
+      dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dlg); });
+        dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+      }
+    }
+
+    initCalendarApp();
+
+    (function initBackToTop() {
+      const sentinel = document.querySelector('.kcert-scroll-sentinel');
+      const btn = document.getElementById('kcertBackToTop');
+      if (sentinel && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          document.documentElement.classList.toggle('kcert-scrolled', !entries[0].isIntersecting);
+        }, { root: null, rootMargin: '320px 0px 0px 0px', threshold: 0 });
+        io.observe(sentinel);
+      }
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

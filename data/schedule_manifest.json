@@ -1,0 +1,11 @@
+{
+  "default_year": 2027,
+  "years": [
+    {
+      "year": 2027,
+      "file": "./data/qnet_schedule_2027.json",
+      "status": "official",
+      "label": "2027년 (Q-Net 정기 + KCA·K-Data 위탁)"
+    }
+  ]
+}

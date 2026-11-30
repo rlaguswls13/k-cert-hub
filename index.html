@@ -402,6 +402,63 @@
     details.aws-group-disclosure:not([open])::details-content {
       block-size: 0;
     }
+
+    /* Modern Web Guidance (accordion): 4-level National Cert Directory */
+    [command="--toggle-all"][aria-expanded="true"] .expand,
+    [command="--toggle-all"][aria-expanded="false"] .collapse {
+      display: none;
+    }
+    summary.national-grade-summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    summary.national-grade-summary::-webkit-details-marker { display: none; }
+    summary.national-grade-summary:hover { border-color: var(--accent); }
+    .national-grade-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .national-grade-title-wrap::before {
+      content: "";
+      inline-size: 0.95em;
+      block-size: 0.95em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details.national-grade-details[open] > summary.national-grade-summary .national-grade-title-wrap::before {
+      rotate: 0deg;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .national-grade-title-wrap::before { transition: rotate 0.2s; }
+      details.national-grade-details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.28s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    details.national-grade-details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    details.national-grade-details:not([open])::details-content {
+      block-size: 0;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -457,6 +514,10 @@
              class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-amber hover:opacity-90">
             <span>☁️ AWS 5종</span>
             <span class="opacity-80">565</span>
+          </a>
+          <a href="./calendar/index.html"
+             class="px-2 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-accent hover:opacity-90">
+            <span>📅 2027 달력</span>
           </a>
           <button type="button" id="themeToggleBtn" onclick="toggleTheme()"
              class="px-2 py-1 rounded-lg text-[11px] font-semibold pill-btn transition"
@@ -578,6 +639,80 @@
 
       <!-- Certification Cards Grid -->
       <div id="certCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- 4-Level National Certification Directory (C-Option: 5 Grades x 26 Occupational Fields) -->
+      <section id="national-directory" class="surface-card rounded-2xl p-5 flex flex-col gap-4" aria-labelledby="nationalDirectoryHeading">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-accent">Lv.0 최상위 분류</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-practical">5대 등급 · 26개 직무분야</span>
+              <span id="nationalDirectoryStats" class="text-[11px] font-semibold" style="color: var(--text-muted);">로딩 중...</span>
+            </div>
+            <h3 id="nationalDirectoryHeading" class="text-base sm:text-lg font-extrabold mt-1" style="color: var(--text-main);">
+              🏛️ 국가 자격증 (Q-Net 중심) 4계층 전체 종목 디렉토리
+            </h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong> 계층으로 탐색하고 2027 시험일정을 바로 확인할 수 있습니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="./calendar/index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white transition" style="background: var(--practical);">
+              📅 2027 시험일정 달력 →
+            </a>
+            <button type="button" id="toggleAllNationalBtn" commandfor="nationalGradeAccordion" command="--toggle-all" aria-expanded="false"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn transition">
+              <span class="expand">모두 펼치기</span>
+              <span class="collapse">모두 접기</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Level Filters -->
+        <div class="p-3.5 rounded-xl flex flex-col gap-2.5" style="background: var(--bg-elevated); border: 1px solid var(--border);">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="국가자격증 구분 필터">
+            <span class="text-xs font-extrabold mr-1" style="color: var(--text-muted);">국가자격증 구분(Lv.1):</span>
+            <button type="button" onclick="setNatGradeFilter('ALL')" id="natGradeBtn-ALL" class="px-2.5 py-1 rounded-lg text-xs pill-btn-active transition">전체 5등급</button>
+            <button type="button" onclick="setNatGradeFilter('pe')" id="natGradeBtn-pe" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기술사</button>
+            <button type="button" onclick="setNatGradeFilter('mc')" id="natGradeBtn-mc" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기능장</button>
+            <button type="button" onclick="setNatGradeFilter('eng')" id="natGradeBtn-eng" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기사</button>
+            <button type="button" onclick="setNatGradeFilter('ind')" id="natGradeBtn-ind" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">산업기사</button>
+            <button type="button" onclick="setNatGradeFilter('tech')" id="natGradeBtn-tech" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기능사</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <div>
+              <label for="natFieldSelect" class="sr-only">직무분야 선택 (26개)</label>
+              <select id="natFieldSelect" onchange="setNatFieldFilter(this.value)"
+                class="w-full px-3 py-1.5 text-xs font-semibold rounded-lg"
+                style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);">
+                <option value="ALL">전체 26개 직무분야</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="시험 종목 구분 필터">
+              <button type="button" onclick="setNatStageFilter('ALL')" id="natStageBtn-ALL" class="px-2 py-1 rounded-md text-xs pill-btn-active transition">전체 단계</button>
+              <button type="button" onclick="setNatStageFilter('필기')" id="natStageBtn-필기" class="px-2 py-1 rounded-md text-xs font-semibold pill-btn transition">📝 필기</button>
+              <button type="button" onclick="setNatStageFilter('실기')" id="natStageBtn-실기" class="px-2 py-1 rounded-md text-xs font-semibold pill-btn transition">⚙️ 실기</button>
+              <button type="button" onclick="setNatStageFilter('면접')" id="natStageBtn-면접" class="px-2 py-1 rounded-md text-xs font-semibold pill-btn transition">🎤 면접</button>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold ml-1 cursor-pointer">
+                <input type="checkbox" id="natOnlyLiveChk" onchange="renderNationalAccordion()" /> RDB Live만
+              </label>
+            </div>
+            <div>
+              <input type="search" id="natCertSearchInput" oninput="renderNationalAccordion()"
+                placeholder="국가자격증 종목명·직무분야 검색 (예: 정보처리산업기사, 전기, 안전...)"
+                aria-label="국가자격증 종목명 검색"
+                class="w-full px-3 py-1.5 text-xs rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);" />
+            </div>
+          </div>
+
+          <div id="natFieldNoteBox" class="hidden text-[11px] px-3 py-2 rounded-lg" style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary);"></div>
+        </div>
+
+        <!-- Lv.1 Accordion Container -->
+        <div id="nationalGradeAccordion" class="accordion flex flex-col gap-3"></div>
+      </section>
 
       <!-- Cross-Level Concept Bridge Preview -->
       <div class="surface-card rounded-xl p-5 flex flex-col gap-3">
@@ -759,10 +894,30 @@
         </div>
       </div>
 
+      <!-- 2027 Q-Net Official Exam Schedule Calendar Highlight -->
+      <div class="surface-card rounded-xl p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-practical">2027 Q-Net 공식 시행계획 적재</span>
+              <span class="text-xs font-semibold" style="color: var(--text-muted);">기술사 141~143회 · 기능장 81~82회 · 기사/산업기사 1~3회 · 기능사 1~4회 · KCA · K-Data</span>
+            </div>
+            <h3 class="text-base font-extrabold mt-1" style="color: var(--text-main);">🗓️ 2027년 국가기술자격 통합 시험일정 캘린더</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+              매년 Q-Net 공고 기준으로 갱신되는 월간 달력, 등급/직무분야/종목/시험단계 필터, D-Day 카운트다운 및 <code>.ics</code> 캘린더 내보내기를 지원합니다.
+            </p>
+          </div>
+          <a href="./calendar/index.html" class="px-4 py-2 rounded-xl text-xs font-bold text-white transition shrink-0" style="background: var(--practical);">
+            📅 2027 전체 달력 열기 →
+          </a>
+        </div>
+        <div id="roadmap2027Preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+
       <!-- Responsive Schedule Table -->
       <div class="surface-card rounded-xl p-5 flex flex-col gap-3">
         <div>
-          <h3 id="schedule-table-caption" class="text-sm font-bold" style="color: var(--text-main);">📅 종목별 필기 · 실기 연간 시험 일정 및 합격 전략 비교</h3>
+          <h3 id="schedule-table-caption" class="text-sm font-bold" style="color: var(--text-main);">📅 종목별 필기 · 실기 연간 시험 패턴 및 합격 전략 비교</h3>
           <p class="text-xs mt-0.5" style="color: var(--text-muted);">모바일 화면에서는 카드 형태로 자동 전환되며, 키보드 화살표로도 스크롤할 수 있습니다.</p>
         </div>
 
@@ -801,6 +956,8 @@
         <a href="./certs/sqld/index.html" class="hover:underline" style="color: var(--accent);">SQLD</a>
         <a href="./certs/adsp/index.html" class="hover:underline" style="color: var(--accent);">ADsP</a>
         <a href="./certs/aws/index.html" class="hover:underline" style="color: var(--amber);">AWS 허브</a>
+        <a href="./calendar/index.html" class="hover:underline" style="color: var(--practical);">2027 시험일정 달력</a>
+        <a href="./data/national_certs.json" target="_blank" class="hover:underline">국가자격 마스터 JSON</a>
         <a href="./data/hub_catalog.json" target="_blank" class="hover:underline">카탈로그 JSON</a>
       </div>
     </div>
@@ -980,16 +1137,26 @@
       }
     }
 
+    let NATIONAL_DATA = null;
+    let SCHEDULE_2027_DATA = null;
+    let natGradeFilter = 'ALL';
+    let natFieldFilter = 'ALL';
+    let natStageFilter = 'ALL';
+
     function handleHashNavigation() {
       const hash = (location.hash || '').replace('#', '');
       const map = {
         'section-study': 'study',
+        'national-directory': 'study',
         'section-search': 'search',
         'section-community': 'community',
         'section-roadmap': 'roadmap'
       };
       if (map[hash]) {
         switchHubTab(map[hash]);
+        if (hash === 'national-directory') {
+          setTimeout(() => document.getElementById('national-directory')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
       }
     }
 
@@ -997,9 +1164,17 @@
 
     async function initHub() {
       updateThemeBtnLabel();
+      const fetchJson = (path) => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
       try {
-        const hubRes = await fetch('./data/hub_catalog.json');
-        HUB_DATA = await hubRes.json();
+        const [hubData, natData, sched2027] = await Promise.all([
+          fetchJson('./data/hub_catalog.json'),
+          fetchJson('./data/national_certs.json'),
+          fetchJson('./data/qnet_schedule_2027.json')
+        ]);
+        if (!hubData) throw new Error('hub_catalog load failed');
+        HUB_DATA = hubData;
+        NATIONAL_DATA = natData;
+        SCHEDULE_2027_DATA = sched2027;
       } catch (e) {
         document.getElementById('certCardsGrid').innerHTML =
           '<div class="surface-card rounded-xl p-6 text-sm">카탈로그 데이터를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.</div>';
@@ -1007,12 +1182,13 @@
       }
 
       renderCertCards();
+      initNationalDirectory();
+      renderRoadmap2027Preview();
       renderScheduleTable();
       renderCommunityPosts();
       handleHashNavigation();
 
       // Background fetch all 13 RDB datasets in parallel for Cross-Cert Unified Search
-      const fetchJson = (path) => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
       const [
         eipData, eipWrittenData, itpeData, isecData, isecWrittenData,
         bdaData, sqldData, adspData,
@@ -1771,6 +1947,237 @@
           <td class="py-3 px-4" style="color: var(--text-secondary);">${escapeHtml(s.tip)}</td>
         </tr>
       `).join('');
+    }
+
+    function initNationalDirectory() {
+      const container = document.getElementById('nationalGradeAccordion');
+      const statsEl = document.getElementById('nationalDirectoryStats');
+      if (!NATIONAL_DATA) {
+        if (statsEl) statsEl.textContent = '데이터 로드 실패';
+        if (container) container.innerHTML = '<div class="text-xs p-4 rounded-xl surface-elevated">국가자격증 디렉토리 JSON을 불러오지 못했습니다.</div>';
+        return;
+      }
+
+      const fieldSel = document.getElementById('natFieldSelect');
+      if (fieldSel && fieldSel.options.length <= 1) {
+        (NATIONAL_DATA.occupational_fields || []).forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.code;
+          opt.textContent = `${f.code}. ${f.name}`;
+          fieldSel.appendChild(opt);
+        });
+      }
+
+      // MWG accordion: command + toggle capture sync with fallback if Invoker Commands unsupported
+      document.addEventListener('command', (event) => {
+        if (event.command !== '--toggle-all') return;
+        const expand = event.source.getAttribute('aria-expanded') !== 'true';
+        for (const d of event.target.querySelectorAll(':scope > details')) {
+          d.open = expand;
+        }
+      }, { capture: true });
+
+      document.addEventListener('toggle', (event) => {
+        if (!event.target.matches('#nationalGradeAccordion > details')) return;
+        const acc = event.target.parentElement;
+        const btn = document.getElementById('toggleAllNationalBtn');
+        if (!btn || !acc) return;
+        const items = acc.querySelectorAll(':scope > details');
+        btn.setAttribute('aria-expanded', String(items.length > 0 && Array.prototype.every.call(items, d => d.open)));
+      }, { capture: true });
+
+      if (!Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+        const toggleBtn = document.getElementById('toggleAllNationalBtn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const acc = document.getElementById('nationalGradeAccordion');
+            if (!acc) return;
+            const expand = toggleBtn.getAttribute('aria-expanded') !== 'true';
+            for (const d of acc.querySelectorAll(':scope > details')) {
+              d.open = expand;
+            }
+            toggleBtn.setAttribute('aria-expanded', String(expand));
+          });
+        }
+      }
+
+      renderNationalAccordion();
+    }
+
+    function setNatGradeFilter(g) {
+      natGradeFilter = g;
+      ['ALL', 'pe', 'mc', 'eng', 'ind', 'tech'].forEach(id => {
+        const btn = document.getElementById(`natGradeBtn-${id}`);
+        if (!btn) return;
+        btn.className = id === g
+          ? 'px-2.5 py-1 rounded-lg text-xs pill-btn-active transition'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition';
+      });
+      renderNationalAccordion();
+    }
+
+    function setNatFieldFilter(f) {
+      natFieldFilter = f;
+      const box = document.getElementById('natFieldNoteBox');
+      if (box && NATIONAL_DATA) {
+        if (f === 'ALL') {
+          box.classList.add('hidden');
+          box.textContent = '';
+        } else {
+          const found = (NATIONAL_DATA.occupational_fields || []).find(x => x.code === f);
+          if (found) {
+            box.classList.remove('hidden');
+            box.textContent = `${found.code}. ${found.name} — ${found.note}`;
+          }
+        }
+      }
+      renderNationalAccordion();
+    }
+
+    function setNatStageFilter(s) {
+      natStageFilter = s;
+      ['ALL', '필기', '실기', '면접'].forEach(id => {
+        const btn = document.getElementById(`natStageBtn-${id}`);
+        if (!btn) return;
+        btn.className = id === s
+          ? 'px-2 py-1 rounded-md text-xs pill-btn-active transition'
+          : 'px-2 py-1 rounded-md text-xs font-semibold pill-btn transition';
+      });
+      renderNationalAccordion();
+    }
+
+    function renderNationalAccordion() {
+      const container = document.getElementById('nationalGradeAccordion');
+      const statsEl = document.getElementById('nationalDirectoryStats');
+      if (!NATIONAL_DATA || !container) return;
+
+      const onlyLive = document.getElementById('natOnlyLiveChk')?.checked || false;
+      const query = (document.getElementById('natCertSearchInput')?.value || '').trim().toLowerCase();
+      const hasActiveFilter = natGradeFilter !== 'ALL' || natFieldFilter !== 'ALL' || natStageFilter !== 'ALL' || onlyLive || query.length > 0;
+
+      let matchedTotal = 0;
+      let liveMatchedTotal = 0;
+
+      const grades = (NATIONAL_DATA.grades || []).filter(g => natGradeFilter === 'ALL' || g.id === natGradeFilter);
+      const blocks = grades.map(g => {
+        const filteredItems = (g.items || []).filter(item => {
+          if (natFieldFilter !== 'ALL' && item.field_code !== natFieldFilter) return false;
+          if (natStageFilter !== 'ALL' && !(item.stages || []).some(st => st.label === natStageFilter)) return false;
+          if (onlyLive && item.rdb_status !== 'live') return false;
+          if (query) {
+            const hay = `${item.name} ${item.alias || ''} ${item.field_name} ${item.agency} ${item.note || ''}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        matchedTotal += filteredItems.length;
+        liveMatchedTotal += filteredItems.filter(i => i.rdb_status === 'live').length;
+        if (!filteredItems.length && hasActiveFilter) return '';
+
+        const openAttr = (hasActiveFilter || g.id === 'eng') ? ' open' : '';
+        const cardsHtml = filteredItems.map(item => {
+          const stageChips = (item.stages || []).map(st => {
+            const cls = st.type === 'written' ? 'badge-written' : 'badge-practical';
+            const icon = st.type === 'written' ? '📝' : (st.type === 'interview' ? '🎤' : '⚙️');
+            if (st.rdb_status === 'live' && st.url) {
+              return `<a href="${escapeHtml(st.url)}" class="px-2 py-1 rounded-md text-[11px] font-bold ${cls} hover:opacity-90 transition">${icon} ${escapeHtml(st.label)} RDB (${st.question_count}) →</a>`;
+            }
+            return `<span class="px-2 py-1 rounded-md text-[11px] font-semibold ${cls}" title="${escapeHtml(st.format)}">${icon} ${escapeHtml(st.label)}</span>`;
+          }).join('');
+
+          const stageDesc = (item.stages || []).map(st => `${st.label}: ${st.format}`).join(' / ');
+          return `
+            <article class="surface-elevated rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md badge-accent">${escapeHtml(item.field_code)}. ${escapeHtml(item.field_name)}</span>
+                  ${item.rdb_status === 'live'
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-practical">✅ RDB Live</span>'
+                    : `<span class="text-[10px] font-semibold" style="color: var(--text-muted);">${escapeHtml(item.agency.replace('한국산업인력공단 ', '').replace('한국방송통신전파진흥원 ', '').replace('한국데이터산업진흥원 ', ''))}</span>`}
+                </div>
+                <div class="text-sm font-extrabold" style="color: var(--text-main);">
+                  ${escapeHtml(item.name)}${item.alias ? ` <span class="text-[11px] font-normal" style="color: var(--text-muted);">(${escapeHtml(item.alias)})</span>` : ''}
+                </div>
+                <div class="text-[11px] leading-snug" style="color: var(--text-secondary);">${escapeHtml(stageDesc)}</div>
+                ${item.note ? `<div class="text-[10px]" style="color: var(--amber);">${escapeHtml(item.note)}</div>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t" style="border-color: var(--border);">
+                <div class="flex flex-wrap gap-1">${stageChips}</div>
+                <div class="flex items-center gap-1.5 ml-auto">
+                  <a href="./calendar/index.html?grade=${escapeHtml(g.id)}&cert=${escapeHtml(item.id)}" class="px-2 py-1 rounded-md text-[11px] font-bold pill-btn transition">📅 2027 일정</a>
+                  <a href="${escapeHtml(item.qnet_url)}" target="_blank" rel="noopener" class="px-1.5 py-1 rounded-md text-[10px] font-semibold pill-btn transition" title="Q-Net 상세정보">Q-Net ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <details class="national-grade-details"${openAttr}>
+            <summary class="national-grade-summary">
+              <div class="national-grade-title-wrap">
+                <span class="text-sm sm:text-base font-extrabold">${escapeHtml(g.name)}</span>
+                <span class="text-[11px] font-semibold" style="color: var(--text-muted);">(${escapeHtml(g.en_name)})</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-accent">${filteredItems.length}종목</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded-md font-bold badge-written">${escapeHtml((g.stage_pattern || []).join(' · '))}</span>
+                <span style="color: var(--text-muted);">${escapeHtml(g.annual_rounds)}</span>
+              </div>
+            </summary>
+            <div class="pt-3 flex flex-col gap-2.5">
+              <div class="text-xs px-1 flex flex-wrap items-center justify-between gap-2" style="color: var(--text-secondary);">
+                <span>${escapeHtml(g.summary)}</span>
+                <a href="./calendar/index.html?grade=${escapeHtml(g.id)}" class="text-xs font-bold hover:underline" style="color: var(--accent);">📅 ${escapeHtml(g.name)} 2027 전체 일정 보기 →</a>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${cardsHtml}
+              </div>
+            </div>
+          </details>
+        `;
+      }).filter(Boolean);
+
+      if (statsEl) {
+        statsEl.textContent = `수록 ${NATIONAL_DATA.meta.total_items}종목 (현재 필터 ${matchedTotal}종목 · RDB Live ${liveMatchedTotal}종)`;
+      }
+      container.innerHTML = blocks.length
+        ? blocks.join('')
+        : '<div class="p-6 rounded-xl text-center text-xs surface-elevated" style="color: var(--text-muted);">선택한 조건에 일치하는 국가자격증 종목이 없습니다. 필터를 초기화해 보세요.</div>';
+
+      const toggleBtn = document.getElementById('toggleAllNationalBtn');
+      if (toggleBtn) {
+        const allItems = container.querySelectorAll(':scope > details');
+        toggleBtn.setAttribute('aria-expanded', String(allItems.length > 0 && Array.prototype.every.call(allItems, d => d.open)));
+      }
+    }
+
+    function renderRoadmap2027Preview() {
+      const box = document.getElementById('roadmap2027Preview');
+      if (!box || !SCHEDULE_2027_DATA) return;
+      const now = new Date();
+      const todayIso = new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      const upcoming = (SCHEDULE_2027_DATA.events || [])
+        .filter(e => e.end_date >= todayIso && e.event_type !== 'result')
+        .sort((a, b) => a.start_date.localeCompare(b.start_date))
+        .slice(0, 4);
+
+      box.innerHTML = upcoming.map(ev => {
+        const gradeParam = (ev.grade_ids && ev.grade_ids[0]) ? ev.grade_ids[0] : 'ALL';
+        const monthParam = ev.start_date.slice(0, 7);
+        return `
+          <a href="./calendar/index.html?grade=${escapeHtml(gradeParam)}&month=${escapeHtml(monthParam)}"
+            class="surface-elevated rounded-xl p-3 flex flex-col justify-between gap-1 hover:border-blue-400 transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold badge-accent">${escapeHtml(ev.stage)} · ${escapeHtml(ev.event_type === 'apply' ? '원서접수' : '시험일')}</span>
+              <span class="text-[11px] font-semibold" style="color: var(--text-muted);">${escapeHtml(ev.start_date)}</span>
+            </div>
+            <div class="text-xs font-extrabold" style="color: var(--text-main);">${escapeHtml(ev.title)}</div>
+            <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(ev.time_note)}</div>
+          </a>
+        `;
+      }).join('');
     }
 
     initHub();
