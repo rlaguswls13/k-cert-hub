@@ -792,6 +792,13 @@
   </header>
 
   <main id="main-content" class="container" tabindex="-1">
+    <section aria-label="2027 K-Data 빅데이터분석기사 개정 안내" style="background:var(--accent-soft, #f0fdfa);border:1px solid var(--accent);border-radius:12px;padding:11px 15px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;">
+      <div>
+        <strong style="color:var(--accent);">📢 K-Data 2027.01~2030.12 (제14회~) 출제기준 개정 반영</strong>
+        <span>: 빅데이터 기술 트렌드 분석 · 주성분분석(PCA) 강화 · 실기 '데이터 탐색 작업' EDA 16문항 추가 → 총 126문항</span>
+      </div>
+      <a href="https://www.dataq.or.kr" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none;">K-Data 원문 ↗</a>
+    </section>
     <!-- Progress & Score HUD -->
     <section class="hud-grid" aria-label="학습 진행 현황 및 성적 요약">
       <div class="hud-card">
@@ -821,9 +828,9 @@
     <!-- Stage Toggle Tabs + Subview Toggle -->
     <div class="tabs-row">
       <div class="stage-tablist" id="stageTabList" role="tablist" aria-label="시험 단계 전환">
-        <button type="button" role="tab" id="tab-all" class="stage-tab" data-stage="ALL" aria-selected="true">📚 전체 (110)</button>
-        <button type="button" role="tab" id="tab-written" class="stage-tab" data-stage="필기" aria-selected="false">📝 필기 (4과목 CBT · 64)</button>
-        <button type="button" role="tab" id="tab-practical" class="stage-tab" data-stage="실기" aria-selected="false">⚙️ 실기 (작업형 1·2·3유형 · 46)</button>
+        <button type="button" role="tab" id="tab-all" class="stage-tab" data-stage="ALL" aria-selected="true">📚 전체 (126)</button>
+        <button type="button" role="tab" id="tab-written" class="stage-tab" data-stage="필기" aria-selected="false">📝 필기 (4과목 CBT · 74)</button>
+        <button type="button" role="tab" id="tab-practical" class="stage-tab" data-stage="실기" aria-selected="false">⚙️ 실기 (작업형 1·2·3유형 · 52)</button>
       </div>
 
       <div class="subview-group" role="group" aria-label="화면 보기 전환">
@@ -1116,14 +1123,14 @@ error_rate = 1 - (y_test == (m_log.predict(test) &gt;= 0.5).astype(int)).mean()<
       const bannerText = document.getElementById('stageBannerText');
       const specText = document.getElementById('stageExamSpec');
       if (stage === '필기') {
-        bannerText.textContent = '📝 필기 CBT 모드: 4과목(분석기획·탐색·모델링·결과해석) 각 16문항씩 총 64문항 객관식 4지선다를 풀이합니다.';
+        bannerText.textContent = '📝 필기 CBT 모드: 4과목(분석기획·탐색·모델링·결과해석) + 2027 개정 트렌드 총 74문항 4지선다를 풀이합니다.';
         specText.textContent = '필기 합격기준: 4과목 각 40점 이상 & 평균 60점 이상 (80문항/120분)';
       } else if (stage === '실기') {
-        bannerText.textContent = '⚙️ 실기 작업형 모드: 제1유형(전처리 20) · 제2유형(모델링 14) · 제3유형(통계·가설검정 12) 총 46문항 Python 실습 코드를 학습합니다.';
+        bannerText.textContent = '⚙️ 실기 작업형 모드: 제1유형(전처리·EDA 23) · 제2유형(모델링 15) · 제3유형(통계·가설검정 14) 총 52문항 Python 실습을 학습합니다.';
         specText.textContent = '실기 합격기준: 작업형 1·2·3유형 통합 100점 중 60점 이상 (180분)';
       } else {
-        bannerText.textContent = '📚 전체 모드: 빅데이터분석기사 필기(64문항)와 실기 작업형(46문항) 총 110문항 RDB를 통합 탐색합니다.';
-        specText.textContent = '필기 64문항 + 실기 46문항 = 총 110문항';
+        bannerText.textContent = '📚 전체 모드: 빅데이터분석기사 필기(74문항)와 실기 작업형(52문항) 총 126문항 RDB를 통합 탐색합니다.';
+        specText.textContent = '필기 74문항 + 실기 52문항 = 총 126문항';
       }
 
       if (updateHash) {

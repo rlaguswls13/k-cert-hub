@@ -44,74 +44,96 @@ GUNSYS_TO_CERT_ID: dict[str, str] = {
     "1640": "haz-mc",
     "1650": "elec-mc",
     # 기사 (eng)
-    "1050": "gas-eng",
-    "1054": "consafe-eng",
-    "1055": "arch-eng",
-    "1053": "air-eng",
-    "1045": "forest-eng",
+    "1011": "comp-sys-eng",
+    "1020": "elec-eng",
+    "1021": "eleccon-eng",
     "1025": "indsafe-eng",
+    "1027": "equip-eng",
     "1040": "fire-me-eng",
     "1041": "fire-el-eng",
     "1042": "solar-eng",
+    "1045": "forest-eng",
+    "1050": "gas-eng",
+    "1053": "air-eng",
+    "1054": "consafe-eng",
+    "1055": "arch-eng",
     "1060": "auto-eng",
-    "1021": "eleccon-eng",
-    "1020": "elec-eng",
     "1065": "color-eng",
     # 산업기사 (ind)
-    "1150": "gas-ind",
-    "1154": "consafe-ind",
-    "1155": "arch-ind",
-    "1180": "hvac-ind",
-    "1185": "mdes-ind",
-    "1153": "air-ind",
+    "1110": "eip-ind",
     "1111": "oa-ind",
-    "1145": "forest-ind",
+    "1120": "elec-ind",
+    "1121": "eleccon-ind",
     "1125": "indsafe-ind",
     "1130": "fire-me-ind",
     "1131": "fire-el-ind",
-    "1142": "solar-ind",
-    "1151": "weld-ind",
     "1135": "haz-ind",
-    "1160": "auto-ind",
-    "1121": "eleccon-ind",
-    "1120": "elec-ind",
-    "1110": "eip-ind",
+    "1142": "solar-ind",
+    "1145": "forest-ind",
+    "1150": "gas-ind",
+    "1151": "weld-ind",
+    "1153": "air-ind",
+    "1154": "consafe-ind",
+    "1155": "arch-ind",
     "1157": "land-ind",
+    "1160": "auto-ind",
     "1165": "color-ind",
+    "1180": "hvac-ind",
+    "1185": "mdes-ind",
+    "1186": "mech-maint-ind",
     # 기능사 (tech)
-    "1252": "gas-tech",
-    "1231": "excav-tech",
-    "1510": "hair-tech",
-    "1267": "forest-tech",
-    "1264": "elev-tech",
-    "1279": "solar-tech",
-    "1243": "int-tech",
-    "1253": "energy-tech",
-    "1213": "web-tech",
-    "1254": "haz-tech",
-    "1272": "org-tech",
-    "1260": "auto-tech",
-    "1250": "elec-tech",
-    "1240": "cadarch-tech",
-    "1241": "cadmech-tech",
-    "1248": "elx-tech",
-    "1211": "ieo-tech",
     "1210": "prog-tech",
+    "1211": "ieo-tech",
+    "1212": "cg-tech",
+    "1213": "web-tech",
+    "1214": "dtp-tech",
+    "1220": "kcook-tech",
     "1221": "bakery-tech",
     "1222": "bread-tech",
-    "1265": "land-tech",
     "1225": "bar-tech",
-    "1273": "seed-tech",
-    "1230": "fork-tech",
+    "1226": "rt-tech",
+    "1227": "mt-tech",
     "1228": "ut-tech",
-    "1212": "cg-tech",
-    "1246": "mill-tech",
+    "1229": "pt-tech",
+    "1230": "fork-tech",
+    "1231": "excav-tech",
+    "1235": "crane-tech",
+    "1240": "cadarch-tech",
+    "1241": "cadmech-tech",
+    "1242": "cadcivil-tech",
+    "1243": "int-tech",
     "1245": "lathe-tech",
+    "1246": "mill-tech",
+    "1247": "ecad-tech",
+    "1248": "elx-tech",
+    "1249": "embed-tech",
+    "1250": "elec-tech",
+    "1251": "hvac-tech",
+    "1252": "gas-tech",
+    "1253": "energy-tech",
+    "1254": "haz-tech",
     "1255": "weld-tech",
-    "1220": "kcook-tech",
-    "1266": "flower-tech",
+    "1256": "sweld-tech",
     "1257": "env-tech",
+    "1258": "laundry-tech",
+    "1259": "pneu-tech",
+    "1260": "auto-tech",
+    "1261": "equip-tech",
+    "1262": "autopaint-tech",
+    "1263": "autobody-tech",
+    "1264": "elev-tech",
+    "1265": "land-tech",
+    "1266": "flower-tech",
+    "1267": "forest-tech",
+    "1270": "agri-mech-tech",
+    "1272": "org-tech",
+    "1273": "seed-tech",
     "1275": "aero-tech",
+    "1276": "airframe-tech",
+    "1279": "solar-tech",
+    "1510": "hair-tech",
+    "1511": "skin-tech",
+    "1512": "nail-tech",
 }
 
 PE_NAME_ALIASES = {
@@ -257,11 +279,11 @@ def collect_gunsys_cert(mid: str, cert_meta: dict) -> dict | None:
 
 
 def collect_qnet_pe_index(pe_certs: dict[str, dict]) -> dict[str, list[tuple[str, str, str]]]:
-    """Scan Q-Net code=1203 pages 1..15 and map exact PE cert_id -> list of (round_num, artlSeq, title)."""
+    """Scan Q-Net code=1203 pages 1..30 and map exact PE cert_id -> list of (round_num, artlSeq, title)."""
     by_name = {c["name"]: cid for cid, c in pe_certs.items()}
     matched: dict[str, list[tuple[int, str, str]]] = {}
 
-    for page in range(1, 16):
+    for page in range(1, 31):
         url = (
             "https://www.q-net.or.kr/cst006.do?"
             f"id=cst00601s01&gSite=Q&gId=&page={page}&schText=&schType=&brdId=Q006&code=1203"
@@ -398,7 +420,7 @@ def collect_pe_cert(cid: str, cert_meta: dict, candidates: list[tuple[int, str, 
     collected_qs: list[dict] = []
     selected_rounds: list[str] = []
 
-    for rnd, artl_seq, _ in candidates[:2]:
+    for rnd, artl_seq, _ in candidates[:3]:
         try:
             post_data = urllib.parse.urlencode(
                 {
@@ -611,7 +633,7 @@ def main() -> None:
 
         payload = {
             "meta": {
-                "version": "2.3.0",
+                "version": "2.5.0",
                 "cert_id": cid,
                 "question_mode": b["question_mode"],
                 "source_label": b["source_label"],
@@ -638,14 +660,14 @@ def main() -> None:
         }
 
         for q in b["questions"]:
-            stem_compact = re.sub(r"\s+", " ", q["stem"])[:220]
+            stem_compact = re.sub(r"\s+", " ", q["stem"])[:75]
             ans_str = ""
             if q["answer"] and q["options"]:
                 idx = q["answer"] - 1
                 opt_val = q["options"][idx] if 0 <= idx < len(q["options"]) else ""
-                ans_str = f"정답 {q['answer']}번: {opt_val[:120]}"
+                ans_str = f"정답 {q['answer']}번: {opt_val[:38]}"
             elif q["question_type"] == "essay":
-                ans_str = f"기술사 {q['period']} 공개 기출문제 (원문 학습관 · 4단 목차 체크리스트 지원)"
+                ans_str = f"기술사 {q['period']} 공개 기출"
 
             search_rows.append(
                 [
@@ -666,7 +688,7 @@ def main() -> None:
 
     manifest = {
         "meta": {
-            "version": "2.3.0",
+            "version": "2.5.0",
             "total_certs": len(banks),
             "total_questions": len(search_rows),
             "by_grade_certs": grade_counts,

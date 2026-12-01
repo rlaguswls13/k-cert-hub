@@ -843,11 +843,11 @@
         <span>필기·실기 구분 RDB 학습 채널</span>
       </div>
       <div class="hub-topbar-right">
-        <a href="../eip-written/index.html" class="hub-nav-link active" aria-current="page">📝 정처기 필기 (313)</a>
+        <a href="../eip-written/index.html" class="hub-nav-link active" aria-current="page">📝 정처기 필기 (684)</a>
         <a href="../eip/index.html" class="hub-nav-link">💻 정처기 실기 (460)</a>
-        <a href="../itpe/index.html" class="hub-nav-link">🏛️ 기술사 (690)</a>
-        <a href="../isec/index.html" class="hub-nav-link">🛡️ 보안기사 실기 (175)</a>
-        <a href="../aws/index.html" class="hub-nav-link">☁️ AWS 5종 (565)</a>
+        <a href="../itpe/index.html" class="hub-nav-link">🏛️ 기술사 (700)</a>
+        <a href="../isec/index.html" class="hub-nav-link">🛡️ 보안기사 실기 (180)</a>
+        <a href="../aws/index.html" class="hub-nav-link">☁️ AWS 5종 (625)</a>
         <a href="../../index.html#section-community" class="hub-nav-link">💬 정보공유 라운지</a>
       </div>
     </div>
@@ -859,7 +859,7 @@
         <a href="../../index.html" class="hub-back">← K-Cert Hub</a>
         <h1 class="brand-title">
           <span>📝 정보처리기사 필기 CBT RDB</span>
-          <span class="brand-badge" id="brandBadge">2021~2022 · 4회차 · 313문항</span>
+          <span class="brand-badge" id="brandBadge">2020~2022 · 8회차 · 684문항</span>
         </h1>
       </div>
 
@@ -873,6 +873,7 @@
         <div class="timer-box">
           <span aria-hidden="true">⏱️</span>
           <span class="timer-display" id="timerDisplay">150:00</span>
+          <button type="button" class="btn-sm" onclick="setTimerPreset(120)">120분(2027)</button>
           <button type="button" class="btn-sm" onclick="setTimerPreset(150)">150분</button>
           <button type="button" class="btn-sm" onclick="setTimerPreset(30)">30분</button>
           <button type="button" class="btn-sm" id="timerToggleBtn" onclick="toggleTimer()">시작</button>
@@ -888,17 +889,26 @@
   </header>
 
   <main id="main-content" class="container" tabindex="-1">
+    <!-- 2027 Official Syllabus Change Notice -->
+    <section aria-label="2027 정보처리기사 필기 출제기준 개편 안내" style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.83rem;">
+      <div>
+        <strong style="color:var(--accent);">📢 Q-Net 공식 2027.01.01~ 개편 안내</strong>
+        <span style="color:var(--text-main);">: 필기 <strong>5과목 100문항(150분) → 4과목 80문항(120분)</strong> 축소·개편 (구 1과목 SW설계 → <strong>1과목 소프트웨어 개발</strong> 통합, 실기 150분 유지)</span>
+      </div>
+      <a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1320&gSite=Q&gId=" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none;">Q-Net 원문 ↗</a>
+    </section>
+
     <!-- KPI Summary & Score HUD -->
     <section class="kpi-grid" aria-label="정보처리기사 필기 CBT 요약 및 성적 현황">
       <div class="kpi-card">
         <div class="kpi-label">수록 기출 회차</div>
-        <div class="kpi-val" id="kpiRounds">4개 회차</div>
-        <div class="kpi-sub" id="kpiRange">2021년 2회 ~ 2022년 2회 · Q-Net 기출</div>
+        <div class="kpi-val" id="kpiRounds">8개 회차</div>
+        <div class="kpi-sub" id="kpiRange">2020년 1·2회 ~ 2022년 2회 · Q-Net 기출</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">필기 4지선다 문항</div>
-        <div class="kpi-val" id="kpiTotal">313문항</div>
-        <div class="kpi-sub">5과목 전수 수록 · 이미지 의존 문항 제외 순수 텍스트</div>
+        <div class="kpi-val" id="kpiTotal">684문항</div>
+        <div class="kpi-sub">5과목 전수 수록 · 2027 4과목 체계 필터 지원</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">실전 CBT 채점 점수 / 정답률</div>
@@ -1192,7 +1202,9 @@
       if (!WRITTEN_DATA) return;
       const cur = document.getElementById('filterDomain').value;
       const wrap = document.getElementById('subjectPills');
+      const swMergedCnt = WRITTEN_DATA.questions.filter(q => q.domain_id === 1 || q.domain_id === 2).length;
       let html = `<button type="button" class="subj-pill-btn ${cur === 'ALL' ? 'active' : ''}" onclick="selectDomainPill(0)">전체 (${WRITTEN_DATA.questions.length})</button>`;
+      html += `<button type="button" class="subj-pill-btn ${cur === '2027_1' ? 'active' : ''}" onclick="selectDomainPill('2027_1')">🆕 2027 1과목 SW개발·설계통합 (${swMergedCnt})</button>`;
       WRITTEN_DATA.domains.forEach(d => {
         const active = cur === String(d.domain_id);
         html += `<button type="button" class="subj-pill-btn ${active ? 'active' : ''}" onclick="selectDomainPill(${d.domain_id})">${escapeHtml(d.domain_name)} (${d.question_count})</button>`;
@@ -1248,7 +1260,11 @@
 
       return WRITTEN_DATA.questions.filter(q => {
         if (fRound !== 'ALL' && String(q.round_id) !== fRound) return false;
-        if (fDomain !== 'ALL' && String(q.domain_id) !== fDomain) return false;
+        if (fDomain === '2027_1') {
+          if (q.domain_id !== 1 && q.domain_id !== 2) return false;
+        } else if (fDomain !== 'ALL' && String(q.domain_id) !== fDomain) {
+          return false;
+        }
 
         const chosen = USER_ANSWERS[q.question_id];
         const hasChosen = chosen !== undefined && chosen !== null;

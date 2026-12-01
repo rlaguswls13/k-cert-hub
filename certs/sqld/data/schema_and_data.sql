@@ -1,84 +1,32 @@
 BEGIN TRANSACTION;
-CREATE TABLE categories_domain (
-        domain_id INTEGER PRIMARY KEY,
-        domain_code TEXT NOT NULL UNIQUE,
-        domain_name TEXT NOT NULL,
-        subject_id INTEGER NOT NULL REFERENCES categories_subject(subject_id),
-        description TEXT NOT NULL
-    );
+CREATE TABLE categories_domain (domain_id INTEGER PRIMARY KEY, domain_code TEXT NOT NULL UNIQUE, domain_name TEXT NOT NULL, subject_id INTEGER NOT NULL REFERENCES categories_subject(subject_id), description TEXT NOT NULL);
 INSERT INTO "categories_domain" VALUES(1,'MODEL_BASIC','1과목 · 데이터 모델링 · 엔터티 · 식별자',1,'모델링 3요소/3단계, ANSI-SPARC 3단계 스키마, 엔터티·속성·도메인·관계, ERD(IE/바커), 본질/인조 식별자');
 INSERT INTO "categories_domain" VALUES(2,'MODEL_PERF','1과목 · 정규화 · 반정규화 · 성능 모델링',1,'함수적 종속성, 1NF~BCNF 정규화 및 이상현상, 반정규화 기법, 슈퍼/서브타입 변환, 상호배타적 관계, 파티셔닝');
 INSERT INTO "categories_domain" VALUES(3,'SQL_BASIC','2과목 · SQL 기본 · 함수 · 관리구문(DML/DDL/TCL/DCL)',2,'SQL 실행순서, CHAR/VARCHAR, NULL 3값 논리, 단일행/집계/CASE 함수, GROUP BY/HAVING/ORDER BY, DML·DDL·TCL·DCL');
 INSERT INTO "categories_domain" VALUES(4,'SQL_JOIN_SUB','2과목 · 조인(JOIN) · 서브쿼리 · 집합연산자',2,'EQUI/NON-EQUI/SELF/OUTER/NATURAL/USING/CROSS JOIN, 스칼라/인라인뷰/중첩 서브쿼리, EXISTS/NOT IN, 집합연산자');
 INSERT INTO "categories_domain" VALUES(5,'SQL_ADV','2과목 · 그룹함수 · 윈도우함수 · 계층형 질의',2,'ROLLUP/CUBE/GROUPING SETS/GROUPING, RANK/DENSE_RANK/ROW_NUMBER/LAG/LEAD/NTILE/ROWS vs RANGE, START WITH/CONNECT BY');
 INSERT INTO "categories_domain" VALUES(6,'SQL_2024','2과목 · 2024 신유형 (Top-N · PIVOT · 정규표현식)',2,'ROWNUM/OFFSET·FETCH/TOP WITH TIES, PIVOT/UNPIVOT(LONG↔WIDE), REGEXP_SUBSTR/REPLACE/INSTR/LIKE/COUNT');
-CREATE TABLE categories_qtype (
-        qtype_id INTEGER PRIMARY KEY,
-        qtype_code TEXT NOT NULL UNIQUE,
-        qtype_name TEXT NOT NULL,
-        description TEXT NOT NULL
-    );
+CREATE TABLE categories_qtype (qtype_id INTEGER PRIMARY KEY, qtype_code TEXT NOT NULL UNIQUE, qtype_name TEXT NOT NULL, description TEXT NOT NULL);
 INSERT INTO "categories_qtype" VALUES(1,'MCQ','객관식 4지선다','SQLD 표준 4지선다 CBT 객관식 문항');
 INSERT INTO "categories_qtype" VALUES(2,'SHORT','주관식 단답형','핵심 SQL 키워드·함수명·결과값 직접 입력 단답형 문항');
-CREATE TABLE categories_subject (
-        subject_id INTEGER PRIMARY KEY,
-        subject_code TEXT NOT NULL UNIQUE,
-        subject_name TEXT NOT NULL,
-        weight_pct INTEGER NOT NULL,
-        pass_cut INTEGER NOT NULL,
-        description TEXT NOT NULL
-    );
+CREATE TABLE categories_subject (subject_id INTEGER PRIMARY KEY, subject_code TEXT NOT NULL UNIQUE, subject_name TEXT NOT NULL, weight_pct INTEGER NOT NULL, pass_cut INTEGER NOT NULL, description TEXT NOT NULL);
 INSERT INTO "categories_subject" VALUES(1,'SUBJ_1','1과목: 데이터 모델링의 이해',20,40,'데이터 모델링의 이해, 엔터티·속성·관계·식별자, 정규화와 성능 데이터 모델링 (실제 시험 10문항 / 20점)');
 INSERT INTO "categories_subject" VALUES(2,'SUBJ_2','2과목: SQL 기본 및 활용',80,40,'SQL 기본, DML/DDL/TCL/DCL, 조인·서브쿼리·집합연산자, 그룹·윈도우·계층형 질의, 2024 신유형 (실제 시험 40문항 / 80점)');
-CREATE TABLE domain_analytics (
-        domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id),
-        subject_id INTEGER NOT NULL,
-        subject_name TEXT NOT NULL,
-        domain_name TEXT NOT NULL,
-        total_questions INTEGER NOT NULL,
-        share_pct REAL NOT NULL,
-        mcq_count INTEGER NOT NULL,
-        short_count INTEGER NOT NULL,
-        round_appearances INTEGER NOT NULL
-    );
-INSERT INTO "domain_analytics" VALUES(1,1,'1과목: 데이터 모델링의 이해','1과목 · 데이터 모델링 · 엔터티 · 식별자',15,13.6,14,1,3);
-INSERT INTO "domain_analytics" VALUES(2,1,'1과목: 데이터 모델링의 이해','1과목 · 정규화 · 반정규화 · 성능 모델링',13,11.8,12,1,4);
-INSERT INTO "domain_analytics" VALUES(3,2,'2과목: SQL 기본 및 활용','2과목 · SQL 기본 · 함수 · 관리구문(DML/DDL/TCL/DCL)',24,21.8,23,1,4);
-INSERT INTO "domain_analytics" VALUES(4,2,'2과목: SQL 기본 및 활용','2과목 · 조인(JOIN) · 서브쿼리 · 집합연산자',20,18.2,18,2,4);
-INSERT INTO "domain_analytics" VALUES(5,2,'2과목: SQL 기본 및 활용','2과목 · 그룹함수 · 윈도우함수 · 계층형 질의',22,20.0,19,3,3);
-INSERT INTO "domain_analytics" VALUES(6,2,'2과목: SQL 기본 및 활용','2과목 · 2024 신유형 (Top-N · PIVOT · 정규표현식)',16,14.5,14,2,2);
-CREATE TABLE exam_rounds (
-        round_id INTEGER PRIMARY KEY,
-        round_title TEXT NOT NULL,
-        exam_year INTEGER NOT NULL,
-        exam_date TEXT NOT NULL,
-        agency TEXT NOT NULL,
-        key_trend TEXT NOT NULL
-    );
+CREATE TABLE domain_analytics (domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id), subject_id INTEGER NOT NULL, subject_name TEXT NOT NULL, domain_name TEXT NOT NULL, total_questions INTEGER NOT NULL, share_pct REAL NOT NULL, mcq_count INTEGER NOT NULL, short_count INTEGER NOT NULL, round_appearances INTEGER NOT NULL);
+INSERT INTO "domain_analytics" VALUES(1,1,'1과목: 데이터 모델링의 이해','1과목 · 데이터 모델링 · 엔터티 · 식별자',17,13.6,16,1,4);
+INSERT INTO "domain_analytics" VALUES(2,1,'1과목: 데이터 모델링의 이해','1과목 · 정규화 · 반정규화 · 성능 모델링',15,12.0,14,1,5);
+INSERT INTO "domain_analytics" VALUES(3,2,'2과목: SQL 기본 및 활용','2과목 · SQL 기본 · 함수 · 관리구문(DML/DDL/TCL/DCL)',27,21.6,26,1,5);
+INSERT INTO "domain_analytics" VALUES(4,2,'2과목: SQL 기본 및 활용','2과목 · 조인(JOIN) · 서브쿼리 · 집합연산자',23,18.4,21,2,5);
+INSERT INTO "domain_analytics" VALUES(5,2,'2과목: SQL 기본 및 활용','2과목 · 그룹함수 · 윈도우함수 · 계층형 질의',25,20.0,22,3,4);
+INSERT INTO "domain_analytics" VALUES(6,2,'2과목: SQL 기본 및 활용','2과목 · 2024 신유형 (Top-N · PIVOT · 정규표현식)',18,14.4,16,2,3);
+CREATE TABLE exam_rounds (round_id INTEGER PRIMARY KEY, round_title TEXT NOT NULL, exam_year INTEGER NOT NULL, exam_date TEXT NOT NULL, agency TEXT NOT NULL, key_trend TEXT NOT NULL);
 INSERT INTO "exam_rounds" VALUES(1,'2024 신유형 집중 (PIVOT · Top-N · 정규표현식)',2024,'2024-03-09','K-Data 개정기준','제52회~2026년 개정 출제기준 신유형(PIVOT/UNPIVOT, OFFSET/FETCH, REGEXP_*) 완벽 대비');
 INSERT INTO "exam_rounds" VALUES(2,'쪽집게 실전 기출 세트 A (모델링 · SQL 기본)',2023,'2023-06-10','공개 특강·기출복원','엔터티/정규화/식별자, DDL·DML·TCL·DCL, NULL 3값 논리 및 단일행/CASE 함수 핵심');
 INSERT INTO "exam_rounds" VALUES(3,'쪽집게 실전 기출 세트 B (조인 · 서브쿼리 · 윈도우 · 계층)',2023,'2023-09-09','공개 특강·기출복원','표준조인/OUTER JOIN, EXISTS/NOT IN, ROLLUP/CUBE, 윈도우 함수(RANK/LAG/LEAD/ROWS) 및 계층형 질의');
 INSERT INTO "exam_rounds" VALUES(4,'2024~2026 개정 모의고사 (1과목 20% · 2과목 80%)',2025,'2025-05-31','K-Data 출제기준','실제 SQLD 시험(50문항, 1과목 10 + 2과목 40) 출제 비중 및 과락 기준 반영 실전 모의세트');
 INSERT INTO "exam_rounds" VALUES(5,'2026 빈출 함정 & 핵심 단답 마스터',2026,'2026-08-22','K-Data · 통합RDB','K-Cert Hub 핵심 4문항 계승 및 오답률 높은 NULL/반정규화/윈도우프레임/단답형 집중 공략');
-CREATE TABLE questions (
-        question_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id),
-        question_no INTEGER NOT NULL,
-        subject_id INTEGER NOT NULL REFERENCES categories_subject(subject_id),
-        domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id),
-        qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id),
-        title TEXT NOT NULL,
-        question_text TEXT NOT NULL,
-        code_or_log TEXT NOT NULL DEFAULT '',
-        choices_json TEXT NOT NULL DEFAULT '[]',
-        answer_index INTEGER NOT NULL DEFAULT -1,
-        answer_text TEXT NOT NULL,
-        acceptable_answers TEXT NOT NULL DEFAULT '',
-        core_keywords TEXT NOT NULL,
-        explanation TEXT NOT NULL,
-        source TEXT NOT NULL,
-        study_tip TEXT NOT NULL
-    );
+INSERT INTO "exam_rounds" VALUES(6,'2025~2026 최신 출제경향 50객관식 실전 (15선)',2026,'2026-11-21','K-Data · 50문항 객관식 체제','제52회~현행 전 문항 객관식 출제경향 집중: NULL 3값 논리·반정규화·PIVOT/UNPIVOT·OFFSET FETCH·윈도우 프레임(ROWS vs RANGE)·REGEXP');
+CREATE TABLE questions (question_id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id), question_no INTEGER NOT NULL, subject_id INTEGER NOT NULL REFERENCES categories_subject(subject_id), domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id), qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id), title TEXT NOT NULL, question_text TEXT NOT NULL, code_or_log TEXT NOT NULL DEFAULT '', choices_json TEXT NOT NULL DEFAULT '[]', answer_index INTEGER NOT NULL DEFAULT -1, answer_text TEXT NOT NULL, acceptable_answers TEXT NOT NULL DEFAULT '', core_keywords TEXT NOT NULL, explanation TEXT NOT NULL, source TEXT NOT NULL, study_tip TEXT NOT NULL);
 INSERT INTO "questions" VALUES(1,2,1,1,1,1,'데이터 모델링의 3가지 핵심 특징','복잡한 현실 세계의 비즈니스 프로세스와 데이터 구조를 일정한 표기법에 의해 표현하는 데이터 모델링의 3가지 핵심 특징으로 가장 올바르게 짝지어진 것은?','','["추상화(Abstraction), 단순화(Simplification), 명확화(Clarity)", "정규화(Normalization), 추상화(Abstraction), 독립화(Independence)", "단순화(Simplification), 무결성(Integrity), 캡슐화(Encapsulation)", "명확화(Clarity), 종속화(Dependency), 다형화(Polymorphism)"]',0,'① 추상화(Abstraction), 단순화(Simplification), 명확화(Clarity)','','데이터 모델링 특징, 추상화, 단순화, 명확화','데이터 모델링의 3대 특징은 ① 추상화(현실 세계를 일정한 형식에 맞추어 간략하게 표현), ② 단순화(복잡한 현실 세계를 약속된 규약에 의해 제한된 표기법이나 언어로 쉽게 이해할 수 있도록 표현), ③ 명확화(애매모호함을 제거하고 누구나 이해하기 쉽게 정확하게 현상을 기술)입니다.','tpdlshdmlrkfmcla/SQLD_SQLP 공개 자료 기반','1과목 첫 단원 필수 암기: 모델링 3특징(추·단·명) vs 3요소(Things·Attributes·Relationships).');
 INSERT INTO "questions" VALUES(2,2,2,1,1,1,'데이터 모델링 시 유의점 3가지 (중복·비유연성·비일관성)','데이터 모델링 시 주의해야 할 3가지 사항 중, 사소한 업무 변화에도 데이터 모델이 수시로 변경되어 유지보수가 어려워지는 현상을 피하기 위해 데이터의 정의를 데이터의 사용 프로세스와 분리해야 한다는 원칙과 관련된 항목은?','','["중복(Duplication)", "비유연성(Inflexibility)", "비일관성(Inconsistency)", "비원자성(Non-Atomicity)"]',1,'② 비유연성(Inflexibility)','','모델링 유의점, 비유연성, 데이터 정의와 프로세스 분리','데이터 모델링의 3대 유의점은 ① 중복(여러 장소에 같은 정보 저장 금지), ② 비유연성(데이터 정의를 프로세스와 분리해 사소한 업무 변화에 잦은 모델 변경 방지), ③ 비일관성(데이터 간 상호 모순 발생 방지, 예: 신용 상태 갱신 시 연관 잔액 정보의 불일치 차단)입니다.','tpdlshdmlrkfmcla/SQLD_SQLP 공개 자료 기반','키워드 매칭: 중복(동일 정보) / 비유연성(프로세스 분리) / 비일관성(모순·상반).');
 INSERT INTO "questions" VALUES(3,2,3,1,1,1,'ANSI-SPARC 3단계 스키마 구조와 데이터 독립성','ANSI-SPARC에서 정의한 데이터베이스 3단계 구조(Three-Level Architecture)에서 아래 설명이 가리키는 스키마 구조로 가장 적절한 것은?','• 모든 사용자 관점을 통합한 조직 전체 관점의 통합적 표현
@@ -617,38 +565,26 @@ WHERE (             )(ID, ''^[A-Za-z].*[0-9]$'');','[]',-1,'REGEXP_LIKE','REGEXP
 INSERT INTO "questions" VALUES(110,5,110,2,6,2,'교차표(WIDE)를 세로(LONG) 데이터로 변환하는 연산 키워드 (단답)','열 방향으로 펼쳐져 있는 교차표(Wide Data) 형태의 여러 컬럼들을 세로 방향의 행(Long/Tidy Data)으로 스택(Stack) 처리하여 변환할 때 사용하는 SQL 연산 키워드를 대문자로 쓰시오.','SELECT *
 FROM SALES_WIDE
 (        ) (AMT FOR MONTH IN ("01", "02", "03"));','[]',-1,'UNPIVOT','UNPIVOT|unpivot','UNPIVOT, WIDE to LONG, STACK','LONG → WIDE(행 데이터를 열 헤더로 펼침)는 `PIVOT`, WIDE → LONG(열 헤더를 행 데이터로 쌓음)은 `UNPIVOT`을 사용합니다.','SQLD 2024 개정 출제기준 핵심문제','2024 신유형 3대장: Top-N(FETCH/OFFSET), PIVOT/UNPIVOT, REGEXP_* 함수!');
-CREATE VIEW v_mode_exam AS
-    SELECT q.question_id, q.round_id, r.round_title, r.exam_year, r.agency,
-           q.question_no, q.subject_id, s.subject_name, q.domain_id, d.domain_name,
-           q.qtype_id, t.qtype_name, q.title, q.question_text, q.code_or_log,
-           q.choices_json, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_subject s ON q.subject_id = s.subject_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id
-    JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
-CREATE VIEW v_mode_compare AS
-    SELECT q.question_id, q.round_id, r.round_title, r.exam_year, r.agency,
-           q.question_no, q.subject_id, s.subject_name, q.domain_id, d.domain_name,
-           q.qtype_id, t.qtype_name, q.title, q.question_text, q.code_or_log,
-           q.choices_json, q.answer_index, q.answer_text, q.acceptable_answers,
-           q.core_keywords, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_subject s ON q.subject_id = s.subject_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id
-    JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
-CREATE VIEW v_mode_explanation AS
-    SELECT q.question_id, q.round_id, r.round_title, r.exam_year, r.agency,
-           q.question_no, q.subject_id, s.subject_name, q.domain_id, d.domain_name,
-           q.qtype_id, t.qtype_name, q.title, q.question_text, q.code_or_log,
-           q.choices_json, q.answer_index, q.answer_text, q.acceptable_answers,
-           q.core_keywords, q.explanation, q.source, q.study_tip
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_subject s ON q.subject_id = s.subject_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id
-    JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
+INSERT INTO "questions" VALUES(111,6,111,1,1,1,'식별자 구분: 주식별자 4대 특징(유·최·불·존)과 인조식별자','데이터 모델링의 주식별자 특징 중 ''주식별자의 속성 값은 한 번 지정되면 변하지 않아야 한다''는 특징과, 순수 업무 의미는 없으나 조인 성능·단순화를 위해 일련번호(SEQ) 등으로 부여하는 식별자 명칭으로 옳은 것은?','','["유일성 — 대체식별자", "불변성 — 인조식별자(Artificial Identifier)", "최소성 — 본질식별자", "존재성 — 외부식별자"]',1,'② 불변성 — 인조식별자(Artificial Identifier)','','주식별자 특징, 불변성, 인조식별자','주식별자 4특징은 유일성·최소성·불변성·존재성이며, 관리 편의를 위해 새로 부여하는 일련번호는 인조식별자입니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','1과목 10문항 과락(4개 미만) 방지!');
+INSERT INTO "questions" VALUES(112,6,112,1,1,1,'식별 관계 vs 비식별 관계 SQL 조인 영향','부모 엔터티의 주식별자를 자식 엔터티의 일반 속성(FK)으로만 상속받는 비식별 관계(Non-Identifying Relationship)의 장점으로 가장 적절한 것은?','','["자식 테이블 PK 길이가 계속 비대해지는 것을 막고 결합도를 낮춰 유지보수가 유연함", "항상 부모 없이 자식 데이터를 INSERT 가능(NOT NULL인 경우 제외)", "SQL 조인 조건의 개수가 기하급수적으로 늘어남", "제1정규형을 위반하게 됨"]',0,'① 자식 테이블 PK 길이가 계속 비대해지는 것을 막고 결합도를 낮춰 유지보수가 유연함','','비식별 관계, 식별 관계, FK, PK 비대화','식별 관계가 중첩되면 PK 컬럼 수가 계속 증가하므로, 약한 종속이나 계층 깊이가 깊은 경우 비식별 관계로 설계해 결합도를 낮춥니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','식별(실선)=자식PK포함 vs 비식별(점선)=자식일반속성');
+INSERT INTO "questions" VALUES(113,6,113,1,2,1,'BCNF와 제3정규형(3NF) 구분 사례','어느 릴레이션에서 기본키가 복합키 `(학번, 과목)`이고 `(학번, 과목) → 교수`가 성립하며 동시에 기본키가 아닌 `교수` 속성이 복합키의 일부인 `과목`을 함수적으로 결정(`교수 → 과목`)할 때 위반한 정규형과 해결책은?','','["제1정규형 위반 — 원자값 분리", "BCNF(보이스-코드 정규형) 위반 — 결정자(`교수`)가 후보키가 되도록 `(교수, 과목)`과 `(학번, 교수)`로 분해", "제2정규형 위반 — 완전함수종속화", "제5정규형 위반 — 조인종속 제거"]',1,'② BCNF(보이스-코드 정규형) 위반 — 결정자(`교수`)가 후보키가 되도록 `(교수, 과목)`과 `(학번, 교수)`로 분해','','BCNF, 결정자 후보키, 3NF 비교','3NF까지는 만족하지만 결정자(`교수`)가 후보키가 아닌 경우 BCNF를 위반하므로 결정자를 후보키로 분리해야 합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','정규화 두문자: 도(1)-부(2)-이(3)-결(BCNF)-다(4)-조(5)');
+INSERT INTO "questions" VALUES(114,6,114,1,2,1,'슈퍼/서브타입 데이터 모델 변환(All-in-One vs One-to-One vs Plus Type)','공통 속성과 개별 속성 간 데이터량 차이가 크고, 전체 통합 조회가 빈번할 때 슈퍼타입과 서브타입을 하나의 테이블로 합치는 변환 방식(A)과 이에 따른 주의점은?','','["Single Type(All-in-One) — 조인은 감소하나 개별 속성 NULL 발생 증가 및 테이블 블록 I/O 증가 가능", "Plus Type — 슈퍼+서브 각각 조인", "One-to-One Type — 개별 테이블 분리로 조인 0회", "Horizontal Partitioning — 행 분할"]',0,'① Single Type(All-in-One) — 조인은 감소하나 개별 속성 NULL 발생 증가 및 테이블 블록 I/O 증가 가능','','슈퍼타입 서브타입, All-in-One, 반정규화','All-in-One(Single Type)은 조인 제거에 유리하지만 해당 유형에 속하지 않는 컬럼이 NULL로 남아 공간/I/O 효율이 떨어질 수 있습니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','트랜잭션 유형(통합 vs 개별조회)이 변환 기준!');
+INSERT INTO "questions" VALUES(115,6,115,2,3,1,'COUNT(*) vs COUNT(컬럼) vs NULL 산술·집계 연산','다음 SQL 실행 결과로 올바른 값은? (단, `TAB`에 행 4개 `[NULL, 10, NULL, 20]`이 존재)','SELECT COUNT(*), COUNT(VAL), AVG(VAL) FROM TAB;','["`3`, `2`, `15`", "`4`, `2`, `15`", "`4`, `4`, `7.5`", "`2`, `2`, `NULL`"]',1,'② `4`, `2`, `15`','','COUNT(*), COUNT(col), AVG NULL 제외','COUNT(*)는 NULL 포함 전체 행 4를 반환, COUNT(VAL)은 NULL 제외한 2를 반환, AVG(VAL)은 `(10+20)/2 = 15`를 반환합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','다중행 집계 함수는 COUNT(*) 빼고 전부 NULL을 무시하고 계산합니다.');
+INSERT INTO "questions" VALUES(116,6,116,2,3,1,'NVL2 · COALESCE · NULLIF 함수 실행 결과','아래 SQL의 출력 결과는?','SELECT COALESCE(NULL, 100, 200) AS R1,
+       NULLIF(''A'', ''B'') AS R2
+FROM DUAL;','["`0`, `B`", "`100`, `A`", "`NULL`, `B`", "`100`, `C`"]',1,'② `100`, `A`','','COALESCE, NULLIF, NVL2','`NULLIF(''A'',''A'')`는 두 인자가 같으므로 `NULL`을 반환하고, `COALESCE(NULL, ''B'', ''C'')`는 첫 NULL이 아닌 `''B''`를 반환합니다. 반면 `COALESCE(NULL, 100, 200)`은 `100`, `NULLIF(''A'',''B'')`는 첫 인자 `''A''`를 반환합니다!','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','COALESCE: 첫 Non-NULL / NULLIF(a,b): a==b면 NULL, 다르면 a!');
+INSERT INTO "questions" VALUES(117,6,117,2,3,1,'TCL: SAVEPOINT와 DDL 자동 커밋(Auto-Commit) 주의','Oracle 기준 아래 트랜잭션 순서에서 최종 `ROLLBACK;` 실행 후 `T1` 테이블에 남아 있는 행 수는?','INSERT INTO T1 VALUES (10);
+CREATE TABLE T2 (ID INT);
+INSERT INTO T1 VALUES (20);
+ROLLBACK;','["0행", "1행", "2행", "오류 발생 후 테이블 삭제"]',1,'② 1행','','TCL, Auto Commit, DDL, CREATE TABLE, ROLLBACK','`INSERT 10` 직후 `CREATE TABLE T2` 같은 **DDL 문장이 실행되면 그 즉시 묵시적 COMMIT**이 발생하므로 `10`은 영구 확정됩니다. 이후 `INSERT 20`만 `ROLLBACK`으로 취소되어 최종 1행이 남습니다!','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','DDL(CREATE/ALTER/DROP/TRUNCATE) 실행 = 즉시 COMMIT!');
+INSERT INTO "questions" VALUES(118,6,118,2,4,1,'NOT IN vs NOT EXISTS 서브쿼리 내 NULL 함정','서브쿼리 `(SELECT MGR_ID FROM EMP)` 결과 집합에 `NULL`이 1개라도 포함되어 있을 때 아래 두 쿼리의 결과 차이는?','','["(1)은 0건 반환, (2)는 NULL이 아닌 매칭 행 정상 반환", "두 쿼리 모두 동일한 행 수를 반환", "(1)이 (2)보다 항상 더 많은 행을 반환", "두 쿼리 모두 구문 오류 발생"]',0,'① (1)은 0건 반환, (2)는 NULL이 아닌 매칭 행 정상 반환','','NOT IN, NOT EXISTS, NULL 함정, Unknown','`NOT IN`은 내부적으로 `!= val1 AND != val2 AND != NULL`을 평가하므로 `NULL` 비교 결과가 UNKNOWN이 되어 단 한 건도 참이 되지 못해 **0건**이 반환됩니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','실전 단골 1순위: NOT IN + NULL = 0 rows!');
+INSERT INTO "questions" VALUES(119,6,119,2,4,1,'NATURAL JOIN · USING 조인 문법 오류 포인트','ANSI 표준 `NATURAL JOIN` 또는 `JOIN ... USING(DEPTNO)` 사용 시 SELECT 절이나 ON 절에서 자주 발생하는 SQL 오류 원인은?','','["조인 기준 컬럼(`DEPTNO`)에 테이블 별칭(`E.DEPTNO`)을 붙이면 식별자 오류 발생", "조인 기준 컬럼이 반드시 2개 이상이어야 함", "항상 RIGHT OUTER JOIN으로만 동작함", "집계 함수와 함께 쓸 수 없음"]',0,'① 조인 기준 컬럼(`DEPTNO`)에 테이블 별칭(`E.DEPTNO`)을 붙이면 식별자 오류 발생','','NATURAL JOIN, USING, 테이블 별칭 금지','`NATURAL JOIN`과 `USING` 절에서 공통 조인 컬럼은 하나의 공유 컬럼으로 취급되므로 `E.DEPTNO`처럼 테이블 접두사/별칭을 붙일 수 없습니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','NATURAL/USING 조인 컬럼에는 별칭 절대 금지!');
+INSERT INTO "questions" VALUES(120,6,120,2,4,1,'집합연산자(UNION / INTERSECT / MINUS)와 ORDER BY 규칙','다음 집합 연산 SQL 중 문법적으로 올바르게 작성된 것은?','','["첫 번째 SELECT 절에 `ORDER BY`를 적고 UNION 뒤 두 번째 SELECT에는 생략한 경우", "전체 `UNION ALL`의 맨 마지막 줄에만 `ORDER BY 1`을 지정하고 첫 SELECT 별칭으로 정렬한 경우", "첫 SELECT(컬럼 3개)와 두 번째 SELECT(컬럼 2개)를 UNION한 경우", "두 번째 SELECT의 별칭만을 사용해 맨 마지막에 ORDER BY한 경우"]',1,'② 전체 `UNION ALL`의 맨 마지막 줄에만 `ORDER BY 1`을 지정하고 첫 SELECT 별칭으로 정렬한 경우','','UNION, UNION ALL, ORDER BY 위치, 컬럼 개수 일치','집합 연산 시 SELECT 컬럼 수와 대응 데이터 타입이 같아야 하며, `ORDER BY`는 전체 쿼리의 맨 마지막에 1회만(첫 번째 SELECT의 컬럼명/별칭 또는 순번 기준) 기술합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','집합연산 ORDER BY는 맨 끝 + 첫 번째 SELECT 기준!');
+INSERT INTO "questions" VALUES(121,6,121,2,5,1,'GROUPING(col) 함수와 ROLLUP 소계·총계 판별','`GROUP BY ROLLUP(DEPTNO, JOB)` 쿼리에서 `GROUPING(DEPTNO)=0`이고 `GROUPING(JOB)=1`인 행이 의미하는 것은?','','["부서와 직무별 세부 행", "특정 부서(`DEPTNO`)별 소계(Subtotal) 행", "전체 총계(Grand Total) 행", "모든 값이 NULL인 오류 행"]',1,'② 특정 부서(`DEPTNO`)별 소계(Subtotal) 행','','ROLLUP, GROUPING 함수, 소계 판별','`GROUPING(col)`은 해당 컬럼이 소계/총계 집계를 위해 NULL로 생성된 경우 `1`, 실제 데이터 그룹이면 `0`을 반환합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','GROUPING=1이면 집계 행(소계/총계)!');
+INSERT INTO "questions" VALUES(122,6,122,2,5,1,'윈도우 함수 RANK vs DENSE_RANK vs ROW_NUMBER 및 ROWS vs RANGE','동일 값 `[100, 100, 90]`이 내림차순 정렬될 때 `RANK / DENSE_RANK / ROW_NUMBER` 결과와, 윈도우 프레임 기본값(ORDER BY 명시 시)의 차이로 옳은 것은?','','["RANK `(1,1,3)` · DENSE_RANK `(1,1,2)` · ROW_NUMBER `(1,2,3)` / ORDER BY만 쓸 때 기본 프레임은 `RANGE UNBOUNDED PRECEDING AND CURRENT ROW`", "RANK `(1,2,3)` · DENSE_RANK `(1,1,3)` / 기본 프레임 `ROWS`", "세 함수 모두 `(1,1,2)` 반환", "기본 프레임은 항상 전체 테이블 마지막 행까지"]',0,'① RANK `(1,1,3)` · DENSE_RANK `(1,1,2)` · ROW_NUMBER `(1,2,3)` / ORDER BY만 쓸 때 기본 프레임은 `RANGE UNBOUNDED PRECEDING AND CURRENT ROW`','','RANK, DENSE_RANK, ROW_NUMBER, RANGE vs ROWS','`ORDER BY`가 들어간 윈도우 함수는 프레임을 생략하면 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`가 기본 적용되어 동점 행(peer)을 한꺼번에 누적 합산합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','동점 누적합 차이(ROWS vs RANGE) 매년 출제!');
+INSERT INTO "questions" VALUES(123,6,123,2,5,1,'계층형 질의(CONNECT BY · PRIOR 위치 · ORDER SIBLINGS BY)','Oracle 계층형 질의에서 `START WITH MGR IS NULL CONNECT BY PRIOR EMPNO = MGR`일 때 전개 방향과 동일 부모 아래 형제 노드끼리만 급여 내림차순 정렬하는 절은?','','["순방향 전개(Top-Down) · `ORDER SIBLINGS BY SAL DESC`", "역방향 전개(Bottom-Up) · `ORDER BY SAL DESC`", "순방향 전개 · `GROUP BY SAL DESC`", "레벨 무작위 전개 · `HAVING SAL DESC`"]',0,'① 순방향 전개(Top-Down) · `ORDER SIBLINGS BY SAL DESC`','','CONNECT BY PRIOR, 계층형 질의, ORDER SIBLINGS BY','`PRIOR 자식참조부모키(EMPNO) = 부모컬럼`? 주의! `PRIOR EMPNO = MGR`은 직전 행의 `EMPNO`가 다음 행의 `MGR`인 부하를 찾는 **순방향(Top-Down)**입니다. 계층 트리를 유지하며 정렬하려면 `ORDER SIBLINGS BY`를 사용합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','PRIOR 내 키 = 다음 MGR → 위에서 아래(순방향)!');
+INSERT INTO "questions" VALUES(124,6,124,2,6,1,'2024~2026 신유형: OFFSET / FETCH NEXT WITH TIES Top-N 페이징','2024년 이후 SQLD 2과목에 추가된 ANSI Top-N 구문 `SELECT ENAME, SAL FROM EMP ORDER BY SAL DESC OFFSET 2 ROWS FETCH NEXT 3 ROWS WITH TIES;` 실행 결과 설명으로 옳은 것은?','','["상위 2행을 건너뛴 뒤 3번째 행부터 3개 행을 가져오며, 마지막 5번째 행과 SAL이 같은 동점자가 있으면 함께 포함해 반환한다", "무조건 처음 3행만 반환하고 OFFSET은 무시한다", "SAL 오름차순으로 마지막 2행만 삭제한다", "Oracle에서만 지원되고 ANSI SQL 표준이 아니다"]',0,'① 상위 2행을 건너뛴 뒤 3번째 행부터 3개 행을 가져오며, 마지막 5번째 행과 SAL이 같은 동점자가 있으면 함께 포함해 반환한다','','OFFSET, FETCH NEXT, WITH TIES, Top-N','`OFFSET n ROWS`는 n행 건너뛰기, `FETCH NEXT m ROWS WITH TIES`는 m번째 행과 ORDER BY 기준 값이 같은 동점 행까지 모두 포함해 반환하는 ANSI 표준입니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','WITH TIES는 ORDER BY 필수!');
+INSERT INTO "questions" VALUES(125,6,125,2,6,1,'2024~2026 신유형: REGEXP_SUBSTR / REGEXP_COUNT 정규표현식 결과','`SELECT REGEXP_SUBSTR(''A12-B345-C6'', ''[0-9]+'', 1, 2), REGEXP_COUNT(''SQLD_2026_52'', ''[0-9]'') FROM DUAL;` 실행 결과로 옳은 것은?','','["`''12''`, `4`", "`''345''`, `6`", "`''345''`, `2`", "`''6''`, `8`"]',1,'② `''345''`, `6`','','REGEXP_SUBSTR, REGEXP_COUNT, 정규표현식','`REGEXP_SUBSTR(..., ''[0-9]+'', 1, 2)`는 1번째 문자부터 탐색해 **2번째** 숫자 덩어리 `''345''`를 추출하며, `REGEXP_COUNT(..., ''[0-9]'')`는 개별 숫자 문자(`2,0,2,6,5,2`) 개수 **6**을 반환합니다!','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','`+`(덩어리) 유무와 occurrence(몇 번째 매치) 인자 정확히 읽기!');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('questions',110);
+INSERT INTO "sqlite_sequence" VALUES('questions',125);
 COMMIT;

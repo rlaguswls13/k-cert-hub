@@ -15,7 +15,7 @@
       document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <title>AWS Certified SysOps Administrator - Associate (SOA-C02 / C03) RDB — K-Cert Hub</title>
+  <title>AWS Certified CloudOps Engineer - Associate (SOA-C03 · 구 SOA-C02) RDB — K-Cert Hub</title>
   <style>
     :root {
       color-scheme: light;
@@ -754,9 +754,9 @@
       <div class="nav-group" aria-label="AWS 5대 자격증 전환">
         <a href="../clf-c02/index.html" class="nav-pill">CLF-C02 (Cloud Practitioner)</a>
         <a href="../saa-c03/index.html" class="nav-pill">SAA-C03 (Solutions Architect)</a>
-        <a href="../dva-c02/index.html" class="nav-pill">DVA-C02 (Developer)</a>
-        <a href="../soa-c02/index.html" class="nav-pill active" aria-current="page">SOA-C02 (SysOps Admin)</a>
-        <a href="../sap-c02/index.html" class="nav-pill">SAP-C02 (SA Pro)</a>
+        <a href="../dva-c02/index.html" class="nav-pill">DVA-C03 (Developer)</a>
+        <a href="../soa-c02/index.html" class="nav-pill active" aria-current="page">SOA-C03 (CloudOps)</a>
+        <a href="../sap-c02/index.html" class="nav-pill">SAP-C03 (SA Pro)</a>
       </div>
     </div>
   </nav>
@@ -765,8 +765,8 @@
     <div class="header-inner">
       <div class="brand-wrap">
         <h1 class="brand-title">
-          <span>⚙️ AWS SysOps Administrator - Associate (SOA-C02 / C03)</span>
-          <span class="brand-badge">Associate · 6대 도메인 · 100문항 RDB</span>
+          <span>⚙️ AWS CloudOps Engineer - Associate (SOA-C03 · 구 SOA-C02)</span>
+          <span class="brand-badge">Associate · 5대 도메인 · 120문항 RDB</span>
         </h1>
       </div>
 
@@ -795,16 +795,24 @@
   </header>
 
   <main id="main-content" class="container" tabindex="-1">
+    <section aria-label="SOA-C03 공식 개편 안내" style="background:var(--amber-soft, #fffbeb);border:1px solid var(--amber, #b45309);border-radius:12px;padding:11px 15px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;">
+      <div>
+        <strong style="color:var(--accent);">📢 AWS 공식 시험코드 개편 (2025.09.30~)</strong>
+        <span>: 구 SysOps Administrator(<code>SOA-C02</code>) 폐지 → <strong>CloudOps Engineer - Associate (SOA-C03)</strong> 5대 도메인(22/22/22/18/16%) 개편 반영 · +20문항 추가</span>
+      </div>
+      <a href="https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none;">공식 가이드 ↗</a>
+    </section>
+
     <!-- Progress / Score HUD -->
     <section class="kpi-grid" aria-label="학습 진도 및 점수 현황">
       <div class="kpi-card">
         <div class="kpi-label">전체 문항 &amp; 출처</div>
-        <div class="kpi-val" id="kpiTotal">100문항</div>
-        <div class="kpi-sub">공식 PDF 10 + Exam Guide 30 + MIT Bank 60</div>
+        <div class="kpi-val" id="kpiTotal">120문항</div>
+        <div class="kpi-sub">공식 PDF 10 + Exam Guide 30 + MIT 60 + SOA-C03 20</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">실전 풀이 진도</div>
-        <div class="kpi-val" id="kpiProgress">0 / 100</div>
+        <div class="kpi-val" id="kpiProgress">0 / 120</div>
         <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressBar"></div></div>
       </div>
       <div class="kpi-card">
@@ -823,19 +831,19 @@
 
     <!-- Main Section Tabs -->
     <nav class="tab-bar" aria-label="학습 영역 전환">
-      <button type="button" class="tab-btn active" id="tab-questions">📚 문제 은행 RDB (100문항)</button>
-      <button type="button" class="tab-btn" id="tab-analytics">📊 6대 도메인 출제 비중 &amp; 분석표</button>
-      <button type="button" class="tab-btn" id="tab-cheatsheet">🛠️ SysOps 핵심 요약 치트시트</button>
+      <button type="button" class="tab-btn active" id="tab-questions">📚 문제 은행 RDB (120문항)</button>
+      <button type="button" class="tab-btn" id="tab-analytics">📊 5대 도메인 출제 비중 &amp; 분석표</button>
+      <button type="button" class="tab-btn" id="tab-cheatsheet">🛠️ CloudOps 핵심 요약 치트시트</button>
     </nav>
 
     <!-- Tab 1: Question Bank -->
     <section id="panel-questions">
       <div class="filter-bar">
         <select id="filterRound" aria-label="라운드(세트) 필터">
-          <option value="ALL">전체 라운드 (4개 세트)</option>
+          <option value="ALL">전체 라운드 (5개 세트)</option>
         </select>
         <select id="filterDomain" aria-label="도메인 필터">
-          <option value="ALL">전체 도메인 (6대 공식 영역)</option>
+          <option value="ALL">전체 도메인 (5대 공식 영역)</option>
         </select>
         <select id="filterSource" aria-label="출처 필터">
           <option value="ALL">전체 출처 (PDF·Guide·MIT)</option>
@@ -863,7 +871,7 @@
     <section id="panel-analytics" class="hidden">
       <div tabindex="0" role="region" aria-labelledby="analytics-caption" class="table-wrapper">
         <table class="analytics-table">
-          <caption id="analytics-caption">AWS Certified SysOps Administrator - Associate (SOA-C02) 6대 공식 도메인별 비중 및 문항 분포</caption>
+          <caption id="analytics-caption">AWS Certified CloudOps Engineer - Associate (SOA-C03) 5대 공식 도메인별 비중 및 문항 분포</caption>
           <thead>
             <tr>
               <th scope="col">공식 도메인</th>

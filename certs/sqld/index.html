@@ -789,7 +789,7 @@
         <a href="../isec/index.html" class="portal-link">🛡️ 정보보안기사</a>
         <a href="../bda/index.html" class="portal-link">📊 빅데이터분석기사</a>
         <a href="../adsp/index.html" class="portal-link">📈 ADsP</a>
-        <a href="../sqld/index.html" class="portal-link" aria-current="page">🗄️ SQLD (110)</a>
+        <a href="../sqld/index.html" class="portal-link" aria-current="page">🗄️ SQLD (125)</a>
       </div>
     </div>
   </nav>
@@ -800,7 +800,7 @@
         <a href="../../index.html" class="hub-back">← K-Cert Hub</a>
         <h1 class="brand-title">
           <span>🗄️ SQLD (SQL 개발자) RDB</span>
-          <span class="brand-badge">2024 개정 · 110문항</span>
+          <span class="brand-badge">50객관식 개정 · 125문항</span>
         </h1>
       </div>
 
@@ -829,17 +829,25 @@
   </header>
 
   <main id="main-content" tabindex="-1" class="container">
+    <section aria-label="SQLD 50객관식 체제 안내" style="background:var(--accent-soft, #eff6ff);border:1px solid var(--accent);border-radius:12px;padding:11px 15px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;">
+      <div>
+        <strong style="color:var(--accent);">📢 K-Data 현행 출제기준 (제52회~2027)</strong>
+        <span>: 단답형 폐지, <strong>전 문항 50문항 100% 객관식</strong> (1과목 모델링 10문항 + 2과목 SQL 40문항) · 최신 객관식 15선 추가 → 총 125문항 (단답 10문항은 개념 암기 보조용)</span>
+      </div>
+      <a href="https://www.dataq.or.kr" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none;">K-Data 원문 ↗</a>
+    </section>
+
     <!-- Progress & Score HUD -->
     <section class="hud-grid" aria-label="SQLD 학습 현황 및 성적 HUD">
       <div class="kpi-card">
-        <div class="kpi-label">전체 문항 구성 (2024 개정)</div>
-        <div class="kpi-val" id="kpiTotal">110문항</div>
-        <div class="kpi-sub" id="kpiSubSplit">1과목 28문항 · 2과목 82문항 (객관식 100 + 단답 10)</div>
+        <div class="kpi-label">전체 문항 구성 (현행 50객관식)</div>
+        <div class="kpi-val" id="kpiTotal">125문항</div>
+        <div class="kpi-sub" id="kpiSubSplit">1과목 32문항 · 2과목 93문항 (객관식 115 + 암기단답 10)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">내 풀이 진행률</div>
-        <div class="kpi-val" id="hudSolved">0 / 110</div>
-        <progress class="hud-progress" id="hudProgressBar" max="110" value="0">0%</progress>
+        <div class="kpi-val" id="hudSolved">0 / 125</div>
+        <progress class="hud-progress" id="hudProgressBar" max="125" value="0">0%</progress>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">정답 수 · 정답률</div>

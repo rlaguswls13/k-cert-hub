@@ -1,11 +1,11 @@
 {
   "meta": {
     "cert_id": "adsp",
-    "title": "ADsP(데이터분석 준전문가) 기출·핵심 RDB & 실전 모의풀이 플랫폼",
-    "rounds_count": 5,
-    "questions_count": 137,
-    "rounds_range": "제33·34·36회 기출복원 + 제15~22회 단답 + 출제기준 핵심",
-    "updated_at": "2026-11-26"
+    "title": "ADsP(데이터분석 준전문가) 제40~48회 전 문항 객관식 기출·핵심 RDB 플랫폼",
+    "rounds_count": 6,
+    "questions_count": 157,
+    "rounds_range": "제15~36회 복원 + 출제기준 핵심 + 제40~48회 50객관식 핵심 20선",
+    "updated_at": "2026-12-02"
   },
   "rounds": [
     {
@@ -47,6 +47,14 @@
       "exam_date": "2026-01-01",
       "agency": "Kdata",
       "key_trend": "KDD 5단계, CRISP-DM 6단계, R reshape/plyr/sqldf, 다중공선성 VIF, 지니지수·Apriori 계산"
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "exam_date": "2026-11-01",
+      "agency": "Kdata (제40회~ 50객관식)",
+      "key_trend": "2024 제40회부터 단답형 폐지 후 전 문항 50객관식 체제 반영: DIKW/가명익명·기획거버넌스·통계/R/ML 평가 실전 20선"
     }
   ],
   "domains": [
@@ -89,37 +97,37 @@
     {
       "domain_id": 1,
       "domain_name": "1과목: 데이터 이해",
-      "total_questions": 28,
+      "total_questions": 32,
       "share_pct": 20.4,
-      "mcq_count": 21,
+      "mcq_count": 25,
       "short_count": 7,
-      "round_appearances": 5,
-      "primary_qtype": "객관식 (4지선다)"
+      "round_appearances": 6,
+      "primary_qtype": "객관식 25 / 단답(암기보조) 7"
     },
     {
       "domain_id": 2,
       "domain_name": "2과목: 데이터 분석 기획",
-      "total_questions": 33,
-      "share_pct": 24.1,
-      "mcq_count": 25,
+      "total_questions": 37,
+      "share_pct": 23.6,
+      "mcq_count": 29,
       "short_count": 8,
-      "round_appearances": 5,
-      "primary_qtype": "객관식 (4지선다)"
+      "round_appearances": 6,
+      "primary_qtype": "객관식 29 / 단답(암기보조) 8"
     },
     {
       "domain_id": 3,
       "domain_name": "3과목: 데이터 분석",
-      "total_questions": 76,
-      "share_pct": 55.5,
-      "mcq_count": 56,
+      "total_questions": 88,
+      "share_pct": 56.1,
+      "mcq_count": 68,
       "short_count": 20,
-      "round_appearances": 5,
-      "primary_qtype": "객관식 (4지선다)"
+      "round_appearances": 6,
+      "primary_qtype": "객관식 68 / 단답(암기보조) 20"
     }
   ],
   "questions": [
     {
-      "question_id": 101,
+      "question_id": 1,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -142,7 +150,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 102,
+      "question_id": 2,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -170,7 +178,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 103,
+      "question_id": 3,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -193,7 +201,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 104,
+      "question_id": 4,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -216,7 +224,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 105,
+      "question_id": 5,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -239,7 +247,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 106,
+      "question_id": 6,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -267,7 +275,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 107,
+      "question_id": 7,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -290,7 +298,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 108,
+      "question_id": 8,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -313,7 +321,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 109,
+      "question_id": 9,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -336,7 +344,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 110,
+      "question_id": 10,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -359,7 +367,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 111,
+      "question_id": 11,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -387,7 +395,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 112,
+      "question_id": 12,
       "round_id": 20,
       "round_title": "제15~22회 단답·기출핵심",
       "exam_year": 2021,
@@ -415,7 +423,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 77,
+      "question_id": 13,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -443,7 +451,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 78,
+      "question_id": 14,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -471,7 +479,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 79,
+      "question_id": 15,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -499,7 +507,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 80,
+      "question_id": 16,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -527,7 +535,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 81,
+      "question_id": 17,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -550,7 +558,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 82,
+      "question_id": 18,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -573,7 +581,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 83,
+      "question_id": 19,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -601,7 +609,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 84,
+      "question_id": 20,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -629,7 +637,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 85,
+      "question_id": 21,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -657,7 +665,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 86,
+      "question_id": 22,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -685,7 +693,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 87,
+      "question_id": 23,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -708,7 +716,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 88,
+      "question_id": 24,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -736,7 +744,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 89,
+      "question_id": 25,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -764,7 +772,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 90,
+      "question_id": 26,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -792,7 +800,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 91,
+      "question_id": 27,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -820,7 +828,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 92,
+      "question_id": 28,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -848,7 +856,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 93,
+      "question_id": 29,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -876,7 +884,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 94,
+      "question_id": 30,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -904,7 +912,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 95,
+      "question_id": 31,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -932,7 +940,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 96,
+      "question_id": 32,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -960,7 +968,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 97,
+      "question_id": 33,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -983,7 +991,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 98,
+      "question_id": 34,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -1006,7 +1014,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 99,
+      "question_id": 35,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -1029,7 +1037,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 100,
+      "question_id": 36,
       "round_id": 33,
       "round_title": "제33회 기출복원 (2022 상반기)",
       "exam_year": 2022,
@@ -1052,7 +1060,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 45,
+      "question_id": 37,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1080,7 +1088,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 46,
+      "question_id": 38,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1108,7 +1116,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 47,
+      "question_id": 39,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1136,7 +1144,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 48,
+      "question_id": 40,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1164,7 +1172,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 49,
+      "question_id": 41,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1192,7 +1200,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 50,
+      "question_id": 42,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1220,7 +1228,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 51,
+      "question_id": 43,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1248,7 +1256,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 52,
+      "question_id": 44,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1271,7 +1279,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 53,
+      "question_id": 45,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1299,7 +1307,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 54,
+      "question_id": 46,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1327,7 +1335,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 55,
+      "question_id": 47,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1355,7 +1363,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 56,
+      "question_id": 48,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1383,7 +1391,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 57,
+      "question_id": 49,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1411,7 +1419,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 58,
+      "question_id": 50,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1439,7 +1447,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 59,
+      "question_id": 51,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1462,7 +1470,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 60,
+      "question_id": 52,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1485,7 +1493,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 61,
+      "question_id": 53,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1513,7 +1521,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 62,
+      "question_id": 54,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1541,7 +1549,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 63,
+      "question_id": 55,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1569,7 +1577,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 64,
+      "question_id": 56,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1597,7 +1605,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 65,
+      "question_id": 57,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1625,7 +1633,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 66,
+      "question_id": 58,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1653,7 +1661,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 67,
+      "question_id": 59,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1681,7 +1689,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 68,
+      "question_id": 60,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1709,7 +1717,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 69,
+      "question_id": 61,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1737,7 +1745,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 70,
+      "question_id": 62,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1765,7 +1773,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 71,
+      "question_id": 63,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1793,7 +1801,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 72,
+      "question_id": 64,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1821,7 +1829,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 73,
+      "question_id": 65,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1849,7 +1857,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 74,
+      "question_id": 66,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1872,7 +1880,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 75,
+      "question_id": 67,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1895,7 +1903,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 76,
+      "question_id": 68,
       "round_id": 34,
       "round_title": "제34회 기출복원 (2022 하반기)",
       "exam_year": 2022,
@@ -1918,7 +1926,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 1,
+      "question_id": 69,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -1946,7 +1954,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 2,
+      "question_id": 70,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -1974,7 +1982,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 3,
+      "question_id": 71,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2002,7 +2010,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 4,
+      "question_id": 72,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2030,7 +2038,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 5,
+      "question_id": 73,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2058,7 +2066,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 6,
+      "question_id": 74,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2086,7 +2094,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 7,
+      "question_id": 75,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2114,7 +2122,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 8,
+      "question_id": 76,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2142,7 +2150,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 9,
+      "question_id": 77,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2165,7 +2173,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 10,
+      "question_id": 78,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2188,7 +2196,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 11,
+      "question_id": 79,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2216,7 +2224,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 12,
+      "question_id": 80,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2244,7 +2252,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 13,
+      "question_id": 81,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2272,7 +2280,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 14,
+      "question_id": 82,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2300,7 +2308,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 15,
+      "question_id": 83,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2328,7 +2336,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 16,
+      "question_id": 84,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2356,7 +2364,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 17,
+      "question_id": 85,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2384,7 +2392,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 18,
+      "question_id": 86,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2412,7 +2420,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 19,
+      "question_id": 87,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2435,7 +2443,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 20,
+      "question_id": 88,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2458,7 +2466,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 21,
+      "question_id": 89,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2486,7 +2494,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 22,
+      "question_id": 90,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2514,7 +2522,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 23,
+      "question_id": 91,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2542,7 +2550,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 24,
+      "question_id": 92,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2570,7 +2578,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 25,
+      "question_id": 93,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2598,7 +2606,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 26,
+      "question_id": 94,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2626,7 +2634,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 27,
+      "question_id": 95,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2654,7 +2662,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 28,
+      "question_id": 96,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2682,7 +2690,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 29,
+      "question_id": 97,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2710,7 +2718,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 30,
+      "question_id": 98,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2738,7 +2746,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 31,
+      "question_id": 99,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2766,7 +2774,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 32,
+      "question_id": 100,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2794,7 +2802,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 33,
+      "question_id": 101,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2822,7 +2830,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 34,
+      "question_id": 102,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2850,7 +2858,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 35,
+      "question_id": 103,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2878,7 +2886,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 36,
+      "question_id": 104,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2906,7 +2914,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 37,
+      "question_id": 105,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2934,7 +2942,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 38,
+      "question_id": 106,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2962,7 +2970,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 39,
+      "question_id": 107,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -2990,7 +2998,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 40,
+      "question_id": 108,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -3018,7 +3026,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 41,
+      "question_id": 109,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -3046,7 +3054,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 42,
+      "question_id": 110,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -3069,7 +3077,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 43,
+      "question_id": 111,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -3092,7 +3100,7 @@
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
     },
     {
-      "question_id": 44,
+      "question_id": 112,
       "round_id": 36,
       "round_title": "제36회 기출복원 (2023 상반기)",
       "exam_year": 2023,
@@ -3778,6 +3786,566 @@
       "core_keywords": "FP-Growth, FP-Tree, Apriori 보완, 연관분석",
       "explanation": "FP-Growth는 후보 집합을 생성하지 않고 조건부 FP-Tree를 구축하여 빠르게 빈발 항목 집합을 탐색하는 알고리즘입니다.",
       "source": "eduatoz_adsp 공개 퀴즈·기출자료"
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 1,
+      "domain_id": 1,
+      "domain_name": "1과목: 데이터 이해",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "데이터의 이해",
+      "title": "메타데이터(Metadata)와 데이터 딕셔너리 구분",
+      "question_text": "데이터베이스나 데이터 웨어하우스에서 '데이터에 대한 데이터'로서 데이터 구조·위치·타입·소유자 등을 기술하는 것은?",
+      "code_or_log": "",
+      "choices": [
+        "메타데이터(Metadata)",
+        "원시 트랜잭션 데이터",
+        "더미 변수(Dummy Variable)",
+        "오차항(Residual)"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 메타데이터(Metadata)",
+      "core_keywords": "메타데이터, 데이터 딕셔너리, 데이터 이해",
+      "explanation": "메타데이터는 데이터 자체를 설명·관리하기 위해 정의되는 구조화된 데이터입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 138
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 2,
+      "domain_id": 1,
+      "domain_name": "1과목: 데이터 이해",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "데이터베이스",
+      "title": "OLTP vs OLAP(다차원 분석) 특성 비교",
+      "question_text": "기업의 방대한 과거 이력 데이터를 기반으로 다차원 관점에서 의사결정을 지원하는 분석 시스템(OLAP)의 연산 중, 상위 계층(연도)에서 하위 계층(분기/월)으로 상세 데이터를 내려다보는 연산은?",
+      "code_or_log": "",
+      "choices": [
+        "드릴 다운(Drill-Down)",
+        "롤 업(Roll-Up)",
+        "피벗(Pivot)",
+        "슬라이싱(Slicing)"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 드릴 다운(Drill-Down)",
+      "core_keywords": "OLAP, 드릴다운, 롤업, 다차원분석",
+      "explanation": "Drill-Down은 요약에서 상세 수준으로 내려가고, Roll-Up은 상세에서 상위 요약 수준으로 집계합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 139
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 3,
+      "domain_id": 1,
+      "domain_name": "1과목: 데이터 이해",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "개인정보·비식별화",
+      "title": "가명정보 vs 익명정보 법적 구분 및 k-익명성",
+      "question_text": "추가 정보의 결합 없이는 특정 개인을 알아볼 수 없도록 처리했으나, 결합 시 재식별이 가능해 통계·과학적 연구 등에 동의 없이 활용 가능한 정보는?",
+      "code_or_log": "",
+      "choices": [
+        "가명정보",
+        "익명정보(절대 재식별 불가)",
+        "민감정보 원본",
+        "고유식별정보 원본"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 가명정보",
+      "core_keywords": "가명정보, 익명정보, k-익명성, 비식별화",
+      "explanation": "가명정보는 추가 정보 없이는 특정 개인을 알아볼 수 없게 처리한 정보로 개인정보보호법상 특례가 적용되며, 익명정보는 법 적용 대상에서 제외됩니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 140
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 4,
+      "domain_id": 1,
+      "domain_name": "1과목: 데이터 이해",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "빅데이터 거버넌스",
+      "title": "마이데이터(MyData)와 데이터 결합 생태계",
+      "question_text": "정보주체가 자신의 개인신용정보를 보유 기관으로부터 본인 또는 지정된 제3자에게 전송하도록 요구할 수 있는 법적 권리는?",
+      "code_or_log": "",
+      "choices": [
+        "개인신용정보 전송요구권 (정보이동권)",
+        "잊혀질 권리",
+        "저작권 신탁권",
+        "특허 우선심사권"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 개인신용정보 전송요구권 (정보이동권)",
+      "core_keywords": "마이데이터, 전송요구권, 정보이동권",
+      "explanation": "마이데이터 산업의 핵심 기반은 정보주체가 자신의 데이터를 제3자에게 전송 요구할 수 있는 전송요구권입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 141
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 5,
+      "domain_id": 2,
+      "domain_name": "2과목: 데이터 분석 기획",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "분석 기획",
+      "title": "데이터 분석 과제 4가지 유형 (문제 vs 해결방안)",
+      "question_text": "데이터 분석 대상(문제)은 명확하나 해결 방안(분석 방법론)을 알지 못해 다양한 알고리즘과 시나리오 탐색을 통해 해법을 찾아가는 과제 유형은?",
+      "code_or_log": "",
+      "choices": [
+        "통찰(Insight)",
+        "최적화(Optimization)",
+        "발견(Discovery)",
+        "솔루션(Solution)"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 통찰(Insight)",
+      "core_keywords": "분석과제 4유형, 통찰, 최적화, 발견, 솔루션",
+      "explanation": "대상 Known & 방법 Known=최적화, 대상 Known & 방법 Unknown=통찰, 대상 Unknown & 방법 Known=솔루션, 둘 다 Unknown=발견입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 142
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 6,
+      "domain_id": 2,
+      "domain_name": "2과목: 데이터 분석 기획",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "분석 방법론",
+      "title": "KDD vs CRISP-DM 프로세스 단계 매핑",
+      "question_text": "CRISP-DM 6단계 중 비즈니스 요구사항을 이해한 직후 원천 데이터를 수집하고 기술 통계·시각화로 품질을 파악하는 단계는?",
+      "code_or_log": "",
+      "choices": [
+        "데이터 이해(Data Understanding)",
+        "모델링(Modeling)",
+        "전개(Deployment)",
+        "평가(Evaluation)"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 데이터 이해(Data Understanding)",
+      "core_keywords": "CRISP-DM 6단계, 데이터 이해, KDD",
+      "explanation": "CRISP-DM 순서는 업무 이해 → 데이터 이해 → 데이터 준비 → 모델링 → 평가 → 전개입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 143
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 7,
+      "domain_id": 2,
+      "domain_name": "2과목: 데이터 분석 기획",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "과제 우선순위",
+      "title": "시급성 vs 난이도 기반 분석 과제 포트폴리오 사분면",
+      "question_text": "데이터 분석 과제 평가 시 비즈니스 가치가 높아 시급성(Value)도 크고, 기존 역량으로 난이도(Difficulty)도 낮아 가장 먼저 파일럿·즉시 추진해야 하는 영역은?",
+      "code_or_log": "",
+      "choices": [
+        "I·III사분면 중 '시급성 높음 · 난이도 낮음(Quick Win / 우선 적용 영역)'",
+        "시급성 낮음 · 난이도 높음 영역",
+        "난이도만 가장 높고 가치 없는 영역",
+        "데이터 수집 불가능 영역"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① I·III사분면 중 '시급성 높음 · 난이도 낮음(Quick Win / 우선 적용 영역)'",
+      "core_keywords": "분석 과제 우선순위, Quick Win, 시급성 난이도",
+      "explanation": "시급성이 높고 난이도가 낮은 영역이 최우선 실행(Quick Win) 대상입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 144
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 8,
+      "domain_id": 2,
+      "domain_name": "2과목: 데이터 분석 기획",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "분석 거버넌스",
+      "title": "분석 성숙도 모델 3단계 및 조직 구조(집중형·기능형·분산형)",
+      "question_text": "전사 분석 조직 중 별도의 독립 전담 분석 부서를 두지 않고 각 현업 부서 내에 분석 인력을 배치해 현업 밀착형 과제를 수행하지만, 전사 중복·역량 공유가 어려울 수 있는 구조는?",
+      "code_or_log": "",
+      "choices": [
+        "분산형 조직 구조",
+        "집중형(CoE) 조직 구조",
+        "기능형 구조",
+        "하이브리드 허브앤스포크"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 분산형 조직 구조",
+      "core_keywords": "분석 조직 구조, 분산형, 집중형, 기능형",
+      "explanation": "분산 구조는 현업에 분석가를 배치해 신속한 과제 수행이 가능하나 전사적 표준화·중복 방지가 어렵습니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 145
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 9,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "R/데이터마트",
+      "title": "R 결측치 처리(complete.cases) 및 reshape2 melt/cast",
+      "question_text": "R 데이터프레임 `df`에서 결측치(NA)가 하나라도 포함된 행을 제거하고 완전한 관측치만 추출하는 함수와 결과 설명으로 옳은 것은?",
+      "code_or_log": "",
+      "choices": [
+        "`na.omit(df)` 또는 `df[complete.cases(df), ]` — NA 포함 행 전체 제거",
+        "`is.na(df)` — NA 값만 자동 평균 대체",
+        "`summary(df)` — 결측치 자동 삭제",
+        "`melt(df)` — NA를 0으로 치환"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① `na.omit(df)` 또는 `df[complete.cases(df), ]` — NA 포함 행 전체 제거",
+      "core_keywords": "R 결측치, na.omit, complete.cases",
+      "explanation": "`complete.cases()`는 NA가 없는 행이면 TRUE를 반환하고, `na.omit()`은 NA 포함 행을 제거한 데이터프레임을 반환합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 146
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 10,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "기초통계",
+      "title": "표본평균 표본분포(중심극한정리) 및 신뢰구간 폭 변화",
+      "question_text": "모집단이 정규분포가 아니더라도 표본 크기 `n`이 충분히 크면(보통 n ≥ 30) 표본평균 분포가 근사적으로 정규분포를 따른다는 정리(A)와, `n`이 4배 커질 때 신뢰구간 폭의 변화는?",
+      "code_or_log": "",
+      "choices": [
+        "중심극한정리(CLT) — 폭이 1/2로 감소 (표준오차 σ/√n)",
+        "큰 수의 법칙 — 폭이 4배 증가",
+        "베이즈 정리 — 폭 불변",
+        "체비쇼프 부등식 — 폭이 2배 증가"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 중심극한정리(CLT) — 폭이 1/2로 감소 (표준오차 σ/√n)",
+      "core_keywords": "중심극한정리, 신뢰구간, 표준오차, 표본크기",
+      "explanation": "신뢰구간 폭은 `σ / √n`에 비례하므로 n이 4배가 되면 √4=2배로 분모가 커져 폭이 절반(1/2)으로 줄어듭니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 147
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 11,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "가설검정",
+      "title": "제1종 오류(α) vs 제2종 오류(β) 및 p-value 해석",
+      "question_text": "귀무가설(H₀)이 실제로 참인데 이를 기각하는 오류(A)와, p-value = 0.032일 때 유의수준 α = 0.05에서의 통계적 판정(B)으로 옳은 것은?",
+      "code_or_log": "",
+      "choices": [
+        "제1종 오류(α) — p < α 이므로 귀무가설 H₀ 기각",
+        "제2종 오류(β) — 귀무가설 H₀ 채택",
+        "제1종 오류(α) — 대립가설 H₁ 기각",
+        "제2종 오류(β) — 표본수 무조건 증가 필요"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 제1종 오류(α) — p < α 이므로 귀무가설 H₀ 기각",
+      "core_keywords": "제1종 오류, 유의수준, p-value, 가설검정",
+      "explanation": "p-value(0.032) < 유의수준 α(0.05)이므로 통계적으로 유의미해 귀무가설 H₀를 기각합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 148
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 12,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "상관·회귀",
+      "title": "다중선형회귀 수정된 결정계수(Adjusted R²) & 다중공선성 VIF",
+      "question_text": "다중선형회귀에서 유의하지 않은 독립변수를 계속 추가해도 일반 결정계수(R²)가 무조건 증가하는 단점을 보완하는 지표(A)와, 다중공선성 의심 기준 VIF 값(B)은?",
+      "code_or_log": "",
+      "choices": [
+        "수정된 결정계수(Adjusted R²) — 보통 VIF ≥ 10 이상 시 다중공선성 의심",
+        "F-통계량 — VIF ≤ 1",
+        "더빈-왓슨 통계량 — VIF == 0",
+        "AIC — VIF ≤ 0.5"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 수정된 결정계수(Adjusted R²) — 보통 VIF ≥ 10 이상 시 다중공선성 의심",
+      "core_keywords": "Adjusted R2, 다중공선성, VIF, 회귀진단",
+      "explanation": "Adjusted R²는 자유도를 보정해 불필요한 변수 추가 시 감소할 수 있으며, 분산팽창지수 VIF가 10 이상이면 다중공선성을 진단합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 149
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 13,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "상관·회귀",
+      "title": "더빈-왓슨(Durbin-Watson) 통계량과 잔차 자기상관 검증",
+      "question_text": "회귀분석의 오차항 독립성(자기상관 유무)을 검정하는 Durbin-Watson 통계량 값이 `2.0` 부근일 때 의미하는 해석으로 옳은 것은?",
+      "code_or_log": "",
+      "choices": [
+        "오차항 간 자기상관이 거의 없어 독립성 가정을 만족함 (0에 가까우면 양(+), 4에 가까우면 음(-)의 자기상관)",
+        "양의 자기상관이 극심하여 모형 폐기",
+        "이분산성이 100% 발생함",
+        "다중공선성이 존재함"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 오차항 간 자기상관이 거의 없어 독립성 가정을 만족함 (0에 가까우면 양(+), 4에 가까우면 음(-)의 자기상관)",
+      "core_keywords": "더빈왓슨, Durbin-Watson, 자기상관, 잔차가정",
+      "explanation": "Durbin-Watson 값은 0~4 범위를 가지며 2에 가까울수록 자기상관 없음, 0 부근은 양의 자기상관, 4 부근은 음의 자기상관입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 150
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 14,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "시계열",
+      "title": "정상성 조건 및 ARIMA(p, d, q) 차수 의미",
+      "question_text": "비정상 시계열을 정상 시계열로 변환하기 위해 1차 차분(Differencing)을 1회 수행한 자기회귀(p=2)·이동평균(q=1) 모형의 ARIMA 표기와, 계절성이 없는 백색잡음(White Noise)과 다른 정상성 요건은?",
+      "code_or_log": "",
+      "choices": [
+        "ARIMA(2, 1, 1) — 시간 t에 무관하게 평균·분산 일정 및 공분산이 시차(Lag)에만 의존",
+        "ARIMA(1, 2, 1) — 시간에 따라 평균과 분산이 계속 증가",
+        "ARMA(2, 0) — 차분 횟수 d=2 고정",
+        "ARIMA(0, 0, 0) — 추세 계절성 필수 포함"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① ARIMA(2, 1, 1) — 시간 t에 무관하게 평균·분산 일정 및 공분산이 시차(Lag)에만 의존",
+      "core_keywords": "ARIMA, 정상성, 차분, 자기공분산",
+      "explanation": "ARIMA(p, d, q)에서 d는 차분 횟수이며, 약정상성(Weak Stationarity)은 평균·분산 일정 및 공분산의 시차 의존성을 의미합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 151
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 15,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "차원축소",
+      "title": "주성분분석(PCA) 목적과 요인분석(Factor Analysis) 차이",
+      "question_text": "다수의 상관된 변수들의 분산을 최대한 보존하는 직교 선형 결합으로 차원을 축소하는 PCA와 달리, 관측 변수들 이면의 잠재 요인(Latent Factor) 구조를 규명하는 데 초점을 둔 기법은?",
+      "code_or_log": "",
+      "choices": [
+        "요인분석 (Factor Analysis)",
+        "로지스틱 회귀",
+        "Apriori 연관분석",
+        "SVM 커널 트릭"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 요인분석 (Factor Analysis)",
+      "core_keywords": "PCA, 요인분석, 차원축소, 잠재요인",
+      "explanation": "PCA는 분산 최대화 기반 선형 축소(제1주성분→제2주성분 순서 존재), 요인분석은 관측변수에 내재된 공통 잠재요인 해석에 집중합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 152
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 16,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "분류 모델",
+      "title": "로지스틱 회귀 오즈(Odds)와 로짓 변환 범위",
+      "question_text": "성공 확률이 `p = 0.8`일 때 오즈(Odds = p / (1-p))의 값과, 로짓 변환 `ln(p / (1-p))`의 값 범위로 옳은 것은?",
+      "code_or_log": "",
+      "choices": [
+        "Odds = 4 — 로짓 값은 (-∞, +∞) 전 실수 범위",
+        "Odds = 0.25 — 로짓 값은 [0, 1] 범위",
+        "Odds = 0.8 — 로짓 값은 항상 양수",
+        "Odds = 5 — 로짓 값은 음수 불가"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① Odds = 4 — 로짓 값은 (-∞, +∞) 전 실수 범위",
+      "core_keywords": "로지스틱 회귀, 오즈, 로짓변환, 시그모이드",
+      "explanation": "p=0.8이면 Odds = 0.8 / 0.2 = 4이며, 로그 오즈(로짓)는 (-∞, +∞) 범위를 가집니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 153
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 17,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "분류 평가",
+      "title": "혼동행렬(Confusion Matrix) 재현율(Recall) · 정밀도(Precision) · F1-score 계산",
+      "question_text": "질병 진단 모델 평가 결과 `TP=80, FN=20, FP=20, TN=80`일 때 정밀도(Precision), 재현율(Recall), F1-score 값으로 모두 올바른 것은?",
+      "code_or_log": "",
+      "choices": [
+        "Precision = 0.80, Recall = 0.80, F1 = 0.80",
+        "Precision = 0.50, Recall = 0.90, F1 = 0.64",
+        "Precision = 0.90, Recall = 0.50, F1 = 0.64",
+        "Precision = 0.80, Recall = 0.40, F1 = 0.53"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① Precision = 0.80, Recall = 0.80, F1 = 0.80",
+      "core_keywords": "혼동행렬, 정밀도, 재현율, F1-score",
+      "explanation": "Precision = TP/(TP+FP) = 80/100 = 0.80, Recall = TP/(TP+FN) = 80/100 = 0.80, F1 = 2*(0.8*0.8)/(0.8+0.8) = 0.80입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 154
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 18,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "앙상블",
+      "title": "배깅(Bagging · Random Forest) vs 부스팅(Boosting · XGBoost)",
+      "question_text": "붓스트랩 표본으로 여러 결정트리를 **병렬** 학습해 분산(Variance)을 줄이는 배깅(A)과 달리, 이전 모델의 오차(잔차)에 가중치/기울기를 부여해 **순차** 보완하며 편향(Bias)을 줄이는 앙상블 기법(B)은?",
+      "code_or_log": "",
+      "choices": [
+        "(A) Random Forest — (B) Gradient Boosting / AdaBoost",
+        "(A) XGBoost — (B) K-Means",
+        "(A) K-NN — (B) DBSCAN",
+        "(A) SVM — (B) PCA"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① (A) Random Forest — (B) Gradient Boosting / AdaBoost",
+      "core_keywords": "배깅, 부스팅, 랜덤포레스트, XGBoost, 편향-분산",
+      "explanation": "Bagging은 병렬 학습(분산 감소), Boosting은 순차 잔차 학습(편향 감소, 과적합 규제 필요)이 핵심 차이입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 155
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 19,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "군집분석",
+      "title": "K-Means vs DBSCAN vs 계층적 군집(와드 연결법) 비교",
+      "question_text": "K-Means와 달리 군집 개수 `K`를 미리 지정할 필요가 없고, 밀도 기반으로 임의의 비구형(초승달 등) 군집 탐색 및 노이즈(이상치) 분리가 가능한 군집 알고리즘은?",
+      "code_or_log": "",
+      "choices": [
+        "DBSCAN",
+        "계층적 단일연결법 고정 2군집",
+        "PAM (K-Medoids)",
+        "선형판별분석(LDA)"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① DBSCAN",
+      "core_keywords": "DBSCAN, K-Means 비교, 밀도기반군집, 노이즈",
+      "explanation": "DBSCAN은 `eps`(반경)와 `minPts`(최소 이웃 수)로 밀도 기반 군집을 찾아 비구형 클러스터와 노이즈를 잘 구분합니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 156
+    },
+    {
+      "round_id": 48,
+      "round_title": "제40~48회 전 문항 객관식 개편 핵심 (20선)",
+      "exam_year": 2026,
+      "agency": "Kdata (제40회~ 50객관식)",
+      "question_no": 20,
+      "domain_id": 3,
+      "domain_name": "3과목: 데이터 분석",
+      "qtype_id": 1,
+      "qtype_name": "객관식 (4지선다)",
+      "default_score": 2,
+      "subtopic": "연관분석",
+      "title": "지지도(Support) · 신뢰도(Confidence) · 향상도(Lift) 계산 및 해석",
+      "question_text": "총 거래 100건 중 `{우유}` 포함 50건, `{빵}` 포함 40건, `{우유, 빵}` 동시 포함 30건일 때 지지도 P(우유∩빵), 신뢰도 P(빵|우유), 향상도(Lift) 값은?",
+      "code_or_log": "",
+      "choices": [
+        "지지도 0.30, 신뢰도 0.60, 향상도 1.50 (양의 상관관계)",
+        "지지도 0.50, 신뢰도 0.40, 향상도 0.80 (음의 상관관계)",
+        "지지도 0.30, 신뢰도 0.75, 향상도 1.00 (독립)",
+        "지지도 0.40, 신뢰도 0.60, 향상도 2.00"
+      ],
+      "correct_choice": 1,
+      "answer_text": "① 지지도 0.30, 신뢰도 0.60, 향상도 1.50 (양의 상관관계)",
+      "core_keywords": "연관분석, 지지도, 신뢰도, 향상도, Lift",
+      "explanation": "Support = 30/100 = 0.30, Confidence(우유→빵) = 30/50 = 0.60, Lift = Confidence / P(빵) = 0.60 / 0.40 = 1.50 (>1이므로 양의 연관)입니다.",
+      "source": "ADsP 제40~48회 전 문항 객관식 개편 핵심문제",
+      "question_id": 157
     }
   ]
 }

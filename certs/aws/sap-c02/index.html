@@ -15,7 +15,7 @@
       document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <title>AWS Certified Solutions Architect - Professional (SAP-C02) 아키텍처 RDB — K-Cert Hub</title>
+  <title>AWS Certified Solutions Architect - Professional (SAP-C03 · 구 SAP-C02) 아키텍처 RDB — K-Cert Hub</title>
   <style>
     :root {
       color-scheme: light;
@@ -852,9 +852,9 @@
       <ul class="aws-pill-list">
         <li><a href="../clf-c02/index.html" class="aws-pill">CLF-C02 (Foundational)</a></li>
         <li><a href="../saa-c03/index.html" class="aws-pill">SAA-C03 (Associate)</a></li>
-        <li><a href="../dva-c02/index.html" class="aws-pill">DVA-C02 (Developer)</a></li>
-        <li><a href="../soa-c02/index.html" class="aws-pill">SOA-C02 (SysOps)</a></li>
-        <li><a href="./index.html" class="aws-pill" aria-current="page">★ SAP-C02 (Professional)</a></li>
+        <li><a href="../dva-c02/index.html" class="aws-pill">DVA-C03 (Developer)</a></li>
+        <li><a href="../soa-c02/index.html" class="aws-pill">SOA-C03 (CloudOps)</a></li>
+        <li><a href="./index.html" class="aws-pill" aria-current="page">★ SAP-C03 (Professional)</a></li>
       </ul>
     </div>
   </nav>
@@ -863,8 +863,8 @@
     <div class="header-inner">
       <div class="brand-wrap">
         <h1 class="brand-title">
-          <span>🏛️ AWS SAP-C02 아키텍처 RDB</span>
-          <span class="brand-badge">Professional · 90문항</span>
+          <span>🏛️ AWS SAP-C03 아키텍처 RDB <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);">(구 SAP-C02)</span></span>
+          <span class="brand-badge">Professional · 5대 도메인 · 110문항</span>
         </h1>
       </div>
 
@@ -893,18 +893,26 @@
   </header>
 
   <main id="main-content" class="container" tabindex="-1">
+    <section aria-label="SAP-C03 공식 시험코드 개편 안내" style="background:var(--accent-soft, #fffbeb);border:1px solid var(--accent);border-radius:12px;padding:11px 15px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;">
+      <div>
+        <strong style="color:var(--accent);">📢 AWS 공식 시험코드 개편 (2026.11.17~)</strong>
+        <span>: <code>SAP-C02</code>(2026.11.16 폐지) → <strong>SAP-C03</strong> (5대 도메인 25/25/20/15/15% · GenAI/Agentic 설계, PQC, Organizations RCP, Resilience Hub) · +20문항 확충</span>
+      </div>
+      <a href="https://aws.amazon.com/certification/certified-solutions-architect-professional/" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none;">공식 가이드 ↗</a>
+    </section>
+
     <!-- Progress & Score HUD -->
     <section class="hud-grid" aria-label="학습 진행률 및 성적 요약">
       <div class="hud-card">
         <div class="hud-label">수록 문항 (공식 PDF + Exam Guide)</div>
-        <div class="hud-val" id="hudTotal">90문항</div>
-        <div class="hud-sub" id="hudSourceBreakdown">공식 PDF 10문항 + 아키텍처 시나리오 80문항</div>
+        <div class="hud-val" id="hudTotal">110문항</div>
+        <div class="hud-sub" id="hudSourceBreakdown">공식 PDF 10 + C02 시나리오 80 + C03 20</div>
       </div>
 
       <div class="hud-card">
         <div class="hud-label">실전 풀이 진행률</div>
-        <div class="hud-val teal" id="hudProgress">0 / 90</div>
-        <progress class="hud-progress" id="hudProgressBar" value="0" max="90" aria-label="풀이 진행률"></progress>
+        <div class="hud-val teal" id="hudProgress">0 / 110</div>
+        <progress class="hud-progress" id="hudProgressBar" value="0" max="110" aria-label="풀이 진행률"></progress>
       </div>
 
       <div class="hud-card">
@@ -924,17 +932,17 @@
     <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
     <!-- Main Tabs -->
-    <div class="tab-bar" role="tablist" aria-label="SAP-C02 학습 메뉴">
-      <button type="button" class="tab-btn" role="tab" id="tab-questions" aria-selected="true" data-tab="questions">📚 아키텍처 문제 은행 (90문항)</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-analytics" aria-selected="false" data-tab="analytics">📊 4대 도메인 비중 &amp; 성적 분석</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-cheatsheet" aria-selected="false" data-tab="cheatsheet">🧭 SAP-C02 의사결정 치트시트</button>
+    <div class="tab-bar" role="tablist" aria-label="SAP-C03 학습 메뉴">
+      <button type="button" class="tab-btn" role="tab" id="tab-questions" aria-selected="true" data-tab="questions">📚 아키텍처 문제 은행 (110문항)</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-analytics" aria-selected="false" data-tab="analytics">📊 5대 도메인 비중 &amp; 성적 분석</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-cheatsheet" aria-selected="false" data-tab="cheatsheet">🧭 SAP-C03 의사결정 치트시트</button>
     </div>
 
     <!-- Tab Panel 1: Questions Bank -->
     <section id="panel-questions" role="tabpanel" aria-labelledby="tab-questions">
       <div class="filter-bar">
         <div class="filter-field">
-          <label for="filterDomain">도메인 (Exam Guide 4영역)</label>
+          <label for="filterDomain">도메인 (Exam Guide 5영역)</label>
           <select id="filterDomain">
             <option value="ALL">전체 도메인 (100%)</option>
           </select>
@@ -943,7 +951,7 @@
         <div class="filter-field">
           <label for="filterRound">학습 세트 / 회차</label>
           <select id="filterRound">
-            <option value="ALL">전체 세트 (공식 PDF + Set 1~5)</option>
+            <option value="ALL">전체 세트 (공식 PDF + Set 1~6)</option>
           </select>
         </div>
 
@@ -953,6 +961,7 @@
             <option value="ALL">전체 출처</option>
             <option value="AWS Official Sample Questions PDF">AWS Official Sample Questions PDF (10)</option>
             <option value="SAP-C02 공식 Exam Guide 아키텍처 시나리오">SAP-C02 공식 Exam Guide 시나리오 (80)</option>
+            <option value="SAP-C03 공식 Exam Guide 아키텍처 시나리오">SAP-C03 공식 Exam Guide 시나리오 (20)</option>
           </select>
         </div>
 
@@ -994,10 +1003,10 @@
     <section id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden>
       <div tabindex="0" role="region" aria-labelledby="analytics-table-caption" class="table-wrapper">
         <table class="analytics-table">
-          <caption id="analytics-table-caption">AWS SAP-C02 공식 Exam Guide 도메인 비중 vs RDB 수록 현황 및 내 정답률</caption>
+          <caption id="analytics-table-caption">AWS SAP-C03 공식 Exam Guide 5대 도메인 비중 vs RDB 수록 현황 및 내 정답률</caption>
           <thead>
             <tr>
-              <th scope="col">SAP-C02 공식 도메인</th>
+              <th scope="col">SAP-C03 공식 도메인</th>
               <th scope="col">공식 비중</th>
               <th scope="col">RDB 문항</th>
               <th scope="col">RDB 비중</th>

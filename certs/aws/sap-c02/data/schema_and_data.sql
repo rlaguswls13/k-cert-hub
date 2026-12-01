@@ -1,74 +1,29 @@
 BEGIN TRANSACTION;
-CREATE TABLE categories_domain (
-            domain_id INTEGER PRIMARY KEY,
-            domain_code TEXT NOT NULL UNIQUE,
-            domain_name TEXT NOT NULL,
-            weight_pct INTEGER NOT NULL,
-            description TEXT NOT NULL
-        );
-INSERT INTO "categories_domain" VALUES(1,'D1_ORG_COMPLEXITY','Domain 1: Design Solutions for Organizational Complexity (26%)',26,'AWS Organizations, Control Tower, SCP, IAM Identity Center ABAC, RAM, Transit Gateway, Direct Connect BGP/BFD, Route 53 Resolver, PrivateLink, Cross-Account KMS/CloudTrail');
-INSERT INTO "categories_domain" VALUES(2,'D2_NEW_SOLUTIONS','Domain 2: Design for New Solutions (29%)',29,'DR 전략(RPO/RTO Pilot Light/Warm Standby/Active-Active), Global Accelerator, Aurora/DynamoDB Global, Step Functions/EventBridge, CloudFront OAC, RDS Proxy, Nitro Enclaves, EKS/Shield/Backup');
-INSERT INTO "categories_domain" VALUES(3,'D3_CONTINUOUS_IMP','Domain 3: Continuous Improvement for Existing Solutions (25%)',25,'S3 Storage Lens/Express One Zone, EBS gp3/io2, EFS Elastic, FSx Lustre/ONTAP, DataSync/Transfer Family, FinOps(CUR/Compute Optimizer/Savings Plans), Athena Parquet, Lambda SnapStart, Redis CME');
-INSERT INTO "categories_domain" VALUES(4,'D4_MIGRATION_MOD','Domain 4: Accelerate Workload Migration and Modernization (20%)',20,'AWS MGN, VMware Cloud(Relocate), DMS+SCT vs Native DB Migration, 7Rs, Strangler Fig, App2Container+Fargate, Snowball+DataSync, Migration Evaluator/ADS, Mainframe Modernization, VPC Lattice');
-CREATE TABLE categories_qtype (
-            qtype_id INTEGER PRIMARY KEY,
-            qtype_code TEXT NOT NULL UNIQUE,
-            qtype_name TEXT NOT NULL,
-            select_count_label TEXT NOT NULL,
-            description TEXT NOT NULL
-        );
+CREATE TABLE categories_domain (domain_id INTEGER PRIMARY KEY, domain_code TEXT NOT NULL UNIQUE, domain_name TEXT NOT NULL, weight_pct INTEGER NOT NULL, description TEXT NOT NULL);
+INSERT INTO "categories_domain" VALUES(1,'D1_ARCH_CLOUD','Domain 1: Architecture Design and Implementation Built for the Cloud (25%)',25,'멀티어카운트 아키텍처, 하이브리드 네트워킹(TGW/DX/VPC Lattice), GenAI·Agentic AI 플랫폼 및 서버리스·컨테이너 확장 설계');
+INSERT INTO "categories_domain" VALUES(2,'D2_SEC_GOV','Domain 2: Security, Compliance, and Governance (25%)',25,'AWS Organizations SCP/RCP, IAM Identity Center, Zero Trust(Verified Access), PQC(양자내성암호), KMS/Control Tower 거버넌스');
+INSERT INTO "categories_domain" VALUES(3,'D3_OPEX_AUTO','Domain 3: Operational Excellence and Automation (20%)',20,'CloudFormation StackSets, CloudWatch OAM, Terraform/CDK IaC 파이프라인, 자동 복구 및 대규모 운영 observability');
+INSERT INTO "categories_domain" VALUES(4,'D4_COST_OPT','Domain 4: Cost-Optimized Architecture Design (15%)',15,'Enterprise FinOps, Savings Plans/RI 전략, S3 Express One Zone/Intelligent-Tiering, 데이터 전송 비용 및 분석 파이프라인 최적화');
+INSERT INTO "categories_domain" VALUES(5,'D5_RESIL_MIG','Domain 5: Resilience, Migration, and Business Continuity (15%)',15,'Multi-Region Active-Active(Aurora Global/DynamoDB Global), Route 53 ARC, AWS Resilience Hub, MGN/DMS 대규모 마이그레이션·7Rs');
+CREATE TABLE categories_qtype (qtype_id INTEGER PRIMARY KEY, qtype_code TEXT NOT NULL UNIQUE, qtype_name TEXT NOT NULL, select_count_label TEXT NOT NULL, description TEXT NOT NULL);
 INSERT INTO "categories_qtype" VALUES(1,'SINGLE','단일 선택 (Single Choice)','1개 정답','4지선다(A~D) 중 요구사항과 제약조건을 모두 만족하는 최선의 단일 아키텍처 선택');
 INSERT INTO "categories_qtype" VALUES(2,'MULTI','다중 선택 (Select TWO/THREE)','2~3개 정답','5~6지선다(A~E/F) 중 상호 보완적 아키텍처 조치 2가지 또는 3가지를 정확히 조합 선택');
-CREATE TABLE domain_analytics (
-            domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id),
-            domain_code TEXT NOT NULL,
-            domain_name TEXT NOT NULL,
-            official_weight_pct INTEGER NOT NULL,
-            total_questions INTEGER NOT NULL,
-            rdb_share_pct REAL NOT NULL,
-            official_count INTEGER NOT NULL,
-            scenario_count INTEGER NOT NULL,
-            single_count INTEGER NOT NULL,
-            multi_count INTEGER NOT NULL
-        );
-INSERT INTO "domain_analytics" VALUES(1,'D1_ORG_COMPLEXITY','Domain 1: Design Solutions for Organizational Complexity (26%)',26,23,25.6,3,20,19,4);
-INSERT INTO "domain_analytics" VALUES(2,'D2_NEW_SOLUTIONS','Domain 2: Design for New Solutions (29%)',29,26,28.9,2,24,19,7);
-INSERT INTO "domain_analytics" VALUES(3,'D3_CONTINUOUS_IMP','Domain 3: Continuous Improvement for Existing Solutions (25%)',25,23,25.6,4,19,15,8);
-INSERT INTO "domain_analytics" VALUES(4,'D4_MIGRATION_MOD','Domain 4: Accelerate Workload Migration and Modernization (20%)',20,18,20.0,1,17,13,5);
-CREATE TABLE exam_rounds (
-            round_id INTEGER PRIMARY KEY,
-            round_code TEXT NOT NULL UNIQUE,
-            round_title TEXT NOT NULL,
-            source_type TEXT NOT NULL,
-            focus_topics TEXT NOT NULL
-        );
+CREATE TABLE domain_analytics (domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id), domain_code TEXT NOT NULL, domain_name TEXT NOT NULL, official_weight_pct INTEGER NOT NULL, total_questions INTEGER NOT NULL, rdb_share_pct REAL NOT NULL, official_count INTEGER NOT NULL, scenario_count INTEGER NOT NULL, single_count INTEGER NOT NULL, multi_count INTEGER NOT NULL);
+INSERT INTO "domain_analytics" VALUES(1,'D1_ARCH_CLOUD','Domain 1: Architecture Design and Implementation Built for the Cloud (25%)',25,24,21.8,1,23,19,5);
+INSERT INTO "domain_analytics" VALUES(2,'D2_SEC_GOV','Domain 2: Security, Compliance, and Governance (25%)',25,23,20.9,3,20,18,5);
+INSERT INTO "domain_analytics" VALUES(3,'D3_OPEX_AUTO','Domain 3: Operational Excellence and Automation (20%)',20,5,4.5,0,5,4,1);
+INSERT INTO "domain_analytics" VALUES(4,'D4_COST_OPT','Domain 4: Cost-Optimized Architecture Design (15%)',15,24,21.8,4,20,15,9);
+INSERT INTO "domain_analytics" VALUES(5,'D5_RESIL_MIG','Domain 5: Resilience, Migration, and Business Continuity (15%)',15,34,30.9,2,32,25,9);
+CREATE TABLE exam_rounds (round_id INTEGER PRIMARY KEY, round_code TEXT NOT NULL UNIQUE, round_title TEXT NOT NULL, source_type TEXT NOT NULL, focus_topics TEXT NOT NULL);
 INSERT INTO "exam_rounds" VALUES(1,'OFFICIAL_PDF','공식 샘플 PDF (AWS Official 10문항)','AWS Official Sample Questions PDF','AWS 공식 SAP-C02 Sample Questions PDF 전 문항 (Organizations, StackSets, CORS, Lambda 502, SSM, IAM Cross-Account, Kinesis, SQS, App Runner Multi-Region, Aurora Serverless)');
 INSERT INTO "exam_rounds" VALUES(2,'SET_1_D1','Set 1 · 조직 복잡성 & 하이브리드 네트워킹 (Domain 1)','SAP-C02 공식 Exam Guide 아키텍처 시나리오','Organizations, Control Tower, SCP/Tag Policy/Backup Policy, AWS RAM, Transit Gateway Appliance Mode & Peering, Direct Connect BGP/BFD, Route 53 Resolver, PrivateLink');
 INSERT INTO "exam_rounds" VALUES(3,'SET_2_D2','Set 2 · 신규 솔루션 & 고가용성/DR 설계 (Domain 2)','SAP-C02 공식 Exam Guide 아키텍처 시나리오','DR RPO/RTO(Warm Standby vs Pilot Light), Global Accelerator, Aurora Global DB, DynamoDB Global Tables LWW, Step Functions Saga/Distributed Map, CloudFront OAC, Nitro Enclaves, EKS');
 INSERT INTO "exam_rounds" VALUES(4,'SET_3_D3','Set 3 · 기존 솔루션 성능·비용·운영 개선 (Domain 3)','SAP-C02 공식 Exam Guide 아키텍처 시나리오','S3 Storage Lens, S3 Express One Zone/Glacier Instant, EBS gp3/io2 Nitro 대역폭, EFS Elastic, FSx Lustre/ONTAP, DataSync/Transfer Family, FinOps/CUR, Athena Parquet, Lambda SnapStart');
 INSERT INTO "exam_rounds" VALUES(5,'SET_4_D4','Set 4 · 워크로드 마이그레이션 & 현대화 (Domain 4)','SAP-C02 공식 Exam Guide 아키텍처 시나리오','AWS MGN(Rehost), VMware Cloud on AWS(Relocate), DMS+SCT 이기종 vs 네이티브 동종, 7Rs, Strangler Fig, App2Container+Fargate, Snowball+DataSync, Mainframe Blu Age, VPC Lattice');
 INSERT INTO "exam_rounds" VALUES(6,'SET_5_MOCK','Set 5 · 실전 종합 아키텍처 모의고사 (전 도메인 통합)','SAP-C02 공식 Exam Guide 아키텍처 시나리오','4대 도메인 복합 엔터프라이즈 시나리오: IPv6/NAT64, Firewall Manager, DX MACsec, Shield Advanced, Outposts vs Local Zones, KMS Multi-Region, MSK Replicator, Air-Gapped Backup, Zero-Downtime DNS Cutover');
-CREATE TABLE questions (
-            question_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id),
-            question_no INTEGER NOT NULL,
-            domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id),
-            qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id),
-            select_count INTEGER NOT NULL,
-            source TEXT NOT NULL,
-            difficulty TEXT NOT NULL,
-            title TEXT NOT NULL,
-            question_text TEXT NOT NULL,
-            architecture_context TEXT NOT NULL,
-            options_json TEXT NOT NULL,
-            correct_options_json TEXT NOT NULL,
-            answer_text TEXT NOT NULL,
-            core_keywords TEXT NOT NULL,
-            explanation TEXT NOT NULL,
-            exam_tip TEXT NOT NULL,
-            UNIQUE(round_id, question_no)
-        );
-INSERT INTO "questions" VALUES(1,1,1,1,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #1] 멀티어카운트 환경에서 사업부 자율권을 유지하며 과다 과금 조기 경보 구축','A company has many AWS accounts that individual business groups own. One of the accounts was recently compromised. The attacker launched a large number of instances, resulting in a high bill for that account.
+INSERT INTO "exam_rounds" VALUES(7,'SET_6_SAP_C03','Set 6 · SAP-C03 (2026.11 개정) GenAI · PQC · RCP · Resilience (20문항)','SAP-C03 공식 Exam Guide 아키텍처 시나리오','Bedrock/Agentic AI 멀티어카운트 설계, PQC(ML-KEM), Organizations RCP, VPC Lattice, Verified Access, Resilience Hub, Zonal Autoshift');
+CREATE TABLE questions (question_id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id), question_no INTEGER NOT NULL, domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id), qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id), select_count INTEGER NOT NULL, source TEXT NOT NULL, difficulty TEXT NOT NULL, title TEXT NOT NULL, question_text TEXT NOT NULL, architecture_context TEXT NOT NULL, options_json TEXT NOT NULL, correct_options_json TEXT NOT NULL, answer_text TEXT NOT NULL, core_keywords TEXT NOT NULL, explanation TEXT NOT NULL, exam_tip TEXT NOT NULL, UNIQUE(round_id, question_no));
+INSERT INTO "questions" VALUES(1,1,1,2,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #1] 멀티어카운트 환경에서 사업부 자율권을 유지하며 과다 과금 조기 경보 구축','A company has many AWS accounts that individual business groups own. One of the accounts was recently compromised. The attacker launched a large number of instances, resulting in a high bill for that account.
 
 The company addressed the security breach, but a solutions architect needs to develop a solution to prevent excessive spending in all accounts. Each business group wants to retain full control of its AWS account.
 
@@ -80,7 +35,7 @@ Which solution should the solutions architect recommend to meet these requiremen
   - A: SCP로 인스턴스 타입을 제한하면 각 사업부의 계정 자율성(Full control)을 침해하며, 저비용 인스턴스를 대량 기동하는 과금 공격은 막지 못합니다.
   - B: IAM 정책 제한 역시 사업부의 자율 권한을 제한하고, 수량 폭증(Large number of instances)을 차단하지 못합니다.
   - D: Cost Explorer 정기 수동 검토는 실시간·자동 경보를 제공하지 못해 사고를 조기에 인지할 수 없습니다.','SAP-C02 핵심 함정: ''Retain full control'' 제약 조건이 나오면 강제 차단(SCP/IAM 제한) 오답을 배제하고 자동 경보/모니터링 옵션을 검토하세요.');
-INSERT INTO "questions" VALUES(2,1,2,1,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #2] AWS Organizations 전 계정 대상 서드파티 모니터링 솔루션 읽기 전용 권한 배포','A company has multiple AWS accounts in an organization in AWS Organizations. The company has integrated its on-premises Active Directory with AWS Single Sign-On (AWS SSO) to grant Active Directory users least privilege permissions to manage infrastructure across all the accounts.
+INSERT INTO "questions" VALUES(2,1,2,2,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #2] AWS Organizations 전 계정 대상 서드파티 모니터링 솔루션 읽기 전용 권한 배포','A company has multiple AWS accounts in an organization in AWS Organizations. The company has integrated its on-premises Active Directory with AWS Single Sign-On (AWS SSO) to grant Active Directory users least privilege permissions to manage infrastructure across all the accounts.
 
 A solutions architect must integrate a third-party monitoring solution that requires read-only access across all AWS accounts. The monitoring solution will run in its own AWS account.
 
@@ -92,7 +47,7 @@ What should the solutions architect do to provide the monitoring solution with t
   - A: AWS SSO(IAM Identity Center) 자격 증명은 사람 사용자용 임시 자격 증명(Short-lived session)이므로 비대화형 모니터링 솔루션이 지속 사용할 수 없습니다.
   - B: 관리 계정(Management account)에 IAM Role을 생성해도 해당 Role은 관리 계정 리소스에만 접근할 수 있고 멤버 계정으로 자동 권한이 전파되지 않습니다.
   - C: 타사 계정을 Organization에 초대해 합류시키더라도 다른 멤버 계정 내부 리소스에 대한 읽기 권한이 자동으로 부여되지 않습니다.','멀티어카운트 일괄 IAM Role/거버넌스 리소스 배포의 표준 정답은 항상 CloudFormation StackSets(서비스 관리형 권한)입니다.');
-INSERT INTO "questions" VALUES(3,1,3,2,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #3] S3 정적 웹 폼에서 API Gateway + Lambda 엔드포인트로 POST 호출 시 CORS 구성','A team is building an HTML form that is hosted in a public Amazon S3 bucket. The form uses JavaScript to post data to an Amazon API Gateway API endpoint. The API endpoint is integrated with AWS Lambda functions. The team has tested each method in the API Gateway console and has received valid responses.
+INSERT INTO "questions" VALUES(3,1,3,1,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #3] S3 정적 웹 폼에서 API Gateway + Lambda 엔드포인트로 POST 호출 시 CORS 구성','A team is building an HTML form that is hosted in a public Amazon S3 bucket. The form uses JavaScript to post data to an Amazon API Gateway API endpoint. The API endpoint is integrated with AWS Lambda functions. The team has tested each method in the API Gateway console and has received valid responses.
 
 Which combination of steps must the team complete so that the form can successfully post to the API endpoint and receive a valid response? (Select TWO.)','Origin 1 (Browser HTML/JS): http://[bucketname].s3-website-[region].amazonaws.com
 Origin 2 (API Endpoint):     https://[api_id].execute-api.[region].amazonaws.com/prod','[{"label": "A", "text": "Configure the S3 bucket to allow cross-origin resource sharing (CORS)."}, {"label": "B", "text": "Host the form on Amazon EC2 rather than on Amazon S3."}, {"label": "C", "text": "Request a quota increase for API Gateway."}, {"label": "D", "text": "Enable cross-origin resource sharing (CORS) in API Gateway."}, {"label": "E", "text": "Configure the S3 bucket for web hosting."}]','["D", "E"]','D, E) Enable cross-origin resource sharing (CORS) in API Gateway. / Configure the S3 bucket for web hosting.','Amazon S3 Static Website Hosting, API Gateway CORS, Access-Control-Allow-Origin, Preflight OPTIONS','• 정답(D, E):
@@ -102,7 +57,7 @@ Origin 2 (API Endpoint):     https://[api_id].execute-api.[region].amazonaws.com
   - A: CORS 헤더는 요청을 받는 대상 서버(API Gateway)가 반환해야 하므로, HTML을 호스팅하는 S3 버킷에 CORS를 설정해도 효과가 없습니다.
   - B: 정적 웹페이지를 굳이 EC2로 옮길 필요가 없습니다.
   - C: API Gateway 기본 쿼터는 리전당 10,000 RPS이며 콘솔 테스트가 정상 동작하므로 쿼터 문제가 아닙니다.','CORS는 항상 ''리소스를 제공(응답)하는 API/백엔드 측''에 설정합니다. 요청 페이지를 서빙하는 S3 버킷이 아닙니다!');
-INSERT INTO "questions" VALUES(4,1,4,3,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #4] 트래픽 급증 시 서버리스 API Gateway의 간헐적 HTTP 502 Bad Gateway 원인 해결','A company runs a serverless mobile app that uses Amazon API Gateway, AWS Lambda functions, Amazon Cognito, and Amazon DynamoDB. During large surges in traffic, users report intermittent system failures. The API Gateway API endpoint is returning HTTP status code 502 (Bad Gateway) errors to valid requests.
+INSERT INTO "questions" VALUES(4,1,4,4,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #4] 트래픽 급증 시 서버리스 API Gateway의 간헐적 HTTP 502 Bad Gateway 원인 해결','A company runs a serverless mobile app that uses Amazon API Gateway, AWS Lambda functions, Amazon Cognito, and Amazon DynamoDB. During large surges in traffic, users report intermittent system failures. The API Gateway API endpoint is returning HTTP status code 502 (Bad Gateway) errors to valid requests.
 
 Which solution will resolve this issue?','Serverless Stack: Mobile Client -> API Gateway -> Lambda -> DynamoDB (Auth: Cognito)
 Symptom under traffic surge: Intermittent HTTP 502 (Bad Gateway) responses from API Gateway','[{"label": "A", "text": "Increase the concurrency quota for the Lambda functions. Configure Amazon CloudWatch to send notification alerts when the ConcurrentExecutions metric approaches the quota."}, {"label": "B", "text": "Configure notification alerts for the quota of transactions per second on the API Gateway API endpoint. Create a Lambda function that will increase the quota when the quota is reached."}, {"label": "C", "text": "Shard users to Amazon Cognito user pools in multiple AWS Regions to reduce user authentication latency."}, {"label": "D", "text": "Use DynamoDB strongly consistent reads to ensure that the client application always receives the most recent data."}]','["A"]','A) Increase the concurrency quota for the Lambda functions. Configure Amazon CloudWatch to send notification alerts when the ConcurrentExecutions metric approaches the quota.','API Gateway 502 Bad Gateway, Lambda Concurrency Quota, ConcurrentExecutions, Throttling','• 정답(A): AWS Lambda가 계정 동시성 한도(Concurrency Quota, 기본 1,000)를 초과해 스로틀링되면, 프록시 통합된 API Gateway가 백엔드 호출 실패로 간주하여 간헐적으로 HTTP 502(Bad Gateway)를 반환합니다. 동시성 한도 상향 요청 및 `ConcurrentExecutions` CloudWatch 경보 구성이 정확한 해법입니다.
@@ -110,7 +65,7 @@ Symptom under traffic surge: Intermittent HTTP 502 (Bad Gateway) responses from 
   - B: API Gateway 자체의 RPS 쿼터가 초과되면 502가 아니라 HTTP 429(Too Many Requests)가 반환됩니다.
   - C: 502 오류는 인증(Cognito)이 아닌 API Gateway 엔드포인트 호출 단계에서 발생하고 있습니다.
   - D: DynamoDB 읽기 일관성 모드는 데이터 최신성 문제이지 502 Bad Gateway를 유발하지 않습니다.','API Gateway 상태 코드 감별: 429 = API GW 스로틀링, 502 = 백엔드(Lambda) 통합 오류/동시성 초과, 504 = 29초 통합 타임아웃.');
-INSERT INTO "questions" VALUES(5,1,5,3,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #5] 인바운드 HTTPS(443)만 허용된 ECS 클러스터 EC2 100대 무포트 원격 관리','A company is launching a new web service on an Amazon Elastic Container Service (Amazon ECS) cluster. The cluster consists of 100 Amazon EC2 instances. Company policy requires the security group on the cluster instances to block all inbound traffic except HTTPS (port 443).
+INSERT INTO "questions" VALUES(5,1,5,4,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #5] 인바운드 HTTPS(443)만 허용된 ECS 클러스터 EC2 100대 무포트 원격 관리','A company is launching a new web service on an Amazon Elastic Container Service (Amazon ECS) cluster. The cluster consists of 100 Amazon EC2 instances. Company policy requires the security group on the cluster instances to block all inbound traffic except HTTPS (port 443).
 
 Which solution will meet these requirements?','Security Constraint:
 - 100 EC2 container instances in ECS cluster
@@ -118,7 +73,7 @@ Which solution will meet these requirements?','Security Constraint:
 • 오답 분석:
   - A, B: 보안 그룹에서 HTTPS(443) 외 모든 인바운드를 차단해야 하므로 SSH 포트 2222도 허용할 수 없습니다.
   - B, D: AWS Trusted Advisor는 모범 사례 점검(비용/보안/성능/내결함성) 도구일 뿐 EC2 원격 관리 기능을 제공하지 않습니다.','제로 트러스트 관리 패턴: ''No inbound SSH/RDP'' 요구가 나오면 항상 AWS Systems Manager (Session Manager / Run Command) + Outbound 443입니다.');
-INSERT INTO "questions" VALUES(6,1,6,1,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #6] 단일 자격 증명으로 개발·운영 계정 분리 및 Cross-Account IAM Role 설계','A company has two AWS accounts: one account for production workloads and one account for development workloads. A development team and an operations team create and manage these workloads. The company needs a security strategy that meets the following requirements:
+INSERT INTO "questions" VALUES(6,1,6,2,1,1,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #6] 단일 자격 증명으로 개발·운영 계정 분리 및 Cross-Account IAM Role 설계','A company has two AWS accounts: one account for production workloads and one account for development workloads. A development team and an operations team create and manage these workloads. The company needs a security strategy that meets the following requirements:
 
 • Developers need to create and delete development application infrastructure.
 • Operators need to create and delete development and production application infrastructure.
@@ -132,7 +87,7 @@ Constraint: Single set of AWS credentials per user','[{"label": "A", "text": "In
   - A: 운영자가 개발 계정과 운영 계정에 각각 별도 IAM 사용자를 가지므로 ''단일 자격 증명'' 조건에 위배됩니다.
   - B: IAM 사용자를 다른 AWS 계정의 IAM 그룹에 직접 추가하는 것은 불가능합니다.
   - C: 운영 계정에 있는 리소스를 제어하는 IAM Role은 반드시 대상 리소스가 존재하는 운영 계정에 생성해야 합니다(개발 계정의 Role이 타 계정에 직접 권한 부여 불가).','Cross-Account Role 기본 원칙: Role은 항상 ''접근 대상 리소스가 존재하는 계정(Target)''에 생성하고, Trust Policy에 ''신뢰할 계정(Source)''을 명시합니다.');
-INSERT INTO "questions" VALUES(7,1,7,3,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #7] Kinesis 샤드 통합 및 저빈도 SQS 처리의 서버리스 전환으로 빅데이터 비용 최적화','A solutions architect needs to reduce costs for a big data application. The application environment consists of hundreds of devices that send events to Amazon Kinesis Data Streams. The device ID is used as the partition key, so each device gets a separate shard. Each device sends between 50 KB and 450 KB of data each second. An AWS Lambda function polls the shards, processes the data, and stores the result in Amazon S3.
+INSERT INTO "questions" VALUES(7,1,7,4,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #7] Kinesis 샤드 통합 및 저빈도 SQS 처리의 서버리스 전환으로 빅데이터 비용 최적화','A solutions architect needs to reduce costs for a big data application. The application environment consists of hundreds of devices that send events to Amazon Kinesis Data Streams. The device ID is used as the partition key, so each device gets a separate shard. Each device sends between 50 KB and 450 KB of data each second. An AWS Lambda function polls the shards, processes the data, and stores the result in Amazon S3.
 
 Every hour, another Lambda function runs an Amazon Athena query against the result data to identify outliers. This Lambda function places the outliers in an Amazon Simple Queue Service (Amazon SQS) queue. An Amazon EC2 Auto Scaling group of two EC2 instances monitors the queue and runs a 30-second process to address the outliers. The devices submit an average of 10 outlying values every hour.
 
@@ -144,7 +99,7 @@ Which combination of changes to the application will MOST reduce costs? (Select 
 • 오답 분석:
   - C: 10대 × 450 KB/s = 4,500 KB/s(4.5 MB/s)로 단일 샤드 1 MB/s 한도를 초과해 `ProvisionedThroughputExceededException`이 발생합니다.
   - A, E: EC2 인스턴스를 축소하거나 1대로 줄여도 시간당 3,300초 유휴 비용이 계속 발생합니다.','Kinesis 샤드 한도 수치 암기: Write 1 MB/s 또는 1,000 records/s, Read 2 MB/s(공유) 또는 팬아웃 시 컨슈머당 2 MB/s!');
-INSERT INTO "questions" VALUES(8,1,8,3,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #8] Auto Scaling 급증 시 외부 제휴사 API 과부하 방지를 위한 SQS 버퍼링 및 Lambda 동시성 제한','A company operates an ecommerce application on Amazon EC2 instances behind an Application Load Balancer. The instances run in an Amazon EC2 Auto Scaling group across multiple Availability Zones. After an order is successfully processed, the application immediately posts order data to a third-party affiliate’s external tracking system that pays sales commissions for order referrals.
+INSERT INTO "questions" VALUES(8,1,8,4,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #8] Auto Scaling 급증 시 외부 제휴사 API 과부하 방지를 위한 SQS 버퍼링 및 Lambda 동시성 제한','A company operates an ecommerce application on Amazon EC2 instances behind an Application Load Balancer. The instances run in an Amazon EC2 Auto Scaling group across multiple Availability Zones. After an order is successfully processed, the application immediately posts order data to a third-party affiliate’s external tracking system that pays sales commissions for order referrals.
 
 During a successful marketing promotion, the number of EC2 instances increased from 2 to 20. The application continued to work correctly during this time. However, the increased request rate overwhelmed the third-party affiliate and resulted in failed requests.
 
@@ -155,7 +110,7 @@ Goal: Protect both main ecommerce app and downstream 3rd-party system with retry
 • 오답 분석:
   - A: SQS 없이 Lambda를 비동기 호출하면 동시 요청량이 그대로 외부 API를 강타합니다(또한 예약 동시성 제한 시 내부 큐 재시도 한계 존재).
   - C, E: Lambda 타임아웃이나 메모리를 늘려도 외부 제휴사로 유입되는 동시 요청 수 자체를 줄이지 못합니다.','다운스트림 보호 패턴 = ''SQS 버퍼링 + Lambda Reserved Concurrency 상한 제한(또는 EventBridge API Destinations Rate Limit)'' 조합을 기억하세요.');
-INSERT INTO "questions" VALUES(9,1,9,2,2,3,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #9] App Runner + ECR + Aurora MySQL 기반 최소 변경 멀티 리전 Active-Active 확장','A company has built an online ticketing web application on AWS. The application is hosted on AWS App Runner and uses images that are stored in an Amazon Elastic Container Registry (Amazon ECR) repository. The application stores data in an Amazon Aurora MySQL DB cluster. The company has set up a domain name in Amazon Route 53.
+INSERT INTO "questions" VALUES(9,1,9,5,2,3,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #9] App Runner + ECR + Aurora MySQL 기반 최소 변경 멀티 리전 Active-Active 확장','A company has built an online ticketing web application on AWS. The application is hosted on AWS App Runner and uses images that are stored in an Amazon Elastic Container Registry (Amazon ECR) repository. The application stores data in an Amazon Aurora MySQL DB cluster. The company has set up a domain name in Amazon Route 53.
 
 The company needs to deploy the application across two AWS Regions in an active-active configuration.
 
@@ -168,7 +123,7 @@ Goal: Multi-Region Active-Active with LEAST architectural change','[{"label": "A
   - B: VPC Interface Endpoint는 동일 리전 내 VPC 연결용이며 다른 리전의 ECR에 접근할 수 없습니다.
   - C: App Runner 콘솔/설정에는 하나의 서비스에 다중 리전 배포 대상을 추가하는 기능이 없습니다.
   - E: 관계형 MySQL 스키마를 NoSQL인 DynamoDB Global Tables로 전면 재설계하면 코드 변경 규모가 매우 큽니다(''LEAST change'' 위배).','''LEAST change'' 제약이 있으면 기존 데이터 모델(RDBMS Aurora MySQL -> Aurora Global DB Write Forwarding)을 보존하는 선택지를 고르세요.');
-INSERT INTO "questions" VALUES(10,1,10,4,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #10] 멀티티어 레거시 웹·DB 애플리케이션 현대화 및 운영 오버헤드 최소화','A company has deployed a multi-tier web application in the AWS Cloud. The application consists of the following tiers:
+INSERT INTO "questions" VALUES(10,1,10,5,2,2,'AWS Official Sample Questions PDF','Official Sample','[공식 샘플 #10] 멀티티어 레거시 웹·DB 애플리케이션 현대화 및 운영 오버헤드 최소화','A company has deployed a multi-tier web application in the AWS Cloud. The application consists of the following tiers:
 
 • A Windows-based web tier that is hosted on Amazon EC2 instances with Elastic IP addresses
 • A Linux-based application tier that is hosted on EC2 instances that run behind an Application Load Balancer (ALB) that uses path-based routing
@@ -186,7 +141,7 @@ Which combination of actions should the solutions architect take to meet these r
   - A: MySQL을 여러 EC2에 직접 클러스터링하면 복제·장애조치·패치 운영 부담이 오히려 증가합니다.
   - D: Graviton2(ARM64)는 Windows 운영체제를 지원하지 않으므로 ''모든 EC2(Windows 웹 티어 포함)''를 Graviton2로 전환할 수 없습니다.
   - E: 관리형 ALB를 자체 관리 로드밸런서(예: EC2 HAProxy/Nginx)로 교체하면 운영 오버헤드가 커집니다.','아키텍처 트랩: Graviton(ARM64)은 Linux 전용입니다! Windows EC2가 포함된 상태에서 ''All EC2 to Graviton'' 선택지는 함정입니다.');
-INSERT INTO "questions" VALUES(11,2,1,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Organizations 전사 보안 로그 중앙화 및 신규 계정 자동 보호 거버넌스','대기업 엔터프라이즈 환경에서 80여 개의 AWS 계정이 AWS Organizations에 연결되어 있으며 매월 신규 계정이 추가되고 있습니다. 보안 감사 팀은 모든 기존 및 향후 추가될 멤버 계정의 CloudTrail 로그가 중앙 Log Archive 계정의 단일 S3 버킷으로 수집되도록 강제하되, 각 멤버 계정의 AdministratorAccess 권한을 가진 개발자라도 해당 S3 버킷의 로그를 삭제하거나 조직 외부 계정이 버킷에 접근하지 못하도록 차단해야 합니다.
+INSERT INTO "questions" VALUES(11,2,1,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Organizations 전사 보안 로그 중앙화 및 신규 계정 자동 보호 거버넌스','대기업 엔터프라이즈 환경에서 80여 개의 AWS 계정이 AWS Organizations에 연결되어 있으며 매월 신규 계정이 추가되고 있습니다. 보안 감사 팀은 모든 기존 및 향후 추가될 멤버 계정의 CloudTrail 로그가 중앙 Log Archive 계정의 단일 S3 버킷으로 수집되도록 강제하되, 각 멤버 계정의 AdministratorAccess 권한을 가진 개발자라도 해당 S3 버킷의 로그를 삭제하거나 조직 외부 계정이 버킷에 접근하지 못하도록 차단해야 합니다.
 
 운영 오버헤드를 최소화하면서 이를 구현하는 가장 적절한 아키텍처는 무엇입니까?','Org Structure: Management Account -> Security OU (Log Archive Account) + Workloads OU (80+ Accounts)
 Constraint: Automatically include future accounts, prevent member admin tampering, zero external org access','[{"label": "A", "text": "각 계정에 CloudTrail 추적을 수동 생성하고, S3 버킷 정책에 현재 80개 계정 ID를 모두 명시한 뒤 각 계정에 로그 삭제 금지 IAM 정책을 배포한다."}, {"label": "B", "text": "AWS Organizations에서 Organization Trail을 생성하여 중앙 Log Archive 계정의 S3 버킷으로 전송하고, S3 버킷 정책에 aws:PrincipalOrgID 조건으로 조직 내 쓰기만 허용하며, 멤버 계정에 CloudTrail 및 중앙 S3 삭제 작업을 거부하는 SCP를 적용한다."}, {"label": "C", "text": "Log Archive 계정에 S3 버킷을 만들고 버킷 ACL을 Public-Read-Write로 둔 뒤 AWS WAF로 조직 IP 대역만 허용한다."}, {"label": "D", "text": "관리 계정의 루트 사용자에게만 모든 권한을 남기고, 멤버 계정 전체에 s3:* 와 cloudtrail:* 을 모두 차단하는 SCP를 Root OU에 연결한다."}]','["B"]','B) AWS Organizations에서 Organization Trail을 생성하여 중앙 Log Archive 계정의 S3 버킷으로 전송하고, S3 버킷 정책에 aws:PrincipalOrgID 조건으로 조직 내 쓰기만 허용하며, 멤버 계정에 CloudTrail 및 중앙 S3 삭제 작업을 거부하는 SCP를 적용한다.','Organization Trail, aws:PrincipalOrgID, Service Control Policy (SCP), S3 Bucket Policy, Log Archive','• 정답(B): Organization Trail은 현재와 향후 추가되는 모든 계정에 자동으로 CloudTrail을 활성화합니다. S3 버킷 정책의 `aws:PrincipalOrgID` 조건은 향후 생성될 조직 계정까지 동적으로 허용하고 외부 계정을 원천 차단하며, SCP의 명시적 `Deny`는 멤버 계정의 AdministratorAccess 권한보다 우선하므로 로그 변조·추적 중단을 막습니다.
@@ -194,7 +149,7 @@ Constraint: Automatically include future accounts, prevent member admin tamperin
   - A: 신규 계정 추가 시마다 계정 ID를 수동 갱신해야 하므로 확장성과 자동화 원칙에 위배됩니다.
   - C: S3 버킷을 퍼블릭으로 여는 것은 심각한 보안 위반이며 WAF는 S3 버킷 엔드포인트에 직접 연결할 수 없습니다.
   - D: `s3:*` 전체를 차단하면 멤버 계정의 정상적인 애플리케이션 S3 업무까지 모두 마비됩니다.','`aws:PrincipalOrgID` 전역 조건 키는 ''향후 자동 생성되는 조직 내 모든 계정''을 수동 관리 없이 동적으로 신뢰할 때 사용하는 SAP-C02 단골 키입니다.');
-INSERT INTO "questions" VALUES(12,2,2,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] Transit Gateway + Gateway Load Balancer 기반 다중 AZ 대칭 트래픽 검사(Appliance Mode)','금융사의 허브 앤 스포크(Hub-and-Spoke) 네트워크에서 AWS Transit Gateway(TGW)가 Spoke VPC A, Spoke VPC B 및 중앙 Inspection VPC를 연결합니다. Inspection VPC 내부의 두 개 가용 영역(AZ-a, AZ-b)에는 Gateway Load Balancer(GWLB) 뒤에 상태 기반(Stateful) 서드파티 방화벽 어플라이언스가 배치되어 있으며, 각 AZ마다 GWLB Endpoint(GWLBE)와 TGW 서브넷이 구성되어 있습니다.
+INSERT INTO "questions" VALUES(12,2,2,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] Transit Gateway + Gateway Load Balancer 기반 다중 AZ 대칭 트래픽 검사(Appliance Mode)','금융사의 허브 앤 스포크(Hub-and-Spoke) 네트워크에서 AWS Transit Gateway(TGW)가 Spoke VPC A, Spoke VPC B 및 중앙 Inspection VPC를 연결합니다. Inspection VPC 내부의 두 개 가용 영역(AZ-a, AZ-b)에는 Gateway Load Balancer(GWLB) 뒤에 상태 기반(Stateful) 서드파티 방화벽 어플라이언스가 배치되어 있으며, 각 AZ마다 GWLB Endpoint(GWLBE)와 TGW 서브넷이 구성되어 있습니다.
 
 운영 중 Spoke VPC A(AZ-a 인스턴스)와 Spoke VPC B(AZ-b 인스턴스) 간 TCP 통신이 간헐적으로 SYN/ACK 단계에서 타임아웃되며 차단되는 장애가 발생했습니다. 원인 분석 결과 요청 패킷은 AZ-a 방화벽을 통과했으나 응답 패킷이 AZ-b 방화벽으로 라우팅되어 상태 테이블 불일치(Asymmetric Routing)로 폐기되고 있었습니다. 가장 적은 변경으로 이 문제를 근본 해결하는 방법은 무엇입니까?','Traffic Flow Issue:
 Request:  Spoke A (AZ-a) -> TGW -> Inspection VPC GWLBE (AZ-a) -> Firewall A (AZ-a) -> Spoke B (AZ-b)
@@ -224,7 +179,7 @@ INSERT INTO "questions" VALUES(14,2,4,1,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - A: 45개 VPC × 4개 ENI = 180개 ENI 비용과 관리 부담이 폭증합니다.
   - C: Public Hosted Zone에 내부 사설 IP/인프라 토폴로지를 노출하는 것은 보안 위배이자 온프레미스 내부 DNS 대체가 불가합니다.
   - D: DHCP Options Set을 온프레미스로만 바꾸면 Route 53 PHZ 및 VPC 내부 AWS 서비스 엔드포인트 해석이 깨지거나 모든 DNS 질의가 WAN을 타게 됩니다.','Centralized Hybrid DNS = 1) Shared Network VPC에 Inbound+Outbound 1쌍, 2) Outbound Rule을 RAM으로 Spoke VPC에 공유, 3) 중앙 PHZ 교차 계정 연결.');
-INSERT INTO "questions" VALUES(15,2,5,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS RAM 기반 VPC Subnet Sharing vs VPC Peering/TGW 선택 기준','전자상거래 플랫폼 회사의 인프라 팀은 단일 VPC 내부에 결제(Billing), 주문(Order), 검색(Search) 팀의 별도 AWS 계정을 수용하여, 각 팀이 독립된 AWS 계정에서 자기 팀의 EC2, RDS, Lambda, Security Group을 완전히 소유·배포하게 하되, 마이크로서비스 간 대용량 통신에서 **계정 간 VPC 데이터 전송 요금 및 Transit Gateway/Peering 홉 비용을 0원으로 제거**하고 CIDR 관리를 단일 네트워킹 팀으로 통합하고자 합니다.
+INSERT INTO "questions" VALUES(15,2,5,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS RAM 기반 VPC Subnet Sharing vs VPC Peering/TGW 선택 기준','전자상거래 플랫폼 회사의 인프라 팀은 단일 VPC 내부에 결제(Billing), 주문(Order), 검색(Search) 팀의 별도 AWS 계정을 수용하여, 각 팀이 독립된 AWS 계정에서 자기 팀의 EC2, RDS, Lambda, Security Group을 완전히 소유·배포하게 하되, 마이크로서비스 간 대용량 통신에서 **계정 간 VPC 데이터 전송 요금 및 Transit Gateway/Peering 홉 비용을 0원으로 제거**하고 CIDR 관리를 단일 네트워킹 팀으로 통합하고자 합니다.
 
 이 요구사항을 충족하는 최적의 네트워킹 패턴은 무엇입니까?','Constraints:
 - Separate AWS Accounts per team (Billing, Order, Search) for blast radius & billing isolation
@@ -234,7 +189,7 @@ INSERT INTO "questions" VALUES(15,2,5,1,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - A: TGW를 경유하면 GB당 데이터 처리 비용($0.02/GB 등)이 발생합니다.
   - C: PrivateLink 역시 엔드포인트 시간당 및 GB당 데이터 처리 비용이 발생합니다.
   - D: 단일 계정 통합은 계정 단위 격리(Blast radius, 서비스 쿼터, 결제 분리) 요구사항을 위반합니다.','동일 리전 멀티계정 간 ''네트워크 중앙 관리 + 0원 내부 통신 + 독립 자원 소유'' 키워드가 보이면 **AWS RAM VPC Sharing**이 정답입니다.');
-INSERT INTO "questions" VALUES(16,2,6,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] IAM Identity Center(AWS SSO) + SAML ABAC 기반 동적 멀티어카운트 권한 통제','글로벌 소프트웨어 기업이 Okta IdP를 AWS IAM Identity Center와 연동하여 60개 AWS 계정의 500명 엔지니어에게 접근 권한을 부여하고 있습니다. 매주 새로운 고객 프로젝트가 생성될 때마다 개발자가 자신이 배정된 프로젝트 태그(`Project=Alpha` 등)를 가진 S3 버킷과 EC2 인스턴스만 관리할 수 있어야 합니다. 보안 팀은 신규 프로젝트가 추가될 때마다 Permission Set이나 IAM 정책을 수정·배포하지 않고도 동적으로 최소 권한을 유지하고 싶습니다.
+INSERT INTO "questions" VALUES(16,2,6,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] IAM Identity Center(AWS SSO) + SAML ABAC 기반 동적 멀티어카운트 권한 통제','글로벌 소프트웨어 기업이 Okta IdP를 AWS IAM Identity Center와 연동하여 60개 AWS 계정의 500명 엔지니어에게 접근 권한을 부여하고 있습니다. 매주 새로운 고객 프로젝트가 생성될 때마다 개발자가 자신이 배정된 프로젝트 태그(`Project=Alpha` 등)를 가진 S3 버킷과 EC2 인스턴스만 관리할 수 있어야 합니다. 보안 팀은 신규 프로젝트가 추가될 때마다 Permission Set이나 IAM 정책을 수정·배포하지 않고도 동적으로 최소 권한을 유지하고 싶습니다.
 
 가장 확장성이 높고 운영 오버헤드가 적은 구현 방식은 무엇입니까?','IdP (Okta SAML/SCIM) -> IAM Identity Center -> 60 AWS Accounts
 Dynamic Requirement: Engineers manage ONLY resources matching their assigned Project without modifying IAM policies per new project','[{"label": "A", "text": "신규 프로젝트가 생길 때마다 해당 프로젝트 전용 IAM Permission Set을 생성하고 CloudFormation StackSets로 60개 계정에 배포한다."}, {"label": "B", "text": "IAM Identity Center에서 Attribute-Based Access Control(ABAC)을 활성화해 Okta의 사용자 속성(Project)을 세션 태그(aws:PrincipalTag/Project)로 매핑하고, 단일 Permission Set 정책에 aws:PrincipalTag/Project == aws:ResourceTag/Project 조건을 적용한다."}, {"label": "C", "text": "모든 프로젝트에 공통 AdministratorAccess Permission Set을 부여하고 CloudTrail 알람으로 타 프로젝트 수정 시 사후 경고한다."}, {"label": "D", "text": "프로젝트별로 별도의 AWS 계정을 생성하지 않고 모든 500명의 엔지니어에게 로컬 IAM User Access Key를 발급한다."}]','["B"]','B) IAM Identity Center에서 ABAC(Attribute-Based Access Control)를 활성화해 Okta 사용자 속성을 aws:PrincipalTag/Project로 전달하고, 단일 Permission Set 정책에 aws:PrincipalTag/Project == aws:ResourceTag/Project 조건을 적용한다.','IAM Identity Center, ABAC, aws:PrincipalTag, aws:ResourceTag, SAML Session Tags, Permission Sets','• 정답(B): **ABAC(속성 기반 접근 제어)** 를 IAM Identity Center와 결합하면 IdP(Okta)의 사용자 부서/프로젝트 속성이 STS 세션 태그(`aws:PrincipalTag/Project`)로 자동 전달됩니다. 단일 Permission Set 정책에서 `${aws:PrincipalTag/Project}` 와 리소스 태그(`aws:ResourceTag/Project`) 일치 여부 및 신규 리소스 생성 시 `aws:RequestTag/Project` 강제 조건만 검사하면, 프로젝트가 1,000개로 늘어나도 정책 수정이 전혀 필요 없습니다.
@@ -242,7 +197,7 @@ Dynamic Requirement: Engineers manage ONLY resources matching their assigned Pro
   - A: RBAC 방식으로 프로젝트마다 Permission Set을 증설하면 관리 폭증과 500/계정별 할당 한도에 직면합니다.
   - C: 사후 경고는 최소 권한 원칙 및 사전 접근 통제 요건을 충족하지 못합니다.
   - D: 장기 IAM User 키 발급은 연합 인증(Federation) 모범 사례에 역행합니다.','정책 수정 없이 신규 프로젝트/팀 확장 = ABAC (`aws:PrincipalTag` vs `aws:ResourceTag` + `aws:RequestTag`)!');
-INSERT INTO "questions" VALUES(17,2,7,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Organizations SCP · IAM 권한 경계(Permissions Boundary) · 관리 계정 예외 평가 논리','보안 엔지니어가 조직의 `Production` OU에 `ec2:RunInstances`에서 `g5.48xlarge` 이상 GPU 인스턴스 생성을 차단하는 SCP를 연결했습니다. 동일 조직의 **Management Account(관리 계정)** 에 로그인한 관리자 역할과, `Production` OU 내 멤버 계정의 **Permissions Boundary(권한 경계)** 가 `AmazonS3ReadOnlyAccess`로 제한된 상태에서 `AdministratorAccess`가 연결된 개발자 역할이 각각 존재합니다.
+INSERT INTO "questions" VALUES(17,2,7,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Organizations SCP · IAM 권한 경계(Permissions Boundary) · 관리 계정 예외 평가 논리','보안 엔지니어가 조직의 `Production` OU에 `ec2:RunInstances`에서 `g5.48xlarge` 이상 GPU 인스턴스 생성을 차단하는 SCP를 연결했습니다. 동일 조직의 **Management Account(관리 계정)** 에 로그인한 관리자 역할과, `Production` OU 내 멤버 계정의 **Permissions Boundary(권한 경계)** 가 `AmazonS3ReadOnlyAccess`로 제한된 상태에서 `AdministratorAccess`가 연결된 개발자 역할이 각각 존재합니다.
 
 다음 중 AWS IAM 정책 평가 결과에 대한 설명으로 정확한 것은 무엇입니까?','Policy Layers:
 1) Org SCP attached to Production OU (denies g5.48xlarge)
@@ -252,7 +207,7 @@ INSERT INTO "questions" VALUES(17,2,7,1,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - B: SCP는 관리 계정 내 사용자/역할에 적용되지 않습니다(이것이 관리 계정에 일반 워크로드를 두지 말아야 하는 핵심 이유입니다).
   - C: Permissions Boundary는 최대 권한 상한선(Guardrail)으로, 여기에 포함되지 않은 작업은 Identity Policy가 `AdministratorAccess`라도 암묵적으로 거부됩니다.
   - D: SCP는 권한을 부여(Grant)하지 않으며 오직 가용 권한의 최대 범위(Filter)만 정의합니다.','IAM 평가 철칙 2가지: 1) Effective Permission = Identity ∩ Boundary ∩ SCP (리소스 기반 정책 예외 주의), 2) SCP는 Management Account와 Service-Linked Role에 미적용!');
-INSERT INTO "questions" VALUES(18,2,8,1,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] 교차 계정 KMS CMK 암호화 S3 리전 복제(CRR) 및 분석 계정 복호화 구성','Account A(프로덕션)의 S3 버킷(`prod-data`)은 Customer Managed KMS Key(`Key-A`)로 모든 객체를 암호화(SSE-KMS)합니다. 재해 복구 및 전사 분석을 위해 `prod-data` 버킷은 Account B(DR/데이터 허브)의 S3 버킷(`dr-data`)으로 교차 리전 복제(CRR)되며, 대상 객체는 Account B의 KMS Key(`Key-B`)로 재암호화되어야 합니다. 이후 Account C(BI 분석 팀)의 IAM 역할이 `dr-data` 버킷의 데이터를 조회합니다.
+INSERT INTO "questions" VALUES(18,2,8,2,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] 교차 계정 KMS CMK 암호화 S3 리전 복제(CRR) 및 분석 계정 복호화 구성','Account A(프로덕션)의 S3 버킷(`prod-data`)은 Customer Managed KMS Key(`Key-A`)로 모든 객체를 암호화(SSE-KMS)합니다. 재해 복구 및 전사 분석을 위해 `prod-data` 버킷은 Account B(DR/데이터 허브)의 S3 버킷(`dr-data`)으로 교차 리전 복제(CRR)되며, 대상 객체는 Account B의 KMS Key(`Key-B`)로 재암호화되어야 합니다. 이후 Account C(BI 분석 팀)의 IAM 역할이 `dr-data` 버킷의 데이터를 조회합니다.
 
 이 교차 계정 암호화 파이프라인이 정상 작동하기 위해 반드시 필요한 KMS 키 정책 및 IAM 구성 조합 2가지는 무엇입니까? (Select TWO.)','Data Path:
 Account A S3 (SSE-KMS Key-A) --[Replication Role in Acct A]--> Account B S3 (SSE-KMS Key-B) <--[Analyst Role in Acct C]','[{"label": "A", "text": "Account A의 S3 복제 IAM 역할에 Key-A에 대한 kms:Decrypt 권한과 Key-B에 대한 kms:Encrypt 권한(viaService 조건 포함 가능)을 부여하고, Key-B 키 정책에서 Account A의 복제 역할(또는 Account A)에 kms:Encrypt를 허용한다."}, {"label": "B", "text": "Account C의 분석가 IAM 역할에 Key-B에 대한 kms:Decrypt 권한을 부여하고, Key-B 키 정책에서도 Account C의 분석가 역할(또는 Account C)을 신뢰하도록 허용한다."}, {"label": "C", "text": "S3 교차 리전 복제는 AWS Managed Key(aws/s3)로만 동작하므로 Key-A와 Key-B 대신 aws/s3 키를 사용하도록 변경한다."}, {"label": "D", "text": "Account A의 Key-A 정책만 Account C에 열어주면 복제 후에도 Key-A가 유지되므로 Key-B 설정은 필요 없다."}, {"label": "E", "text": "S3 Replication이 KMS 키를 자동 우회하므로 S3 버킷 정책에 s3:PutObject 권한만 부여하면 별도 KMS 권한 설정은 불필요하다."}]','["A", "B"]','A, B) 복제 역할에 Key-A kms:Decrypt 및 Key-B kms:Encrypt 부여 + Key-B 정책 허용 / Account C 분석 역할과 Key-B 정책 양쪽에 kms:Decrypt 허용','Cross-Account S3 CRR, SSE-KMS, KMS Key Policy, KMS Decrypt/Encrypt, Dual Authorization','• 정답(A, B):
@@ -262,7 +217,7 @@ Account A S3 (SSE-KMS Key-A) --[Replication Role in Acct A]--> Account B S3 (SSE
   - C: `aws/s3` AWS 관리형 키는 키 정책을 수정할 수 없어 교차 계정 복호화가 불가능합니다.
   - D: 대상 버킷을 `Key-B`로 재암호화하는 요구사항에 맞지 않습니다.
   - E: SSE-KMS 객체 복제는 명시적 KMS 권한(복제 시 Replica KMS 옵션 활성화 포함)이 없으면 실패합니다.','KMS 교차 계정 3대 규칙: 1) `aws/s3` 등 AWS Managed Key는 교차 계정 공유 불가 -> 반드시 CMK 사용, 2) Key Policy + IAM Policy 양측 허용 필수, 3) 복제 시 Source Decrypt + Target Encrypt!');
-INSERT INTO "questions" VALUES(19,2,9,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Organizations Tag Policy + SCP 결합을 통한 필수 태그 및 허용 값 강제','재무 거버넌스 팀이 모든 AWS 계정의 EC2 인스턴스와 EBS 볼륨에 `CostCenter` 태그가 반드시 존재하도록 요구하며, 허용되는 태그 값은 오직 `FIN-100`, `ENG-200`, `OPS-300` 세 가지로만 엄격히 제한하고자 합니다. 개발자가 잘못된 대소문자(`fin-100`)나 누락된 태그로 인스턴스를 생성하려는 시도는 즉시 차단되어야 합니다.
+INSERT INTO "questions" VALUES(19,2,9,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Organizations Tag Policy + SCP 결합을 통한 필수 태그 및 허용 값 강제','재무 거버넌스 팀이 모든 AWS 계정의 EC2 인스턴스와 EBS 볼륨에 `CostCenter` 태그가 반드시 존재하도록 요구하며, 허용되는 태그 값은 오직 `FIN-100`, `ENG-200`, `OPS-300` 세 가지로만 엄격히 제한하고자 합니다. 개발자가 잘못된 대소문자(`fin-100`)나 누락된 태그로 인스턴스를 생성하려는 시도는 즉시 차단되어야 합니다.
 
 두 가지 제약(필수 존재 여부 + 정확한 허용 값 검증)을 모두 강제하는 조합으로 올바른 것은 무엇입니까?','Governance Requirement:
 1) Mandatory Tag Key: CostCenter must exist at ec2:RunInstances
@@ -295,7 +250,7 @@ Constraints: Private connectivity only, Unidirectional (B -> A only), No re-IPin
 • 오답 분석:
   - A, B: VPC Peering과 기본 Transit Gateway VPC 연결은 중첩된 CIDR 대역 간 라우팅을 지원하지 않습니다.
   - D: 인터넷 게이트웨이 경유는 사설 통신 보안 요구에 어긋납니다.','M&A 중첩 CIDR(Overlapping CIDR) + 단방향 프라이빗 API 노출 = **AWS PrivateLink (NLB -> ALB Target)**!');
-INSERT INTO "questions" VALUES(23,2,13,1,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] 금융 규제 준수를 위한 7년 불변 감사 로그 아카이브 및 즉시 SQL 감사 조회','금융 규제 기관의 감사 요건에 따라, AWS Organizations에 속한 모든 50개 계정의 CloudTrail 관리 이벤트 및 S3 데이터 이벤트 로그를 향후 7년간 어떠한 관리자(심지어 AWS 루트 사용자 포함)도 수정하거나 삭제할 수 없도록 불변 저장(WORM)해야 합니다. 또한 감사관이 임의 기간에 대한 이상 API 호출을 수십 분 내에 표준 SQL로 조회할 수 있어야 합니다.
+INSERT INTO "questions" VALUES(23,2,13,2,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] 금융 규제 준수를 위한 7년 불변 감사 로그 아카이브 및 즉시 SQL 감사 조회','금융 규제 기관의 감사 요건에 따라, AWS Organizations에 속한 모든 50개 계정의 CloudTrail 관리 이벤트 및 S3 데이터 이벤트 로그를 향후 7년간 어떠한 관리자(심지어 AWS 루트 사용자 포함)도 수정하거나 삭제할 수 없도록 불변 저장(WORM)해야 합니다. 또한 감사관이 임의 기간에 대한 이상 API 호출을 수십 분 내에 표준 SQL로 조회할 수 있어야 합니다.
 
 이를 만족하기 위해 구성해야 할 2가지 핵심 조합은 무엇입니까? (Select TWO.)','Compliance Mandates:
 - All 50 Org accounts CloudTrail management + data events
@@ -307,7 +262,7 @@ INSERT INTO "questions" VALUES(23,2,13,1,2,2,'SAP-C02 공식 Exam Guide 아키�
   - B: Governance Mode는 `s3:BypassGovernanceRetention` 특수 권한을 가진 관리자/루트가 보존 잠금을 해제·삭제할 수 있습니다.
   - D: Glacier Deep Archive는 복원에 12~48시간이 소요되어 수십 분 내 즉각 SQL 조회 요건을 위반합니다.
   - E: 전사 50개 계정의 대용량 로그를 수동 CSV/Excel로 분석하는 것은 불가능합니다.','S3 Object Lock 핵심 구분: **Governance Mode**(특수 권한 우회 가능) vs **Compliance Mode**(루트 포함 누구도 만료 전 삭제 불가).');
-INSERT INTO "questions" VALUES(24,2,14,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] 중앙 Egress VPC + AWS Network Firewall 기반 멀티어카운트 아웃바운드 도메인 검사','보안 팀이 35개의 스포크 VPC에서 외부 인터넷으로 나가는 모든 아웃바운드 HTTP/HTTPS 트래픽을 중앙에서 통제하려고 합니다. 규정상 각 스포크 VPC에는 Internet Gateway(IGW)나 NAT Gateway를 직접 둘 수 없으며, 승인된 도메인(`*.pypi.org`, `*.redhat.com` 등)으로의 HTTPS 요청(TLS SNI 기반)만 허용하고 비인가 도메인으로의 유출 시도는 차단한 뒤 로그를 중앙 SIEM으로 전송해야 합니다.
+INSERT INTO "questions" VALUES(24,2,14,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] 중앙 Egress VPC + AWS Network Firewall 기반 멀티어카운트 아웃바운드 도메인 검사','보안 팀이 35개의 스포크 VPC에서 외부 인터넷으로 나가는 모든 아웃바운드 HTTP/HTTPS 트래픽을 중앙에서 통제하려고 합니다. 규정상 각 스포크 VPC에는 Internet Gateway(IGW)나 NAT Gateway를 직접 둘 수 없으며, 승인된 도메인(`*.pypi.org`, `*.redhat.com` 등)으로의 HTTPS 요청(TLS SNI 기반)만 허용하고 비인가 도메인으로의 유출 시도는 차단한 뒤 로그를 중앙 SIEM으로 전송해야 합니다.
 
 가장 권장되는 AWS 네트워킹 아키텍처는 무엇입니까?','Constraints:
 - 35 Spoke VPCs: NO local IGW or NAT Gateway
@@ -316,7 +271,7 @@ INSERT INTO "questions" VALUES(24,2,14,1,1,1,'SAP-C02 공식 Exam Guide 아키�
 • 오답 분석:
   - A, C: Security Group과 NACL은 IP/CIDR만 허용 가능하며 도메인 이름(`*.pypi.org`) 기반 필터링을 지원하지 않습니다.
   - D: CloudFront는 인바운드 CDN이지 사설 VPC의 아웃바운드 TLS SNI 프록시가 아닙니다.','아웃바운드 도메인(`*.example.com`) 필터링 = **AWS Network Firewall (TLS SNI Stateful Rule)** 또는 **Route 53 Resolver DNS Firewall**(DNS 레벨 차단).');
-INSERT INTO "questions" VALUES(25,2,15,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Control Tower + Account Factory Customization(AFC) & Proactive Guardrails','엔터프라이즈 클라우드 플랫폼 팀이 AWS Control Tower를 도입해 100개 이상의 사업부 계정을 표준화하려 합니다. 요구사항은 세 가지입니다:
+INSERT INTO "questions" VALUES(25,2,15,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1] AWS Control Tower + Account Factory Customization(AFC) & Proactive Guardrails','엔터프라이즈 클라우드 플랫폼 팀이 AWS Control Tower를 도입해 100개 이상의 사업부 계정을 표준화하려 합니다. 요구사항은 세 가지입니다:
 1) 신규 계정이 프로비저닝될 때 표준 IAM 역할, 네트워크 베이스라인, 로깅 설정이 자동 배포될 것
 2) 비암호화 S3 버킷 생성이나 퍼블릭 RDS 스냅샷 생성을 사전(Preventive) 차단할 것
 3) 개발자가 CloudFormation으로 비준수 리소스를 배포하기 전 **배포 시점(Proactive)** 에 템플릿을 검사해 차단하고, 기존 리소스는 상시(Detective) 감시할 것
@@ -339,7 +294,7 @@ Goal: Org-wide mandatory daily backups + Cross-account copy + Tamper resistance'
   - A: 수동 스크립트는 감사 추적·규정 강제·다중 서비스(RDS/EFS/DynamoDB) 일괄 지원이 어렵습니다.
   - C: DLM은 EBS 스냅샷 및 AMI 수명주기 전용이며 RDS·DynamoDB·EFS 백업을 통합 관리하지 않습니다.
   - D: 이미 영구 삭제된 스냅샷은 Lambda로 되살릴 수 없습니다.','EBS만이면 DLM, RDS/EFS/DynamoDB/EBS 전사 통합 + 조직 정책 강제 + 교차 계정 불변 복사는 **AWS Backup + Backup Policies + Vault Lock**!');
-INSERT INTO "questions" VALUES(27,3,1,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] RPO 1분 미만 · RTO 5분 미만 재해 복구(DR) 전략 선택 (Warm Standby vs Pilot Light vs Active-Active)','국내 결제 게이트웨이 서비스가 서울(`ap-northeast-2`) 리전을 주 리전으로 운영 중이며, 도쿄(`ap-northeast-1`) 리전에 재해 복구(DR) 환경을 신규 설계하고 있습니다. 금융감독 규정에 따라 **RPO는 1분 미만(실제 목표 수 초 이내), RTO는 5분 미만**을 만족해야 하지만, 평상시 도쿄 리전에 서울과 100% 동일한 규모의 컴퓨팅(ECS/EKS 수십 개 태스크)을 풀 가동하여 2배의 비용을 지출할 수는 없습니다.
+INSERT INTO "questions" VALUES(27,3,1,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] RPO 1분 미만 · RTO 5분 미만 재해 복구(DR) 전략 선택 (Warm Standby vs Pilot Light vs Active-Active)','국내 결제 게이트웨이 서비스가 서울(`ap-northeast-2`) 리전을 주 리전으로 운영 중이며, 도쿄(`ap-northeast-1`) 리전에 재해 복구(DR) 환경을 신규 설계하고 있습니다. 금융감독 규정에 따라 **RPO는 1분 미만(실제 목표 수 초 이내), RTO는 5분 미만**을 만족해야 하지만, 평상시 도쿄 리전에 서울과 100% 동일한 규모의 컴퓨팅(ECS/EKS 수십 개 태스크)을 풀 가동하여 2배의 비용을 지출할 수는 없습니다.
 
 비용 효율성과 엄격한 RPO/RTO SLA를 동시에 만족하는 DR 아키텍처는 무엇입니까?','DR SLA: RPO < 1 min, RTO < 5 min
 Cost Constraint: Must NOT run 100% full production compute capacity idle in DR region','[{"label": "A", "text": "Backup and Restore 전략: 1시간마다 RDS 스냅샷과 S3 데이터를 도쿄 리전으로 복제하고 장애 시 CloudFormation으로 전체 인프라를 신규 프로비저닝한다."}, {"label": "B", "text": "Pilot Light 전략: Aurora Global Database로 데이터만 실시간 복제해 두고 도쿄 리전의 애플리케이션 계층은 모두 중지(0대) 상태로 둔 뒤 장애 시 인스턴스를 기동·배포한다."}, {"label": "C", "text": "Warm Standby 전략: 도쿄 리전에 Aurora Global Database 보조 클러스터를 두고 핵심 애플리케이션 계층을 최소 축소 규모(예: 평상시 트래픽의 10~20%)로 상시 실행해 두며, Route 53 헬스 체크 장애 감지 시 트래픽 전환과 Auto Scaling 고속 확장을 동시에 트리거한다."}, {"label": "D", "text": "Multi-Site Active-Active 전략: 두 리전에 평상시에도 각각 100% 전체 용량을 상시 가동하여 DNS 50:50 라운드 로빈을 수행한다."}]','["C"]','C) Warm Standby 전략: Aurora Global Database 실시간 복제(RPO < 1초) + 도쿄 리전 애플리케이션 최소 규모 상시 가동 + 장애 시 Route 53 전환 및 Auto Scaling 확장(RTO < 5분)','Warm Standby, Pilot Light, RPO/RTO, Aurora Global Database, Disaster Recovery Trade-off','• 정답(C): **Warm Standby** 는 데이터베이스 실시간 복제(Aurora Global DB, RPO < 1초)뿐만 아니라 애플리케이션 서버도 최소 축소 규모로 상시 기동 상태를 유지하므로, 헬스 체크 및 Auto Scaling 스케일아웃을 통해 **수 분 내(RTO < 5분)** 트래픽을 수용할 수 있으면서도 100% Active-Active 대비 컴퓨팅 비용을 크게 절감합니다.
@@ -347,7 +302,7 @@ Cost Constraint: Must NOT run 100% full production compute capacity idle in DR r
   - A: Backup and Restore는 RTO가 수 시간 이상 소요됩니다.
   - B: Pilot Light는 데이터만 살아있고 앱 계층이 정지 상태이므로 OS 부팅·컨테이너 풀·캐시 웜업 등으로 인해 보통 10~30분 이상의 RTO가 발생해 5분 미만 요건이 위태롭습니다.
   - D: Active-Active(100% 상시 용량)는 비용 최소화 제약에 어긋납니다.','DR 4단계 스펙트럼: Backup&Restore(시간) -> Pilot Light(앱 정지, 10~30분) -> Warm Standby(최소 앱 상시 가동, 수 분) -> Multi-Site Active-Active(실시간 0초대, 최고 비용).');
-INSERT INTO "questions" VALUES(28,3,2,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] AWS Global Accelerator 기반 고정 Anycast IP 및 비HTTP(TCP/UDP) 초고속 장애 절체','실시간 금융 시세 분배 플랫폼이 전 세계 기관 고객에게 커스텀 바이너리 **TCP 및 UDP 프로토콜**로 데이터를 전송합니다. 기관 고객들은 사내 방화벽 화이트리스트 정책상 **단일 고정 IP 주소 2개**만 등록해야 하며, 주 리전(`us-east-1`) NLB 장애 시 클라이언트 DNS 캐시 만료를 기다리지 않고 **30초 이내**에 대기 리전(`eu-central-1`) NLB로 자동 페일오버되어야 합니다.
+INSERT INTO "questions" VALUES(28,3,2,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] AWS Global Accelerator 기반 고정 Anycast IP 및 비HTTP(TCP/UDP) 초고속 장애 절체','실시간 금융 시세 분배 플랫폼이 전 세계 기관 고객에게 커스텀 바이너리 **TCP 및 UDP 프로토콜**로 데이터를 전송합니다. 기관 고객들은 사내 방화벽 화이트리스트 정책상 **단일 고정 IP 주소 2개**만 등록해야 하며, 주 리전(`us-east-1`) NLB 장애 시 클라이언트 DNS 캐시 만료를 기다리지 않고 **30초 이내**에 대기 리전(`eu-central-1`) NLB로 자동 페일오버되어야 합니다.
 
 이 요구사항을 충족하는 최적의 AWS 서비스 구성은 무엇입니까?','Protocol: Custom Binary TCP & UDP (Non-HTTP)
 Constraints: 2 Static Anycast IPs for client firewall allowlisting + <30s failover bypassing client DNS TTL','[{"label": "A", "text": "Amazon CloudFront 배포를 생성하고 두 리전의 NLB를 Origin Group으로 구성한다."}, {"label": "B", "text": "Amazon Route 53 Failover 라우팅 정책을 TTL 10초로 설정하고 양 리전 NLB의 탄력적 IP를 번갈아 반환한다."}, {"label": "C", "text": "AWS Global Accelerator를 생성하여 2개의 고정 Anycast IP를 발급받고, us-east-1 NLB(Weight 100)와 eu-central-1 NLB(Weight 0 또는 Health Check Failover)를 Endpoint Group으로 연결한다."}, {"label": "D", "text": "AWS Direct Connect Gateway를 퍼블릭 인터넷 사용자용 Anycast 라우터로 노출한다."}]','["C"]','C) AWS Global Accelerator를 생성하여 2개의 고정 Anycast IP를 발급받고, 두 리전의 NLB를 Endpoint Group으로 연결해 헬스 체크 기반 초고속 전환을 구성한다.','AWS Global Accelerator, Anycast Static IP, TCP/UDP Support, DNS Cache Bypass, Endpoint Health Check','• 정답(C): **AWS Global Accelerator** 는 전 세계 엣지 로케이션에서 2개의 고정 Anycast IP를 제공하며 TCP/UDP(비HTTP) 트래픽을 AWS 글로벌 백본으로 가속 라우팅합니다. 엔드포인트 헬스 체크 실패 시 클라이언트 측의 악명 높은 DNS 캐싱 지연 없이 30초 이내에 트래픽을 정상 리전으로 즉시 전환합니다.
@@ -355,7 +310,7 @@ Constraints: 2 Static Anycast IPs for client firewall allowlisting + <30s failov
   - A: CloudFront는 HTTP/HTTPS 및 WebSocket 전용이며 일반 TCP/UDP 프로토콜과 2개 고정 Anycast IP 화이트리스팅을 지원하지 않습니다.
   - B: Route 53 Failover는 DNS 기반이므로 기업 내 로컬 DNS 리졸버나 OS/애플리케이션이 TTL을 무시하고 오래 캐시할 경우 30초 내 전환이 보장되지 않으며 단일 고정 IP도 제공할 수 없습니다.
   - D: Direct Connect Gateway는 사설 DX/VPC 라우팅용입니다.','시험 시그널: ''Non-HTTP (TCP/UDP)'' + ''2 Static IPs (Firewall Allowlist)'' + ''Ignore DNS TTL caching / Sub-minute regional failover'' = **AWS Global Accelerator**!');
-INSERT INTO "questions" VALUES(29,3,3,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] Aurora Global Database 계획된 무손실 페일오버(Managed Planned Failover) vs Write Forwarding','다국적 인사(HR) SaaS 애플리케이션이 `us-east-1`에 Aurora PostgreSQL Primary 클러스터를, `eu-west-1`에 Secondary 클러스터를 둔 **Aurora Global Database** 로 운영 중입니다. 아키텍트는 두 가지 운영 시나리오를 설계해야 합니다:
+INSERT INTO "questions" VALUES(29,3,3,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] Aurora Global Database 계획된 무손실 페일오버(Managed Planned Failover) vs Write Forwarding','다국적 인사(HR) SaaS 애플리케이션이 `us-east-1`에 Aurora PostgreSQL Primary 클러스터를, `eu-west-1`에 Secondary 클러스터를 둔 **Aurora Global Database** 로 운영 중입니다. 아키텍트는 두 가지 운영 시나리오를 설계해야 합니다:
 1) 분기별 DR 모의훈련 시 **데이터 손실 0건(RPO = 0)** 으로 `eu-west-1` 을 주 쓰기 클러스터로 승격하고, 기존 `us-east-1` 은 자동으로 복제본이 되도록 토폴로지를 유지한다.
 2) 평상시 `eu-west-1` 의 일부 레거시 마이크로서비스가 코드 변경 최소화를 위해 로컬 Secondary 엔드포인트에 가끔 `INSERT/UPDATE` 를 전송해도 Primary로 전달되어 처리되게 한다.
 
@@ -366,7 +321,7 @@ INSERT INTO "questions" VALUES(29,3,3,2,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - A: Unplanned Failover(Detach & Promote)는 Global DB 연결을 끊어 버리므로 복제 토폴로지를 수동 재구축해야 하며 RPO=0 보장이 아닙니다.
   - C: Aurora Multi-Master는 단일 리전 전용 레거시 기능이며 리전 간 지원이 되지 않습니다.
   - D: Global DB 위에 양방향 DMS를 얹으면 PK 충돌 및 무한 루프 장애가 발생합니다.','Aurora Global DB 구분: 계획된 전환/훈련 = **Managed Planned Failover (RPO=0, 토폴로지 유지)**, 실제 재해 복구 = **Failover (Promote Secondary, <1s RPO)**.');
-INSERT INTO "questions" VALUES(30,3,4,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] DynamoDB Global Tables 다중 리전 동시 수정 충돌(LWW) 방지 및 강한 일관성 설계','글로벌 콘서트 티켓 예매 플랫폼이 `us-east-1`, `eu-west-1`, `ap-northeast-1` 3개 리전에서 Amazon DynamoDB Global Tables을 사용 중입니다. 사용자 프로필 조회와 공연 목록 브라우징은 로컬 리전에서 10ms 미만으로 동작해야 하지만, 동일한 한정판 VIP 좌석(`seat_id`)에 대해 미국과 한국 사용자가 0.1초 간격으로 동시에 결제 확정을 시도할 때 DynamoDB Global Tables의 **Last-Writer-Wins(LWW)** 특성으로 인해 두 사용자가 모두 예매 성공 응답을 받는 이중 판매(Overbooking) 버그가 발생했습니다.
+INSERT INTO "questions" VALUES(30,3,4,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] DynamoDB Global Tables 다중 리전 동시 수정 충돌(LWW) 방지 및 강한 일관성 설계','글로벌 콘서트 티켓 예매 플랫폼이 `us-east-1`, `eu-west-1`, `ap-northeast-1` 3개 리전에서 Amazon DynamoDB Global Tables을 사용 중입니다. 사용자 프로필 조회와 공연 목록 브라우징은 로컬 리전에서 10ms 미만으로 동작해야 하지만, 동일한 한정판 VIP 좌석(`seat_id`)에 대해 미국과 한국 사용자가 0.1초 간격으로 동시에 결제 확정을 시도할 때 DynamoDB Global Tables의 **Last-Writer-Wins(LWW)** 특성으로 인해 두 사용자가 모두 예매 성공 응답을 받는 이중 판매(Overbooking) 버그가 발생했습니다.
 
 로컬 읽기 속도를 유지하면서 좌석 재고 차감의 절대적 원자성(이중 판매 방지)을 보장하는 올바른 아키텍처 개선안은 무엇입니까?','Conflict Scenario:
 US user reserves seat #A12 in us-east-1 (ConditionExpression: status = AVAILABLE) -> Success
@@ -375,7 +330,7 @@ KR user reserves seat #A12 in ap-northeast-1 100ms later (local replica not yet 
   - A: DynamoDB의 `ConsistentRead=true`는 단일 리전 내 스토리지 노드 간 강한 일관성만 보장할 뿐, 글로벌 리전 간 복제는 항상 비동기 최종 일관성입니다.
   - C: 이미 티켓 발권 완료 응답을 내보낸 뒤 사후 취소하는 것은 비즈니스 요건(이중 판매 원천 차단)을 위배합니다.
   - D: DynamoDB Global Tables에는 리전 간 동기식 2PC 모드가 존재하지 않습니다.','DynamoDB Global Tables의 `ConsistentRead`는 ''로컬 리전 내부''에서만 강력합니다. 다중 리전 전역 원자적 쓰기는 반드시 **단일 Home Region 쓰기 라우팅**으로 해결하세요.');
-INSERT INTO "questions" VALUES(31,3,5,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] AWS Step Functions Standard Workflow 기반 분산 트랜잭션 Saga 패턴 및 콜백 대기','MSA 기반 여행 예약 플랫폼에서 항공권 예약(Service A), 호텔 예약(Service B), 결제 승인(Service C)이 각각 독립된 DynamoDB 및 Aurora DB를 사용합니다. 항공권과 호텔 예약이 완료된 후 결제 승인 단계에서 카드 한도 초과로 실패하거나, 외부 항공사의 수동 발권 승인을 최대 24시간 기다려야 하는 경우가 있습니다. 데이터 일관성을 위해 실패 시 앞선 항공·호텔 예약을 반드시 취소(보상 트랜잭션)해야 하며, 워크플로우 실행 상태가 감사 목적으로 정확히 1회(Exactly-Once) 추적되어야 합니다.
+INSERT INTO "questions" VALUES(31,3,5,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] AWS Step Functions Standard Workflow 기반 분산 트랜잭션 Saga 패턴 및 콜백 대기','MSA 기반 여행 예약 플랫폼에서 항공권 예약(Service A), 호텔 예약(Service B), 결제 승인(Service C)이 각각 독립된 DynamoDB 및 Aurora DB를 사용합니다. 항공권과 호텔 예약이 완료된 후 결제 승인 단계에서 카드 한도 초과로 실패하거나, 외부 항공사의 수동 발권 승인을 최대 24시간 기다려야 하는 경우가 있습니다. 데이터 일관성을 위해 실패 시 앞선 항공·호텔 예약을 반드시 취소(보상 트랜잭션)해야 하며, 워크플로우 실행 상태가 감사 목적으로 정확히 1회(Exactly-Once) 추적되어야 합니다.
 
 이 분산 트랜잭션 오케스트레이션에 가장 적합한 AWS 아키텍처는 무엇입니까?','Distributed Workflow Needs:
 1) Wait up to 24 hours for external airline callback
@@ -385,7 +340,7 @@ INSERT INTO "questions" VALUES(31,3,5,2,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - A: Express Workflow는 최대 실행 시간이 **5분** 으로 제한되며 `.waitForTaskToken` 콜백 대기와 Exactly-Once 실행을 지원하지 않습니다.
   - C: Lambda 최대 실행 시간은 15분이므로 24시간 대기가 불가능합니다.
   - D: 서로 다른 클라우드 서비스 간 2PC는 가용성과 확장성을 심각하게 저하시키는 안티패턴입니다.','Step Functions Standard vs Express 결정 기준: >5분 대기·콜백(`.waitForTaskToken`)·Saga/결제(Exactly-Once) = **Standard**; 초고속 대량(<5분, 100K/s, At-least-once) = **Express**.');
-INSERT INTO "questions" VALUES(32,3,6,2,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] CloudFront + OAC(Origin Access Control) + Origin Failover 및 엣지 경량 헤더 처리','글로벌 뉴스 미디어 서비스가 SSE-KMS로 암호화된 비공개 S3 버킷(`us-east-1` 주 버킷, `eu-west-1` 복제 버킷)에서 정적 콘텐츠와 고화질 이미지를 서빙합니다. 아키텍트는 두 가지를 달성해야 합니다:
+INSERT INTO "questions" VALUES(32,3,6,5,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] CloudFront + OAC(Origin Access Control) + Origin Failover 및 엣지 경량 헤더 처리','글로벌 뉴스 미디어 서비스가 SSE-KMS로 암호화된 비공개 S3 버킷(`us-east-1` 주 버킷, `eu-west-1` 복제 버킷)에서 정적 콘텐츠와 고화질 이미지를 서빙합니다. 아키텍트는 두 가지를 달성해야 합니다:
 1) 주 S3 버킷에서 HTTP 500/503/403/404 오류 발생 시 CloudFront가 자동으로 `eu-west-1` S3 버킷으로 페일오버하며, S3 직접 URL 접근은 차단하되 SSE-KMS 복호화가 정상 작동할 것
 2) 매초 150,000건의 모든 HTTP 요청에서 `Accept-Language` 헤더를 검사해 URL 경로를 재작성(Rewrite)하고 보안 응답 헤더를 최소 비용과 1ms 미만 지연으로 주입할 것
 
@@ -398,7 +353,7 @@ INSERT INTO "questions" VALUES(32,3,6,2,2,2,'SAP-C02 공식 Exam Guide 아키텍
   - A: OAI는 SSE-KMS로 암호화된 S3 객체를 복호화해 서빙할 수 없습니다.
   - D: 단순 헤더/URL 조작에 Lambda@Edge를 150,000 RPS로 호출하면 비용과 지연이 크게 증가합니다(Lambda@Edge는 외부 네트워크 호출·S3/DynamoDB 조회·큰 페이로드 처리 시 사용).
   - E: 퍼블릭 버킷 오픈은 비공개 보안 요건을 위반합니다.','S3 + CloudFront + **SSE-KMS** 가 함께 나오면 구형 `OAI`는 무조건 오답, **`OAC`** 가 정답! 경량 엣지 헤더/URL 처리(<1ms, 2MB 미만) = **CloudFront Functions**!');
-INSERT INTO "questions" VALUES(33,3,7,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 멀티테넌트 정산 파이프라인에서 테넌트별 엄격한 순서 보장 및 배치 부분 실패 격리','B2B 핀테크 정산 엔진이 수천 개 가맹점(`merchant_id`)의 입출금 이벤트를 수신합니다. 동일 가맹점 내 거래는 반드시 발생 순서대로 1회만 처리되어야 하지만, 가맹점 A의 한 거래가 일시적 DB 오류로 지연·실패하더라도 가맹점 B·C의 거래 처리는 멈추지 않아야 합니다. 또한 AWS Lambda가 SQS에서 10건의 배치를 한꺼번에 가져왔을 때 1건만 실패하면 성공한 나머지 9건은 재처리되지 않도록 해야 합니다.
+INSERT INTO "questions" VALUES(33,3,7,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 멀티테넌트 정산 파이프라인에서 테넌트별 엄격한 순서 보장 및 배치 부분 실패 격리','B2B 핀테크 정산 엔진이 수천 개 가맹점(`merchant_id`)의 입출금 이벤트를 수신합니다. 동일 가맹점 내 거래는 반드시 발생 순서대로 1회만 처리되어야 하지만, 가맹점 A의 한 거래가 일시적 DB 오류로 지연·실패하더라도 가맹점 B·C의 거래 처리는 멈추지 않아야 합니다. 또한 AWS Lambda가 SQS에서 10건의 배치를 한꺼번에 가져왔을 때 1건만 실패하면 성공한 나머지 9건은 재처리되지 않도록 해야 합니다.
 
 가장 정확한 설계는 무엇입니까?','Requirements:
 - Strict per-merchant ordering + Exactly-once deduplication
@@ -408,7 +363,7 @@ INSERT INTO "questions" VALUES(33,3,7,2,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - A: Standard SQS는 순서를 보장하지 않으며 동시성 1은 전체 처리량을 파괴합니다.
   - B: 모든 메시지에 동일한 `MessageGroupId` 를 쓰면 전체 큐가 단일 직렬 처리되어 한 가맹점의 장애가 모든 가맹점을 마비시킵니다.
   - D: SNS Standard는 엄격한 순서를 보장하지 않습니다.','SQS FIFO 2대 핵심 키워드: 1) 병렬 확장 + 파티션 순서 = **`MessageGroupId` 세분화**, 2) 배치 중 실패 건만 재시도 = **`ReportBatchItemFailures`**!');
-INSERT INTO "questions" VALUES(34,3,8,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 파트너 전용 Private API Gateway + 공개 mTLS/Usage Plan 분리 설계','헬스케어 API 플랫폼이 두 가지 유형의 클라이언트에 REST API를 제공합니다:
+INSERT INTO "questions" VALUES(34,3,8,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 파트너 전용 Private API Gateway + 공개 mTLS/Usage Plan 분리 설계','헬스케어 API 플랫폼이 두 가지 유형의 클라이언트에 REST API를 제공합니다:
 1) 내부 VPC 및 AWS Direct Connect로 연결된 1급 병원 파트너: API 트래픽은 절대 퍼블릭 인터넷으로 라우팅되어서는 안 되며, 특정 Interface VPC Endpoint(`vpce-...`)에서 온 요청만 허용해야 합니다.
 2) 외부 SaaS 협력사: 퍼블릭 HTTPS로 접속하되 클라이언트 X.509 인증서 기반 상호 TLS(mTLS) 인증과 협력사별 초당 호출 한도(Rate Limiting) 및 월간 할당량(Quota)을 강제해야 합니다.
 
@@ -418,7 +373,7 @@ Client 2 (External SaaS) -> Public HTTPS + mTLS + Per-partner throttling & month
   - A: Edge-Optimized API는 항상 퍼블릭 엔드포인트로 노출되므로 사설 전용 요구사항을 위반합니다.
   - C: 불필요한 자체 관리 오버헤드가 발생합니다.
   - D: Private API에는 Edge-Optimized 및 퍼블릭 Custom Domain mTLS 패턴을 그대로 적용할 수 없습니다.','API Gateway 타입 구분: **Private REST API** = VPC/DX 전용(`aws:SourceVpce`), **REST API** = Usage Plans/API Keys/WAF/mTLS/요청 변환 지원, **HTTP API** = 저비용·초저지연 OIDC/JWT(Usage Plans/Private 미지원).');
-INSERT INTO "questions" VALUES(35,3,9,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 버스트 성 서버리스 워크로드의 Aurora 커넥션 폭주(Connection Storm) 및 페일오버 지연 해결','수강 신청 및 이벤트 응모 시즌마다 AWS Lambda 동시 실행 수가 50에서 4,000으로 급증합니다. Lambda 함수들은 Amazon Aurora PostgreSQL에 연결해 트랜잭션을 처리하는데, 트래픽 급증 시 `FATAL: remaining connection slots are reserved` 오류가 속출하고 Aurora Writer 장애 조치 시 새 DB IP/DNS 캐시 반영 지연으로 60초 이상 애플리케이션 오류가 지속됩니다. 데이터베이스는 반드시 관계형 ACID 트랜잭션을 유지해야 합니다.
+INSERT INTO "questions" VALUES(35,3,9,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 버스트 성 서버리스 워크로드의 Aurora 커넥션 폭주(Connection Storm) 및 페일오버 지연 해결','수강 신청 및 이벤트 응모 시즌마다 AWS Lambda 동시 실행 수가 50에서 4,000으로 급증합니다. Lambda 함수들은 Amazon Aurora PostgreSQL에 연결해 트랜잭션을 처리하는데, 트래픽 급증 시 `FATAL: remaining connection slots are reserved` 오류가 속출하고 Aurora Writer 장애 조치 시 새 DB IP/DNS 캐시 반영 지연으로 60초 이상 애플리케이션 오류가 지속됩니다. 데이터베이스는 반드시 관계형 ACID 트랜잭션을 유지해야 합니다.
 
 최소한의 코드 수정으로 DB 커넥션 고갈과 페일오버 중단을 해결하는 방법은 무엇입니까?','Symptom: Lambda burst (50 -> 4,000 concurrent) exhausts Aurora max_connections & TLS/IAM auth CPU
 Failover delay: 60s+ client connection re-establishment lag','[{"label": "A", "text": "Lambda 함수 코드 내부에서 매 핸들러 호출마다 DB 연결을 열었다 닫도록 수정한다."}, {"label": "B", "text": "Amazon RDS Proxy를 Aurora 앞에 배치하고 Lambda가 RDS Proxy 엔드포인트(IAM DB 인증 또는 Secrets Manager 연동)로 접속하게 한다."}, {"label": "C", "text": "Aurora를 DynamoDB로 전면 재작성하여 커넥션 개념을 없앤다."}, {"label": "D", "text": "Lambda 함수를 VPC 외부로 꺼내면 DB 커넥션 풀 제한이 사라진다."}]','["B"]','B) Amazon RDS Proxy를 Aurora 앞에 배치하고 Lambda가 RDS Proxy 엔드포인트로 연결해 커넥션 멀티플렉싱 및 고속 페일오버를 구현한다.','Amazon RDS Proxy, Connection Pooling, Multiplexing, Lambda Burst, Aurora Failover Reduction','• 정답(B): **Amazon RDS Proxy** 는 완전관리형 데이터베이스 프록시로서 수천 개의 Lambda 실행 환경에서 유입되는 연결을 소수의 물리적 DB 커넥션으로 풀링/멀티플렉싱하여 DB 메모리 및 CPU 고갈을 방지합니다. 또한 Aurora 장애 조치 시 프록시가 클라이언트 유휴 연결을 유지한 채 백그라운드에서 새 Writer로 즉시 전환하므로 **페일오버 복구 시간을 최대 66%까지 단축**합니다.
@@ -426,7 +381,7 @@ Failover delay: 60s+ client connection re-establishment lag','[{"label": "A", "t
   - A: 매 호출마다 TCP/TLS/인증 핸드셰이크를 반복하면 오히려 DB CPU가 100%에 도달해 더 빠르게 마비됩니다.
   - C: 관계형 ACID 유지 및 최소 코드 수정 요건에 위배됩니다.
   - D: VPC 외부 Lambda도 결국 DB 커넥션 슬롯을 점유하며 사설 서브넷 DB에는 접근조차 할 수 없습니다.','Lambda + RDS/Aurora + 동시성 폭발/커넥션 고갈/페일오버 지연 = **Amazon RDS Proxy**!');
-INSERT INTO "questions" VALUES(36,3,10,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 가용 영역 회색 장애(AZ Gray Failure) 탐지 및 Route 53 ARC Zonal Shift 즉각 대피','미션 크리티컬 전자결제 API가 `ap-northeast-2` 의 3개 가용 영역(AZ-a, AZ-b, AZ-c)에 걸쳐 ALB + EKS 클러스터로 운영되고 있습니다. 과거 특정 단일 AZ에서 네트워크 패킷 드롭이나 스토리지 지연 같은 ''회색 장애(Gray Failure)''가 발생했을 때, 인스턴스 헬스 체크는 통과하면서도 실제 사용자 요청의 30%가 타임아웃되는 현상이 빚어졌고 수동으로 Auto Scaling/라우팅을 걷어내는 데 45분이 걸렸습니다.
+INSERT INTO "questions" VALUES(36,3,10,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 가용 영역 회색 장애(AZ Gray Failure) 탐지 및 Route 53 ARC Zonal Shift 즉각 대피','미션 크리티컬 전자결제 API가 `ap-northeast-2` 의 3개 가용 영역(AZ-a, AZ-b, AZ-c)에 걸쳐 ALB + EKS 클러스터로 운영되고 있습니다. 과거 특정 단일 AZ에서 네트워크 패킷 드롭이나 스토리지 지연 같은 ''회색 장애(Gray Failure)''가 발생했을 때, 인스턴스 헬스 체크는 통과하면서도 실제 사용자 요청의 30%가 타임아웃되는 현상이 빚어졌고 수동으로 Auto Scaling/라우팅을 걷어내는 데 45분이 걸렸습니다.
 
 단일 AZ 장애 시 DNS TTL 대기나 복잡한 스크립트 없이 **수십 초 내에 해당 AZ를 트래픽 경로에서 안전하게 격리**하고 카오스 테스트로 사전 검증할 수 있는 아키텍처는 무엇입니까?','Problem: Single AZ Gray Failure causes partial timeouts while EC2/Pod health checks stay green
 Need: Rapid traffic evacuation from an impaired AZ + automated practice/chaos validation','[{"label": "A", "text": "Amazon Route 53 Application Recovery Controller(ARC)의 Zonal Shift(및 AWS 주도 Zonal Autoshift)를 ALB/NLB에 활성화하고, AWS Fault Injection Service(FIS)로 주기적 단일 AZ 격리 테스트를 수행한다."}, {"label": "B", "text": "장애 발생 시마다 Terraform 코드를 수정해 해당 AZ 서브넷을 삭제하고 `terraform apply`를 실행한다."}, {"label": "C", "text": "ALB의 Cross-Zone Load Balancing을 반드시 영구 비활성화하면 단일 AZ 장애 시 자동 복구된다."}, {"label": "D", "text": "전체 리전을 다른 리전으로 통째로 페일오버하는 것 외에는 단일 AZ만 대피시킬 방법이 없다."}]','["A"]','A) Route 53 Application Recovery Controller(ARC)의 Zonal Shift / Zonal Autoshift를 ALB/NLB에 활성화하고, AWS Fault Injection Service(FIS)로 AZ 격리 훈련을 정례화한다.','Route 53 ARC Zonal Shift, Zonal Autoshift, Gray Failure, AWS Fault Injection Service (FIS), Multi-AZ Resilience','• 정답(A): **Route 53 ARC Zonal Shift** 를 사용하면 단일 API 호출이나 콘솔 클릭 한 번으로 ALB/NLB/EKS/ASG 등에서 특정 장애 AZ로 향하는 트래픽을 즉시 다른 정상 AZ로 우회(Evacuate)시킬 수 있습니다(**Zonal Autoshift** 활성화 시 AWS가 내부 텔레메트리로 회색 장애를 감지해 자동 대피 및 연습 실행 수행). 또한 **AWS FIS** 를 통해 실제 AZ Blackhole 장애를 안전하게 주입·검증할 수 있습니다.
@@ -444,7 +399,7 @@ INSERT INTO "questions" VALUES(37,3,11,2,2,2,'SAP-C02 공식 Exam Guide 아키�
 • 오답 분석:
   - C: EBS 암호화는 디스크(At-rest)만 보호할 뿐 실행 중인 OS 메모리(In-use) 보호 기능이 아닙니다.
   - D, E: 환경 변수나 파일 권한 설정은 OS 관리자/커널 수준 메모리 접근을 막을 수 없습니다.','메모리 상(In-use) 데이터 보호 및 `root` 사용자로부터의 키 격리 = **AWS Nitro Enclaves + KMS `RecipientAttestation`**!');
-INSERT INTO "questions" VALUES(38,3,12,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 50만 대 커넥티드 카 텔레메트리 실시간 이상 탐지 및 S3 Apache Iceberg 레이크하우스 적재','자동차 제조사가 50만 대의 커넥티드 카에서 매초 MQTT 프로토콜로 주행·배터리 텔레메트리를 수집하는 신규 플랫폼을 구축합니다. 요구사항은 두 가지입니다:
+INSERT INTO "questions" VALUES(38,3,12,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] 50만 대 커넥티드 카 텔레메트리 실시간 이상 탐지 및 S3 Apache Iceberg 레이크하우스 적재','자동차 제조사가 50만 대의 커넥티드 카에서 매초 MQTT 프로토콜로 주행·배터리 텔레메트리를 수집하는 신규 플랫폼을 구축합니다. 요구사항은 두 가지입니다:
 1) 배터리 과열 등 치명적 이상 패턴은 발생 후 5초 이내에 연속 슬라이딩 윈도우(Sliding Window) 분석으로 탐지하여 긴급 알림을 발송할 것
 2) 수집된 모든 원시 데이터는 Amazon S3 기반 데이터 레이크에 저장하되, 법적 삭제 요청(GDPR Right to be Forgotten)과 스키마 진화를 지원하기 위해 S3 위에서 직접 **ACID UPDATE/DELETE** 가 가능한 개방형 테이블 포맷을 사용할 것
 
@@ -455,7 +410,7 @@ Path 2: S3 Data Lake with ACID row-level UPDATE/DELETE & schema evolution','[{"l
   - B: 자체 MQTT 클러스터 운영과 원시 JSON 전체 재작성은 막대한 비용·운영 오버헤드를 초래합니다.
   - C: 50만 개의 동시 커넥션을 단일 RDBMS가 감당할 수 없습니다.
   - D: 1분 주기 배치 스캔은 5초 이내 탐지 SLA를 충족하지 못합니다.','S3 위에서 행 수준 `UPDATE/DELETE` 및 `Time Travel` = **Apache Iceberg / Delta Lake / Apache Hudi**; 실시간 5초 미만 스트림 윈도우 분석 = **Managed Service for Apache Flink**!');
-INSERT INTO "questions" VALUES(39,3,13,2,2,3,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] S3 Multi-Region Access Points + 양방향 CRR + S3 Replication Time Control(RTC)','글로벌 영상 편집 협업 플랫폼이 북미(`us-east-1`)와 유럽(`eu-west-1`) 사용자에게 단일 글로벌 S3 엔드포인트를 제공하려 합니다. 사용자가 대용량 미디어 파일을 업로드하거나 다운로드할 때 네트워크 지연이 가장 짧은 리전의 S3 버킷으로 자동 라우팅되어야 하며, 두 리전 버킷 간에는 파일 생성과 삭제 마커가 양방향으로 동기화되되 규제 계약상 **99.99%의 객체가 15분 이내에 복제 완료(SLA)** 되어야 합니다.
+INSERT INTO "questions" VALUES(39,3,13,1,2,3,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] S3 Multi-Region Access Points + 양방향 CRR + S3 Replication Time Control(RTC)','글로벌 영상 편집 협업 플랫폼이 북미(`us-east-1`)와 유럽(`eu-west-1`) 사용자에게 단일 글로벌 S3 엔드포인트를 제공하려 합니다. 사용자가 대용량 미디어 파일을 업로드하거나 다운로드할 때 네트워크 지연이 가장 짧은 리전의 S3 버킷으로 자동 라우팅되어야 하며, 두 리전 버킷 간에는 파일 생성과 삭제 마커가 양방향으로 동기화되되 규제 계약상 **99.99%의 객체가 15분 이내에 복제 완료(SLA)** 되어야 합니다.
 
 이 글로벌 스토리지 아키텍처를 구현하기 위해 반드시 구성해야 할 3가지 요소는 무엇입니까? (Select THREE.)','Global S3 Storage Goals:
 - Single global endpoint routing to lowest-latency Region
@@ -478,7 +433,7 @@ INSERT INTO "questions" VALUES(40,3,14,2,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: 이미지 내 장기 키 하드코딩은 심각한 자격 증명 유출 위험입니다.
   - C: Hop Limit 3은 Pod가 노드 메타데이터에 접근하는 경로를 그대로 열어둡니다.
   - D: `privileged: true` 는 컨테이너 탈출(Container Escape)을 허용하는 위험한 설정입니다.','EKS 보안 암기: **`IMDSv2` + `HopLimit=1`** = Pod가 EC2 노드 IAM 역할 탈취 차단, **`EKS Pod Identity / IRSA`** = Pod별 최소 권한, **`Karpenter`** = 초고속 노드 빈패킹!');
-INSERT INTO "questions" VALUES(41,3,15,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] Step Functions Distributed Map을 활용한 1,000만 건 S3 대용량 병렬 배치 처리','금융 데이터 팀이 매일 밤 Amazon S3 버킷에 적재된 1,000만 개의 거래 정산 CSV 파일을 검증·변환하여 요약 리포트를 S3에 출력해야 합니다. 기존 단일 EC2 Python 스크립트는 처리에 14시간이 걸렸으며, 일반 Step Functions Map 상태는 40개 동시 실행 및 25,000개 실행 이력 이벤트 제한 때문에 1,000만 개 항목을 직접 순회할 수 없었습니다.
+INSERT INTO "questions" VALUES(41,3,15,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] Step Functions Distributed Map을 활용한 1,000만 건 S3 대용량 병렬 배치 처리','금융 데이터 팀이 매일 밤 Amazon S3 버킷에 적재된 1,000만 개의 거래 정산 CSV 파일을 검증·변환하여 요약 리포트를 S3에 출력해야 합니다. 기존 단일 EC2 Python 스크립트는 처리에 14시간이 걸렸으며, 일반 Step Functions Map 상태는 40개 동시 실행 및 25,000개 실행 이력 이벤트 제한 때문에 1,000만 개 항목을 직접 순회할 수 없었습니다.
 
 서버를 프로비저닝하지 않고 30분 이내에 1,000만 개의 S3 객체를 대규모 병렬 처리하며 실행 결과를 S3로 집계하는 최적의 설계는 무엇입니까?','Batch Requirement:
 - 10,000,000 CSV objects in S3
@@ -488,7 +443,7 @@ INSERT INTO "questions" VALUES(41,3,15,2,1,1,'SAP-C02 공식 Exam Guide 아키�
   - A: Inline Map은 페이로드 256KB 및 25,000개 상태 전이 이력, 최대 동시성 40 제한에 즉시 걸립니다.
   - C: 단일 Lambda(최대 15분)로는 1,000만 개 파일 순차/로컬 병렬 처리를 완료할 수 없습니다.
   - D: EC2 1대 순차 처리는 30분 SLA에 절대 도달할 수 없습니다.','S3의 수백만~수천만 개 객체 서버리스 병렬 처리 = **Step Functions Distributed Map + ItemBatcher + ResultWriter**!');
-INSERT INTO "questions" VALUES(42,3,16,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] Cognito User/Identity Pools + Amazon Verified Permissions(Cedar) 세밀한 멀티테넌트 인가','엔터프라이즈 문서 협업 SaaS가 고객사(Tenant)별 SAML/OIDC 기업 로그인을 연동하고, 두 가지 권한 요건을 구현하려고 합니다:
+INSERT INTO "questions" VALUES(42,3,16,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2] Cognito User/Identity Pools + Amazon Verified Permissions(Cedar) 세밀한 멀티테넌트 인가','엔터프라이즈 문서 협업 SaaS가 고객사(Tenant)별 SAML/OIDC 기업 로그인을 연동하고, 두 가지 권한 요건을 구현하려고 합니다:
 1) 브라우저 클라이언트가 백엔드 서버를 거치지 않고 S3 버킷 내 본인 테넌트 프리픽스(`s3://docs-bucket/${tenant_id}/${user_sub}/*`)로 대용량 파일을 직접 업로드할 수 있도록 임시 AWS 자격 증명을 발급할 것
 2) 애플리케이션 내부의 세밀한 인가 규칙(예: ''동일 부서 소속이고 문서가 Draft 상태이며 작성자 본인일 때만 Edit 허용'')을 애플리케이션 코드 하드코딩 없이 외부 정책 엔진으로 분리·감사할 것
 
@@ -499,7 +454,7 @@ INSERT INTO "questions" VALUES(42,3,16,2,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: 브라우저에 장기 IAM 키 노출 및 클라이언트 측 인가 검증은 치명적 보안 취약점입니다.
   - C: IAM User는 계정당 5,000명 한도가 있으며 B2B/B2C 최종 사용자 인증용이 아닙니다.
   - D: Lambda Authorizer는 API 요청(6MB/10MB 페이로드 등) 인가용이며 대용량 파일 바디 중계 시 병목·타임아웃이 발생합니다.','인증/인가 역할 분담: 앱 사용자 인증 = **Cognito User Pools**, AWS 리소스(S3/DDB) 직접 접근용 STS 발급 = **Cognito Identity Pools**, 비즈니스 세밀한 인가(Cedar) = **Amazon Verified Permissions**!');
-INSERT INTO "questions" VALUES(43,4,1,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] S3 Storage Lens 전사 가시성 확보 및 미완료 멀티파트/이전 버전 비용 누수 제거','40개 AWS 계정에 걸쳐 총 3.5 PB의 Amazon S3 데이터를 운영하는 엔터프라이즈에서 최근 6개월간 객체 수는 거의 변하지 않았는데도 월별 S3 스토리지 청구액이 매달 18%씩 급증하고 있습니다. 아키텍트는 추가적인 커스텀 스크립트 개발 없이 조직 전체 계정·버킷·프리픽스 수준에서 스토리지 증가 원인을 한눈에 진단하고, 향후 불필요한 미완료 멀티파트 업로드와 오래된 비최신(Noncurrent) 버전 비용을 자동 차단해야 합니다.
+INSERT INTO "questions" VALUES(43,4,1,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] S3 Storage Lens 전사 가시성 확보 및 미완료 멀티파트/이전 버전 비용 누수 제거','40개 AWS 계정에 걸쳐 총 3.5 PB의 Amazon S3 데이터를 운영하는 엔터프라이즈에서 최근 6개월간 객체 수는 거의 변하지 않았는데도 월별 S3 스토리지 청구액이 매달 18%씩 급증하고 있습니다. 아키텍트는 추가적인 커스텀 스크립트 개발 없이 조직 전체 계정·버킷·프리픽스 수준에서 스토리지 증가 원인을 한눈에 진단하고, 향후 불필요한 미완료 멀티파트 업로드와 오래된 비최신(Noncurrent) 버전 비용을 자동 차단해야 합니다.
 
 가장 효율적인 진단 및 개선 조합은 무엇입니까?','Symptom: Object count stable, yet S3 storage bill grows 18%/month across 40 AWS accounts
 Suspects: Orphaned Incomplete Multipart Uploads, Noncurrent Object Versions','[{"label": "A", "text": "관리자 계정에서 40개 계정의 모든 버킷에 `aws s3api list-objects-v2` 를 매일 Lambda로 실행해 DynamoDB에 적재한 뒤 분석한다."}, {"label": "B", "text": "AWS Organizations 통합 Amazon S3 Storage Lens(Advanced Metrics 포함) 대시보드를 활성화해 계정/버킷/프리픽스별 IncompleteMultipartUploadStorageBytes 및 NonCurrentVersionStorageBytes를 식별하고, S3 Lifecycle 규칙으로 AbortIncompleteMultipartUpload(예: 7일) 및 NoncurrentVersionExpiration을 적용한다."}, {"label": "C", "text": "모든 버킷의 Versioning을 즉시 영구 비활성화할 수 있도록 삭제 후 재생성한다."}, {"label": "D", "text": "AWS Cost Explorer에서 S3 API Request 비용만 필터링하여 어떤 프리픽스에 고아 파일이 있는지 파악한다."}]','["B"]','B) AWS Organizations 통합 Amazon S3 Storage Lens로 미완료 멀티파트·이전 버전 용량을 식별하고, S3 Lifecycle 규칙(AbortIncompleteMultipartUpload, NoncurrentVersionExpiration)으로 자동 정리한다.','S3 Storage Lens, IncompleteMultipartUploadStorageBytes, NoncurrentVersionStorageBytes, S3 Lifecycle','• 정답(B): **Amazon S3 Storage Lens** 는 AWS Organizations 전체의 S3 사용량과 비용 효율 지표를 단일 대시보드로 집계합니다. 특히 Advanced Metrics를 활성화하면 버킷·프리픽스 단위로 **미완료 멀티파트 업로드 바이트**와 **비최신(Noncurrent) 버전 비율**을 즉시 포착할 수 있으며, 이후 **S3 Lifecycle 규칙** 의 `AbortIncompleteMultipartUpload` 와 `NoncurrentVersionExpiration` 으로 추가 비용 없이 자동 삭제할 수 있습니다.
@@ -507,7 +462,7 @@ Suspects: Orphaned Incomplete Multipart Uploads, Noncurrent Object Versions','[{
   - A: 수십억 개 객체에 대해 매일 `ListObjectsV2` 를 호출하면 막대한 LIST API 요금과 Lambda 타임아웃이 발생합니다.
   - C: S3 버킷은 한 번 Versioning을 켜면 완전 비활성화가 불가(Suspended만 가능)하며 기존 비최신 버전도 자동 삭제되지 않습니다.
   - D: Cost Explorer는 버킷·프리픽스 수준의 비최신 버전/미완료 멀티파트 용량 메트릭을 제공하지 않습니다.','멀티어카운트 S3 비용 누수(미완료 멀티파트·비최신 버전·콜드 프리픽스) 진단 = **S3 Storage Lens**, 자동 정리 = **S3 Lifecycle**!');
-INSERT INTO "questions" VALUES(44,4,2,3,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] S3 Express One Zone(초고속 소형 ML 텐서) vs S3 Glacier Instant Retrieval(저비용 즉시 의료영상)','AI 헬스케어 기업이 두 가지 S3 워크로드의 성능과 비용을 최적화하려고 합니다:
+INSERT INTO "questions" VALUES(44,4,2,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] S3 Express One Zone(초고속 소형 ML 텐서) vs S3 Glacier Instant Retrieval(저비용 즉시 의료영상)','AI 헬스케어 기업이 두 가지 S3 워크로드의 성능과 비용을 최적화하려고 합니다:
 1) 단일 AZ(`us-east-1a`)에서 실행 중인 분산 GPU PyTorch 학습 클러스터가 1억 개의 소형 50KB 텐서 파일을 초당 수십만 번 반복 조회할 때 S3 Standard의 높은 GET 요청 요금과 10~20ms의 지연 시간 때문에 GPU 활용률이 45%로 떨어졌습니다.
 2) 800 TB 규모의 과거 환자 DICOM 의료 영상은 분기당 1회 미만으로 조회되지만, 의사가 열람 요청 시 **수 밀리초(ms) 내에 즉시 다운로드** 되어야 하며 스토리지 단가를 대폭 낮춰야 합니다.
 
@@ -518,7 +473,7 @@ Workload 2: 800 TB cold DICOM archive, <1 read/quarter, MUST support millisecond
 • 오답 분석:
   - B, D: Archive Access 및 Glacier Flexible Retrieval은 조회 전 수 분~수 시간의 복원(Restore) 대기가 필요해 실시간 ML 학습이나 의사의 ms 즉시 열람 요건을 충족하지 못합니다.
   - E: S3 One Zone-IA는 단일 AZ 전용이라 다중 AZ 내구성을 제공하지 않으며 장기 콜드 데이터 비용도 Glacier Instant Retrieval보다 비쌉니다.','S3 클래스 의사결정 핵심: 초고속 단일 AZ 1~9ms = **S3 Express One Zone**, 분기 1회 미만 + ms 즉시 조회 = **S3 Glacier Instant Retrieval**!');
-INSERT INTO "questions" VALUES(45,4,3,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] EBS gp3 / io2 Block Express 전환 및 EC2 Nitro 인스턴스 EBS 대역폭 병목 해소','고성능 OLTP 데이터베이스가 `m5.4xlarge` 인스턴스 위에서 `io1` EBS 볼륨(10 TB, 20,000 프로비저닝 IOPS, 1,000 MB/s 기대)에 연결되어 운영 중입니다. 그러나 야간 대량 배치 시간대에 CloudWatch `VolumeQueueLength` 가 급증하고 실제 처리량이 약 590 MB/s(4,750 Mbps)에서 천장을 치며 멈추는 현상이 발생했습니다. 또한 데이터베이스 부하 특성상 평소에는 12,000 IOPS / 750 MB/s 이하로 충분하며 스토리지 비용을 40% 이상 절감하고자 합니다.
+INSERT INTO "questions" VALUES(45,4,3,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] EBS gp3 / io2 Block Express 전환 및 EC2 Nitro 인스턴스 EBS 대역폭 병목 해소','고성능 OLTP 데이터베이스가 `m5.4xlarge` 인스턴스 위에서 `io1` EBS 볼륨(10 TB, 20,000 프로비저닝 IOPS, 1,000 MB/s 기대)에 연결되어 운영 중입니다. 그러나 야간 대량 배치 시간대에 CloudWatch `VolumeQueueLength` 가 급증하고 실제 처리량이 약 590 MB/s(4,750 Mbps)에서 천장을 치며 멈추는 현상이 발생했습니다. 또한 데이터베이스 부하 특성상 평소에는 12,000 IOPS / 750 MB/s 이하로 충분하며 스토리지 비용을 40% 이상 절감하고자 합니다.
 
 성능 병목 원인과 비용·성능 동시 개선 방안으로 가장 정확한 것은 무엇입니까?','Current: m5.4xlarge (Max EBS bandwidth = 4,750 Mbps ≈ 593 MB/s, Max 18,750 IOPS) + io1 (20,000 IOPS)
 Actual requirement: <= 12,000 IOPS, 750 MB/s burst, cost reduction >40%','[{"label": "A", "text": "m5.4xlarge 인스턴스의 EBS 최적화 대역폭 한도(4,750 Mbps ≈ 593 MB/s)가 병목이므로 더 높은 EBS 대역폭을 지원하는 Nitro 기반 인스턴스(예: r6i.8xlarge 또는 m6i.8xlarge)로 스케일업하고, 볼륨은 12,000 IOPS · 750 MB/s로 설정한 EBS gp3로 무중단 수정(Elastic Volumes)한다."}, {"label": "B", "text": "인스턴스 타입은 m5.4xlarge로 유지한 채 EBS 볼륨만 io2 Block Express 64,000 IOPS로 업그레이드하면 즉시 2,000 MB/s 처리량이 나온다."}, {"label": "C", "text": "EBS gp2 볼륨 10 TB로 변경해 30,000 IOPS를 얻지만 처리량 제한은 250 MB/s로 제한되므로 그대로 사용한다."}, {"label": "D", "text": "EBS 대신 Instance Store(NVMe)를 영구 DB 스토리지로 전환해 장애 시 스냅샷 없이 운영한다."}]','["A"]','A) 인스턴스 EBS 대역폭 한도(4,750 Mbps) 병목 해소를 위해 m6i/r6i.8xlarge 등 고대역폭 인스턴스로 변경하고, 볼륨은 12,000 IOPS · 750 MB/s의 EBS gp3로 Elastic Volumes 무중단 전환한다.','EBS gp3, io2 Block Express, Instance EBS Bandwidth Bottleneck, Elastic Volumes, VolumeQueueLength','• 정답(A): SAP-C02 성능 튜닝의 단골 함정 중 하나는 **볼륨 IOPS/Throughput만 높이고 EC2 인스턴스 자체의 EBS-Optimized 대역폭 한도를 확인하지 않는 것** 입니다. `m5.4xlarge` 는 전용 EBS 대역폭 상한이 4,750 Mbps(약 593 MB/s)이므로 750 MB/s 이상을 내려면 인스턴스를 상위 대역폭(예: `m6i.8xlarge` 10 Gbps / Dedicated EBS)으로 올려야 합니다. 또한 요구치가 16,000 IOPS / 1,000 MB/s 이내이므로 `io1` 대신 **`gp3`**(IOPS와 MB/s 독립 프로비저닝, 볼륨 크기 무관)로 다운타임 없이 전환하면 비용이 대폭 절감됩니다.
@@ -536,7 +491,7 @@ EFS 용량(40 GB)을 인위적으로 10 TB로 부풀리지 않으면서 버스�
   - A: 더미 파일을 채워 넣는 것은 불필요한 EFS GB당 스토리지 비용을 매월 낭비하는 안티패턴입니다.
   - C: 백업 추가는 처리량 크레딧 고갈을 해결하지 못합니다.
   - D: EBS Multi-Attach는 클러스터 인식 파일시스템(GFS2 등) 없이 표준 ext4/xfs로 동시 마운트 시 파일시스템이 즉시 손상되며 단일 AZ 내 io2 블록 장치로 제한됩니다.','EFS 스파이크 크레딧 고갈(`BurstCreditBalance = 0`) = **Elastic Throughput**(예측 불가 스파이크) 또는 **Provisioned Throughput**(지속 고정 대역폭)!');
-INSERT INTO "questions" VALUES(47,4,5,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] HPC 유전체 연산(FSx for Lustre) vs 멀티프로토콜 엔터프라이즈 NAS(FSx for NetApp ONTAP)','연구 플랫폼 아키텍트가 사내 두 가지 스토리지 병목 워크로드에 대한 최적의 AWS 관리형 파일 시스템을 재선정해야 합니다:
+INSERT INTO "questions" VALUES(47,4,5,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] HPC 유전체 연산(FSx for Lustre) vs 멀티프로토콜 엔터프라이즈 NAS(FSx for NetApp ONTAP)','연구 플랫폼 아키텍트가 사내 두 가지 스토리지 병목 워크로드에 대한 최적의 AWS 관리형 파일 시스템을 재선정해야 합니다:
 1) **워크로드 A**: 수백 대의 EC2 Spot GPU 노드가 S3 데이터 레이크(300 TB)의 데이터를 읽어 초당 수십 GB/s 속도와 서브 밀리초 지연으로 병렬 유전체 시뮬레이션 후 결과를 S3로 다시 내보내야 합니다.
 2) **워크로드 B**: Linux(NFSv4)와 Windows(SMB) 애플리케이션 서버가 동일 파일셋을 동시에 읽고 쓰며, 중복 제거(Deduplication), 압축, 스냅샷 및 Thin Provisioning으로 스토리지 비용을 절감해야 합니다.
 
@@ -546,7 +501,7 @@ Workload B: Dual NFS + SMB multiprotocol access, snapshots, compression & dedupl
   - B: EFS는 NFS 전용이며 SMB 프로토콜을 지원하지 않습니다.
   - C: FSx for Lustre는 SMB 프로토콜이나 ONTAP 스타일 기업용 중복 제거/스냅샷 NAS 용도가 아닙니다.
   - D: Tape Gateway는 VTL(가상 테이프 라이브러리) 백업 전용입니다.','FSx 4총사 암기: **Lustre** = HPC/ML+S3 초고속 연동, **ONTAP** = NFS+SMB+iSCSI+중복제거/스냅샷, **Windows** = AD+NTFS ACL+DFS, **OpenZFS** = 고IOPS 리눅스 NFS+ZFS 스냅샷!');
-INSERT INTO "questions" VALUES(48,4,6,3,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] 온프레미스 야간 대량 NAS 동기화(DataSync) 및 외부 B2B SFTP 무서버화(Transfer Family)','물류 기업이 기존에 직접 관리하던 EC2 배스천/스크립트 서버 두 대를 제거해 운영 비용과 장애를 줄이려고 합니다:
+INSERT INTO "questions" VALUES(48,4,6,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] 온프레미스 야간 대량 NAS 동기화(DataSync) 및 외부 B2B SFTP 무서버화(Transfer Family)','물류 기업이 기존에 직접 관리하던 EC2 배스천/스크립트 서버 두 대를 제거해 운영 비용과 장애를 줄이려고 합니다:
 1) 온프레미스 NAS에서 매일 밤 15 TB의 물류 정산 파일을 Direct Connect를 통해 S3로 전송하는 취약한 `cron + aws s3 sync` EC2 스크립트를 대체하고, 전송 중 대역폭 제한(Bandwidth Throttling), 암호화, 자동 체크섬 무결성 검증을 원합니다.
 2) 200개 외부 협력사가 매일 SFTP 클라이언트로 송장 CSV 파일을 업로드하던 EC2 OpenSSH 서버를 제거하고, 기존 SFTP 클라이언트 설정 변경 없이 파일이 곧바로 S3 버킷에 저장되게 하려 합니다.
 
@@ -558,7 +513,7 @@ Legacy 2: Self-managed EC2 OpenSSH SFTP server for 200 external B2B vendors','[{
   - C: 매일 밤 반복 동기화에 오프라인 물리 장비 Snowcone 배송은 비현실적입니다.
   - D: B2B 자동화 파이프라인은 표준 SFTP 프로토콜 유지가 조건입니다.
   - E: SMB 445 포트를 인터넷에 직접 여는 것은 심각한 보안 위험입니다.','프로토콜 기반 구분: 온프레미스 NAS↔AWS 대용량 고속 복제(체크섬/대역폭제어) = **DataSync**, 외부 파트너 SFTP/FTPS/AS2 연동 = **Transfer Family**, 온프레미스 앱 로컬 저지연 S3 캐싱 = **Storage Gateway**!');
-INSERT INTO "questions" VALUES(49,4,7,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] FinOps 고도화: CUR 2.0 + EKS Split Cost Allocation + Compute Optimizer 메모리 메트릭 + Savings Plans','클라우드 플랫폼 팀이 매달 40만 달러에 달하는 컴퓨팅 비용을 최적화하기 위해 FinOps 개선 프로젝트를 진행 중입니다.
+INSERT INTO "questions" VALUES(49,4,7,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] FinOps 고도화: CUR 2.0 + EKS Split Cost Allocation + Compute Optimizer 메모리 메트릭 + Savings Plans','클라우드 플랫폼 팀이 매달 40만 달러에 달하는 컴퓨팅 비용을 최적화하기 위해 FinOps 개선 프로젝트를 진행 중입니다.
 1) 멀티테넌트 Amazon EKS 클러스터 내부에서 어떤 네임스페이스/라벨이 EC2 노드 비용의 얼마를 점유하는지 정확한 Showback 리포트를 산출해야 합니다.
 2) CPU 사용률은 낮지만 실제 메모리 사용량이 15% 미만인 과대 프로비저닝(Over-provisioned) EC2 인스턴스까지 정확히 식별해 다운사이징(Right-sizing)해야 합니다.
 3) 향후 1년간 팀들이 EC2 인스턴스 패밀리·리전을 변경하거나 일부를 AWS Fargate 및 AWS Lambda로 현대화하더라도 최대 할인 혜택을 유지하고 싶습니다.
@@ -571,7 +526,7 @@ INSERT INTO "questions" VALUES(49,4,7,3,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - B: CloudWatch Agent 없이는 Compute Optimizer가 메모리 사용률을 볼 수 없으며, Standard RI는 리전·패밀리·EC2 고정이라 Fargate/Lambda 전환 시 매몰 비용이 발생합니다.
   - C: Trusted Advisor 무료 체크는 EKS Pod 비용 분할 및 메모리 기반 우측 사이징을 제공하지 않습니다.
   - D: EC2 Instance Savings Plans는 특정 리전/패밀리의 EC2에만 적용되며 Fargate와 Lambda에는 적용되지 않습니다.','SAP-C02 FinOps 암기 포인트: 1) EC2 OS 메모리 기반 Right-sizing = **CloudWatch Agent + Compute Optimizer**, 2) EC2+Fargate+Lambda 유연 할인 = **Compute Savings Plans**, 3) EKS/ECS Pod 단위 원가 배부 = **Split Cost Allocation Data**!');
-INSERT INTO "questions" VALUES(50,4,8,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] DynamoDB 핫 파티션 키 쓰기 스로틀링(Write Sharding) 및 예측 가능한 주기적 부하 비용 절감','글로벌 모바일 게임의 실시간 투표·집계 서비스가 Amazon DynamoDB 테이블(Provisioned Mode, 10,000 WCU)을 사용 중입니다. 파티션 키가 `region_code` (예: `KR`, `US`, `JP`)로 설계되어 있어, 한국(`KR`) 이벤트 시작 시 전체 테이블 WCU의 35%만 사용 중임에도 `ProvisionedThroughputExceededException` 이 대량 발생하고 있습니다. 또한 하루 중 16시간은 트래픽이 200 WCU 미만이지만 나머지 8시간은 8,000 WCU로 예측 가능하게 상승합니다.
+INSERT INTO "questions" VALUES(50,4,8,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] DynamoDB 핫 파티션 키 쓰기 스로틀링(Write Sharding) 및 예측 가능한 주기적 부하 비용 절감','글로벌 모바일 게임의 실시간 투표·집계 서비스가 Amazon DynamoDB 테이블(Provisioned Mode, 10,000 WCU)을 사용 중입니다. 파티션 키가 `region_code` (예: `KR`, `US`, `JP`)로 설계되어 있어, 한국(`KR`) 이벤트 시작 시 전체 테이블 WCU의 35%만 사용 중임에도 `ProvisionedThroughputExceededException` 이 대량 발생하고 있습니다. 또한 하루 중 16시간은 트래픽이 200 WCU 미만이지만 나머지 8시간은 8,000 WCU로 예측 가능하게 상승합니다.
 
 핫 파티션 병목과 불필요한 유휴 WCU 과금을 동시에 해결하는 최적의 개선안은 무엇입니까?','Current PK: region_code (''KR'' receives 90% of writes -> exceeds single partition 1,000 WCU hard ceiling!)
 Traffic Pattern: Predictable daily curve (200 WCU for 16h, 8,000 WCU for 8h)','[{"label": "A", "text": "파티션 키에 랜덤/해시 접미사(0~19)를 붙이는 Write Sharding(`KR#0` ~ `KR#19`)으로 쓰기를 여러 물리 파티션에 분산하고, DynamoDB Auto Scaling(최소 200 ~ 최대 10,000 WCU, Target Utilization 70%)을 구성하거나 예측 패턴 외 불규칙 스파이크 시 On-Demand와 비용을 비교한다."}, {"label": "B", "text": "DynamoDB 앞에 DAX(DynamoDB Accelerator) 클러스터를 배치하면 핫 파티션 키 쓰기 스로틀링이 자동으로 분산된다."}, {"label": "C", "text": "테이블 WCU를 50,000으로 상시 고정 프로비저닝하면 단일 파티션 키 `KR`도 즉시 50,000 WCU를 수용한다."}, {"label": "D", "text": "DynamoDB Streams를 끄면 파티션당 1,000 WCU 제한이 10,000 WCU로 늘어난다."}]','["A"]','A) Write Sharding(`KR#0`..`KR#19`)으로 단일 핫 파티션 쓰기 집중을 분산시키고, 예측 가능한 일간 부하 곡선에 맞춰 DynamoDB Auto Scaling(및 필요 시 Reserved Capacity)을 적용한다.','DynamoDB Hot Partition, Write Sharding, 1000 WCU Partition Limit, Adaptive Capacity, Auto Scaling','• 정답(A): DynamoDB의 단일 물리 파티션은 최대 **1,000 WCU / 3,000 RCU** 의 하드 한계를 가집니다(Adaptive Capacity로도 단일 파티션 키 `KR` 하나에 1,000 WCU 이상 몰리는 물리 한계는 넘을 수 없음). 따라서 **Write Sharding** (`KR#0` ~ `KR#19` 등 복합 파티션 키)으로 여러 물리 파티션에 쓰기를 고르게 분산해야 합니다. 또한 부하 곡선이 하루 단위로 예측 가능하고 점진적이라면 Provisioned + **Auto Scaling** 이 On-Demand(요청당 단가 높음)보다 훨씬 저렴합니다.
@@ -579,7 +534,7 @@ Traffic Pattern: Predictable daily curve (200 WCU for 16h, 8,000 WCU for 8h)','[
   - B: DAX는 **읽기(Read-through)** 마이크로초 캐시이며 쓰기는 DynamoDB 본 테이블로 그대로 통과(Write-through)하므로 쓰기 핫 파티션을 해결하지 못합니다.
   - C: 전체 테이블 WCU를 올려도 단일 파티션 키 하나가 1,000 WCU 이상을 초과할 수 없습니다.
   - D: Streams 활성화 여부와 단일 파티션 WCU 상한은 무관합니다.','DynamoDB 물리 한계 암기: 단일 파티션 최대 **1,000 WCU / 3,000 RCU / 10 GB** -> 특정 키 집중 시 **Write Sharding**, 예측 가능한 점진적 곡선 = **Provisioned + Auto Scaling**, 예측 불가 돌발 스파이크 = **On-Demand**!');
-INSERT INTO "questions" VALUES(51,4,9,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] Amazon Athena 50 TB 소형 JSON 스캔 비용 폭증 개선 (Parquet 압축 + Partition Projection)','데이터 분석 팀이 S3에 저장된 50 TB 규모의 애플리케이션 로그(하루 약 200만 개의 5 KB 개별 JSON 파일)를 Amazon Athena로 조회하고 있습니다. 단순히 최근 1시간 특정 에러 코드만 조회해도 쿼리당 4분 이상 걸리고 수십 달러가 청구되며, 매일 새 날짜가 생길 때마다 `MSCK REPAIR TABLE` 실행이 타임아웃됩니다.
+INSERT INTO "questions" VALUES(51,4,9,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] Amazon Athena 50 TB 소형 JSON 스캔 비용 폭증 개선 (Parquet 압축 + Partition Projection)','데이터 분석 팀이 S3에 저장된 50 TB 규모의 애플리케이션 로그(하루 약 200만 개의 5 KB 개별 JSON 파일)를 Amazon Athena로 조회하고 있습니다. 단순히 최근 1시간 특정 에러 코드만 조회해도 쿼리당 4분 이상 걸리고 수십 달러가 청구되며, 매일 새 날짜가 생길 때마다 `MSCK REPAIR TABLE` 실행이 타임아웃됩니다.
 
 Athena 쿼리 비용과 지연 시간을 90% 이상 줄이고 파티션 관리 오버헤드를 없애는 개선 방안은 무엇입니까?','Bottleneck:
 - 50 TB split across tens of millions of tiny ~5 KB uncompressed JSON files
@@ -588,7 +543,7 @@ Athena 쿼리 비용과 지연 시간을 90% 이상 줄이고 파티션 관리 �
   - B: 수천만 개의 소형 파일 개수가 줄지 않으면 S3 LIST/GET 오버헤드가 남으며, Gzip은 파일 분할(Splittable)이 제한됩니다.
   - C: `SELECT *` 는 컬럼형 프루닝 이점을 완전히 무력화합니다.
   - D: 50 TB 로그를 RDBMS에 넣으면 스토리지/컴퓨팅 비용이 기하급수적으로 상승합니다.','Athena 튜닝 4대 공식: 1) **Parquet/ORC** (컬럼 프루닝), 2) **Snappy/Zstd 압축**, 3) **128~512MB Compaction** (소형 파일 제거), 4) **Partition Projection** (`MSCK REPAIR` 제거)!');
-INSERT INTO "questions" VALUES(52,4,10,3,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] AWS Lambda Java 콜드 스타트 제거(SnapStart) 및 Graviton2/Power Tuning 비용 최적화','API Gateway 뒤에서 동작하는 두 종류의 AWS Lambda 마이크로서비스를 최적화하려고 합니다:
+INSERT INTO "questions" VALUES(52,4,10,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] AWS Lambda Java 콜드 스타트 제거(SnapStart) 및 Graviton2/Power Tuning 비용 최적화','API Gateway 뒤에서 동작하는 두 종류의 AWS Lambda 마이크로서비스를 최적화하려고 합니다:
 1) **결제 검증 서비스(Java 17 + Spring Boot)**: 의존성 초기화 때문에 콜드 스타트 시 P99 응답 시간이 6.5초까지 치솟아 클라이언트 타임아웃이 발생합니다. Provisioned Concurrency는 상시 비용이 너무 큽니다.
 2) **이미지 메타데이터 파싱 서비스(Python 3.12, x86_64)**: 상시 트래픽이 많아 월간 Lambda GB-초 비용이 가장 크며, 현재 512 MB 메모리로 설정되어 있으나 CPU 바운드 연산으로 실행 시간이 깁니다.
 
@@ -600,7 +555,7 @@ Service 2: Python CPU-bound x86_64 -> high monthly GB-seconds cost','[{"label": 
   - C: 메모리를 128 MB로 낮추면 vCPU도 1/10 수준으로 줄어 Java Spring Boot 콜드 스타트가 오히려 수십 초로 악화됩니다.
   - D: 주기적 Ping(Warmer)은 단 1개의 컨테이너만 따뜻하게 유지할 뿐 동시 트래픽 급증 시 새로 생성되는 실행 환경의 콜드 스타트를 막지 못합니다.
   - E: 타임아웃 값은 최대 허용 실행 시간일 뿐 비용을 줄이지 못합니다.','Lambda 최적화 트레이드오프: Java 콜드 스타트(추가 비용 X) = **SnapStart(Version/Alias 필수)**, 메모리 비례 vCPU = **Power Tuning + arm64(Graviton2)**!');
-INSERT INTO "questions" VALUES(53,4,11,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] CloudFront Cache Policy + Brotli/Gzip 엣지 압축 및 오리진 부하 80% 절감','전자상거래 카탈로그 API(`api.shop.com/v1/products?category=shoes&page=2`)가 CloudFront + ALB + EC2 Auto Scaling 구조로 운영 중입니다. 그러나 모니터링 결과 **CloudFront 캐시 적중률(Cache Hit Ratio)이 4% 미만** 에 불과해 거의 모든 요청이 EC2 오리진까지 전달되고 있으며, EC2 CPU의 35%가 대용량 JSON 응답 Gzip 압축에 소모되고 있습니다. 원인 조사 결과 기존 레거시 Cache Behavior가 `All Headers`, `All Cookies`, `All Query Strings` 를 캐시 키에 포함해 오리진으로 포워딩하고 있었습니다.
+INSERT INTO "questions" VALUES(53,4,11,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] CloudFront Cache Policy + Brotli/Gzip 엣지 압축 및 오리진 부하 80% 절감','전자상거래 카탈로그 API(`api.shop.com/v1/products?category=shoes&page=2`)가 CloudFront + ALB + EC2 Auto Scaling 구조로 운영 중입니다. 그러나 모니터링 결과 **CloudFront 캐시 적중률(Cache Hit Ratio)이 4% 미만** 에 불과해 거의 모든 요청이 EC2 오리진까지 전달되고 있으며, EC2 CPU의 35%가 대용량 JSON 응답 Gzip 압축에 소모되고 있습니다. 원인 조사 결과 기존 레거시 Cache Behavior가 `All Headers`, `All Cookies`, `All Query Strings` 를 캐시 키에 포함해 오리진으로 포워딩하고 있었습니다.
 
 애플리케이션 코드 수정 없이 오리진 부하와 대역폭 비용을 극적으로 개선하는 CloudFront 구성 변경은 무엇입니까?','Current Issue:
 - Cache Hit Ratio < 4% because User-Agent, Authorization/session cookies, and tracking query params (utm_source) fragment the Cache Key
@@ -609,7 +564,7 @@ INSERT INTO "questions" VALUES(53,4,11,3,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: 캐시 키 단편화를 방치한 채 EC2만 키우는 것은 비효율적입니다.
   - C: 공개 카탈로그 응답에는 사용자별 쿠키나 `User-Agent` 분리가 불필요합니다.
   - D: TTL 0초는 캐싱을 사실상 비활성화합니다.','CloudFront Cache Hit Ratio 개선 = **Cache Policy에서 불필요한 Header/Cookie/QueryString 제거** (+ **Origin Request Policy**로 오리진 전달 헤더와 캐시 키 분리)!');
-INSERT INTO "questions" VALUES(54,4,12,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] NAT Gateway 교차 AZ 전송 및 S3/DynamoDB 트래픽으로 인한 월 18,000달러 네트워크 비용 절감','대규모 데이터 파이프라인을 운영하는 계정의 비용 분석 결과, **EC2 Data Transfer 및 NAT Gateway Data Processing 비용** 이 매월 18,000달러나 발생하고 있습니다. 아키텍처 점검 결과 3개 가용 영역(AZ-a, AZ-b, AZ-c)의 Private Subnet에서 실행 중인 수백 개의 ECS 태스크가 대용량 Parquet 파일을 Amazon S3와 DynamoDB에 읽고 쓸 때 단일 AZ(AZ-a)에 있는 NAT Gateway 1대를 경유하여 퍼블릭 인터넷 엔드포인트로 통신하고 있었습니다.
+INSERT INTO "questions" VALUES(54,4,12,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] NAT Gateway 교차 AZ 전송 및 S3/DynamoDB 트래픽으로 인한 월 18,000달러 네트워크 비용 절감','대규모 데이터 파이프라인을 운영하는 계정의 비용 분석 결과, **EC2 Data Transfer 및 NAT Gateway Data Processing 비용** 이 매월 18,000달러나 발생하고 있습니다. 아키텍처 점검 결과 3개 가용 영역(AZ-a, AZ-b, AZ-c)의 Private Subnet에서 실행 중인 수백 개의 ECS 태스크가 대용량 Parquet 파일을 Amazon S3와 DynamoDB에 읽고 쓸 때 단일 AZ(AZ-a)에 있는 NAT Gateway 1대를 경유하여 퍼블릭 인터넷 엔드포인트로 통신하고 있었습니다.
 
 보안(사설 통신 유지)을 강화하면서 네트워크 전송·NAT 처리 비용을 최소화하는 가장 효과적인 개선 방안은 무엇입니까?','Root Causes of $18k/mo bill:
 1) Heavy S3/DynamoDB traffic routed through NAT Gateway ($0.045/GB processing)
@@ -618,7 +573,7 @@ INSERT INTO "questions" VALUES(54,4,12,3,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: ECS 태스크를 Public Subnet에 노출하는 것은 사설 통신 보안 원칙을 깨뜨립니다.
   - C: S3 Interface Endpoint는 시간당 및 GB당 요금이 부과되며 DynamoDB는 Gateway Endpoint가 표준 무료 옵션입니다(Interface Endpoint는 온프레미스 DX/VPN에서 S3 접근 시 필요).
   - D: NAT Instance 1대를 AZ-a에 두어도 AZ-b/AZ-c와의 Cross-AZ 데이터 전송 요금은 동일하게 부과됩니다.','SAP-C02 비용 절감 1순위 패턴: Private Subnet의 S3/DDB 트래픽 = **무료 Gateway VPC Endpoint**, NAT GW 교차 AZ 요금 제거 = **AZ별 NAT Gateway + AZ별 Route Table**!');
-INSERT INTO "questions" VALUES(55,4,13,3,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] CloudWatch Embedded Metric Format(EMF) 비용 절감 및 Contributor Insights 실시간 장애 분석','수십 개의 컨테이너 마이크로서비스가 초당 수만 건의 비즈니스 트랜잭션을 처리하면서, 기존에 매 요청마다 AWS SDK `PutMetricData` API를 호출해 커스텀 메트릭을 전송하던 방식 때문에 CloudWatch API 비용이 급증하고 스로틀링이 발생하고 있습니다. 또한 장애 발생 시 `CloudWatch Logs` 에서 어떤 `tenant_id` 또는 `endpoint` 가 HTTP 500 오류의 상위 Top 10을 차지하는지 복잡한 쿼리를 매번 수동 실행하지 않고 실시간 시계열 그래프로 즉시 파악하고자 합니다.
+INSERT INTO "questions" VALUES(55,4,13,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] CloudWatch Embedded Metric Format(EMF) 비용 절감 및 Contributor Insights 실시간 장애 분석','수십 개의 컨테이너 마이크로서비스가 초당 수만 건의 비즈니스 트랜잭션을 처리하면서, 기존에 매 요청마다 AWS SDK `PutMetricData` API를 호출해 커스텀 메트릭을 전송하던 방식 때문에 CloudWatch API 비용이 급증하고 스로틀링이 발생하고 있습니다. 또한 장애 발생 시 `CloudWatch Logs` 에서 어떤 `tenant_id` 또는 `endpoint` 가 HTTP 500 오류의 상위 Top 10을 차지하는지 복잡한 쿼리를 매번 수동 실행하지 않고 실시간 시계열 그래프로 즉시 파악하고자 합니다.
 
 이 두 가지 관측성(Observability) 문제를 해결하는 기능 조합 2가지는 무엇입니까? (Select TWO.)','Observability Pain Points:
 1) High PutMetricData API call costs & throttling from synchronous SDK calls
@@ -638,7 +593,7 @@ INSERT INTO "questions" VALUES(56,4,14,3,1,1,'SAP-C02 공식 Exam Guide 아키�
   - A: Cluster Mode Disabled에서 Read Replica를 늘려도 쓰기는 오직 1개 Primary로만 가기 때문에 쓰기 CPU 병목을 해결할 수 없습니다.
   - C: 코어 수(vCPU)와 메모리만 늘어나도 단일 샤드 Redis 명령 스레드는 여전히 1개 코어 속도에 묶입니다.
   - D: Memcached는 Multi-AZ 자동 장애 조치와 영속성(Persistence)/Lua/복잡한 자료구조를 지원하지 않습니다.','ElastiCache 핵심 구분: **Cluster Mode Disabled** = 1 Primary(쓰기 확장 불가, 읽기 복제본만 추가), **Cluster Mode Enabled** = 다중 샤드(쓰기 수평 확장 + 샤드별 Multi-AZ 복제)!');
-INSERT INTO "questions" VALUES(57,4,15,3,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] 보안 운영(SecOps) 현대화: 취약점 자동 스캔(Inspector v2) + 침해 사고 근본 원인 그래프 분석(Detective)','보안운영센터(SOC) 팀이 반복적인 수작업 보안 운영 때문에 대응 시간이 길어지고 있습니다:
+INSERT INTO "questions" VALUES(57,4,15,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] 보안 운영(SecOps) 현대화: 취약점 자동 스캔(Inspector v2) + 침해 사고 근본 원인 그래프 분석(Detective)','보안운영센터(SOC) 팀이 반복적인 수작업 보안 운영 때문에 대응 시간이 길어지고 있습니다:
 1) 기존에는 월 1회 수동으로 EC2에 Nessus 에이전트 SSH 접속을 돌려 OS 패키지 취약점(CVE)을 점검했으며, ECR 컨테이너 이미지와 Lambda 함수의 라이브러리 취약점은 아예 추적하지 못하고 있습니다.
 2) Amazon GuardDuty 경보가 발생하면 분석가가 CloudTrail, VPC Flow Logs, EKS 감사 로그를 수작업으로 조인해 공격자의 최초 진입 경로와 영향 범위를 파악하는 데 6시간 이상 걸립니다.
 
@@ -651,7 +606,7 @@ INSERT INTO "questions" VALUES(57,4,15,3,2,2,'SAP-C02 공식 Exam Guide 아키�
   - C: Amazon Macie는 S3 내 민감 데이터(PII/신용카드/주민번호 등) 탐지 전용 서비스입니다.
   - D: AWS Artifact는 규정 준수 보고서(SOC, ISO, PCI 등) 및 약관(BAA) 다운로드 포털입니다.
   - E: AWS Shield Standard는 L3/L4 DDoS 방어 서비스이지 취약점 스캔/패치 도구가 아닙니다.','AWS 보안 5대장 구분: **GuardDuty**(위협 탐지) -> **Detective**(로그 상관분석 RCA), **Inspector**(EC2/ECR/Lambda CVE 취약점), **Macie**(S3 PII 탐지), **Security Hub**(전사 통합 대시보드/CSPM)!');
-INSERT INTO "questions" VALUES(58,4,16,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] Aurora I/O-Optimized 스토리지 비용 최적화 및 RDS Blue/Green 무중단 메이저 업그레이드','대용량 실시간 정산 시스템을 운영하는 Amazon Aurora PostgreSQL 클러스터(Primary + Reader 2대)에서 월 전체 DB 청구 금액 중 **스토리지 I/O 요청 요금(I/O charges)이 42%** 를 차지하고 있습니다. 또한 현재 실행 중인 PostgreSQL 13 버전을 PostgreSQL 16으로 메이저 업그레이드하면서 스키마 인덱스 재구성까지 사전 검증해야 하는데, 서비스 중단 시간은 반드시 **1분 미만** 이어야 합니다.
+INSERT INTO "questions" VALUES(58,4,16,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3] Aurora I/O-Optimized 스토리지 비용 최적화 및 RDS Blue/Green 무중단 메이저 업그레이드','대용량 실시간 정산 시스템을 운영하는 Amazon Aurora PostgreSQL 클러스터(Primary + Reader 2대)에서 월 전체 DB 청구 금액 중 **스토리지 I/O 요청 요금(I/O charges)이 42%** 를 차지하고 있습니다. 또한 현재 실행 중인 PostgreSQL 13 버전을 PostgreSQL 16으로 메이저 업그레이드하면서 스키마 인덱스 재구성까지 사전 검증해야 하는데, 서비스 중단 시간은 반드시 **1분 미만** 이어야 합니다.
 
 I/O 비용 절감과 초저다운타임 메이저 업그레이드 요건을 모두 달성하는 가장 적절한 조합은 무엇입니까?','Aurora Optimization:
 1) Storage I/O cost = 42% of total Aurora bill (>25% threshold)
@@ -659,7 +614,7 @@ I/O 비용 절감과 초저다운타임 메이저 업그레이드 요건을 모�
 • 오답 분석:
   - B, D: 인플레이스 업그레이드나 스냅샷 복원 후 수동 동기화는 수십 분~수 시간의 다운타임이 발생해 1분 미만 요건을 위반합니다.
   - C: 단일 AZ EC2 자체 DB 구축은 가용성과 관리 효율성이 크게 후퇴합니다.','Aurora 청구액 중 **I/O 비용 > 25%** = **Aurora I/O-Optimized** 전환! DB 메이저 버전/스키마 변경 시 <1분 중단 = **RDS Blue/Green Deployments**!');
-INSERT INTO "questions" VALUES(59,5,1,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] AWS Application Migration Service(MGN) 기반 대량 서버 무중단 Rehost 및 컷오버 자동화','제조 대기업이 180대의 온프레미스 물리 서버 및 가상 머신(Windows Server, RHEL Linux 혼합, 커스텀 커널 드라이버 포함)을 애플리케이션 코드 변경 없이 최대한 빠르게 AWS EC2로 이전(Rehost)하려고 합니다. 주말 4시간의 컷오버 창 내에 일괄 전환되어야 하며, 전환 전 비파괴적 리허설 테스트와 전환 직후 모든 서버에 CloudWatch Agent 및 SSM 설정을 자동 적용해야 합니다.
+INSERT INTO "questions" VALUES(59,5,1,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] AWS Application Migration Service(MGN) 기반 대량 서버 무중단 Rehost 및 컷오버 자동화','제조 대기업이 180대의 온프레미스 물리 서버 및 가상 머신(Windows Server, RHEL Linux 혼합, 커스텀 커널 드라이버 포함)을 애플리케이션 코드 변경 없이 최대한 빠르게 AWS EC2로 이전(Rehost)하려고 합니다. 주말 4시간의 컷오버 창 내에 일괄 전환되어야 하며, 전환 전 비파괴적 리허설 테스트와 전환 직후 모든 서버에 CloudWatch Agent 및 SSM 설정을 자동 적용해야 합니다.
 
 가장 권장되는 마이그레이션 서비스와 아키텍처는 무엇입니까?','Migration Profile:
 - 180 physical & VM servers (Windows + Linux, custom kernel modules)
@@ -669,7 +624,7 @@ INSERT INTO "questions" VALUES(59,5,1,4,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - B: 180대 서버의 OVA Export + S3 업로드 + 순차 Import는 수일 이상 걸려 4시간 컷오버 창을 맞출 수 없으며 물리 서버는 OVA로 내보낼 수 없습니다.
   - C: DMS는 데이터베이스 테이블·데이터 마이그레이션 전용입니다.
   - D: AWS SMS는 레거시(지원 종료/MGN으로 통합 대체됨) 서비스이며 물리 서버 에이전트 복제를 지원하지 않았습니다.','물리/가상 서버 Lift-and-Shift(Rehost) 최소 다운타임 이전 = **AWS MGN (Application Migration Service)**!');
-INSERT INTO "questions" VALUES(60,5,2,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 데이터센터 계약 만료 긴급 이전: VMware Cloud on AWS(Relocate) vs MGN(Rehost)','금융사의 온프레미스 데이터센터 임대 계약이 45일 뒤 만료됩니다. 해당 데이터센터에는 VMware vSphere 기반의 300개 VM이 운영 중이며, 레거시 금융 애플리케이션들이 **하드코딩된 L2 사설 IP 주소**, vCenter 태그, NSX-T 마이크로세그멘테이션 정책에 강하게 의존하고 있습니다. 보안·개발팀은 45일 안에 애플리케이션 IP 재할당이나 OS 내부 에이전트 설치, 하이퍼바이저 재교육을 수행할 시간이 전혀 없습니다.
+INSERT INTO "questions" VALUES(60,5,2,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 데이터센터 계약 만료 긴급 이전: VMware Cloud on AWS(Relocate) vs MGN(Rehost)','금융사의 온프레미스 데이터센터 임대 계약이 45일 뒤 만료됩니다. 해당 데이터센터에는 VMware vSphere 기반의 300개 VM이 운영 중이며, 레거시 금융 애플리케이션들이 **하드코딩된 L2 사설 IP 주소**, vCenter 태그, NSX-T 마이크로세그멘테이션 정책에 강하게 의존하고 있습니다. 보안·개발팀은 45일 안에 애플리케이션 IP 재할당이나 OS 내부 에이전트 설치, 하이퍼바이저 재교육을 수행할 시간이 전혀 없습니다.
 
 7R 전략 중 이 상황에 가장 적합한 전략과 AWS 솔루션은 무엇입니까?','Urgent Constraints (45 days):
 - 300 VMware vSphere VMs with hardcoded Layer 2 IPs & NSX-T rules
@@ -677,7 +632,7 @@ INSERT INTO "questions" VALUES(60,5,2,4,1,1,'SAP-C02 공식 Exam Guide 아키텍
 • 오답 분석:
   - A, D: 300개 레거시 금융 시스템의 Refactor나 SaaS Repurchase는 45일 기한 내 불가능합니다.
   - C: MGN Rehost는 OS 내 에이전트 설치 및 AWS VPC CIDR/IP 재할당이 수반되어 제약 조건에 어긋납니다.','7Rs 감별 포인트: ''VMware vSphere 그대로 + L2 IP 변경 불가 + 에이전트 설치 불가 + 빠른 데이터센터 탈출'' = **Relocate (VMware Cloud on AWS)**!');
-INSERT INTO "questions" VALUES(61,5,3,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 12 TB 온프레미스 Oracle RAC -> Amazon Aurora PostgreSQL 이기종 무중단 마이그레이션 (SCT + DMS)','통신사가 라이선스 비용 절감을 위해 온프레미스 12 TB **Oracle RAC** 데이터베이스(수백 개의 PL/SQL 패키지, 트리거, BLOB 컬럼 포함)를 **Amazon Aurora PostgreSQL** 로 이기종 전환(Replatform/Refactor)하려고 합니다. 전체 데이터 초기 적재에 18시간 이상이 소요될 것으로 예상되지만, 실제 서비스 중단 시간(Cutover Downtime)은 **30분 미만** 으로 유지해야 하며, BLOB 데이터가 100% 무손실로 이관되어야 합니다.
+INSERT INTO "questions" VALUES(61,5,3,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 12 TB 온프레미스 Oracle RAC -> Amazon Aurora PostgreSQL 이기종 무중단 마이그레이션 (SCT + DMS)','통신사가 라이선스 비용 절감을 위해 온프레미스 12 TB **Oracle RAC** 데이터베이스(수백 개의 PL/SQL 패키지, 트리거, BLOB 컬럼 포함)를 **Amazon Aurora PostgreSQL** 로 이기종 전환(Replatform/Refactor)하려고 합니다. 전체 데이터 초기 적재에 18시간 이상이 소요될 것으로 예상되지만, 실제 서비스 중단 시간(Cutover Downtime)은 **30분 미만** 으로 유지해야 하며, BLOB 데이터가 100% 무손실로 이관되어야 합니다.
 
 이 이기종 DB 마이그레이션의 올바른 단계별 아키텍처는 무엇입니까?','Heterogeneous DB Migration:
 Source: 12 TB On-Prem Oracle RAC (PL/SQL stored procedures, triggers, LOBs <= 20 MB)
@@ -686,7 +641,7 @@ Target: Amazon Aurora PostgreSQL (<30 min downtime)','[{"label": "A", "text": "O
   - A: Oracle Data Guard는 동종 Oracle 엔진 전용이며 PostgreSQL과 호환되지 않습니다.
   - C: AWS DMS는 최소한의 테이블 구조만 생성할 뿐 스토어드 프로시저, 패키지, 트리거 등 비즈니스 코드를 변환하지 못합니다(반드시 **SCT** 필요).
   - D: Unlimited LOB 모드는 성능이 크게 느려지고 12 TB 적재 시 극심한 병목을 유발하므로 최대 LOB 크기를 안다면 Limited LOB 모드가 권장됩니다.','이기종 DB 전환 공식 = **SCT(스키마+코드 변환) + DMS(Full Load + CDC 데이터 복제)**! Full Load 시에는 대상 **보조 인덱스/트리거/FK 비활성화** 필수!');
-INSERT INTO "questions" VALUES(62,5,4,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 동종(Homogeneous) MySQL -> Aurora MySQL 대용량 마이그레이션: 네이티브 복제 vs DMS 선택','이커머스 기업이 온프레미스의 5 TB 자체 관리형 **MySQL 8.0** 데이터베이스를 **Amazon Aurora MySQL** 로 마이그레이션하려 합니다. 해당 DB는 자동 증가(AUTO_INCREMENT) 기본키, 수십 개의 트리거, 파티션 테이블 및 고빈도 트랜잭션이 섞여 있으며, 스키마 변환 없이 가능한 한 원본 인덱스·트리거·스토어드 프로시저·자동 증가 시퀀스를 그대로 완벽히 보존하면서 10분 미만 다운타임으로 전환해야 합니다.
+INSERT INTO "questions" VALUES(62,5,4,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 동종(Homogeneous) MySQL -> Aurora MySQL 대용량 마이그레이션: 네이티브 복제 vs DMS 선택','이커머스 기업이 온프레미스의 5 TB 자체 관리형 **MySQL 8.0** 데이터베이스를 **Amazon Aurora MySQL** 로 마이그레이션하려 합니다. 해당 DB는 자동 증가(AUTO_INCREMENT) 기본키, 수십 개의 트리거, 파티션 테이블 및 고빈도 트랜잭션이 섞여 있으며, 스키마 변환 없이 가능한 한 원본 인덱스·트리거·스토어드 프로시저·자동 증가 시퀀스를 그대로 완벽히 보존하면서 10분 미만 다운타임으로 전환해야 합니다.
 
 이 동종(Homogeneous) 마이그레이션에 가장 적합한 기술 방식은 무엇입니까?','Homogeneous Migration:
 Source: 5 TB MySQL 8.0 (Auto-increment PKs, triggers, stored procs, secondary indexes)
@@ -695,7 +650,7 @@ Target: Amazon Aurora MySQL (<10 min downtime)','[{"label": "A", "text": "AWS SC
   - A: 동일 엔진(MySQL ↔ Aurora MySQL) 간에는 SCT가 필요 없습니다.
   - C: DMS는 기본적으로 타깃에 기본키/테이블 구조만 생성하며 트리거·AUTO_INCREMENT·보조 인덱스를 이관하지 않습니다.
   - D: RMAN은 Oracle 전용 도구입니다.','SAP-C02 DB 전환 핵심 감별: **이기종(Oracle/SQLServer -> PG/MySQL)** = SCT + DMS, **동종(MySQL->Aurora MySQL, PG->Aurora PG)** = **네이티브 도구(Binlog / pg_dump + Logical Replication / Percona XtraBackup)** 가 우월!');
-INSERT INTO "questions" VALUES(63,5,5,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 대규모 포트폴리오 7R 전략 매핑 (Repurchase · Replatform · Retain · Refactor)','클라우드 전환 프로젝트 팀이 사내 4개 핵심 업무 시스템에 대한 7R 마이그레이션 전략을 분류하고 있습니다:
+INSERT INTO "questions" VALUES(63,5,5,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 대규모 포트폴리오 7R 전략 매핑 (Repurchase · Replatform · Retain · Refactor)','클라우드 전환 프로젝트 팀이 사내 4개 핵심 업무 시스템에 대한 7R 마이그레이션 전략을 분류하고 있습니다:
 • **시스템 1 (사내 구형 ERP 인사/급여 모듈)**: 자체 커스터마이징 유지 비용이 과다하여 상용 클라우드 SaaS(Workday 등) 구독으로 대체 결정
 • **시스템 2 (Java Spring Tomcat 웹 앱 + 자체 MySQL)**: 코드 재작성 없이 호스팅 서버와 DB만 각각 Elastic Beanstalk/ECS 및 Amazon RDS로 이전
 • **시스템 3 (공장 설비 제어용 초저지연 PLC 연동 온프레미스 서버)**: 클라우드 이전 시 ROI가 없고 하드웨어 결속이 강해 당분간 온프레미스에 유지
@@ -710,7 +665,7 @@ System 3 -> Keep on-premises for now | System 4 -> Cloud-native serverless redes
   - **Refactor / Re-architect**: 확장성·민첩성을 위해 **클라우드 네이티브(서버리스/MSA)** 로 전면 재설계 (시스템 4)
 • 오답 분석:
   - B, C, D: 각 7R 용어의 정의(특히 SaaS=Repurchase, 관리형 RDS 전환=Replatform, 유지=Retain, 폐기=Retire)가 잘못 매칭되었습니다.','7Rs 암기: Rehost(EC2/MGN), Relocate(VMC/EKS), Replatform(RDS/Managed), Repurchase(SaaS), Refactor(서버리스/MSA), Retain(보류유지), Retire(폐기).');
-INSERT INTO "questions" VALUES(64,5,6,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] Strangler Fig 패턴 기반 모놀리스 점진적 무중단 마이크로서비스 전환','10년 된 거대 전자상거래 모놀리스(`shop.example.com`)를 한 번에 모두 교체(Big-Bang)하는 것은 실패 리스크가 너무 큽니다. 아키텍처 팀은 클라이언트 모바일 앱이나 웹 도메인을 변경하지 않고, 먼저 결제(`/api/checkout/*`)와 검색(`/api/search/*`) 기능부터 독립된 신규 마이크로서비스(ECS Fargate / Lambda)로 추출하여 카나리 비율(5% -> 50% -> 100%)로 안전하게 트래픽을 넘기면서 점진적으로 기존 모놀리스를 축소·제거하려 합니다.
+INSERT INTO "questions" VALUES(64,5,6,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] Strangler Fig 패턴 기반 모놀리스 점진적 무중단 마이크로서비스 전환','10년 된 거대 전자상거래 모놀리스(`shop.example.com`)를 한 번에 모두 교체(Big-Bang)하는 것은 실패 리스크가 너무 큽니다. 아키텍처 팀은 클라이언트 모바일 앱이나 웹 도메인을 변경하지 않고, 먼저 결제(`/api/checkout/*`)와 검색(`/api/search/*`) 기능부터 독립된 신규 마이크로서비스(ECS Fargate / Lambda)로 추출하여 카나리 비율(5% -> 50% -> 100%)로 안전하게 트래픽을 넘기면서 점진적으로 기존 모놀리스를 축소·제거하려 합니다.
 
 이 Strangler Fig(교살자 무화과) 패턴의 라우팅 및 데이터 동기화 설계로 가장 적절한 것은 무엇입니까?','Strangler Fig Modernization:
 Client (shop.example.com) -> Edge/Router Proxy ->
@@ -720,7 +675,7 @@ Client (shop.example.com) -> Edge/Router Proxy ->
   - B: 공유 데이터베이스 직접 조인은 마이크로서비스의 핵심 목표인 독립 배포 및 장애 격리를 무력화합니다(Distributed Monolith 안티패턴).
   - C: 도메인 변경 및 Big-Bang 종료는 무중단·점진적 Strangler Fig 요구사항을 위반합니다.
   - D: 거대 모놀리스를 단일 Lambda로 넣는 것은 크기·타임아웃·상태 비저장 원칙에 위배됩니다.','점진적 모놀리스 해체 = **Strangler Fig 패턴**: 앞단 **경로/가중치 라우팅(ALB/API GW/CloudFront)** + 데이터 분리(**CDC/Outbox**).');
-INSERT INTO "questions" VALUES(65,5,7,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 레거시 Java/ASP.NET VM의 무코드 컨테이너화(App2Container) 및 서버리스 Fargate 현대화','엔터프라이즈 기업이 온프레미스 VM에서 실행 중인 30개의 레거시 Java(Tomcat/JBoss) 및 ASP.NET(.NET Framework/IIS) 웹 애플리케이션을 대규모 소스코드 재작성 없이 신속하게 컨테이너화하여 AWS로 현대화하려고 합니다. 또한 전환 후에는 EC2 워커 노드의 OS 패치나 클러스터 용량 관리 부담을 완전히 없애고 자동화된 CI/CD 배포 파이프라인을 생성하고 싶습니다.
+INSERT INTO "questions" VALUES(65,5,7,5,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 레거시 Java/ASP.NET VM의 무코드 컨테이너화(App2Container) 및 서버리스 Fargate 현대화','엔터프라이즈 기업이 온프레미스 VM에서 실행 중인 30개의 레거시 Java(Tomcat/JBoss) 및 ASP.NET(.NET Framework/IIS) 웹 애플리케이션을 대규모 소스코드 재작성 없이 신속하게 컨테이너화하여 AWS로 현대화하려고 합니다. 또한 전환 후에는 EC2 워커 노드의 OS 패치나 클러스터 용량 관리 부담을 완전히 없애고 자동화된 CI/CD 배포 파이프라인을 생성하고 싶습니다.
 
 이를 가장 신속하게 달성하는 서비스 조합 2가지는 무엇입니까? (Select TWO.)','Legacy Apps: 30 Java Tomcat/JBoss & ASP.NET IIS apps on VMs (minimal/no code rewrite)
 Target: Managed containers with ZERO EC2 worker OS patching + automated Dockerfile & CI/CD generation','[{"label": "A", "text": "AWS App2Container(A2C) CLI를 사용해 실행 중인 Java/ASP.NET 애플리케이션과 종속성을 자동 분석·추출하고 Dockerfile, ECR 컨테이너 이미지, ECS Task Definition 및 CodePipeline CI/CD 템플릿을 자동 생성한다."}, {"label": "B", "text": "추출된 컨테이너를 EC2 데이터 플레인 관리가 필요 없는 Amazon ECS on AWS Fargate(Linux/Windows Fargate 지원)에 배포한다."}, {"label": "C", "text": "AWS Application Migration Service(MGN)로 EC2에 올린 뒤 관리자가 30개 OS 패치를 매달 SSH로 수동 실행한다."}, {"label": "D", "text": "ASP.NET .NET Framework 4.x 앱을 무조건 AWS Lambda Node.js 런타임으로 자동 변환해 배포한다."}, {"label": "E", "text": "컨테이너 실행 호스트로 자체 관리 Kubernetes(kops)를 EC2 Auto Scaling 위에 구축한다."}]','["A", "B"]','A, B) AWS App2Container(A2C)로 코드 재작성 없는 컨테이너 이미지·아티팩트·CI/CD 자동 생성 / AWS Fargate 기반 서버리스 컨테이너 실행','AWS App2Container (A2C), ECS Fargate, Windows Containers on Fargate, Serverless Containers, Modernization','• 정답(A, B):
@@ -730,14 +685,14 @@ Target: Managed containers with ZERO EC2 worker OS patching + automated Dockerfi
   - C: MGN은 Rehost(EC2 유지)이며 OS 패치 제거 요건에 맞지 않습니다.
   - D: .NET Framework IIS 앱은 Node.js Lambda로 자동 변환되지 않습니다.
   - E: 자체 관리 kops Kubernetes는 운영 오버헤드가 가장 큽니다.','소스 재작성 없이 레거시 Java/IIS(.NET) 앱 -> 컨테이너 추출 = **AWS App2Container (A2C)**, 호스트 OS 패치 0% 컨테이너 실행 = **AWS Fargate**!');
-INSERT INTO "questions" VALUES(66,5,8,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 100 Mbps 제한 회선 환경에서 180 TB 활성 파일셋 3주 내 무손실 하이브리드 마이그레이션','원격 바이오 연구소가 사내 스토리지 서버에 보유한 **180 TB의 활성 유전체 이미지 파일** 을 Amazon S3로 3주(21일) 이내에 마이그레이션해야 합니다. 연구소의 인터넷/WAN 회선은 **100 Mbps** 로 제한되어 있으며(이론상 최대 100% 점유 시에도 180 TB 전송에 약 170일 소요), 더욱이 마이그레이션이 진행되는 3주 동안 연구원들이 일부 파일을 계속 신규 생성하거나 수정합니다.
+INSERT INTO "questions" VALUES(66,5,8,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 100 Mbps 제한 회선 환경에서 180 TB 활성 파일셋 3주 내 무손실 하이브리드 마이그레이션','원격 바이오 연구소가 사내 스토리지 서버에 보유한 **180 TB의 활성 유전체 이미지 파일** 을 Amazon S3로 3주(21일) 이내에 마이그레이션해야 합니다. 연구소의 인터넷/WAN 회선은 **100 Mbps** 로 제한되어 있으며(이론상 최대 100% 점유 시에도 180 TB 전송에 약 170일 소요), 더욱이 마이그레이션이 진행되는 3주 동안 연구원들이 일부 파일을 계속 신규 생성하거나 수정합니다.
 
 3주 기한 내에 180 TB 전체 데이터와 마이그레이션 도중 변경된 최신 델타 파일까지 모두 안전하게 S3로 이관하는 최적의 전략은 무엇입니까?','Bandwidth Math: 180 TB over 100 Mbps = ~167+ days (Deadline = 21 days!)
 Additional Twist: Files continue to be created/modified on-prem during the 3-week window','[{"label": "A", "text": "100 Mbps 회선에서 `aws s3 cp --recursive` 병렬 스레드를 200개로 늘리면 3주 안에 180 TB 전송이 완료된다."}, {"label": "B", "text": "여러 대의 AWS Snowball Edge Storage Optimized 디바이스를 주문해 오프라인으로 180 TB 초기 시드 데이터를 S3에 일괄 적재(Bulk Seed)한 뒤, 컷오버 직전 AWS DataSync 에이전트를 100 Mbps 회선에서 실행해 3주 동안 변경·추가된 델타 파일만 증분 동기화한다."}, {"label": "C", "text": "AWS Snowmobile 1대를 불러 전송하되, 연구원들에게 3주간 파일 생성을 전면 금지한다."}, {"label": "D", "text": "S3 Transfer Acceleration을 켜면 100 Mbps 물리 회선 대역폭이 자동으로 10 Gbps로 증속된다."}]','["B"]','B) AWS Snowball Edge Storage Optimized 디바이스로 180 TB 초기 벌크 데이터를 오프라인 적재한 후, AWS DataSync로 변경·신규 델타 파일만 증분 온라인 동기화한다.','AWS Snowball Edge Storage Optimized, AWS DataSync, Hybrid Bulk + Delta Migration, Bandwidth Calculation','• 정답(B): 100 Mbps = ~12.5 MB/s(실효 ~10 MB/s)이므로 하루 약 0.85 TB, 21일 동안 온라인 전송 가능량은 약 18 TB에 불과합니다. 따라서 **AWS Snowball Edge Storage Optimized**(디바이스당 ~80 TB 실용량, 여러 대 병렬 사용)로 대용량 초기 데이터를 오프라인 반입한 뒤, 디바이스 발송~적재 기간 중 발생한 소규모 증분/변경분만 **AWS DataSync** 로 온라인 델타 동기화하는 **Hybrid Offline + Online Delta 패턴** 이 SAP-C02 표준 해법입니다.
 • 오답 분석:
   - A, D: 물리적 WAN 대역폭(100 Mbps) 상한은 병렬 스레드나 S3 Transfer Acceleration으로 돌파할 수 없습니다.
   - C: Snowmobile은 엑사바이트(PB 후반~EB, 최소 10 PB 권장) 규모 트럭이며 180 TB에는 부적합하고 3주 작업 중단도 불가합니다.','마이그레이션 대역폭 계산 함정: 물리 회선 용량 < 목표 기간 내 데이터 크기 -> **Snowball Edge (오프라인 초기 벌크) + AWS DataSync (온라인 증분 델타)** 조합!');
-INSERT INTO "questions" VALUES(67,5,9,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 800대 미확인 서버 TCO 라이선스 최적화 및 종속성 기반 Wave 계획 수립','CIO가 온프레미스 800대 서버의 클라우드 전환 승인에 앞서 두 가지 사전 산출물을 요구했습니다:
+INSERT INTO "questions" VALUES(67,5,9,5,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 800대 미확인 서버 TCO 라이선스 최적화 및 종속성 기반 Wave 계획 수립','CIO가 온프레미스 800대 서버의 클라우드 전환 승인에 앞서 두 가지 사전 산출물을 요구했습니다:
 1) 실제 4주간 CPU/RAM/디스크 IOPS 실사용량 계측을 바탕으로 한 정확한 AWS TCO 비용 모델링과, 보유 중인 Windows Server 및 SQL Server 라이선스의 BYOL(Dedicated Host) vs License-Included 최적 경제성 분석
 2) 어떤 서버들이 서로 어떤 포트로 통신하는지 네트워크 종속성을 자동 매핑해 전환 웨이브(Wave)를 그룹핑하고 전 계정의 전환 진척도를 단일 대시보드에서 추적
 
@@ -750,7 +705,7 @@ INSERT INTO "questions" VALUES(67,5,9,4,2,2,'SAP-C02 공식 Exam Guide 아키텍
 • 오답 분석:
   - C: 수동 계산기는 실사용량 측정, 좀비 서버 제거, MS 라이선스 시뮬레이션 및 프로세스 종속성 수집을 지원하지 않습니다.
   - D, E: Trusted Advisor와 AWS Config(SSM 미연결 일반 온프레미스 VMware 서버)는 이러한 TCO/네트워크 종속성 분석 도구가 아닙니다.','마이그레이션 Assess/Plan 단계 구분: **Migration Evaluator** = TCO·비즈니스 케이스·MS 라이선스 최적화, **Application Discovery Service + Migration Hub** = 서버·포트 종속성 매핑 & 통합 추적!');
-INSERT INTO "questions" VALUES(68,5,10,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] IBM 메인프레임 COBOL/CICS/VSAM -> 클라우드 네이티브 Java 자동 리팩토링','대형 보험사가 연간 수백만 달러의 MIPS 라이선스 비용이 드는 온프레미스 **IBM z/OS 메인프레임(COBOL, CICS, JCL, VSAM 데이터셋)** 을 종료하려 합니다. 경영진은 단순히 메인프레임 에뮬레이터 위에 COBOL 코드를 유지하기보다, 장기적인 클라우드 네이티브 인재 확보와 Aurora PostgreSQL/마이크로서비스 통합을 위해 기존 COBOL 비즈니스 로직을 가독성 있는 **현대적 Java / Spring Boot 코드와 관계형 데이터 모델** 로 자동 변환한 뒤 관리형 런타임에서 운영하고자 합니다.
+INSERT INTO "questions" VALUES(68,5,10,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] IBM 메인프레임 COBOL/CICS/VSAM -> 클라우드 네이티브 Java 자동 리팩토링','대형 보험사가 연간 수백만 달러의 MIPS 라이선스 비용이 드는 온프레미스 **IBM z/OS 메인프레임(COBOL, CICS, JCL, VSAM 데이터셋)** 을 종료하려 합니다. 경영진은 단순히 메인프레임 에뮬레이터 위에 COBOL 코드를 유지하기보다, 장기적인 클라우드 네이티브 인재 확보와 Aurora PostgreSQL/마이크로서비스 통합을 위해 기존 COBOL 비즈니스 로직을 가독성 있는 **현대적 Java / Spring Boot 코드와 관계형 데이터 모델** 로 자동 변환한 뒤 관리형 런타임에서 운영하고자 합니다.
 
 가장 적합한 AWS 마이그레이션·현대화 서비스 및 패턴은 무엇입니까?','Mainframe Workload: IBM z/OS (COBOL, CICS, JCL, VSAM)
 Goal: Automated Refactoring into readable Java/Spring Boot + Relational DB (Aurora) to eliminate proprietary MIPS & COBOL dependency','[{"label": "A", "text": "AWS Mainframe Modernization 서비스의 Automated Refactoring with AWS Blu Age 패턴을 사용해 COBOL/JCL/VSAM을 Java/Spring Boot 및 Amazon Aurora PostgreSQL 데이터 모델로 자동 변환하고 관리형 런타임에 배포한다."}, {"label": "B", "text": "AWS MGN 에이전트를 IBM z/OS 메인프레임 LPAR에 직접 설치해 x86 EC2 인스턴스로 블록 수준 복제한다."}, {"label": "C", "text": "AWS App2Container를 IBM z/OS에 실행해 CICS 바이너리를 그대로 Linux Docker 이미지로 추출한다."}, {"label": "D", "text": "AWS Snowball Edge에 메인프레임을 연결하면 COBOL 코드가 자동으로 Python Lambda로 변환된다."}]','["A"]','A) AWS Mainframe Modernization (Automated Refactoring with AWS Blu Age)를 사용해 COBOL/JCL/VSAM을 Java/Spring Boot + Aurora PostgreSQL로 자동 변환·배포한다.','AWS Mainframe Modernization, AWS Blu Age, Micro Focus, COBOL to Java, Automated Refactoring','• 정답(A): **AWS Mainframe Modernization** 은 두 가지 검증된 경로를 제공합니다:
@@ -760,7 +715,7 @@ Goal: Automated Refactoring into readable Java/Spring Boot + Relational DB (Auro
   - B: AWS MGN은 x86 기반 Windows/Linux 전용이며 메인프레임 IBM z/OS(s390x 아키텍처)에 설치할 수 없습니다.
   - C: App2Container는 x86 Linux Java 및 Windows .NET/IIS 앱 전용입니다.
   - D: Snowball Edge는 데이터/엣지 스토리지 장비일 뿐 코드 리팩토링 도구가 아닙니다.','메인프레임 전환: COBOL 유지 신속 이전 = **AWS Mainframe Modernization (Micro Focus Replatform)**, Java/Spring + Aurora 현대화 전환 = **AWS Mainframe Modernization (Blu Age Automated Refactor)**!');
-INSERT INTO "questions" VALUES(69,5,11,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 과도기 하이브리드 공존 중 DMS CDC -> Kinesis Data Streams 기반 실시간 이벤트 동기화','대형 유통사가 Strangler Fig 방식으로 레거시 온프레미스 **SQL Server** 주문 모놀리스를 AWS로 이전 중입니다. 6개월간의 과도기 동안 상품 검색 및 추천 마이크로서비스는 이미 AWS에서 **Amazon OpenSearch Service와 DynamoDB** 로 가동 중이지만, 신규 주문과 재고 변경은 여전히 온프레미스 SQL Server에 기록되고 있습니다. SQL Server 애플리케이션 코드에 이중 쓰기(Dual Write)를 추가하지 않으면서 모든 주문/재고 변경 사항을 **2초 이내** 에 AWS OpenSearch와 DynamoDB로 실시간 팬아웃해야 합니다.
+INSERT INTO "questions" VALUES(69,5,11,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 과도기 하이브리드 공존 중 DMS CDC -> Kinesis Data Streams 기반 실시간 이벤트 동기화','대형 유통사가 Strangler Fig 방식으로 레거시 온프레미스 **SQL Server** 주문 모놀리스를 AWS로 이전 중입니다. 6개월간의 과도기 동안 상품 검색 및 추천 마이크로서비스는 이미 AWS에서 **Amazon OpenSearch Service와 DynamoDB** 로 가동 중이지만, 신규 주문과 재고 변경은 여전히 온프레미스 SQL Server에 기록되고 있습니다. SQL Server 애플리케이션 코드에 이중 쓰기(Dual Write)를 추가하지 않으면서 모든 주문/재고 변경 사항을 **2초 이내** 에 AWS OpenSearch와 DynamoDB로 실시간 팬아웃해야 합니다.
 
 가장 안정적인 실시간 CDC 스트리밍 파이프라인은 무엇입니까?','Coexistence Period (6 months):
 On-Prem SQL Server (Legacy Writes, NO app code changes allowed) ---> [<2s latency] ---> AWS OpenSearch + DynamoDB','[{"label": "A", "text": "AWS DMS CDC(Change Data Capture) 태스크의 소스를 온프레미스 SQL Server로, 타깃을 Amazon Kinesis Data Streams로 설정한 뒤, Lambda 컨슈머(또는 EventBridge Pipes/Firehose)가 스트림 레코드를 변환해 DynamoDB와 OpenSearch에 각각 비동기 반영한다."}, {"label": "B", "text": "온프레미스 SQL Server에서 매 15분마다 전체 테이블 CSV를 S3로 덤프해 덮어쓴다."}, {"label": "C", "text": "SQL Server 트랜잭션 트리거 내부에서 동기 HTTP 호출로 AWS OpenSearch와 DynamoDB를 직접 호출하여 하나라도 실패하면 온프레미스 주문을 롤백한다."}, {"label": "D", "text": "AWS DataSync를 매초 실행해 SQL Server `.mdf` 데이터 파일을 S3로 동기화하고 OpenSearch가 `.mdf` 바이너리를 직접 인덱싱하게 한다."}]','["A"]','A) AWS DMS(CDC Only / Full Load+CDC) -> Amazon Kinesis Data Streams를 타깃으로 구성하고, Lambda/Firehose가 이벤트를 변환해 DynamoDB와 OpenSearch로 팬아웃한다.','AWS DMS CDC to Kinesis, Strangler Fig Coexistence, Real-time Event Fan-out, Zero Dual-Write','• 정답(A): **AWS DMS** 는 관계형 DB(SQL Server)의 트랜잭션 로그에서 변경 사항을 읽는 CDC 소스로 동작하며, **Amazon Kinesis Data Streams(또는 MSK/Kafka)** 를 스트리밍 타깃으로 직접 지원합니다. 스트림에 적재된 CDC 이벤트를 Lambda 컨슈머(병렬 팬아웃)로 소비해 DynamoDB 모델로 변환하고 OpenSearch 문서를 인덱싱하면, 레거시 SQL Server 코드에 이중 쓰기(Dual Write) 부담을 주지 않고 1~2초 내 동기화가 유지됩니다.
@@ -768,7 +723,7 @@ On-Prem SQL Server (Legacy Writes, NO app code changes allowed) ---> [<2s latenc
   - B: 15분 주기 전체 CSV 덤프는 2초 이내 실시간 요건을 위반하며 원본 DB 부하가 막대합니다.
   - C: DB 트리거 내 외부 동기 HTTP 호출은 SQL Server 잠금 경합과 WAN 장애 시 본업 주문 전체 마비를 유발하는 심각한 안티패턴입니다.
   - D: OpenSearch는 SQL Server `.mdf` 바이너리 파일을 파싱·인덱싱할 수 없습니다.','레거시 DB 코드 수정 없이 비동기 실시간 스트리밍 연동 = **AWS DMS (CDC) -> Kinesis Data Streams / MSK**!');
-INSERT INTO "questions" VALUES(70,5,12,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 장시간 고메모리 야간 배치 현대화: EventBridge Scheduler + Step Functions + AWS Batch vs Lambda','리스크 분석 팀이 매일 새벽 2시에 실행되는 야간 배치 파이프라인을 현대화하려 합니다. 기존에는 거대한 `r5.12xlarge` EC2 인스턴스가 24시간 켜진 채 cron으로 파이프라인을 돌리고 있었으며, 세부 작업 구성은 다음과 같습니다:
+INSERT INTO "questions" VALUES(70,5,12,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 장시간 고메모리 야간 배치 현대화: EventBridge Scheduler + Step Functions + AWS Batch vs Lambda','리스크 분석 팀이 매일 새벽 2시에 실행되는 야간 배치 파이프라인을 현대화하려 합니다. 기존에는 거대한 `r5.12xlarge` EC2 인스턴스가 24시간 켜진 채 cron으로 파이프라인을 돌리고 있었으며, 세부 작업 구성은 다음과 같습니다:
 • **1단계(전처리)**: 실행 시간 40초, 메모리 512 MB 소요
 • **2단계(몬테카를로 시뮬레이션 50개 종목 병렬 연산)**: 종목당 실행 시간 **45분 ~ 2시간**, 메모리 **32 GB RAM** 소요, 중단 시 재시도 가능
 • **3단계(최종 리포트 S3/SNS 통지)**: 실행 시간 15초, 메모리 256 MB 소요
@@ -782,7 +737,7 @@ Goal: Eliminate 24/7 idle EC2 and respect Lambda limits (15 min, 10 GB RAM)','[{
   - A: Lambda는 32 GB RAM과 2시간 타임아웃을 지원하지 않습니다.
   - C: 하루 2시간만 쓰는 워크로드를 24시간 3년 RI로 켜두는 것은 대규모 비용 낭비입니다.
   - D: 50개 × 2시간 직렬 실행은 100시간이 소요되며 32 GB RAM도 충족하지 못합니다.','배치 현대화 결정 기준: **<=15분 & <=10GB RAM** -> **AWS Lambda**, **>15분 or >10GB RAM / GPU / Array Job** -> **AWS Batch**!');
-INSERT INTO "questions" VALUES(71,5,13,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 고비용 Oracle DB 탈피: 예측 가능한 키-값 트래픽의 DynamoDB Single-Table + TTL 리팩토링','글로벌 모바일 앱의 사용자 세션, 장바구니, 최근 본 상품 조회 서비스가 매초 최대 80만 건의 요청(RPS)을 처리하기 위해 고가의 온프레미스 **Oracle Enterprise Edition + Coherence 캐시** 클러스터에서 연간 50만 달러 이상의 라이선스 비용을 지출하고 있습니다. 데이터 접근 패턴을 분석한 결과 복잡한 다중 테이블 JOIN이 전혀 없고 오직 `userId`, `sessionId`, `itemId` 기준의 예측 가능한 키-값 및 범위 조회뿐이며, 30일이 지난 세션 데이터는 자동 파기되어야 합니다.
+INSERT INTO "questions" VALUES(71,5,13,5,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 고비용 Oracle DB 탈피: 예측 가능한 키-값 트래픽의 DynamoDB Single-Table + TTL 리팩토링','글로벌 모바일 앱의 사용자 세션, 장바구니, 최근 본 상품 조회 서비스가 매초 최대 80만 건의 요청(RPS)을 처리하기 위해 고가의 온프레미스 **Oracle Enterprise Edition + Coherence 캐시** 클러스터에서 연간 50만 달러 이상의 라이선스 비용을 지출하고 있습니다. 데이터 접근 패턴을 분석한 결과 복잡한 다중 테이블 JOIN이 전혀 없고 오직 `userId`, `sessionId`, `itemId` 기준의 예측 가능한 키-값 및 범위 조회뿐이며, 30일이 지난 세션 데이터는 자동 파기되어야 합니다.
 
 Oracle 라이선스를 완전히 제거하고 10ms 미만의 일관된 고성능 서버리스 아키텍처로 전환하기 위한 2가지 핵심 설계는 무엇입니까? (Select TWO.)','Workload Profile:
 - 800,000 RPS predictable key-value & range access (NO complex joins)
@@ -794,7 +749,7 @@ Oracle 라이선스를 완전히 제거하고 10ms 미만의 일관된 고성능
   - C: RDS Oracle EE License-Included에도 막대한 상용 라이선스 비용이 포함되어 Oracle 탈피 목표에 맞지 않습니다.
   - D: 전체 테이블 `Scan` + 수동 삭제는 불필요한 RCU/WCU를 대량 소모하는 안티패턴입니다.
   - E: 단일 `t3.large` MySQL로는 초당 80만 요청을 절대 처리할 수 없습니다.','고비용 상용 RDBMS(조인 없는 단순 패턴/세션/카탈로그) 탈피 = **DynamoDB Refactor + 무료 TTL(자동 만료) + DMS(Oracle->DynamoDB)**!');
-INSERT INTO "questions" VALUES(72,5,14,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 멀티어카운트 마이크로서비스 전환 가속화: Refactor Spaces & Amazon VPC Lattice','엔터프라이즈 조직에서 12개의 독립 제품 팀이 각자의 AWS 계정(EKS, ECS, Lambda 혼용)으로 마이크로서비스를 분리해 나가고 있습니다. 초기에는 기존 모놀리스가 있는 `Legacy Account` 와 신규 서비스 계정들 사이에 VPC Peering, 개별 ALB/NLB, API Gateway 라우팅, 수동 DNS 및 보안 검증(IAM 인증)을 일일이 연결하느라 신규 서비스 출시마다 네트워크 설정에만 2주가 소요되고 각 서비스 컨테이너에 무거운 사이드카 프록시를 강제해야 했습니다.
+INSERT INTO "questions" VALUES(72,5,14,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 멀티어카운트 마이크로서비스 전환 가속화: Refactor Spaces & Amazon VPC Lattice','엔터프라이즈 조직에서 12개의 독립 제품 팀이 각자의 AWS 계정(EKS, ECS, Lambda 혼용)으로 마이크로서비스를 분리해 나가고 있습니다. 초기에는 기존 모놀리스가 있는 `Legacy Account` 와 신규 서비스 계정들 사이에 VPC Peering, 개별 ALB/NLB, API Gateway 라우팅, 수동 DNS 및 보안 검증(IAM 인증)을 일일이 연결하느라 신규 서비스 출시마다 네트워크 설정에만 2주가 소요되고 각 서비스 컨테이너에 무거운 사이드카 프록시를 강제해야 했습니다.
 
 멀티어카운트 Strangler Fig 환경에서 계정을 넘나드는 L7 서비스 검색·라우팅·IAM 인증을 사이드카 없이 표준화하는 최적의 AWS 서비스는 무엇입니까?','Multi-Account Microservice Sprawl:
 - 12 independent AWS Accounts (EKS + ECS + Lambda) + Legacy Monolith Account
@@ -803,7 +758,7 @@ INSERT INTO "questions" VALUES(72,5,14,4,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: 동일한 CIDR(10.0.0.0/16) 간에는 VPC Peering 자체가 불가능하며 N(N-1)/2 메시 관리는 확장 불가합니다.
   - C: 내부 서비스 간 통신을 퍼블릭 인터넷으로 노출하는 것은 보안·지연 면에서 안티패턴입니다.
   - D: AWS Lambda는 Kubernetes Pod 방식의 Envoy 사이드카 프록시 아키텍처를 실행하는 모델이 아닙니다.','멀티어카운트 + EKS/ECS/Lambda 혼재 + 사이드카 없는 L7 서비스 라우팅·IAM 인증 = **Amazon VPC Lattice** (모놀리스 분리 오케스트레이션 = **Refactor Spaces**)!');
-INSERT INTO "questions" VALUES(73,5,15,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 컨테이너 현대화 플랫폼 선택: Amazon EKS vs ECS Fargate vs AWS App Runner 트레이드오프','사내 두 개의 제품 팀이 서로 다른 요구사항을 가지고 컨테이너 플랫폼을 선정하려 합니다:
+INSERT INTO "questions" VALUES(73,5,15,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] 컨테이너 현대화 플랫폼 선택: Amazon EKS vs ECS Fargate vs AWS App Runner 트레이드오프','사내 두 개의 제품 팀이 서로 다른 요구사항을 가지고 컨테이너 플랫폼을 선정하려 합니다:
 • **플랫폼 팀 Alpha**: 멀티클라우드·온프레미스 이식성을 위해 표준 Kubernetes API가 필수이며, ArgoCD GitOps 오퍼레이터, 커스텀 CRD, OPA Gatekeeper, 세밀한 네트워크 CNI 정책 등 K8s 오픈소스 생태계를 그대로 활용해야 합니다.
 • **스타트업 스쿼드 Beta**: K8s 전담 인력이 전혀 없는 백엔드 개발자 4명으로 구성되어 있으며, GitHub 저장소나 ECR 이미지 주소만 연결하면 별도의 VPC/ALB/Auto Scaling 설정 없이 HTTPS 웹 API가 자동 빌드·배포되고 요청이 없을 때는 최소 비용으로 대기하길 원합니다.
 
@@ -811,7 +766,7 @@ INSERT INTO "questions" VALUES(73,5,15,4,1,1,'SAP-C02 공식 Exam Guide 아키�
 Team Beta: 4 devs, zero infra ops, auto-build/deploy from repo/ECR with managed TLS & scaling','[{"label": "A", "text": "Alpha: Amazon EKS / Beta: AWS App Runner"}, {"label": "B", "text": "Alpha: AWS App Runner / Beta: Amazon EKS Self-Managed on EC2"}, {"label": "C", "text": "Alpha: AWS Elastic Beanstalk / Beta: Amazon ECS on EC2 (수동 ASG)"}, {"label": "D", "text": "Alpha와 Beta 모두 단일 EC2 인스턴스 위 `docker-compose up` 으로 운영한다."}]','["A"]','A) Alpha: Amazon EKS (표준 K8s 생태계/CRD/이식성) / Beta: AWS App Runner (인프라 설정 없는 완전관리형 웹·API 컨테이너 자동 배포)','Amazon EKS, AWS App Runner, ECS Fargate, Container Platform Trade-offs, CRDs','• 정답(A): **Amazon EKS** 는 표준 업스트림 Kubernetes API, CRD, Helm, ArgoCD 등 방대한 오픈소스 K8s 생태계와 멀티/하이브리드 이식성(EKS Anywhere)이 필요한 플랫폼 팀에 적합합니다. 반면 **AWS App Runner** 는 소스 코드나 ECR 이미지에서 곧바로 빌드·배포·로드밸런싱·TLS·오토스케일링을 완전 추상화해 제공하므로 인프라 전담 인력이 없는 소규모 웹 API 팀에 최적입니다(ECS Fargate는 중간 단계로서 VPC/ALB/Batch/Task 정밀 제어와 AWS 통합이 필요할 때 최적).
 • 오답 분석:
   - B, C, D: 각 팀의 핵심 요구사항(Alpha의 K8s CRD/이식성, Beta의 무인프라 자동 빌드/배포)과 정반대로 매칭되었습니다.','컨테이너 3총사 선택 공식: K8s CRD/이식성 = **EKS**, AWS 깊은 통합/VPC/배치·유연 제어(컨트롤플레인 무료) = **ECS(Fargate)**, 인프라 제로 웹/API 즉시 배포 = **App Runner**!');
-INSERT INTO "questions" VALUES(74,5,16,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] Windows SMB 파일 서버(60 TB) 무중단 전환: FSx for Windows + DataSync + DFS Namespaces','제조 기업이 온프레미스 Windows File Server 클러스터(60 TB)에 저장된 CAD 도면 및 사내 공유 문서를 AWS로 이전하려 합니다. 기존 Active Directory(AD) 도메인 계정의 NTFS ACL 권한과 Windows Shadow Copies(이전 버전 복원)가 100% 보존되어야 하며, 5,000명의 사내 PC 사용자가 매핑한 기존 UNC 경로(`\\corp.local\shares\engineering`)를 전혀 바꾸지 않고 백엔드 스토리지만 AWS로 투명하게 전환해야 합니다.
+INSERT INTO "questions" VALUES(74,5,16,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4] Windows SMB 파일 서버(60 TB) 무중단 전환: FSx for Windows + DataSync + DFS Namespaces','제조 기업이 온프레미스 Windows File Server 클러스터(60 TB)에 저장된 CAD 도면 및 사내 공유 문서를 AWS로 이전하려 합니다. 기존 Active Directory(AD) 도메인 계정의 NTFS ACL 권한과 Windows Shadow Copies(이전 버전 복원)가 100% 보존되어야 하며, 5,000명의 사내 PC 사용자가 매핑한 기존 UNC 경로(`\\corp.local\shares\engineering`)를 전혀 바꾸지 않고 백엔드 스토리지만 AWS로 투명하게 전환해야 합니다.
 
 이 요구사항을 충족하는 가장 표준적인 AWS 파일 마이그레이션 아키텍처는 무엇입니까?','Windows File Server Migration:
 - 60 TB SMB shares preserving NTFS ACLs, AD integration, and Shadow Copies
@@ -828,7 +783,7 @@ IPv4 고갈을 해결하면서 기존 IPv4 백엔드와 원활히 통신하는 A
   - B: 타인이 소유한 공인 IP 대역을 사설 VPC에 쓰면 인터넷/라우팅 충돌이 발생합니다(RFC1918 비준수 안티패턴).
   - C: Egress-Only Internet Gateway(EIGW)는 순수 IPv6 → IPv6 아웃바운드 인터넷 통신용이며 IPv6 → IPv4 변환을 하지 못합니다.
   - D: Direct Connect는 IPv6→IPv4 프로토콜 변환을 수행하지 않습니다.','IPv4 고갈 + 기존 IPv4 리소스 호환 = **IPv6-only Subnet + DNS64 + NAT64 (NAT Gateway)**! (`EIGW`는 순수 IPv6 아웃바운드 전용!)');
-INSERT INTO "questions" VALUES(76,6,2,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1 · 종합] AWS Firewall Manager 기반 전사 SG · WAF · Shield Advanced 자동 강제','전사 보안 거버넌스 팀이 AWS Organizations 내 모든 70개 계정의 ALB와 CloudFront 배포에 일관된 **AWS WAFv2 웹 ACL** 과 **AWS Shield Advanced** 보호를 자동 적용하고, 어떠한 VPC Security Group에도 `0.0.0.0/0` 대상 SSH(22)/RDP(3389) 인바운드 규칙이 생성되거나 방치되지 않도록 조직 단위 중앙 정책으로 자동 교정(Auto-Remediate)하려 합니다. 향후 새 계정이 생성되거나 개발자가 새 ALB를 띄우더라도 별도 수작업 없이 자동 보호가 적용되어야 합니다.
+INSERT INTO "questions" VALUES(76,6,2,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1 · 종합] AWS Firewall Manager 기반 전사 SG · WAF · Shield Advanced 자동 강제','전사 보안 거버넌스 팀이 AWS Organizations 내 모든 70개 계정의 ALB와 CloudFront 배포에 일관된 **AWS WAFv2 웹 ACL** 과 **AWS Shield Advanced** 보호를 자동 적용하고, 어떠한 VPC Security Group에도 `0.0.0.0/0` 대상 SSH(22)/RDP(3389) 인바운드 규칙이 생성되거나 방치되지 않도록 조직 단위 중앙 정책으로 자동 교정(Auto-Remediate)하려 합니다. 향후 새 계정이 생성되거나 개발자가 새 ALB를 띄우더라도 별도 수작업 없이 자동 보호가 적용되어야 합니다.
 
 이 전사 방화벽·보안 그룹 중앙 통제에 가장 적합한 서비스는 무엇입니까?','Org Security Mandate:
 - 70+ accounts (including future new accounts/resources)
@@ -845,7 +800,7 @@ INSERT INTO "questions" VALUES(77,6,3,1,1,1,'SAP-C02 공식 Exam Guide 아키텍
 • 오답 분석:
   - A, C: 파트너를 통해 받는 **Hosted Connection** 은 물리 포트 제어권이 파트너에게 있어 **MACsec과 LAG를 지원하지 않으며**, 연결당 **단 1개의 VIF** 만 생성할 수 있습니다.
   - D: 인터넷 기반 Site-to-Site VPN은 L3 IPsec 암호화이며 대역폭이 터널당 ~1.25 Gbps로 제한됩니다.','DX Dedicated vs Hosted 핵심 차이: **MACsec + LAG + 다중 VIF(50개)** = 오직 **Dedicated Connection**! **Hosted Connection** = LAG 불가, MACsec 불가, 1개 VIF만!');
-INSERT INTO "questions" VALUES(78,6,4,1,2,3,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1 · 종합] HIPAA 의료 규정 준수 AWS Control Tower Landing Zone 확장 자동화 (AFT/CfCT)','바이오테크 기업이 HIPAA 규제를 준수하는 멀티어카운트 랜딩 존(Landing Zone)을 신규 구축합니다. 아키텍트 팀은 1) Terraform 기반 GitOps 파이프라인으로 신규 계정 벤딩(Vending) 및 계정별 커스텀 VPC/IAM 베이스라인을 완전 자동화하고, 2) `Workloads` OU의 모든 계정에서 HIPAA 비호환 AWS 서비스 및 비승인 리전(`ap-northeast-2` 외 리전) 사용을 차단하며, 3) 모든 계정의 S3·EBS·RDS 기본 암호화 강제 및 보안 탐지 결과를 중앙 Security Account로 자동 집계하려 합니다.
+INSERT INTO "questions" VALUES(78,6,4,2,2,3,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 1 · 종합] HIPAA 의료 규정 준수 AWS Control Tower Landing Zone 확장 자동화 (AFT/CfCT)','바이오테크 기업이 HIPAA 규제를 준수하는 멀티어카운트 랜딩 존(Landing Zone)을 신규 구축합니다. 아키텍트 팀은 1) Terraform 기반 GitOps 파이프라인으로 신규 계정 벤딩(Vending) 및 계정별 커스텀 VPC/IAM 베이스라인을 완전 자동화하고, 2) `Workloads` OU의 모든 계정에서 HIPAA 비호환 AWS 서비스 및 비승인 리전(`ap-northeast-2` 외 리전) 사용을 차단하며, 3) 모든 계정의 S3·EBS·RDS 기본 암호화 강제 및 보안 탐지 결과를 중앙 Security Account로 자동 집계하려 합니다.
 
 이 엔터프라이즈 랜딩 존 설계에 필요한 3가지 핵심 조합은 무엇입니까? (Select THREE.)','Regulated Landing Zone (HIPAA):
 1) Terraform GitOps automated account vending & customization
@@ -856,7 +811,7 @@ INSERT INTO "questions" VALUES(78,6,4,1,2,3,'SAP-C02 공식 Exam Guide 아키텍
   - C: Security Account를 **Delegated Administrator** 로 지정하면 조직 전체의 GuardDuty/Security Hub/Inspector 결과가 중앙 보안 계정으로 자동 집계됩니다(단, HIPAA 환경에서는 AWS Artifact에서 조직/계정 BAA 체결 필수).
 • 오답 분석:
   - D, E, F: BAA 미체결, 관리 계정에 워크로드 배치, 수동 CSV 취합은 모두 심각한 보안·컴플라이언스 위반입니다.','`aws:RequestedRegion` SCP 작성 시 주의: `iam:*`, `sts:*`, `route53:*`, `cloudfront:*`, `organizations:*` 등 **글로벌 제어 평면 서비스는 `NotAction`으로 예외 처리** 해야 리전 제한 시 장애가 나지 않습니다!');
-INSERT INTO "questions" VALUES(79,6,5,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 대규모 DDoS 방어: CloudFront + WAF Rate-Based Rule + AWS Shield Advanced + SRT','대형 쇼핑몰이 블랙프라이데이 시즌을 앞두고 경쟁 세력의 대규모 DDoS 공격(초당 수백 Gbps의 L3/L4 SYN/UDP Flood 및 분산 봇넷에 의한 L7 `/checkout` HTTP POST 폭주)을 대비해야 합니다. 공격으로 인해 CloudFront 및 ALB 오토 스케일링 요금이 폭증하더라도 **DDoS 비용 보호(Cost Protection)** 를 받고 싶으며, L7 공격 발생 시 24시간 대응 가능한 AWS Shield Response Team(SRT)의 즉각적인 지원과 자동 차단 규칙 적용이 필요합니다.
+INSERT INTO "questions" VALUES(79,6,5,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 대규모 DDoS 방어: CloudFront + WAF Rate-Based Rule + AWS Shield Advanced + SRT','대형 쇼핑몰이 블랙프라이데이 시즌을 앞두고 경쟁 세력의 대규모 DDoS 공격(초당 수백 Gbps의 L3/L4 SYN/UDP Flood 및 분산 봇넷에 의한 L7 `/checkout` HTTP POST 폭주)을 대비해야 합니다. 공격으로 인해 CloudFront 및 ALB 오토 스케일링 요금이 폭증하더라도 **DDoS 비용 보호(Cost Protection)** 를 받고 싶으며, L7 공격 발생 시 24시간 대응 가능한 AWS Shield Response Team(SRT)의 즉각적인 지원과 자동 차단 규칙 적용이 필요합니다.
 
 가장 완성도 높은 DDoS 방어 아키텍처는 무엇입니까?','Threat Model:
 - Volumetric L3/L4 SYN/UDP Floods + L7 Botnet HTTP POST Flood on /checkout
@@ -865,7 +820,7 @@ INSERT INTO "questions" VALUES(79,6,5,2,1,1,'SAP-C02 공식 Exam Guide 아키텍
   - B: Shield Standard는 L7 맞춤형 완화, SRT, 비용 보호가 없으며 NACL은 기본 20개(최대 40개) 규칙 한도 때문에 수만 개 봇 IP 차단이 불가합니다.
   - C: CloudFront 엣지 분산과 WAF 방어를 제거하면 오리진이 공격에 직접 노출됩니다.
   - D: AWS WAF는 NLB에 직접 연결할 수 없으며, SRT/비용 보호는 Shield Advanced 구독 시에만 제공됩니다.','엔터프라이즈 DDoS 방어 4종 세트: **CloudFront(엣지 흡수)** + **ALB SG Prefix List(오리진 우회 차단)** + **WAF Rate-Based Rule(L7 차단)** + **Shield Advanced(SRT+비용보호)**!');
-INSERT INTO "questions" VALUES(80,6,6,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 엣지 하이브리드 컴퓨팅 선택: AWS Outposts vs Local Zones vs Wavelength','물류 자동화 기업이 두 개의 극단적인 저지연(Low Latency) 요구사항을 가진 신규 시스템을 설계하고 있습니다:
+INSERT INTO "questions" VALUES(80,6,6,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 엣지 하이브리드 컴퓨팅 선택: AWS Outposts vs Local Zones vs Wavelength','물류 자동화 기업이 두 개의 극단적인 저지연(Low Latency) 요구사항을 가진 신규 시스템을 설계하고 있습니다:
 1) **스마트 팩토리 컨베이어 비전 검사**: 공장 내부 로봇 팔 제어기가 클라우드 WAN 연결이 일시적으로 완전히 단절되더라도 공장 로컬 네트워크에서 **3ms 이내** 로 S3/EKS 추론 결과를 받아야 하며, AWS API로 중앙 관리되어야 합니다.
 2) **대도시 모바일 게이밍 매치메이킹**: 특정 대도시(예: LA, 보스턴 등 AWS 리전이 없는 대도시) 최종 사용자에게 인터넷 지연 시간 **10ms 이하** 로 EC2/ALB를 노출하되, 자체 데이터센터 상면이나 하드웨어를 구매·설치할 공간은 없습니다.
 
@@ -873,7 +828,7 @@ INSERT INTO "questions" VALUES(80,6,6,2,1,1,'SAP-C02 공식 Exam Guide 아키텍
 Edge 2: Metro city end-users (<10ms latency, NO on-prem datacenter space)','[{"label": "A", "text": "시나리오 1: AWS Outposts (공장 온프레미스 랙/서버 설치 + 로컬 S3/EKS) / 시나리오 2: AWS Local Zones (대도시 AWS 관리형 거점 서브넷 확장)"}, {"label": "B", "text": "시나리오 1: AWS Wavelength / 시나리오 2: AWS Snowcone"}, {"label": "C", "text": "시나리오 1: AWS Local Zones / 시나리오 2: AWS Outposts"}, {"label": "D", "text": "시나리오 1과 2 모두 CloudFront 엣지 캐시만으로 컨테이너 게임 서버와 공장 로봇 비전 추론을 실행한다."}]','["A"]','A) 시나리오 1(공장 내부 설치 + WAN 단절 생존): AWS Outposts / 시나리오 2(대도시 최종 사용자 저지연, 자체 상면 없음): AWS Local Zones','AWS Outposts, AWS Local Zones, AWS Wavelength, Hybrid Edge Computing, Disconnected Operation','• 정답(A): **AWS Outposts** 는 고객의 온프레미스 데이터센터/공장에 AWS가 물리 랙 또는 1U/2U 서버를 직접 설치·운영하여 로컬 LAN 저지연 및 WAN 단절 시 로컬 생존성(Local Cluster/Data)을 제공합니다. **AWS Local Zones** 는 AWS 리전이 없는 대도시 인구 밀집 지역에 AWS가 자체 관리하는 인프라 확장 거점을 두어 고객의 VPC 서브넷을 대도시로 확장해 주는 서비스입니다(참고: **AWS Wavelength** 는 5G 통신사 기지국/MEC 내부에 배치해 5G 모바일 단말 초저지연 제공).
 • 오답 분석:
   - B, C, D: 각 엣지 서비스의 물리적 위치(고객 사내 = Outposts, 대도시 AWS 거점 = Local Zones, 5G 통신사 망 = Wavelength)가 잘못 매칭되었습니다.','엣지 인프라 3대장 배치 위치: 고객 사내/공장 = **Outposts**, 대도시 AWS 거점 = **Local Zones**, 5G 통신사 에지 = **Wavelength**!');
-INSERT INTO "questions" VALUES(81,6,7,2,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 멀티 리전 Active-Active 앱의 암호화 키 일관성: KMS Multi-Region Keys + Envelope Encryption','다국적 전자서명 SaaS가 `us-east-1` 과 `eu-west-1` 두 리전에서 Active-Active 로 운영되며 DynamoDB Global Tables에 암호화된 계약서 메타데이터와 PII 필드를 저장합니다. 기존에는 단일 리전 KMS 키(`us-east-1`)로 암호화해 `eu-west-1` 에 복제되다 보니, 유럽 사용자가 데이터를 복호화할 때마다 대서양을 건너 `us-east-1` KMS를 호출해 지연이 크고 `us-east-1` 리전 장애 시 유럽 서비스마저 복호화에 실패했습니다. 또한 매초 수만 번 암호화할 때 KMS API 호출 스로틀링과 비용도 줄여야 합니다.
+INSERT INTO "questions" VALUES(81,6,7,5,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 멀티 리전 Active-Active 앱의 암호화 키 일관성: KMS Multi-Region Keys + Envelope Encryption','다국적 전자서명 SaaS가 `us-east-1` 과 `eu-west-1` 두 리전에서 Active-Active 로 운영되며 DynamoDB Global Tables에 암호화된 계약서 메타데이터와 PII 필드를 저장합니다. 기존에는 단일 리전 KMS 키(`us-east-1`)로 암호화해 `eu-west-1` 에 복제되다 보니, 유럽 사용자가 데이터를 복호화할 때마다 대서양을 건너 `us-east-1` KMS를 호출해 지연이 크고 `us-east-1` 리전 장애 시 유럽 서비스마저 복호화에 실패했습니다. 또한 매초 수만 번 암호화할 때 KMS API 호출 스로틀링과 비용도 줄여야 합니다.
 
 이 문제를 해결하는 암호화 아키텍처 조합 2가지는 무엇입니까? (Select TWO.)','Multi-Region Encryption Goals:
 1) Encrypt in us-east-1, replicate ciphertext via DynamoDB Global Tables, decrypt locally in eu-west-1 even if us-east-1 is DOWN
@@ -884,7 +839,7 @@ INSERT INTO "questions" VALUES(81,6,7,2,2,2,'SAP-C02 공식 Exam Guide 아키텍
   - C: 일반 단일 리전 KMS 키는 별칭(Alias)이 같아도 실제 키 재료와 Key ARN이 완전히 달라 상호 복호화가 불가능합니다.
   - D: 소스 코드/환경 변수 평문 키 배포는 심각한 보안 위반입니다.
   - E: DynamoDB Global Tables 복제는 아이템 바이트를 그대로 복제할 뿐 애플리케이션 계층 암호문을 재암호화하지 않습니다.','Active-Active 글로벌 복호화 생존성 = **KMS Multi-Region Keys (`mrk-...`)** + 대량 암복호화 스로틀링 방지 = **Envelope Encryption + Data Key Caching**!');
-INSERT INTO "questions" VALUES(82,6,8,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 코드 없는 스트림 필터링·보강 파이프라인: Amazon EventBridge Pipes','아키텍트 팀이 **Amazon DynamoDB Streams** 에서 발생하는 주문 상태 변경 이벤트를 받아 처리하는 서버리스 파이프라인을 새로 구축합니다. 요구사항은 다음과 같습니다:
+INSERT INTO "questions" VALUES(82,6,8,1,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 코드 없는 스트림 필터링·보강 파이프라인: Amazon EventBridge Pipes','아키텍트 팀이 **Amazon DynamoDB Streams** 에서 발생하는 주문 상태 변경 이벤트를 받아 처리하는 서버리스 파이프라인을 새로 구축합니다. 요구사항은 다음과 같습니다:
 1) 오직 `eventName == MODIFY` 이고 `newStatus == ''SHIPPED''` 인 이벤트만 걸러낼 것
 2) 필터를 통과한 이벤트에 대해 고객 배송지 정보를 조회하는 내부 API Gateway(또는 Lambda)를 호출해 페이로드를 보강(Enrich)할 것
 3) 보강된 최종 이벤트를 **AWS Step Functions** 워크플로우로 전달하되, 기존에 이런 단순 배관(Glue)용으로 작성·유지보수하던 폴링 Lambda 함수 코드를 아예 제거하고 싶습니다.
@@ -894,7 +849,7 @@ Source: DynamoDB Stream -> Filter (SHIPPED only) -> Enrich (API GW/Lambda) -> Ta
 • 오답 분석:
   - B, D: 직접 폴링 워커나 글루 Lambda를 유지보수하면 코드 관리 부담과 불필요한 호출 비용이 발생합니다.
   - C: S3 Batch Operations는 S3 객체 일괄 작업용이지 DynamoDB Stream 실시간 파이프라인이 아닙니다.','EventBridge 기능 구분: **Event Bus** = N:M 이벤트 브로커/팬아웃, **Scheduler** = 수백만 크론/일회성 예약, **Pipes** = 글루 코드 없는 1:1 스트림 필터·보강·전달!');
-INSERT INTO "questions" VALUES(83,6,9,2,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 엔터프라이즈 Apache Kafka 호환 멀티 리전 복제: Amazon MSK + MSK Replicator','글로벌 금융 스트리밍 플랫폼이 온프레미스에서 운영하던 **Apache Kafka** 기반 프로듀서·컨슈머 애플리케이션들을 소스 코드의 Kafka 프로토콜 변경 없이 AWS 완전관리형 서비스로 이전하고, 두 개 리전(`us-east-1`, `eu-west-1`)에서 Active-Active 토픽 복제와 함께 **장애 조치 시 컨슈머 오프셋(Consumer Offset) 자동 동기화** 및 장기 토픽 데이터(90일 이상)의 저비용 저장 기능을 구현하고자 합니다.
+INSERT INTO "questions" VALUES(83,6,9,1,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 엔터프라이즈 Apache Kafka 호환 멀티 리전 복제: Amazon MSK + MSK Replicator','글로벌 금융 스트리밍 플랫폼이 온프레미스에서 운영하던 **Apache Kafka** 기반 프로듀서·컨슈머 애플리케이션들을 소스 코드의 Kafka 프로토콜 변경 없이 AWS 완전관리형 서비스로 이전하고, 두 개 리전(`us-east-1`, `eu-west-1`)에서 Active-Active 토픽 복제와 함께 **장애 조치 시 컨슈머 오프셋(Consumer Offset) 자동 동기화** 및 장기 토픽 데이터(90일 이상)의 저비용 저장 기능을 구현하고자 합니다.
 
 이 요구사항을 충족하는 최적의 AWS 구성 2가지는 무엇입니까? (Select TWO.)','Kafka Streaming Requirements:
 - Native Apache Kafka client compatibility (no Kinesis SDK rewrite)
@@ -906,7 +861,7 @@ INSERT INTO "questions" VALUES(83,6,9,2,2,2,'SAP-C02 공식 Exam Guide 아키텍
   - C: Kinesis Data Streams는 독자 API(KCL/KPL/AWS SDK)를 사용하므로 Kafka 프로토콜과 직접 호환되지 않습니다.
   - D: 브로커 EBS 스냅샷 복사는 분산 Raft/ZooKeeper/오프셋 상태를 일관되게 동기화하는 스트리밍 DR 방식이 아닙니다.
   - E: 모든 브로커에 초대용량 `io2` EBS를 붙이는 것은 Tiered Storage 대비 막대한 비용 낭비입니다.','기존 Kafka 호환 + 리전 간 오프셋 동기화 = **Amazon MSK + MSK Replicator**, 90일 장기 보관 비용 절감 = **MSK Tiered Storage**!');
-INSERT INTO "questions" VALUES(84,6,10,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 무중단 데이터베이스 자격 증명 교체(Alternating Users) 및 DR 리전 비밀 복제','보안 감사가 Amazon Aurora Global Database(Primary: `us-east-1`, Secondary: `eu-west-1`)의 마스터/애플리케이션 DB 비밀번호를 **30일마다 자동 교체(Rotation)** 할 것을 요구합니다. 그러나 기존 단일 사용자 교체(Single User Rotation) 방식에서는 비밀번호가 바뀌는 순간 실행 중인 애플리케이션 커넥션 풀이 기존 암호로 재연결을 시도하다 일시적 인증 실패가 발생했습니다. 또한 `us-east-1` 리전 장애로 `eu-west-1` 로 페일오버할 때도 즉시 유효한 최신 DB 암호를 로컬에서 읽어올 수 있어야 합니다.
+INSERT INTO "questions" VALUES(84,6,10,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 무중단 데이터베이스 자격 증명 교체(Alternating Users) 및 DR 리전 비밀 복제','보안 감사가 Amazon Aurora Global Database(Primary: `us-east-1`, Secondary: `eu-west-1`)의 마스터/애플리케이션 DB 비밀번호를 **30일마다 자동 교체(Rotation)** 할 것을 요구합니다. 그러나 기존 단일 사용자 교체(Single User Rotation) 방식에서는 비밀번호가 바뀌는 순간 실행 중인 애플리케이션 커넥션 풀이 기존 암호로 재연결을 시도하다 일시적 인증 실패가 발생했습니다. 또한 `us-east-1` 리전 장애로 `eu-west-1` 로 페일오버할 때도 즉시 유효한 최신 DB 암호를 로컬에서 읽어올 수 있어야 합니다.
 
 무중단 암호 교체와 멀티 리전 재해 복구를 모두 만족하는 설계는 무엇입니까?','Secrets Requirements:
 - Automatic 30-day DB password rotation with ZERO connection failures during rotation
@@ -923,7 +878,7 @@ INSERT INTO "questions" VALUES(85,6,11,2,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: CloudFront 엣지 캐싱을 포기하고 S3에서 직접 수백 개 Presigned URL을 서명하면 지연·비용·재생 구조가 크게 악화됩니다.
   - C: Signed URLs의 Canned Policy는 단일 특정 객체 경로 1개에만 적용되며 쿠키처럼 하위 다수 URL에 자동 전송되지 않습니다.
   - D: `.ts` 파일이 퍼블릭이면 인증 없는 외부 사용자가 세그먼트 URL을 직접 긁어갈 수 있습니다.','CloudFront Signed URL vs Cookie 감별: **단일 파일 다운로드** = Signed URL, **다수 파일 / HLS 세그먼트(`.m3u8` + `.ts`) / URL 변경 불가** = **Signed Cookies (Custom Policy 와일드카드)**!');
-INSERT INTO "questions" VALUES(86,6,12,2,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 랜섬웨어 침해 대비 논리적 에어갭 백업 볼트(Logically Air-Gapped Vault) & Compliance Lock','금융사의 최고정보보호책임자(CISO)가 최악의 랜섬웨어 시나리오에 대비한 불변 백업 아키텍처를 요구했습니다: ''만약 공격자가 워크로드 계정의 관리자 권한은 물론 AWS Organizations 관리 계정의 크리덴셜까지 일부 탈취하더라도, 프로덕션 RDS·EBS·EFS·DynamoDB 백업 복구 지점을 **90일 보존 기간 만료 전에는 루트 사용자를 포함한 누구도 삭제하거나 단축할 수 없어야 하며**, 백업 데이터는 워크로드 계정과 논리적으로 격리된 독립 보안 경계에 암호화 보관되어야 합니다.''
+INSERT INTO "questions" VALUES(86,6,12,5,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 2 · 종합] 랜섬웨어 침해 대비 논리적 에어갭 백업 볼트(Logically Air-Gapped Vault) & Compliance Lock','금융사의 최고정보보호책임자(CISO)가 최악의 랜섬웨어 시나리오에 대비한 불변 백업 아키텍처를 요구했습니다: ''만약 공격자가 워크로드 계정의 관리자 권한은 물론 AWS Organizations 관리 계정의 크리덴셜까지 일부 탈취하더라도, 프로덕션 RDS·EBS·EFS·DynamoDB 백업 복구 지점을 **90일 보존 기간 만료 전에는 루트 사용자를 포함한 누구도 삭제하거나 단축할 수 없어야 하며**, 백업 데이터는 워크로드 계정과 논리적으로 격리된 독립 보안 경계에 암호화 보관되어야 합니다.''
 
 이를 달성하는 AWS Backup 아키텍처는 무엇입니까?','Ransomware Worst-Case Defense:
 - Even compromised workload Admin / Root user must NOT delete backups before 90 days
@@ -932,7 +887,7 @@ INSERT INTO "questions" VALUES(86,6,12,2,1,1,'SAP-C02 공식 Exam Guide 아키�
   - A: 동일 계정 내 일반 볼트는 관리자/루트 권한 탈취 시 즉시 삭제됩니다.
   - C: Governance Mode는 적절한 권한을 가진 관리자가 잠금을 해제하고 삭제할 수 있습니다.
   - D: RDS 자동 백업은 최대 35일 제한이며 DB 삭제 시(수동 스냅샷 제외) 함께 삭제될 수 있고 불변 잠금이 없습니다.','랜섬웨어 방어 불변 백업 = **격리된 백업 계정 + AWS Backup Vault Lock (Compliance Mode) / Logically Air-Gapped Vault**!');
-INSERT INTO "questions" VALUES(87,6,13,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3 · 종합] 20억 개 기존 S3 객체 일괄 KMS 재암호화: S3 Inventory + S3 Batch Operations + Bucket Keys','규제 감사 지적 사항으로 프로덕션 데이터 레이크 S3 버킷에 이미 저장되어 있는 **20억 개의 기존 객체** 를 기본 SSE-S3에서 새로운 Customer Managed KMS Key(`SSE-KMS`)로 일괄 재암호화하고 객체 태그(`Classification=Confidential`)를 부여해야 합니다. 단, 향후 20억 개 객체에 대한 KMS `GenerateDataKey`/`Decrypt` API 호출 폭탄으로 월 수십만 달러의 KMS 비용이 청구되지 않도록 방어해야 하며, Lambda 타임아웃이나 페이지네이션 끊김 없이 안정적으로 완료되어야 합니다.
+INSERT INTO "questions" VALUES(87,6,13,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3 · 종합] 20억 개 기존 S3 객체 일괄 KMS 재암호화: S3 Inventory + S3 Batch Operations + Bucket Keys','규제 감사 지적 사항으로 프로덕션 데이터 레이크 S3 버킷에 이미 저장되어 있는 **20억 개의 기존 객체** 를 기본 SSE-S3에서 새로운 Customer Managed KMS Key(`SSE-KMS`)로 일괄 재암호화하고 객체 태그(`Classification=Confidential`)를 부여해야 합니다. 단, 향후 20억 개 객체에 대한 KMS `GenerateDataKey`/`Decrypt` API 호출 폭탄으로 월 수십만 달러의 KMS 비용이 청구되지 않도록 방어해야 하며, Lambda 타임아웃이나 페이지네이션 끊김 없이 안정적으로 완료되어야 합니다.
 
 가장 안정적이고 비용 최적화된 일괄 처리 아키텍처는 무엇입니까?','Scale: 2,000,000,000 (2 Billion) existing S3 objects
 Task: Re-encrypt SSE-S3 -> SSE-KMS (CMK) + add tag, while minimizing KMS API request costs','[{"label": "A", "text": "대상 S3 버킷에 **S3 Bucket Key** 를 먼저 활성화(KMS API 요청 비용 최대 99% 절감)한 뒤, **S3 Inventory** 리포트로 20억 개 객체 목록 매니페스트를 생성하고, **S3 Batch Operations** 작업(Copy + SSE-KMS + Tagging)으로 서버리스 자동 일괄 재암호화한다."}, {"label": "B", "text": "단일 AWS Lambda 함수로 `ListObjectsV2` 를 순회하며 20억 개 객체를 `CopyObject` 하도록 15분 타임아웃을 늘린다."}, {"label": "C", "text": "S3 Bucket Key 없이 S3 Batch Operations를 실행하면 KMS API 호출 요금이 항상 0원으로 면제된다."}, {"label": "D", "text": "버킷 기본 암호화(Default Encryption) 설정을 SSE-KMS로 변경하면 기존에 저장되어 있던 20억 개 객체가 자동으로 재암호화된다."}]','["A"]','A) 버킷에 S3 Bucket Key를 활성화해 KMS API 호출 비용을 최대 99% 줄이고, S3 Inventory 매니페스트 + S3 Batch Operations(Copy + Tag)로 20억 개 객체를 안정적으로 재암호화한다.','S3 Batch Operations, S3 Inventory, S3 Bucket Keys, 99% KMS Cost Reduction, Retroactive Encryption','• 정답(A): 버킷 기본 암호화 설정을 바꾸더라도 **기존 객체는 소급 재암호화되지 않으므로** 덮어쓰기 복사가 필요합니다. 수십억 개 객체를 안전하고 재시도·진행률 추적과 함께 처리하는 AWS 네이티브 도구는 **S3 Inventory(매니페스트 생성) + S3 Batch Operations** 입니다. 이때 버킷의 **S3 Bucket Key** 를 반드시 함께 켜야 S3가 단기 버킷 레벨 키를 재사용하여 20억 건에 대한 KMS `GenerateDataKey` API 호출 요금을 **최대 99%** 까지 절감할 수 있습니다.
@@ -940,7 +895,7 @@ Task: Re-encrypt SSE-S3 -> SSE-KMS (CMK) + add tag, while minimizing KMS API req
   - B: Lambda는 15분 제한으로 20억 개 객체 순회 복사를 처리할 수 없습니다.
   - C: S3 Bucket Key 없이는 객체 1개 복사마다 KMS API 호출 1건이 과금되어 20억 건 기준 수천~수만 달러 이상의 KMS API 요금이 발생합니다.
   - D: S3 기본 암호화 변경은 **향후 새로 업로드되는 객체** 에만 적용됩니다.','S3 기존 수십억 객체 소급 변경 3종 세트: **S3 Bucket Key (KMS 비용 99%↓) + S3 Inventory (목록) + S3 Batch Operations (실행)**!');
-INSERT INTO "questions" VALUES(88,6,14,3,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3 · 종합] 부팅 12분 소요 Java EC2 ASG 대응: Warm Pools + Predictive Scaling + Mixed Instances','대형 ERP SaaS의 Java 애플리케이션 서버(EC2 Auto Scaling Group)는 실행 후 OS 패키지 로드, JVM 기동, 수 GB 인메모리 캐시 예열 때문에 새 인스턴스가 ALB 헬스 체크를 통과(InService)하기까지 **12분** 이 걸립니다. 매일 오전 9시 업무 개시 시점과 돌발 프로모션 시 2분 이내에 인스턴스가 트래픽을 받아야 하며, 동시에 Spot 인스턴스를 섞어 비용을 줄이되 Spot 회수(Interruption)로 인한 용량 부족은 피해야 합니다.
+INSERT INTO "questions" VALUES(88,6,14,4,1,1,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3 · 종합] 부팅 12분 소요 Java EC2 ASG 대응: Warm Pools + Predictive Scaling + Mixed Instances','대형 ERP SaaS의 Java 애플리케이션 서버(EC2 Auto Scaling Group)는 실행 후 OS 패키지 로드, JVM 기동, 수 GB 인메모리 캐시 예열 때문에 새 인스턴스가 ALB 헬스 체크를 통과(InService)하기까지 **12분** 이 걸립니다. 매일 오전 9시 업무 개시 시점과 돌발 프로모션 시 2분 이내에 인스턴스가 트래픽을 받아야 하며, 동시에 Spot 인스턴스를 섞어 비용을 줄이되 Spot 회수(Interruption)로 인한 용량 부족은 피해야 합니다.
 
 부팅 지연 해결과 가용성·비용 균형을 모두 맞추는 EC2 Auto Scaling 구성은 무엇입니까?','EC2 ASG Pain Points:
 - 12-min boot & JVM cache warm-up time (needs <2 min scale-out readiness)
@@ -950,7 +905,7 @@ INSERT INTO "questions" VALUES(88,6,14,3,1,1,'SAP-C02 공식 Exam Guide 아키�
   - B: `lowest-price` 전략은 가장 싼 풀에 몰려 잦은 Spot 회수를 유발하며 12분 초기화 지연도 그대로 남습니다.
   - C: 24시간 100대 상시 가동은 비용 최적화 원칙에 어긋납니다.
   - D: `HealthCheckGracePeriod` 를 줄이면 부팅 중인 인스턴스가 건강하지 않은 것으로 오판되어 무한 종료·재기동 루프에 빠집니다.','느린 앱 초기화(JVM/패키지 설치) 급속 스케일아웃 = **ASG Warm Pools**, Spot 중단 최소화 할당 전략 = **`capacity-optimized`** (가격만 보는 `lowest-price` 지양)!');
-INSERT INTO "questions" VALUES(89,6,15,3,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3 · 종합] SQS 빈 큐 폴링 비용 절감(Long Polling) 및 Backlog-per-Instance 오토 스케일링','주문 처리 워커(EC2 Auto Scaling Group)가 Amazon SQS 큐에서 메시지를 가져와 처리합니다. 아키텍처 점검 결과 두 가지 비효율이 발견되었습니다:
+INSERT INTO "questions" VALUES(89,6,15,4,2,2,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 3 · 종합] SQS 빈 큐 폴링 비용 절감(Long Polling) 및 Backlog-per-Instance 오토 스케일링','주문 처리 워커(EC2 Auto Scaling Group)가 Amazon SQS 큐에서 메시지를 가져와 처리합니다. 아키텍처 점검 결과 두 가지 비효율이 발견되었습니다:
 1) 야간 유휴 시간대에 큐가 비어 있음에도 워커들이 매 밀리초마다 `ReceiveMessage` 를 Short Polling으로 호출해 수천만 건의 불필요한 빈 SQS API 요금이 청구되고 있습니다.
 2) 주간 트래픽 급증 시 단순 `ApproximateNumberOfMessagesVisible > 1000` 임계치 경보만 사용하다 보니 워커가 50대로 늘어난 뒤에도 불필요하게 계속 확장되거나, 반대로 메시지 체류 지연(Slow consumer)을 놓치고 있습니다.
 
@@ -963,7 +918,7 @@ INSERT INTO "questions" VALUES(89,6,15,3,2,2,'SAP-C02 공식 Exam Guide 아키�
   - C: `WaitTimeSeconds=0` 이 바로 비용 낭비를 일으키는 Short Polling입니다.
   - D: SNS는 Push 방식이지 SQS 같은 풀링 큐 버퍼링·재시도 보관소가 아닙니다.
   - E: VisibilityTimeout을 1초로 줄이면 1초 이상 걸리는 작업마다 다른 워커가 동일 메시지를 중복 수신하는 장애가 발생합니다.','SQS 운영 모범 사례: 비용 절감 = **Long Polling (`WaitTimeSeconds=20`) + Batch(10건)**, 오토 스케일링 = **Metric Math `BacklogPerInstance`**, 지연 경보 = **`ApproximateAgeOfOldestMessage`**!');
-INSERT INTO "questions" VALUES(90,6,16,4,2,3,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4 · 종합] 글로벌 엔터프라이즈 웹 포털의 무중단 DNS & TLS 컷오버 전략 (F5 -> CloudFront + ALB)','글로벌 커머스 기업이 온프레미스 F5 BIG-IP 로드밸런서에서 운영하던 핵심 웹 포털(`www.globalshop.com`)을 AWS의 **CloudFront + ALB + ECS Fargate** 신규 스택으로 전 세계 사용자 접속 중단이나 TLS 인증서 경고를 전혀 유발하지 않고 안전하게 전환(Cutover)하려 합니다.
+INSERT INTO "questions" VALUES(90,6,16,5,2,3,'SAP-C02 공식 Exam Guide 아키텍처 시나리오','Professional','[Domain 4 · 종합] 글로벌 엔터프라이즈 웹 포털의 무중단 DNS & TLS 컷오버 전략 (F5 -> CloudFront + ALB)','글로벌 커머스 기업이 온프레미스 F5 BIG-IP 로드밸런서에서 운영하던 핵심 웹 포털(`www.globalshop.com`)을 AWS의 **CloudFront + ALB + ECS Fargate** 신규 스택으로 전 세계 사용자 접속 중단이나 TLS 인증서 경고를 전혀 유발하지 않고 안전하게 전환(Cutover)하려 합니다.
 
 사전 준비부터 점진적 트래픽 전환, 즉각적 롤백 대비까지 무중단 컷오버를 보장하기 위해 반드시 수행해야 할 3가지 조치 조합은 무엇입니까? (Select THREE.)','Global DNS & TLS Cutover:
 Legacy: On-prem F5 BIG-IP (`www.globalshop.com`)
@@ -976,39 +931,106 @@ Must ensure zero TLS errors, fast rollback, and progressive verification','[{"la
   - D: F5를 먼저 내리면 ACM 발급 전까지 전면 서비스 장애가 발생합니다.
   - E: TTL을 86,400초로 늘리면 롤백 전파가 최대 24시간 지연됩니다.
   - F: CloudFront에 Alternate Domain Name(`www.globalshop.com`)과 해당 ACM 인증서를 등록하지 않으면 TLS SNI 불일치로 403/인증서 오류가 발생합니다.','DNS 컷오버 3대 철칙: 1) **사전 TTL 단축(60s)**, 2) **컷오버 전 ACM(`us-east-1` for CloudFront) DNS 검증 발급**, 3) **Weighted Routing 카나리 점진 전환**!');
-CREATE INDEX idx_questions_round ON questions(round_id);
-CREATE INDEX idx_questions_domain ON questions(domain_id);
-CREATE INDEX idx_questions_source ON questions(source);
-CREATE VIEW v_question_detail AS
-        SELECT
-            q.question_id,
-            q.round_id,
-            r.round_code,
-            r.round_title,
-            q.question_no,
-            q.domain_id,
-            d.domain_code,
-            d.domain_name,
-            d.weight_pct,
-            q.qtype_id,
-            t.qtype_code,
-            t.qtype_name,
-            q.select_count,
-            q.source,
-            q.difficulty,
-            q.title,
-            q.question_text,
-            q.architecture_context,
-            q.options_json,
-            q.correct_options_json,
-            q.answer_text,
-            q.core_keywords,
-            q.explanation,
-            q.exam_tip
-        FROM questions q
-        JOIN exam_rounds r ON q.round_id = r.round_id
-        JOIN categories_domain d ON q.domain_id = d.domain_id
-        JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
+INSERT INTO "questions" VALUES(91,7,1,1,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #1] 중앙 GenAI Gateway 계정에서 멀티어카운트 Bedrock RAG 및 비용 추적 설계','엔터프라이즈 50개 사업부 계정이 Amazon Bedrock 모델과 사내 문서 RAG 파이프라인을 호출해야 합니다. 팀별 토큰 사용량 과금 분리, 모델 버전 중앙 통제, 프라이빗 VPC 트래픽 유지를 동시에 만족하는 아키텍처는?','Architecture Context:
+- 50 Member Accounts + Shared AI Platform Account
+- Strict Private Network Policy (No Public Internet)
+- Centralized Guardrails & Per-BU Cost Attribution','[{"label": "A", "text": "각 멤버 계정에 독립 OpenSearch 클러스터와 Bedrock 모델을 중복 구축한다."}, {"label": "B", "text": "공유 AI 플랫폼 계정에 API Gateway/ALB+Bedrock Proxy 및 Knowledge Bases를 구축하고, AWS PrivateLink(VPC Lattice)로 멤버 계정과 연결하며 Cross-Account Inference Profile·Application Inference Profiles로 사업부별 태깅 추적을 적용한다."}, {"label": "C", "text": "모든 멤버 계정이 단일 IAM Root Access Key를 공유해 Bedrock Public 엔드포인트를 호출한다."}, {"label": "D", "text": "S3 퍼블릭 버킷에 모든 사내 문서를 올려 외부 LLM API로 전송한다."}]','["B"]','B) 공유 AI 플랫폼 계정에 API Gateway/ALB+Bedrock Proxy 및 Knowledge Bases를 구축하고, AWS PrivateLink(VPC Lattice)로 멤버 계정과 연결하며 Cross-Account Inference Profile·Application Inference Profiles로 사업부별 태깅 추적을 적용한다.','Bedrock Inference Profiles, PrivateLink, Multi-Account GenAI, VPC Lattice','정답: B
+• 공유 AI 플랫폼 계정에서 Application Inference Profiles(비용 추적 태그)와 Guardrails를 중앙 제어하고 PrivateLink/VPC Lattice를 통해 멤버 계정이 비공개 호출하도록 설계하는 것이 엔터프라이즈 표준 패턴입니다.','SAP-C03 D1(25%) — 멀티어카운트 생성형 AI 허브-스포크 설계');
+INSERT INTO "questions" VALUES(92,7,2,1,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #2] Amazon VPC Lattice 기반 이기종 컴퓨팅(EKS/ECS/Lambda/EC2) 제로트러스트 서비스 메시','서로 다른 VPC(일부 CIDR 대역 중복 포함)에 배포된 EKS Pod, Lambda 함수, ECS 태스크 간 mTLS/IAM 인증 기반 L7 라우팅을 VPC Peering 풀메시나 사이드카 프록시 오버헤드 없이 구성하려면?','Architecture Context:
+- Overlapping VPC CIDRs across 30 microservices
+- Cross-compute (EKS + Lambda + ECS) HTTP/gRPC traffic
+- Need IAM Auth Policy per service without Istio sidecars','[{"label": "A", "text": "30개 VPC 전체를 435개 VPC Peering으로 연결하고 모든 서버에 HAProxy를 설치한다."}, {"label": "B", "text": "Amazon VPC Lattice Service Network를 구성해 타겟 그룹을 등록하고, Auth Policy(IAM)로 서비스 간 인증·인가와 블루/그린 가중치 라우팅을 수행한다."}, {"label": "C", "text": "모든 서비스에 퍼블릭 IP와 Internet Gateway를 연결한다."}, {"label": "D", "text": "Direct Connect 회선을 모든 VPC마다 신규 30회선 포설한다."}]','["B"]','B) Amazon VPC Lattice Service Network를 구성해 타겟 그룹을 등록하고, Auth Policy(IAM)로 서비스 간 인증·인가와 블루/그린 가중치 라우팅을 수행한다.','VPC Lattice, Overlapping CIDR, IAM Auth Policy, Service Mesh','정답: B
+• Amazon VPC Lattice는 CIDR 중복 VPC 간에도 네트워크 연결·DNS 해석·IAM 기반 서비스 인증/인가·트래픽 가중치 라우팅을 사이드카 없이 L7 제어 평면에서 통합 처리합니다.','SAP-C03 D1(25%) — 최신 클라우드 네이티브 서비스 네트워크');
+INSERT INTO "questions" VALUES(93,7,3,1,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #3] Agentic AI 워크플로우의 장시간 추론 및 도구 호출(Tool Use) 상태 오케스트레이션','기업 고객 지원 Agentic AI 시스템이 다단계 CRM 조회, 환불 API 호출, 고위험 결제 시 Human-in-the-Loop(승인 대기 최대 24시간)를 포함합니다. 장애 시 정확한 단계에서 재개·보상 트랜잭션을 실행하는 설계는?','Architecture Context:
+- Stateful multi-step AI agent tool orchestration
+- Human approval pause up to 24 hours
+- Audit trail & idempotency required','[{"label": "A", "text": "단일 API Gateway 동기 REST 호출(최대 29초)에서 사람 승인을 기다린다."}, {"label": "B", "text": "AWS Step Functions Standard Workflow(`waitForTaskToken` 콜백 + DynamoDB 상태 저장 + Bedrock Agents/Action Group 연계)로 오케스트레이션한다."}, {"label": "C", "text": "EC2 인메모리 Python 전역 변수에만 승인 상태를 보관한다."}, {"label": "D", "text": "CloudWatch Logs 1일 보존으로 워크플로우 상태를 대체한다."}]','["B"]','B) AWS Step Functions Standard Workflow(`waitForTaskToken` 콜백 + DynamoDB 상태 저장 + Bedrock Agents/Action Group 연계)로 오케스트레이션한다.','Step Functions, waitForTaskToken, Agentic AI, Human-in-the-Loop','정답: B
+• Step Functions Standard Workflow는 `waitForTaskToken`으로 수 시간~수 일간 사람의 승인을 과금 없이 대기하고, 감사 이력과 Retry/Catch 보상 로직을 완벽히 제공합니다.','SAP-C03 D1(25%) — Agentic AI + HITL 아키텍처');
+INSERT INTO "questions" VALUES(94,7,4,1,2,2,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #4] AWS Cloud WAN(Global Network) 멀티리전 세그멘테이션 설계 (2개 선택)','A global enterprise spans US, EU, and AP Regions with Dev, Prod, and Shared-Services VPCs. Corporate compliance strictly forbids traffic between Dev and Prod segments globally while allowing both to reach Shared-Services.
+
+Which TWO AWS Cloud WAN capabilities deliver this architecture?','Architecture Context:
+- Global multi-region enterprise (US/EU/AP)
+- Strict Prod vs Dev isolation, shared reachability to Shared-Services','[{"label": "A", "text": "Define separate `Prod`, `Dev`, and `Shared` segments in the Cloud WAN Core Network Policy."}, {"label": "B", "text": "Attach VPCs via tag-based attachment policies and configure `share` rules only between `Prod↔Shared` and `Dev↔Shared` (isolating `Prod` from `Dev`)."}, {"label": "C", "text": "Bridge Dev and Prod inside a single flat Transit Gateway Route Table with `0.0.0.0/0` default propagation."}, {"label": "D", "text": "Eliminate BGP by using static public IPs across Regions."}, {"label": "E", "text": "Require manual SSH tunnels between every Dev and Prod EC2 instance."}]','["A", "B"]','A) Define separate `Prod`, `Dev`, and `Shared` segments in the Cloud WAN Core Network Policy.
+B) Attach VPCs via tag-based attachment policies and configure `share` rules only between `Prod↔Shared` and `Dev↔Shared` (isolating `Prod` from `Dev`).','AWS Cloud WAN, Core Network Policy, Network Segmentation','정답: A, B
+• AWS Cloud WAN의 JSON Core Network Policy를 사용하면 리전 간 글로벌 백본에서 태그 기반 자동 VPC 어태치먼트와 세그먼트 격리(`Prod` ↔ `Dev` 차단)를 선언적으로 통제할 수 있습니다.','SAP-C03 D1(25%) — 글로벌 네트워크 세그멘테이션');
+INSERT INTO "questions" VALUES(95,7,5,2,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #5] AWS Organizations RCP(Resource Control Policies)로 외부 계정 S3/KMS 유출 원천 차단','조직 내 수백 개 계정의 개발자가 S3 버킷 정책이나 KMS 키 정책을 잘못 설정해 조직(Org ID `o-abc123`) 외부의 알 수 없는 AWS 계정이 데이터에 접근할 수 있는 위험이 발견되었습니다. 모든 리소스 기반 정책 상단에 데이터 경계(Data Perimeter)를 일괄 강제하려면?','Architecture Context:
+- Prevent cross-organization access even if local bucket/KMS policy allows `*`
+- Managed centrally from Organizations management account','[{"label": "A", "text": "AWS Organizations Resource Control Policy (RCP)를 루트/OU에 연결해 `aws:PrincipalOrgID != o-abc123` 외부 주체의 S3·STS·KMS·SQS 접근을 Deny한다."}, {"label": "B", "text": "개발자마다 매주 구두 보안 교육을 실시한다."}, {"label": "C", "text": "CloudTrail 이벤트 1건 발생 시마다 계정을 삭제한다."}, {"label": "D", "text": "IAM Password Policy 최소 길이를 32자로 늘린다."}]','["A"]','A) AWS Organizations Resource Control Policy (RCP)를 루트/OU에 연결해 `aws:PrincipalOrgID != o-abc123` 외부 주체의 S3·STS·KMS·SQS 접근을 Deny한다.','Organizations RCP, Data Perimeter, aws:PrincipalOrgID, SCP vs RCP','정답: A
+• SCP가 조직 내 주체(IAM Principal)의 최대 권한 상한선이라면, **RCP(Resource Control Policies)**는 조직 내 리소스(S3, KMS, STS 등)에 대한 최대 권한 경계를 중앙에서 강제해 잘못된 리소스 기반 정책으로도 외부 유출을 막아줍니다.','SAP-C03 D2(25%) — 최신 Data Perimeter 핵심 RCP');
+INSERT INTO "questions" VALUES(96,7,6,2,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #6] 양자내성암호(PQC, Hybrid ML-KEM) TLS 적용 전략','금융·국방 규제기관이 향후 복호화 공격(Harvest Now, Decrypt Later)에 대비해 전송 구간 암호화에 NIST 표준 기반 하이브리드 양자내성암호(X25519 + ML-KEM)를 즉시 적용하도록 요구합니다. AWS 엣지·내부 서비스 구간 우선 적용 방식은?','Architecture Context:
+- Mitigate Harvest-Now-Decrypt-Later quantum threat
+- Endpoints: CloudFront, ALB, KMS, Secrets Manager','[{"label": "A", "text": "CloudFront·ALB·KMS·Secrets Manager 등 지원 AWS 엔드포인트에서 PQ-TLS 하이브리드 키 교환 정책(`ELBSecurityPolicy-TLS13-1-2-PQ-*` / s2n-tls ML-KEM)을 활성화하고 클라이언트 TLS 1.3을 적용한다."}, {"label": "B", "text": "모든 HTTPS 통신을 평문 HTTP 80 포트로 다운그레이드한다."}, {"label": "C", "text": "DES 56비트 암호화로 전환한다."}, {"label": "D", "text": "인증서 유효기간을 50년으로 고정한다."}]','["A"]','A) CloudFront·ALB·KMS·Secrets Manager 등 지원 AWS 엔드포인트에서 PQ-TLS 하이브리드 키 교환 정책(`ELBSecurityPolicy-TLS13-1-2-PQ-*` / s2n-tls ML-KEM)을 활성화하고 클라이언트 TLS 1.3을 적용한다.','Post-Quantum Cryptography, ML-KEM, Harvest Now Decrypt Later, TLS 1.3','정답: A
+• SAP-C03 보안 영역은 전송·저장 계층에서의 하이브리드 양자내성암호(PQC, X25519+ML-KEM) 도입과 TLS 1.3 지원 AWS 엔드포인트/클라이언트 구성을 평가합니다.','SAP-C03 D2(25%) — PQC 전환 아키텍처');
+INSERT INTO "questions" VALUES(97,7,7,2,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #7] AWS Verified Access로 VPN 없는 Zero Trust 사내 웹 앱 접속 구현','원격 근무자가 기존 IPSec VPN 클라이언트 없이 HTTPS 브라우저로 사내 인트라넷 ALB 애플리케이션에 접속하되, 매 요청마다 IdP 사용자 신원(Okta/IAM Identity Center) + 엔드포인트 보안 상태(CrowdStrike/Jamf 기기 신뢰도)를 평가하려면?','Architecture Context:
+- Replace Client VPN for HTTP corporate apps
+- Policy combines User Identity + Device Posture (EDR)
+- Built with Cedar policy language','[{"label": "A", "text": "AWS Verified Access + Trust Providers(IdP + Device Trust) 연동 및 Cedar 기반 접근 정책 적용"}, {"label": "B", "text": "사내 ALB를 0.0.0.0/0 인터넷에 인증 없이 직접 개방"}, {"label": "C", "text": "모든 직원의 집 공유기에 Site-to-Site Hardware VPN 장비 배송"}, {"label": "D", "text": "S3 Static Hosting에 사내 DB를 JSON으로 공개 업로드"}]','["A"]','A) AWS Verified Access + Trust Providers(IdP + Device Trust) 연동 및 Cedar 기반 접근 정책 적용','AWS Verified Access, Zero Trust, Cedar Policy, Device Trust','정답: A
+• AWS Verified Access는 VPN 없이 사용자 신원과 디바이스 보안 상태를 실시간 검증하는 Zero Trust 네트워크 액세스(ZTNA) 관리형 서비스입니다.','SAP-C03 D2(25%) — VPN 대체 ZTNA 설계');
+INSERT INTO "questions" VALUES(98,7,8,2,2,2,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #8] AWS Control Tower + Security Hub 전사 멀티어카운트 보안 가드레일 (2개 선택)','A Chief Security Officer requires automatic enforcement that S3 buckets cannot become public in newly vended accounts AND unified CIS/FSBP compliance score aggregation in a dedicated Security Tooling account.
+
+Which TWO architectural choices satisfy these requirements?','Architecture Context:
+- Multi-account AWS Control Tower Landing Zone
+- Preventive guardrails + Delegated Security Hub Admin','[{"label": "A", "text": "Enable AWS Control Tower Preventive and Proactive Controls (SCP/CloudFormation Hooks) on target OUs."}, {"label": "B", "text": "Designate the Security Tooling account as the AWS Security Hub delegated administrator across the organization."}, {"label": "C", "text": "Run a manual spreadsheet audit every 6 months."}, {"label": "D", "text": "Disable AWS Config across all member accounts to save log volume."}, {"label": "E", "text": "Use Root credentials inside CI/CD deployment jobs."}]','["A", "B"]','A) Enable AWS Control Tower Preventive and Proactive Controls (SCP/CloudFormation Hooks) on target OUs.
+B) Designate the Security Tooling account as the AWS Security Hub delegated administrator across the organization.','Control Tower Controls, Security Hub Delegated Admin, Guardrails','정답: A, B
+• Control Tower Controls(예방 SCP + 선제적 Hooks + 탐지 Config 규칙)와 Security Hub 위임 관리자(Delegated Admin) 지정이 전사 거버넌스의 정석 조합입니다.','SAP-C03 D2(25%) — Control Tower + Security Hub 위임 관리');
+INSERT INTO "questions" VALUES(99,7,9,2,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #9] Nitro Enclaves + KMS Cryptographic Attestation으로 기밀 데이터 연산 보호','금융 데이터 분석 파트너사와 공동 연산을 수행할 때, 호스트 EC2 OS 관리자(`root`)나 SSH 접근자조차도 메모리 내 복호화된 평문 주민번호에 접근할 수 없도록 하드웨어 격리 환경에서만 KMS 복호화를 허용하려면?','Architecture Context:
+- Zero host-OS/root visibility into plaintext memory
+- KMS Key Policy must cryptographically verify signed enclave image PCR0','[{"label": "A", "text": "AWS Nitro Enclaves에 격리된 연산 프로세스를 배포하고, KMS Key Policy에 `kms:RecipientAttestation:PCR0` 조건을 강제한다."}, {"label": "B", "text": "호스트 EC2 `/tmp` 디렉터리 chmod 777 설정 후 평문 저장"}, {"label": "C", "text": "SSH 포트를 전체 개방하고 비밀번호 로그인 허용"}, {"label": "D", "text": "RDS Parameter Group 로그 레벨을 ALL로 설정"}]','["A"]','A) AWS Nitro Enclaves에 격리된 연산 프로세스를 배포하고, KMS Key Policy에 `kms:RecipientAttestation:PCR0` 조건을 강제한다.','Nitro Enclaves, KMS Attestation, PCR0, Confidential Computing','정답: A
+• Nitro Enclaves는 네트워크·스토리지·SSH가 제거된 CPU/메모리 격리 환경이며, KMS가 Enclave의 해시 증명값(`PCR0`)을 검증해 호스트 root 사용자에게도 평문을 노출하지 않습니다.','SAP-C03 D2(25%) — 기밀 컴퓨팅(Confidential Computing)');
+INSERT INTO "questions" VALUES(100,7,10,3,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #10] CloudFormation StackSets 서비스 관리형(Service-Managed) 전사 OU 자동 배포','AWS Organizations의 특정 OU에 새로운 멤버 계정이 생성될 때마다 관리자의 수동 개입 없이 표준 IAM Guardrails·VPC Flow Logs·Config 설정이 자동으로 배포되고, 계정이 OU에서 이동하면 자동 삭제되게 하려면?','Architecture Context:
+- Dynamic Organizations Account Vending
+- Auto-deploy on OU join, auto-delete on OU leave','[{"label": "A", "text": "CloudFormation StackSets를 `SERVICE_MANAGED` 권한 모델 + `AutoDeployment(Enabled=true, RetainStacksOnAccountRemoval=false)`로 OU 대상 생성"}, {"label": "B", "text": "신규 계정마다 수동으로 AWS 콘솔 로그인 후 CLI 스크립트 실행"}, {"label": "C", "text": "Self-managed StackSets로 모든 계정에 수동 IAM Execution Role 미리 복붙"}, {"label": "D", "text": "S3 버킷에 템플릿 파일만 업로드"}]','["A"]','A) CloudFormation StackSets를 `SERVICE_MANAGED` 권한 모델 + `AutoDeployment(Enabled=true, RetainStacksOnAccountRemoval=false)`로 OU 대상 생성','StackSets, SERVICE_MANAGED, AutoDeployment, Organizations','정답: A
+• StackSets의 `SERVICE_MANAGED` + AutoDeployment를 OU 단위로 지정하면 신규 계정 합류 시 자동 스택 생성·이탈 시 자동 정리가 완전 자동화됩니다.','SAP-C03 D3(20%) — 멀티어카운트 자동 프로비저닝');
+INSERT INTO "questions" VALUES(101,7,11,3,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #11] 대규모 멀티어카운트 IaC 상태 분리 및 Terraform/CDK Drift·보안 검증 파이프라인','엔터프라이즈 100개 서비스가 단일 거대 CloudFormation/Terraform 상태 파일로 관리되어 1개 마이크로서비스 배포 시 전체 잠금(Lock)과 블라스트 반경 위험이 발생합니다. 운영 우수성을 높이는 개선안은?','Architecture Context:
+- Monolithic IaC state bottleneck
+- Need blast radius isolation and automated pre-deploy policy checks','[{"label": "A", "text": "계정·환경·워크로드 단위로 IaC 상태를 분할(Layered Stacks)하고 PR 단계에서 `cfn-guard`/OPA 정책 검증 및 Drift Detection 자동화를 통합한다."}, {"label": "B", "text": "모든 100개 서비스를 수동 콘솔 클릭 운영으로 회귀한다."}, {"label": "C", "text": "IaC State 잠금(DynamoDB Lock)을 제거하고 동시 덮어쓰기를 허용한다."}, {"label": "D", "text": "운영 DB와 개발 네트워크를 단일 스택에 영구 결합한다."}]','["A"]','A) 계정·환경·워크로드 단위로 IaC 상태를 분할(Layered Stacks)하고 PR 단계에서 `cfn-guard`/OPA 정책 검증 및 Drift Detection 자동화를 통합한다.','Layered IaC, Blast Radius, cfn-guard, Drift Automation','정답: A
+• 상태 분할(네트워크 계층/데이터 계층/앱 계층 분리)과 선언적 정책 검증(Policy as Code)이 대규모 운영 자동화의 핵심입니다.','SAP-C03 D3(20%) — 대규모 IaC 분할 및 Policy-as-Code');
+INSERT INTO "questions" VALUES(102,7,12,3,2,2,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #12] AWS Well-Architected 운영 자동화 — EventBridge + Systems Manager 자가 치유 (2개 선택)','An operations team wants failed compliance rules and degraded EC2 instance health checks to self-heal automatically with full audit trails.
+
+Which TWO AWS capabilities enable automated remediation?','Architecture Context:
+- Large fleet automated remediation
+- Compliance drift & instance health self-healing','[{"label": "A", "text": "AWS Config Auto-Remediation triggered via Systems Manager Automation Runbooks."}, {"label": "B", "text": "Amazon EventBridge rules matching EC2/Health events to invoke Lambda or SSM Automation."}, {"label": "C", "text": "Manual Slack message polling without Automation APIs."}, {"label": "D", "text": "Disabling all CloudWatch Alarms to reduce ticket volume."}, {"label": "E", "text": "Hardcoding admin passwords inside EC2 UserData scripts."}]','["A", "B"]','A) AWS Config Auto-Remediation triggered via Systems Manager Automation Runbooks.
+B) Amazon EventBridge rules matching EC2/Health events to invoke Lambda or SSM Automation.','EventBridge, SSM Automation, Config Remediation, Self-Healing','정답: A, B
+• Config Auto-Remediation과 EventBridge → SSM Automation/Lambda 연계는 탐지 즉시 표준 Runbook으로 복구·감사 추적을 남기는 운영 우수성 표준입니다.','SAP-C03 D3(20%) — 자가 치유(Self-Healing) 아키텍처');
+INSERT INTO "questions" VALUES(103,7,13,4,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #13] NAT Gateway 및 Cross-AZ 데이터 전송 비용 대규모 절감 아키텍처','월 AWS 청구서 분석 결과 S3/DynamoDB 대용량 ETL 트래픽이 NAT Gateway를 통과하고, EKS Pod들이 3개 AZ에 걸쳐 Cross-AZ DB/서비스 호출을 반복해 데이터 전송 비용이 컴퓨팅 비용을 초과하고 있습니다. 가장 효과적인 비용 절감 조합은?','Architecture Context:
+- Heavy S3/DynamoDB traffic passing through NAT Gateway ($0.045/GB)
+- Chatty microservices causing Cross-AZ transfer ($0.02/GB roundtrip)','[{"label": "A", "text": "S3/DynamoDB용 무료 Gateway VPC Endpoint를 추가하고, EKS/ALB에 Topology Aware Routing(AZ Affinity)을 적용하며, 잦은 서비스 호출은 동일 AZ 우선 배치한다."}, {"label": "B", "text": "NAT Gateway 개수를 각 서브넷당 5개씩 추가 증설한다."}, {"label": "C", "text": "모든 트래픽을 Internet Gateway를 거쳐 외부 리전으로 우회한다."}, {"label": "D", "text": "EC2 인스턴스 타입을 전부 p5 GPU 인스턴스로 상향한다."}]','["A"]','A) S3/DynamoDB용 무료 Gateway VPC Endpoint를 추가하고, EKS/ALB에 Topology Aware Routing(AZ Affinity)을 적용하며, 잦은 서비스 호출은 동일 AZ 우선 배치한다.','Gateway Endpoint, Cross-AZ Data Transfer, Topology Aware Routing, FinOps','정답: A
+• Gateway VPC Endpoint는 시간·GB당 요금이 완전 무료이므로 NAT Gateway S3 트래픽 비용을 즉시 0원으로 만들며, AZ Locality/Topology Aware Routing은 Cross-AZ 트래픽 요금을 대폭 줄여줍니다.','SAP-C03 D4(15%) — 실무 1순위 AWS 네트워크 비용 최적화');
+INSERT INTO "questions" VALUES(104,7,14,4,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #14] AI/ML 학습용 대용량 고성능 S3 Express One Zone 활용 및 비용 균형','수십 TB 규모의 모델 체크포인트 읽기/쓰기 지연시간(한 자릿수 ms)이 병목이 되어 고가 GPU 인스턴스 유휴 시간이 발생하고 있습니다. GPU 총비용을 낮추기 위한 최적 스토리지 아키텍처는?','Architecture Context:
+- GPU training jobs stalled on S3 Standard object latency
+- Frequent reads/writes of active training shards and checkpoints','[{"label": "A", "text": "활성 학습 핫셋은 단일 AZ S3 Express One Zone 디렉터리 버킷에 캐싱해 ms 미만 지연을 확보하고, 완료된 아카이브 데이터는 S3 Standard-IA/Glacier로 이동한다."}, {"label": "B", "text": "모든 학습 샤드를 S3 Glacier Deep Archive에 보관한 채 실시간 학습을 시도한다."}, {"label": "C", "text": "EBS sc1 콜드 HDD 볼륨 1개를 모든 노드가 순차 마운트한다."}, {"label": "D", "text": "GPU 인스턴스를 t4g.nano로 교체한다."}]','["A"]','A) 활성 학습 핫셋은 단일 AZ S3 Express One Zone 디렉터리 버킷에 캐싱해 ms 미만 지연을 확보하고, 완료된 아카이브 데이터는 S3 Standard-IA/Glacier로 이동한다.','S3 Express One Zone, Directory Bucket, GPU Cost Optimization','정답: A
+• S3 Express One Zone은 S3 Standard 대비 최대 10배 빠른 한 자릿수 ms 지연과 50% 낮은 요청 비용을 제공해 GPU 유휴 대기 시간을 줄여 전체 총소유비용(TCO)을 낮춥니다.','SAP-C03 D4(15%) — AI/HPC 스토리지 성능-비용 최적화');
+INSERT INTO "questions" VALUES(105,7,15,4,2,2,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #15] FinOps 전사 거버넌스 — Compute Savings Plans · CUR 2.0 · Data Exports (2개 선택)','A FinOps lead wants to achieve up to 66% compute savings while retaining flexibility to migrate workloads across EC2 families, Fargate, and Lambda, AND query granular line-item billing with SQL.
+
+Which TWO AWS solutions meet these requirements?','Architecture Context:
+- Multi-account FinOps across EC2/Fargate/Lambda
+- Line-item SQL billing analytics pipeline','[{"label": "A", "text": "Purchase 1-year or 3-year **Compute Savings Plans** from the Organizations management/payer account."}, {"label": "B", "text": "Configure **AWS Data Exports (CUR 2.0)** delivered as Parquet to Amazon S3 and analyze via Amazon Athena / QuickSight."}, {"label": "C", "text": "Purchase zonal Standard Reserved Instances tied rigidly to one EC2 instance type and AZ only."}, {"label": "D", "text": "Disable Consolidated Billing across member accounts."}, {"label": "E", "text": "Estimate annual usage manually on paper without Cost Explorer."}]','["A", "B"]','A) Purchase 1-year or 3-year **Compute Savings Plans** from the Organizations management/payer account.
+B) Configure **AWS Data Exports (CUR 2.0)** delivered as Parquet to Amazon S3 and analyze via Amazon Athena / QuickSight.','Compute Savings Plans, CUR 2.0, Data Exports, FinOps','정답: A, B
+• Compute Savings Plans는 EC2 패밀리·리전·Fargate·Lambda 간 자동 유연 적용을 제공하며, CUR 2.0(Data Exports Parquet) + Athena는 세밀한 FinOps SQL 분석의 표준입니다.','SAP-C03 D4(15%) — FinOps 구매 유연성 + CUR 2.0');
+INSERT INTO "questions" VALUES(106,7,16,5,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #16] AWS Resilience Hub를 통한 지속적 RPO/RTO 검증 및 CI/CD 게이트','핵심 결제 애플리케이션의 목표 RTO(15분)·RPO(1분)가 신규 인프라 변경 후에도 여전히 충족되는지 배포 전후 지속적으로 평가하고, 단일 장애 지점(SPOF) 개선 권고를 자동 받으려면?','Architecture Context:
+- Continuous RTO/RPO posture validation
+- Integration with Terraform/CloudFormation stacks & FIS Chaos Tests','[{"label": "A", "text": "AWS Resilience Hub에 애플리케이션과 목표 RTO/RPO 복원력 정책을 등록해 주기적 평가 및 FIS 실험을 연동한다."}, {"label": "B", "text": "연 1회 수동 PPT 문서 점검으로 대체한다."}, {"label": "C", "text": "모든 RDS 백업을 비활성화한다."}, {"label": "D", "text": "EC2 인스턴스를 단일 가용 영역(AZ)에만 몰아 배치한다."}]','["A"]','A) AWS Resilience Hub에 애플리케이션과 목표 RTO/RPO 복원력 정책을 등록해 주기적 평가 및 FIS 실험을 연동한다.','AWS Resilience Hub, RTO/RPO, SPOF, Continuous Resilience','정답: A
+• AWS Resilience Hub는 스택·리소스 토폴로지를 분석해 목표 RTO/RPO 대비 복원력 갭을 식별하고 FIS 테스트 및 경보 생성을 일원화합니다.','SAP-C03 D5(15%) — 복원력 엔지니어링(Resilience Hub)');
+INSERT INTO "questions" VALUES(107,7,17,5,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #17] Multi-Region Active-Active(Aurora Global + DynamoDB Global Tables + ARC Routing Control)','글로벌 결제 서비스가 RPO 1초 이내·RTO 60초 이내로 두 리전(`ap-northeast-2` ↔ `ap-southeast-1`) 간 리전 단위 재해 복구를 수행해야 합니다. DNS 캐싱 지연 없이 안전하고 확정적인 트래픽 페일오버를 제어하려면?','Architecture Context:
+- Dual-region Active-Active / Fast Failover (RTO < 60s, RPO ~1s)
+- Avoid split-brain during Region failover','[{"label": "A", "text": "Aurora Global Database(Write Forwarding) + DynamoDB Global Tables + AWS Global Accelerator / Route 53 ARC Routing Control(클러스터 헬스체크 & Safety Rule)을 결합한다."}, {"label": "B", "text": "단일 리전 EBS 스냅샷을 다른 리전에 주 1회 수동 복사한다."}, {"label": "C", "text": "Route 53 TTL을 86,400초(24시간)로 고정한다."}, {"label": "D", "text": "Snowcone 장치를 항공 배송해 복구한다."}]','["A"]','A) Aurora Global Database(Write Forwarding) + DynamoDB Global Tables + AWS Global Accelerator / Route 53 ARC Routing Control(클러스터 헬스체크 & Safety Rule)을 결합한다.','Route 53 ARC Routing Control, Aurora Global DB, Global Accelerator','정답: A
+• Route 53 ARC Routing Control은 데이터 평면 안정성이 보장된 분산 클러스터(5개 리전 엔드포인트)에서 Safety Rule(예: 최소 1개 리전 활성 보장)로 Split-Brain 없이 리전 페일오버를 제어합니다.','SAP-C03 D5(15%) — 미션 크리티컬 리전 전환 제어');
+INSERT INTO "questions" VALUES(108,7,18,5,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #18] 레거시 메인프레임/VMware 대규모 무중단 클라우드 전환 (AWS MGN + DMS CDC)','온프레미스 VMware 400대 가상머신(Oracle 50TB 포함)을 6개월 내 AWS로 이관해야 합니다. 애플리케이션 재컴파일 없이 블록 수준 실시간 복제로 컷오버 다운타임을 15분 내로 줄이고 Oracle은 PostgreSQL로 이관하려면?','Architecture Context:
+- 400 VMs Lift-and-Shift (Rehost) with minimal cutover window
+- Heterogenous DB modernization: Oracle -> Aurora PostgreSQL','[{"label": "A", "text": "애플리케이션 서버는 AWS Application Migration Service(MGN)로 Rehost하고, Oracle DB는 Schema Conversion Tool(SCT) 변환 후 AWS DMS(Full Load + CDC)로 Aurora PostgreSQL에 무중단 동기화한다."}, {"label": "B", "text": "400대 서버 전체를 처음부터 수동 재설치하고 2주간 서비스를 전면 중단한다."}, {"label": "C", "text": "Oracle 덤프 파일을 USB에 담아 전송한다."}, {"label": "D", "text": "모든 서버를 AWS Lambda 함수 1개로 합친다."}]','["A"]','A) 애플리케이션 서버는 AWS Application Migration Service(MGN)로 Rehost하고, Oracle DB는 Schema Conversion Tool(SCT) 변환 후 AWS DMS(Full Load + CDC)로 Aurora PostgreSQL에 무중단 동기화한다.','AWS MGN, DMS CDC, SCT, Heterogeneous Migration','정답: A
+• 서버 Rehost의 표준은 AWS MGN(블록 단위 연속 복제), 이기종 DB 전환(Replatform/Refactor)의 표준은 SCT + DMS Full Load & CDC입니다.','SAP-C03 D5(15%) — 대규모 병행 마이그레이션 패턴');
+INSERT INTO "questions" VALUES(109,7,19,5,2,2,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #19] 다중 리전 데이터 정합성 — DynamoDB Global Tables + S3 CRR RTC (2개 선택)','A multi-region SaaS requires customer session writes in `us-east-1` and `eu-west-1` to replicate automatically with last-writer-wins conflict resolution, AND requires S3 compliance attachments to finish cross-region replication within 15 minutes with SLA tracking.
+
+Which TWO configurations meet these requirements?','Architecture Context:
+- Active-active SaaS (`us-east-1` + `eu-west-1`)
+- 15-min deterministic S3 replication SLA','[{"label": "A", "text": "Use **Amazon DynamoDB Global Tables** for active-active multi-region key-value replication."}, {"label": "B", "text": "Enable **S3 Cross-Region Replication (CRR) with Replication Time Control (RTC)** and S3 Replication Metrics."}, {"label": "C", "text": "Build custom EC2 cron rsync jobs every 24 hours across public S3 buckets."}, {"label": "D", "text": "Disable S3 Versioning on both source and destination buckets."}, {"label": "E", "text": "Store global sessions in local `/tmp` files inside Lambda."}]','["A", "B"]','A) Use **Amazon DynamoDB Global Tables** for active-active multi-region key-value replication.
+B) Enable **S3 Cross-Region Replication (CRR) with Replication Time Control (RTC)** and S3 Replication Metrics.','DynamoDB Global Tables, S3 CRR RTC, 15분 SLA','정답: A, B
+• DynamoDB Global Tables는 다중 리전 활성-활성 복제를 기본 제공하며, S3 CRR + RTC(Replication Time Control)는 99.99% 객체 15분 내 복제 SLA와 지연 메트릭을 보장합니다.','SAP-C03 D5(15%) — S3 RTC 15분 SLA + Global Tables');
+INSERT INTO "questions" VALUES(110,7,20,5,1,1,'SAP-C03 공식 Exam Guide 아키텍처 시나리오','SAP-C03 Core','[SAP-C03 #20] AWS Elastic Disaster Recovery(DRS)로 온프레미스 DR RPO 초 단위·저비용 유지','온프레미스 데이터센터 150대 서버의 재해복구(DR)를 AWS에 구축하되, 평상시에는 경량 스테이징 영역(저비용 EBS)만 유지하다 재해 선언 시 수분 내 프로덕션 스펙 EC2로 일괄 기동하고 재해 해소 후 Failback까지 지원하려면?','Architecture Context:
+- 150 on-premises servers
+- Low steady-state DR cost (Pilot-light style block replication)
+- Fast recovery & Failback required','[{"label": "A", "text": "AWS Elastic Disaster Recovery (AWS DRS) 연속 블록 복제 및 Launch Template 구성"}, {"label": "B", "text": "평시에도 150대 동일 사양 EC2 Dedicated Host를 유휴 가동"}, {"label": "C", "text": "CloudFront 캐시에 서버 OS 디스크 저장"}, {"label": "D", "text": "Route 53만 다른 IP로 변경"}]','["A"]','A) AWS Elastic Disaster Recovery (AWS DRS) 연속 블록 복제 및 Launch Template 구성','AWS Elastic Disaster Recovery, DRS, Pilot Light, Failback','정답: A
+• AWS DRS는 평소 경량 스테이징 EC2+EBS로 저렴하게 연속 복제를 유지하다가 재해 시 지정된 Launch Template 사양의 EC2를 자동 기동하고 온프레미스 Failback까지 지원합니다.','SAP-C03 D5(15%) — 온프레미스→AWS DR 표준 서비스');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('questions',90);
+INSERT INTO "sqlite_sequence" VALUES('questions',110);
 COMMIT;

@@ -1,59 +1,24 @@
 BEGIN TRANSACTION;
-CREATE TABLE categories_domain (
-        domain_id INTEGER PRIMARY KEY,
-        domain_code TEXT NOT NULL UNIQUE,
-        domain_name TEXT NOT NULL,
-        description TEXT NOT NULL
-    );
+CREATE TABLE categories_domain (domain_id INTEGER PRIMARY KEY, domain_code TEXT NOT NULL UNIQUE, domain_name TEXT NOT NULL, description TEXT NOT NULL);
 INSERT INTO "categories_domain" VALUES(1,'SYS_SEC','1과목 시스템 보안','운영체제·리눅스/UNIX·Windows 계정·권한·로그·메모리 보호기법·가상화 보안');
 INSERT INTO "categories_domain" VALUES(2,'NW_SEC','2과목 네트워크 보안','TCP/IP·라우팅·스위치/무선랜·방화벽/IDS/IPS·VPN/IPsec·DDoS·제로트러스트');
 INSERT INTO "categories_domain" VALUES(3,'APP_SEC','3과목 애플리케이션 보안','웹·DB·API 취약점(SQLi/XSS/CSRF/SSRF/XXE/BOLA)·웹/FTP/메일/DNS 서버 보안');
 INSERT INTO "categories_domain" VALUES(4,'CRYPTO_GEN','4과목 정보보안 일반','대칭/비대칭/해시/전자서명/PKI/PQC·접근통제 모델·인증(Kerberos)·디지털 포렌식');
 INSERT INTO "categories_domain" VALUES(5,'LAW_MGMT','5과목 정보보안 관리 및 법규','개인정보보호법(72h)·정보통신망법(24h)·기반보호법·ISMS-P·위험관리·CSAP/N2SF');
-CREATE TABLE domain_analytics (
-        domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id),
-        domain_name TEXT NOT NULL,
-        total_questions INTEGER NOT NULL,
-        share_pct REAL NOT NULL,
-        round_appearances INTEGER NOT NULL,
-        restored_count INTEGER NOT NULL,
-        curated_count INTEGER NOT NULL,
-        pass_rule TEXT NOT NULL
-    );
-INSERT INTO "domain_analytics" VALUES(1,'1과목 시스템 보안',30,20.0,5,21,9,'과목 20문항 · 40점 미만 과락 / 전과목 평균 60점');
-INSERT INTO "domain_analytics" VALUES(2,'2과목 네트워크 보안',30,20.0,5,23,7,'과목 20문항 · 40점 미만 과락 / 전과목 평균 60점');
-INSERT INTO "domain_analytics" VALUES(3,'3과목 애플리케이션 보안',30,20.0,5,24,6,'과목 20문항 · 40점 미만 과락 / 전과목 평균 60점');
-INSERT INTO "domain_analytics" VALUES(4,'4과목 정보보안 일반',30,20.0,5,17,13,'과목 20문항 · 40점 미만 과락 / 전과목 평균 60점');
-INSERT INTO "domain_analytics" VALUES(5,'5과목 정보보안 관리 및 법규',30,20.0,4,15,15,'과목 20문항 · 40점 미만 과락 / 전과목 평균 60점');
-CREATE TABLE exam_rounds (
-        round_id INTEGER PRIMARY KEY,
-        round_title TEXT NOT NULL,
-        exam_year INTEGER NOT NULL,
-        exam_date TEXT NOT NULL,
-        agency TEXT NOT NULL,
-        key_trend TEXT NOT NULL
-    );
+CREATE TABLE domain_analytics (domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id), domain_name TEXT NOT NULL, total_questions INTEGER NOT NULL, share_pct REAL NOT NULL, round_appearances INTEGER NOT NULL, restored_count INTEGER NOT NULL, curated_count INTEGER NOT NULL, pass_rule TEXT NOT NULL);
+INSERT INTO "domain_analytics" VALUES(1,'1과목 시스템 보안',34,20.0,6,21,13,'20문항 배정 · 최소 8문항(40점) 이상 필수 (과락 방지)');
+INSERT INTO "domain_analytics" VALUES(2,'2과목 네트워크 보안',34,20.0,6,23,11,'20문항 배정 · 최소 8문항(40점) 이상 필수 (과락 방지)');
+INSERT INTO "domain_analytics" VALUES(3,'3과목 애플리케이션 보안',34,20.0,6,24,10,'20문항 배정 · 최소 8문항(40점) 이상 필수 (과락 방지)');
+INSERT INTO "domain_analytics" VALUES(4,'4과목 정보보안 일반',34,20.0,6,17,17,'20문항 배정 · 최소 8문항(40점) 이상 필수 (과락 방지)');
+INSERT INTO "domain_analytics" VALUES(5,'5과목 정보보안 관리 및 법규',34,20.0,5,15,19,'20문항 배정 · 최소 8문항(40점) 이상 필수 (과락 방지)');
+CREATE TABLE exam_rounds (round_id INTEGER PRIMARY KEY, round_title TEXT NOT NULL, exam_year INTEGER NOT NULL, exam_date TEXT NOT NULL, agency TEXT NOT NULL, key_trend TEXT NOT NULL);
 INSERT INTO "exam_rounds" VALUES(1,'2022년 제1회 필기 기출복원 (2022-03-13)',2022,'2022-03-13','KISA/KCA','공식 기출복원 · 시스템/네트워크/애플리케이션/암호/관리법규 전 과목 핵심');
 INSERT INTO "exam_rounds" VALUES(2,'2023~2024 필기 기출복원 선집 (1~5과목)',2023,'2023-05-28','KCA','기출복원 풀이 선집 · 커널/세마포어/HIDS·NIDS/xferlog/PGP/전자서명·CMVP');
 INSERT INTO "exam_rounds" VALUES(3,'2025년 필기 핵심기출 검증 선집',2025,'2025-02-22','KCA','최신 CBT 기출 검증 선집 · IPsec SA/트랜스포트·터널/Log4Shell/XSS·CSRF/SFTP·FTPS');
 INSERT INTO "exam_rounds" VALUES(4,'공식 출제기준·요약집 핵심 모의 1회',2026,'2026-03-01','KCA 출제기준','Sticky Bit·하드링크·Event ID·DAI·SSRF·JWT·SameSite·AES-GCM·RSA·ECC·ISMS-P·PIA');
 INSERT INTO "exam_rounds" VALUES(5,'최신 개정법규·신기술 실전 모의 2회',2026,'2026-09-01','KCA 출제기준','pam_faillock·Credential Guard·ZTA·WPA3 SAE·SOAR·XXE·BOLA·PQC·72h유출·24h신고·N2SF');
-CREATE TABLE questions (
-        question_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id),
-        question_no INTEGER NOT NULL,
-        domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id),
-        title TEXT NOT NULL,
-        question_text TEXT NOT NULL,
-        code_or_log TEXT DEFAULT '',
-        choices_json TEXT NOT NULL,
-        answer_index INTEGER NOT NULL,
-        answer_indices_json TEXT NOT NULL,
-        answer_text TEXT NOT NULL,
-        explanation TEXT NOT NULL,
-        keywords TEXT NOT NULL,
-        source TEXT NOT NULL
-    );
+INSERT INTO "exam_rounds" VALUES(6,'2027 KCA 개정 출제기준 신설 영역 20선',2027,'2027-01-01','KCA (2027~2029 개정기준)','클라우드 IaaS/PaaS/SaaS·IMDSv2, 컨테이너(Trivy/ScoutSuite), SDN·SASE·ZTNA·XDR, REST API 보안, PQC·딥페이크·블록체인, CSAP·클라우드컴퓨팅법');
+CREATE TABLE questions (question_id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id), question_no INTEGER NOT NULL, domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id), title TEXT NOT NULL, question_text TEXT NOT NULL, code_or_log TEXT DEFAULT '', choices_json TEXT NOT NULL, answer_index INTEGER NOT NULL, answer_indices_json TEXT NOT NULL, answer_text TEXT NOT NULL, explanation TEXT NOT NULL, keywords TEXT NOT NULL, source TEXT NOT NULL);
 INSERT INTO "questions" VALUES(1,1,1,1,'버퍼오버플로우 공격을 완화할 수 있는 방법으로 스택과 힙 영역에 쉘코드 등을 실행하지…','버퍼오버플로우 공격을 완화할 수 있는 방법으로 스택과 힙 영역에 쉘코드 등을 실행하지 못하도록 하는 메모리 보호기법에 해당하는 것은?','','["ASLR", "DEP/NX bit", "Format String", "Stack Canary"]',1,'[1]','2번: DEP/NX bit','* DEP (Data Execution Prevention) - 마이크로소프트 윈도우 운영체제에 포한된 보안기능이고, 악의적인 코드가 실행되는 것을 방지하기 위해 메모리를 추가로 확인하는 하드웨어 및 소프트웨어 기술 - DEP의 두 가지 모드 > 하드웨어 DEP : 메모리에 명시적으로 실행 코드가 포함되어 있는 경우를 제외하고, 프로세스의 모든 메모리 위치에서 실행할 수 없도록 표시 > 소프트웨어 DEP : CPU가 하드웨어 DEP를 지원하지 않는 경우 사용 * NX-Bit ( NX bit, Never eXecute bit, 실행 방지 비트 ) - 프로세스 명령어나 코드 또는 데이터 저장을 위한 메모리 영역을 따로 분리하는 CPU의 기술 - NX 특성으로 지정된 모든 메모리 구역은 데이터 저장을 위해서만','2022 기출복원, 시스템보안','기출복원 (information_security/README.md 2022-03-13 필기)');
 INSERT INTO "questions" VALUES(2,1,2,1,'도구의 기능과 도구명이 짝지어진 것 중 틀린 것은','도구의 기능과 도구명이 짝지어진 것 중 틀린 것은?','','["운영체제별 로그 변조 탐지도구 - Chklastlog", "운영체제별 감사로그 관리도구 - Natas", "취약점 진단도구 - SATAN", "접근통제관련 로깅 도구 – Syslogd"]',1,'[1]','2번: 운영체제별 감사로그 관리도구 - Natas','정답은 2번(''운영체제별 감사로그 관리도구 - Natas'')입니다. Natas - 웹해킹 사이트','2022 기출복원, 시스템보안','기출복원 (information_security/README.md 2022-03-13 필기)');
 INSERT INTO "questions" VALUES(3,1,3,1,'윈도우(Windows)의 Administrators 그룹에 대한 설명으로 틀린 것은','다음 윈도우(Windows)의 Administrators 그룹에 대한 설명으로 틀린 것은?','','["대표적인 관리자 그룹으로 윈도우 시스템의 모든 권한을 가지고 있다.", "사용자 계정을 만들거나 없앨 수 있다.", "윈도우가 사용 가능한 모든 자원에 대한 권한을 설정할 수 있다.", "해당 컴퓨터 밖의 네트워크에서도 일반 사용자보다 특별한 권한을 행사할 수 있다."]',3,'[3]','4번: 해당 컴퓨터 밖의 네트워크에서도 일반 사용자보다 특별한 권한을 행사할 수 있다.','Administrators 그룹은 해당 로컬 시스템 내부의 모든 자원·계정·정책 관리 권한을 보유하지만, 별도의 도메인/Active Directory 권한이 없는 한 컴퓨터 외부 네트워크의 다른 시스템에서는 일반 사용자와 다를 바 없는 권한을 가집니다.','2022 기출복원, 시스템보안','기출복원 (information_security/README.md 2022-03-13 필기)');
@@ -206,21 +171,26 @@ INSERT INTO "questions" VALUES(147,5,22,5,'주요정보통신기반시설 취약
 INSERT INTO "questions" VALUES(148,5,23,5,'사이버 위기 경보 4단계 체계','국가사이버안전관리규정에 따라 국가적 사이버 공격 위험 수준을 알리기 위해 발령하는 사이버 위기 경보 4단계가 낮은 단계부터 순서대로 나열된 것은?','','["관심 -> 주의 -> 경계 -> 심각", "주의 -> 관심 -> 경계 -> 심각", "경계 -> 주의 -> 관심 -> 심각", "경고 -> 위험 -> 비상 -> 마비"]',0,'[0]','1번: 관심 -> 주의 -> 경계 -> 심각','평시(정상) 이후 사이버 위기 경보 4단계는 **관심(Blue) -> 주의(Yellow) -> 경계(Orange) -> 심각(Red)** 순서로 상향 발령됩니다.','사이버 위기 경보, 관심, 주의, 경계, 심각','학습은행 (최신 개정법규·신기술 출제기준)');
 INSERT INTO "questions" VALUES(149,5,24,5,'클라우드 보안인증제(CSAP) 상·중·하 등급제','공공기관에 민간 클라우드 서비스를 공급하기 위해 KISA가 평가·인증하는 클라우드 보안인증제(CSAP)의 개편된 보안 등급 체계 구분으로 올바른 것은?','','["상(기밀·민감 핵심 시스템) / 중(비공개 업무자료 포함 시스템) / 하(개인정보 없는 공개 데이터 중심 시스템) 3등급 체계", "1급 / 2급 / 3급 물리망 전용 단일 등급", "SaaS 전용 / Free / Enterprise 3종 가격 등급", "WEP / WPA2 / WPA3 무선 등급"]',0,'[0]','1번: 상(기밀·민감 핵심 시스템) / 중(비공개 업무자료 포함 시스템) / 하(개인정보 없는 공개 데이터 중심 시스템) 3등급 체계','기존 단일 등급으로 운영되던 CSAP(Cloud Security Assurance Program)는 2023년 개편을 통해 시스템 중요도에 따라 **상·중·하 3등급 체계**로 차등화되어 ''하'' 등급의 경우 논리적 망분리 허용 등 공공 클라우드 진입 유연성이 확대되었습니다.','CSAP, 클라우드 보안인증제, 상중하 등급제, 공공 클라우드','학습은행 (최신 개정법규·신기술 출제기준)');
 INSERT INTO "questions" VALUES(150,5,25,5,'국가 망 보안체계(N2SF) 다층 보안 등급 분류','기존의 일률적 물리적 망분리 규제를 개선해 업무 정보의 중요도에 따라 보안 통제를 차등 적용하고 AI·클라우드 활용을 지원하는 차세대 국가 망 보안체계(N2SF)의 3대 보안 등급 분류는?','','["기밀(Classified, C) · 민감(Sensitive, S) · 공개(Open, O)", "내부(Internal) · 외부(External) · 임시(Guest)", "1계층(물리) · 4계층(전송) · 7계층(응용)", "Active · Passive · Standby"]',0,'[0]','1번: 기밀(Classified, C) · 민감(Sensitive, S) · 공개(Open, O)','국가 망 보안체계(N2SF: National Network Security Framework)는 국가·공공 데이터를 **C(기밀) · S(민감) · O(공개)** 3등급으로 분류해 등급별 차등 보안 대책(제어·인증·데이터 보안)을 적용함으로써 보안성과 신기술 활용성을 함께 높입니다.','N2SF, 국가 망 보안체계, 기밀 C, 민감 S, 공개 O, 망분리 개선','학습은행 (최신 개정법규·신기술 출제기준)');
-CREATE VIEW v_mode_exam AS
-    SELECT q.question_id, q.round_id, r.round_title, r.exam_year, r.agency,
-           q.question_no, q.domain_id, d.domain_name, q.title, q.question_text,
-           q.code_or_log, q.choices_json, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id;
-CREATE VIEW v_mode_explanation AS
-    SELECT q.question_id, q.round_id, r.round_title, r.exam_year, r.agency,
-           q.question_no, q.domain_id, d.domain_name, q.title, q.question_text,
-           q.code_or_log, q.choices_json, q.answer_index, q.answer_indices_json,
-           q.answer_text, q.explanation, q.keywords, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id;
+INSERT INTO "questions" VALUES(151,6,1,1,'클라우드 서비스 유형별(IaaS·PaaS·SaaS) 보안 책임 경계 구분','2027 개정 정보보안기사 시스템 보안에서 다루는 클라우드 서비스 유형별 고객(이용자) 보안 관리 책임 범위 중, 고객이 게스트 OS 패치·방화벽·미들웨어를 직접 관리해야 하는 모델은?','','["IaaS (Infrastructure as a Service)", "PaaS (Platform as a Service)", "SaaS (Software as a Service)", "FaaS (Serverless Function)"]',0,'[0]','1번: IaaS (Infrastructure as a Service)','IaaS는 하이퍼바이저·물리 인프라까지는 클라우드 제공자(CSP)가 담당하지만, 게스트 OS 보안 패치·호스트 방화벽·애플리케이션·데이터 관리는 고객 책임입니다.','클라우드 책임공유모델, IaaS, PaaS, SaaS','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(152,6,2,1,'클라우드 인스턴스 메타데이터(IMDSv2) SSRF 탈취 방어','퍼블릭 클라우드 VM에서 SSRF 취약점을 악용해 `169.254.169.254` 메타데이터 서버의 IAM 임시 자격증명을 탈취하는 공격을 방어하기 위해 세션 토큰(PUT 요청 + `X-aws-ec2-metadata-token`)을 강제하는 보안 설정은?','','["IMDSv2 (Instance Metadata Service Version 2) 필수 적용", "Telnet 평문 관리 포트 개방", "IMDSv1 GET 무인증 허용", "/etc/passwd world-writable 설정"]',0,'[0]','1번: IMDSv2 (Instance Metadata Service Version 2) 필수 적용','IMDSv2는 PUT 요청으로 `X-aws-ec2-metadata-token` 세션 토큰을 발급받아야 GET 조회가 가능하므로 단순 GET 기반 SSRF 공격을 효과적으로 차단합니다.','IMDSv2, 169.254.169.254, SSRF, 메타데이터 보안','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(153,6,3,1,'컨테이너 이미지 및 IaC 취약점 오픈소스 점검 도구(Trivy · ScoutSuite)','컨테이너 이미지(Docker/OCI) 내 OS 패키지·라이브러리 CVE 취약점과 IaC(Terraform/Dockerfile) 설정 오류를 스캔하는 대표 오픈소스 도구(A)와, 멀티 클라우드 계정의 IAM·S3·네트워크 구성 오류를 감사하는 CSPM 성격의 도구(B)로 바르게 짝지어진 것은?','','["(A) Trivy — (B) ScoutSuite", "(A) Wireshark — (B) Ettercap", "(A) John the Ripper — (B) Hashcat", "(A) Netcat — (B) hping3"]',0,'[0]','1번: (A) Trivy — (B) ScoutSuite','2027 개정 시스템 보안에 명시된 **Trivy**(컨테이너/이미지/IaC 취약점 스캐너)와 **ScoutSuite**(클라우드 환경 설정 오류 감사 도구)의 조합입니다.','Trivy, ScoutSuite, 컨테이너 보안, CSPM, 취약점 점검','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(154,6,4,1,'클라우드·컨테이너 환경 감사 로그 및 권한 상승 위험 통제','컨테이너 런타임에서 컨테이너 탈출(Container Escape)을 유발해 호스트 커널 장치를 직접 제어할 수 있게 만드는 가장 위험한 실행 옵션은?','','["`--privileged` 모드 부여 및 호스트 루트(`/`) 마운트", "`--read-only` 루트 파일시스템 지정", "`--cap-drop=ALL` 최소 권한 적용", "Non-root UID 사용자(`USER 10001`) 실행"]',0,'[0]','1번: `--privileged` 모드 부여 및 호스트 루트(`/`) 마운트','`--privileged` 옵션은 컨테이너에 호스트의 모든 Linux Capabilities와 `/dev` 장치 접근 권한을 부여하므로 운영 환경에서 금지해야 합니다.','컨테이너 보안, privileged, Container Escape, 최소권한','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(155,6,5,2,'SDN(Software-Defined Networking) 아키텍처 제어 평면·데이터 평면 분리','2027 개정 네트워크 보안의 SDN(소프트웨어 정의 네트워킹)에서 트래픽 포워딩을 결정하는 중앙 논리 지능(Controller)과 실제 패킷을 전달하는 스위치 계층을 분리할 때 사용하는 대표 사우스바운드(Southbound) 프로토콜은?','','["OpenFlow", "RIP v1", "POP3", "ARP"]',0,'[0]','1번: OpenFlow','SDN은 제어 평면(SDN Controller)과 데이터 평면(스위치)을 분리하며, 컨트롤러와 스위치 간 통신(Southbound API)에 OpenFlow 등을 사용합니다.','SDN, Control Plane, Data Plane, OpenFlow','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(156,6,6,2,'SASE(Secure Access Service Edge) 핵심 융합 구조','가트너가 제시한 차세대 네트워크·보안 융합 모델로, WAN 최적화·SD-WAN 네트워킹 기능과 SWG·CASB·FWaaS·ZTNA 등 클라우드 기반 보안 서비스를 단일 엣지 플랫폼으로 통합 제공하는 아키텍처는?','','["SASE (Secure Access Service Edge)", "RAID 5 (Redundant Array of Independent Disks)", "DMZ 3-Tier NAT", "Token Ring CSMA/CD"]',0,'[0]','1번: SASE (Secure Access Service Edge)','SASE는 네트워킹(SD-WAN)과 클라우드 네이티브 보안(ZTNA·CASB·SWG·FWaaS)을 사용자 ID/디바이스 컨텍스트 기반으로 통합 제공합니다.','SASE, SD-WAN, ZTNA, CASB, SWG, FWaaS','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(157,6,7,2,'ZTNA(Zero Trust Network Access) 핵심 원칙과 기존 VPN 비교','기존 경계 기반 IPSec/SSL VPN 대비 ZTNA의 보안상 가장 큰 차이점으로 옳은 것은?','','["인증 시마다 사용자 신원·기기 보안 상태를 검증하고 네트워크가 아닌 특정 애플리케이션 단위로 최소 접근을 허용한다", "사내망 진입 후 내부 전 IP 대역에 대한 횡적 이동(Lateral Movement)을 무조건 신뢰한다", "TCP 23번 Telnet 포트를 기본 인증 수단으로 사용한다", "암호화 없이 브로드캐스트로 세션을 공유한다"]',0,'[0]','1번: 인증 시마다 사용자 신원·기기 보안 상태를 검증하고 네트워크가 아닌 특정 애플리케이션 단위로 최소 접근을 허용한다','ZTNA는 ''절대 신뢰하지 않고 항상 검증(Never Trust, Always Verify)'' 원칙으로 내부망 전체가 아닌 인가된 개별 애플리케이션/리소스 접근만 허용합니다.','ZTNA, Zero Trust, 최소권한, 횡적이동 차단','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(158,6,8,2,'XDR(Extended Detection and Response)과 EDR/SIEM 연계 탐지','2027 개정 네트워크 보안 솔루션 중 엔드포인트(EDR)뿐 아니라 네트워크(NDR), 클라우드, 이메일, ID 등 다중 텔레메트리 경보를 자동 상관분석(Correlation)해 공격 체인을 가시화하고 대응하는 통합 보안 플랫폼은?','','["XDR (Extended Detection and Response)", "DLP (Data Loss Prevention) 단독 에이전트", "DHCP Relay Agent", "DNSSEC Recursive Resolver"]',0,'[0]','1번: XDR (Extended Detection and Response)','XDR은 엔드포인트·네트워크·클라우드·이메일 로그를 통합 분석해 사일로화된 단일 솔루션(EDR/IDS)보다 정교한 다단계 공격 탐지·대응을 제공합니다.','XDR, EDR, NDR, 상관분석, 위협탐지','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(159,6,9,3,'REST API 보안 — BOLA (Broken Object Level Authorization, IDOR)','REST API `GET /api/v1/orders/10025` 호출 시 인증된 사용자 A가 URL의 `order_id` 파라미터를 타인의 주문번호 `10026`으로 변조해 열람할 수 있을 때, OWASP API Security Top 10 1위 취약점과 근본 방어 대책은?','','["BOLA(Broken Object Level Authorization) — 서버 측에서 매 요청마다 세션/JWT 주체(`sub`)의 해당 객체 소유권 검증", "CORS 와일드카드 허용 — Access-Control-Allow-Origin: * 적용", "HTTPS 포트 443 → 80 전환", "클라이언트 JavaScript 변수에만 주문번호 숨기기"]',0,'[0]','1번: BOLA(Broken Object Level Authorization) — 서버 측에서 매 요청마다 세션/JWT 주체(`sub`)의 해당 객체 소유권 검증','BOLA(IDOR)는 인증 성공 후 인가(객체 소유자 확인)를 누락할 때 발생하며, 반드시 서버 DB 조회 시 `WHERE order_id = ? AND owner_id = current_user` 검증을 수행해야 합니다.','REST API 보안, BOLA, IDOR, 객체 수준 인가, OWASP API','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(160,6,10,3,'REST API JWT(JSON Web Token) 서명·알고리즘 검증 취약점 대응','REST API 무상태 인증에 JWT 사용 시 공격자가 헤더의 `alg` 값을 `none`으로 변조하거나 RS256 공개키를 HS256 대칭키로 오인 검증하게 유도하는 알고리즘 혼동(Algorithm Confusion) 공격을 막기 위한 필수 구현 원칙은?','','["서버 검증 코드에서 허용 서명 알고리즘(예: RS256 또는 EdDSA)을 명시적 화이트리스트로 고정 검증", "JWT 페이로드(`claims`)에 평문 비밀번호 저장", "`alg: none` 토큰을 테스트 편의상 운영계에서도 허용", "토큰 만료시간(`exp`) 검증 생략"]',0,'[0]','1번: 서버 검증 코드에서 허용 서명 알고리즘(예: RS256 또는 EdDSA)을 명시적 화이트리스트로 고정 검증','JWT 검증 시 토큰 헤더가 지정한 `alg`를 그대로 신뢰하지 말고 서버 설정에 고정된 단일 알고리즘 화이트리스트로만 서명을 검증해야 합니다.','JWT, alg none, Algorithm Confusion, REST API 인증','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(161,6,11,3,'REST API Rate Limiting 및 OAuth 2.0 Scope 최소권한 제어','대량 스크래핑·Credential Stuffing·무제한 리소스 소비(Unrestricted Resource Consumption)로부터 REST API 백엔드를 보호하기 위한 HTTP 응답 상태 코드와 표준 대응 기법은?','','["HTTP `429 Too Many Requests` 반환 + IP/토큰 단위 Token Bucket Rate Limiting 및 API Gateway 스로틀링", "HTTP `200 OK`로 모든 DB 테이블 전체 반환", "GET 요청 본문에 관리자 SQL 쿼리 직접 실행 허용", "에러 메시지에 DB 스택 트레이스 상세 출력"]',0,'[0]','1번: HTTP `429 Too Many Requests` 반환 + IP/토큰 단위 Token Bucket Rate Limiting 및 API Gateway 스로틀링','API 남용과 DoS를 막기 위해 Rate Limiting·Quota·Pagination 상한을 적용하고 초과 시 HTTP `429`로 차단합니다.','REST API, Rate Limiting, 429 Too Many Requests, 스로틀링','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(162,6,12,3,'API 게이트웨이 기반 SSRF·XXE 및 입력 스키마 검증','XML 대신 JSON 기반 REST API를 도입했더라도 외부 URL 웹훅 등록 기능(`callbackUrl`)에서 내부망/클라우드 메타데이터 접근을 막으려면 어떤 공격 유형과 방어책을 적용해야 하는가?','','["SSRF(Server-Side Request Forgery) — 허용 도메인/IP 화이트리스트 검증 및 내부 사설·링크로컬 대역(`169.254.0.0/16`, `10.0.0.0/8`) 차단", "XSS(Cross-Site Scripting) — innerHTML 직접 삽입", "CSRF — Referer 헤더 삭제", "DNS Amplification — UDP 53 오픈 리졸버 개방"]',0,'[0]','1번: SSRF(Server-Side Request Forgery) — 허용 도메인/IP 화이트리스트 검증 및 내부 사설·링크로컬 대역(`169.254.0.0/16`, `10.0.0.0/8`) 차단','REST API가 외부 URL을 페치할 때는 반드시 목적지 호스트를 검증하고 DNS Rebinding을 포함한 사설/루프백/메타데이터 대역을 차단해야 합니다.','REST API, SSRF, Webhook, 사설IP 차단','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(163,6,13,4,'양자내성암호(PQC, Post-Quantum Cryptography) NIST 표준 알고리즘','2027 개정 정보보안 일반 신기술 분야 핵심인 양자내성암호(PQC) 중 미국 NIST가 2024년 최종 표준(FIPS 203/204/205)으로 제정한 격자 기반 키 캡슐화(KEM) 및 전자서명 알고리즘 짝으로 옳은 것은?','','["ML-KEM(FIPS 203 · Kyber) / ML-DSA(FIPS 204 · Dilithium) / SLH-DSA(FIPS 205 · SPHINCS+)", "DES(FIPS 46-3) / RC4 / MD5", "ARIA-128 / SEED-CBC / SHA-1", "RSA-512 / DSA-512 / ElGamal-512"]',0,'[0]','1번: ML-KEM(FIPS 203 · Kyber) / ML-DSA(FIPS 204 · Dilithium) / SLH-DSA(FIPS 205 · SPHINCS+)','NIST PQC 표준 FIPS 203(ML-KEM, 구 CRYSTALS-Kyber), FIPS 204(ML-DSA, 구 CRYSTALS-Dilithium), FIPS 205(SLH-DSA)는 양자컴퓨터의 쇼어(Shor) 알고리즘 위협에 대비한 표준입니다.','양자내성암호, PQC, ML-KEM, ML-DSA, NIST FIPS','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(164,6,14,4,'양자컴퓨터 위협 모델: Shor 알고리즘 vs Grover 알고리즘','양자컴퓨터가 기존 암호 체계에 미치는 영향 분석으로 옳은 것은?','','["소인수분해·이산대수 기반 RSA/ECC 공개키 암호는 Shor 알고리즘으로 다항 시간 내 해독 위험이 크며, AES 등 대칭키는 Grover 알고리즘으로 보안 강도가 절반(예: 256bit→128bit) 수준으로 낮아진다", "AES-256이 Shor 알고리즘에 의해 1초 만에 해독되므로 AES-64로 낮춰야 한다", "SHA-3은 양자컴퓨터에서 완전히 평문 복원이 가능하다", "양자컴퓨터는 대칭키에만 영향을 미치고 RSA에는 전혀 영향이 없다"]',0,'[0]','1번: 소인수분해·이산대수 기반 RSA/ECC 공개키 암호는 Shor 알고리즘으로 다항 시간 내 해독 위험이 크며, AES 등 대칭키는 Grover 알고리즘으로 보안 강도가 절반(예: 256bit→128bit) 수준으로 낮아진다','공개키(RSA/ECC)는 쇼어(Shor) 알고리즘에 의해 지수적 붕괴 위험이 있으며, 대칭키/해시는 그로버(Grover) 알고리즘으로 탐색 복잡도가 √N으로 줄어 키/출력 길이를 2배로 늘리는 대응이 필요합니다.','Shor 알고리즘, Grover 알고리즘, PQC 전환 필요성','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(165,6,15,4,'딥페이크 AI 위협 탐지 및 워터마킹/출저 증명 기술','생성형 AI 기반 딥페이크 음성·영상 사칭(CEO 사기·생체인증 우회)에 대응하기 위한 기술적 통제로 가장 적절하지 않은 것은?','','["보안 검증 시 정적 얼굴 사진 1장만 비교하고 생체 활성(Liveness) 검사를 생략한다", "비강제적·예측 불가능한 움직임을 요구하는 3D/동적 Liveness Detection 적용", "콘텐츠 진위 인증을 위한 암호화 메타데이터 서명 표준(C2PA 등) 및 AI 비정상 프레임 탐지 적용", "고액 이체 등 중요 거래 시 다중 채널(FIDO2 + Out-of-Band) 추가 인증 적용"]',0,'[0]','1번: 보안 검증 시 정적 얼굴 사진 1장만 비교하고 생체 활성(Liveness) 검사를 생략한다','딥페이크 및 사진/영상 주입 공격을 막으려면 활성 탐지(Liveness Detection), C2PA 디지털 출처 서명, 다요소 인증(MFA) 결합이 필수입니다.','딥페이크, Liveness Detection, C2PA, 생체인증 보안','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(166,6,16,4,'블록체인 합의 알고리즘 및 스마트 컨트랙트 보안 취약점','블록체인 기반 스마트 컨트랙트에서 외부 컨트랙트 호출 완료 전에 상태 변수(잔액)를 갱신하지 않아 동일 인출 함수가 재귀적으로 반복 호출되어 자금이 탈취되는 대표 취약점은?','','["재진입 공격 (Reentrancy Attack)", "SYN Flooding", "ARP Spoofing", "VLAN Hopping"]',0,'[0]','1번: 재진입 공격 (Reentrancy Attack)','Reentrancy 취약점은 Checks-Effects-Interactions 패턴(외부 송금 전에 먼저 내부 잔액 차감)과 `ReentrancyGuard` 뮤텍스로 방어합니다.','블록체인 보안, 스마트 컨트랙트, Reentrancy, Checks-Effects-Interactions','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(167,6,17,5,'클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 — 클라우드 보안인증제(CSAP)','공공기관에 민간 클라우드 서비스를 공급하기 위해 과기정통부·한국인터넷진흥원(KISA)이 정보보호 기준 준수 여부를 평가·인증하는 제도로, 2023년 이후 시스템 중요도에 따라 상·중·하 등급제가 도입된 인증은?','','["CSAP (클라우드 서비스 보안인증제)", "ISO 9001 품질경영", "PCI-DSS 단독 카드인증", "PMP 프로젝트 관리 인증"]',0,'[0]','1번: CSAP (클라우드 서비스 보안인증제)','클라우드컴퓨팅법 제23조의2에 근거한 CSAP는 공공기관 민간 클라우드 이용 시 필수 인증 기준이며, 상·중·하 등급 차등 평가 체계를 운영합니다.','CSAP, 클라우드컴퓨팅법, 상중하 등급제, 공공 클라우드','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(168,6,18,5,'클라우드컴퓨팅법상 침해사고 및 서비스 중단 통지 의무','클라우드컴퓨팅서비스 제공자가 침해사고 발생, 이용자 정보 유출 또는 일정 시간 이상의 서비스 중단이 발생한 경우 지체 없이 알려야 하는 법적 주체는?','','["이용자 및 과학기술정보통신부장관 (관련 법령·위탁기관 KISA 포함 신고/통지 절차 준수)", "국세청장 단독", "가상자산거래소 협회", "공정거래위원회 소비자기본법 상담센터 단독"]',0,'[0]','1번: 이용자 및 과학기술정보통신부장관 (관련 법령·위탁기관 KISA 포함 신고/통지 절차 준수)','클라우드컴퓨팅법 제25조에 따라 침해사고나 정보 유출 등이 발생하면 지체 없이 이용자에게 알리고 과기정통부 장관에게 통지·보고해야 합니다.','클라우드컴퓨팅법, 침해사고 통지, 이용자 보호','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(169,6,19,5,'주요정보통신기반시설 보호 대책 — 지정 및 취약점 분석·평가 주기','정보통신기반 보호법에 따른 주요정보통신기반시설 관리기관이 소관 시설의 취약점을 분석·평가하여 보호대책을 수립해야 하는 기본 주기(대통령령)는?','','["매년 1회 이상 (정기 취약점 분석·평가, 신규 지정 후 6개월 이내 최초 실시)", "10년에 1회", "장애 발생 시에만 사후 실시", "임의 선택 사항(의무 없음)"]',0,'[0]','1번: 매년 1회 이상 (정기 취약점 분석·평가, 신규 지정 후 6개월 이내 최초 실시)','정보통신기반 보호법 시행령에 따라 관리기관은 매년 정기적으로 취약점 분석·평가를 실시(최초 지정 후 6개월 이내)하고 보호대책을 수립·이행합니다.','정보통신기반 보호법, 주요정보통신기반시설, 취약점 분석평가, 매년','2027 KCA 개정 출제기준 대비 신규 문항');
+INSERT INTO "questions" VALUES(170,6,20,5,'개인정보 보호법 — 가명정보의 결합 및 반출 통제(결합전문기관)','서로 다른 개인정보처리자가 보유한 가명정보를 통계작성·과학적 연구 등의 목적으로 결합하려 할 때 법적으로 반드시 거쳐야 하는 기관과 반출 전 심사 요소는?','','["보호위원회·관계 중앙행정기관이 지정한 ''결합전문기관''을 통해 결합 수행 후 반출심사위원회의 승인(익명·가명처리 적정성 검증)을 거쳐 반출", "양 기관 담당자 개인 메신저로 원본 CSV 직접 송수신", "결합 전 동의 없는 상업 마케팅 목적 우선 활용", "공개 GitHub 저장소에 결합키(연계정보) 게시"]',0,'[0]','1번: 보호위원회·관계 중앙행정기관이 지정한 ''결합전문기관''을 통해 결합 수행 후 반출심사위원회의 승인(익명·가명처리 적정성 검증)을 거쳐 반출','개인정보보호법 제28조의3에 따라 서로 다른 개인정보처리자 간 가명정보 결합은 지정된 결합전문기관이 수행하며, 외부 반출 전 반드시 반출심사위원회의 승인을 받아야 합니다.','가명정보 결합, 결합전문기관, 반출심사위원회, 개인정보보호법','2027 KCA 개정 출제기준 대비 신규 문항');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('questions',150);
+INSERT INTO "sqlite_sequence" VALUES('questions',170);
 COMMIT;

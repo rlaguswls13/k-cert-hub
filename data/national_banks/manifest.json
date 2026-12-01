@@ -1,21 +1,21 @@
 {
   "meta": {
     "version": "2.4.0",
-    "total_certs": 114,
-    "total_questions": 13557,
+    "total_certs": 136,
+    "total_questions": 17791,
     "by_grade_certs": {
-      "eng": 16,
-      "ind": 20,
+      "eng": 18,
+      "ind": 21,
       "mc": 5,
       "pe": 40,
-      "tech": 33
+      "tech": 52
     },
     "by_grade_questions": {
-      "eng": 3508,
-      "ind": 3117,
+      "eng": 4259,
+      "ind": 3262,
       "mc": 551,
-      "pe": 2584,
-      "tech": 3797
+      "pe": 3771,
+      "tech": 5948
     }
   },
   "certs": {
@@ -99,6 +99,22 @@
       "source_label": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
       "url": "./certs/national/index.html?cert=auto-eng&stage=written"
     },
+    "equip-eng": {
+      "id": "equip-eng",
+      "name": "설비보전기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 152,
+      "rounds": [
+        "2022년 2회",
+        "2022년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
+      "url": "./certs/national/index.html?cert=equip-eng&stage=written"
+    },
     "elec-eng": {
       "id": "elec-eng",
       "name": "전기기사",
@@ -130,6 +146,22 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2022년 2회, 2022년 1회)",
       "url": "./certs/national/index.html?cert=eleccon-eng&stage=written"
+    },
+    "comp-sys-eng": {
+      "id": "comp-sys-eng",
+      "name": "컴퓨터시스템기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "question_mode": "mcq4",
+      "question_count": 187,
+      "rounds": [
+        "2022년 1회",
+        "2021년 3회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2022년 1회, 2021년 3회)",
+      "url": "./certs/national/index.html?cert=comp-sys-eng&stage=written"
     },
     "forest-eng": {
       "id": "forest-eng",
@@ -370,6 +402,22 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
       "url": "./certs/national/index.html?cert=mdes-ind&stage=written"
+    },
+    "mech-maint-ind": {
+      "id": "mech-maint-ind",
+      "name": "기계정비산업기사",
+      "grade_id": "ind",
+      "grade_name": "산업기사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 145,
+      "rounds": [
+        "2020년 3회",
+        "2020년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
+      "url": "./certs/national/index.html?cert=mech-maint-ind&stage=written"
     },
     "weld-ind": {
       "id": "weld-ind",
@@ -635,11 +683,12 @@
       "field_code": "01",
       "field_name": "사업관리",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=pack-pe&stage=written"
     },
     "qm-pe": {
@@ -650,12 +699,13 @@
       "field_code": "01",
       "field_name": "사업관리",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=qm-pe&stage=written"
     },
     "met-pe": {
@@ -666,11 +716,12 @@
       "field_code": "04",
       "field_name": "교육·자연과학·사회과학",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제139회"
+        "제139회",
+        "제136회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=met-pe&stage=written"
     },
     "fire-pe": {
@@ -681,12 +732,13 @@
       "field_code": "05",
       "field_name": "법률·경찰·소방·교도·국방",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=fire-pe&stage=written"
     },
     "pd-pe": {
@@ -712,12 +764,13 @@
       "field_code": "09",
       "field_name": "운전·운송",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제137회"
+        "제137회",
+        "제134회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제137회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제137회, 제134회 · 공공누리)",
       "url": "./certs/national/index.html?cert=aero-pe&stage=written"
     },
     "rail-pe": {
@@ -728,12 +781,13 @@
       "field_code": "09",
       "field_name": "운전·운송",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=rail-pe&stage=written"
     },
     "arch-con-pe": {
@@ -744,12 +798,13 @@
       "field_code": "14",
       "field_name": "건설",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=arch-con-pe&stage=written"
     },
     "arch-str-pe": {
@@ -760,12 +815,13 @@
       "field_code": "14",
       "field_name": "건설",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=arch-str-pe&stage=written"
     },
     "civil-con-pe": {
@@ -776,12 +832,13 @@
       "field_code": "14",
       "field_name": "건설",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=civil-con-pe&stage=written"
     },
     "survey-pe": {
@@ -792,12 +849,13 @@
       "field_code": "14",
       "field_name": "건설",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=survey-pe&stage=written"
     },
     "exp-pe": {
@@ -808,11 +866,12 @@
       "field_code": "15",
       "field_name": "광업자원",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제139회"
+        "제139회",
+        "제136회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=exp-pe&stage=written"
     },
     "hvac-pe": {
@@ -823,12 +882,13 @@
       "field_code": "16",
       "field_name": "기계",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=hvac-pe&stage=written"
     },
     "veh-pe": {
@@ -839,12 +899,13 @@
       "field_code": "16",
       "field_name": "기계",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=veh-pe&stage=written"
     },
     "metal-pe": {
@@ -855,11 +916,12 @@
       "field_code": "17",
       "field_name": "재료",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=metal-pe&stage=written"
     },
     "ndt-pe": {
@@ -870,11 +932,12 @@
       "field_code": "17",
       "field_name": "재료",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=ndt-pe&stage=written"
     },
     "surface-pe": {
@@ -885,11 +948,12 @@
       "field_code": "17",
       "field_name": "재료",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=surface-pe&stage=written"
     },
     "chem-pe": {
@@ -900,11 +964,12 @@
       "field_code": "18",
       "field_name": "화학",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제139회"
+        "제139회",
+        "제136회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=chem-pe&stage=written"
     },
     "tex-pe": {
@@ -915,11 +980,12 @@
       "field_code": "19",
       "field_name": "섬유·의복",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제139회"
+        "제139회",
+        "제136회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=tex-pe&stage=written"
     },
     "elec-arch-pe": {
@@ -930,12 +996,13 @@
       "field_code": "20",
       "field_name": "전기·전자",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=elec-arch-pe&stage=written"
     },
     "elx-pe": {
@@ -946,11 +1013,12 @@
       "field_code": "20",
       "field_name": "전기·전자",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=elx-pe&stage=written"
     },
     "pwr-pe": {
@@ -961,12 +1029,13 @@
       "field_code": "20",
       "field_name": "전기·전자",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=pwr-pe&stage=written"
     },
     "csa-pe": {
@@ -977,12 +1046,13 @@
       "field_code": "21",
       "field_name": "정보통신",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=csa-pe&stage=written"
     },
     "food-pe": {
@@ -993,12 +1063,13 @@
       "field_code": "22",
       "field_name": "식품가공",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=food-pe&stage=written"
     },
     "aqua-pe": {
@@ -1009,11 +1080,12 @@
       "field_code": "24",
       "field_name": "농림어업",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=aqua-pe&stage=written"
     },
     "forest-pe": {
@@ -1024,12 +1096,13 @@
       "field_code": "24",
       "field_name": "농림어업",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=forest-pe&stage=written"
     },
     "live-pe": {
@@ -1040,11 +1113,12 @@
       "field_code": "24",
       "field_name": "농림어업",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=live-pe&stage=written"
     },
     "seed-pe": {
@@ -1055,11 +1129,12 @@
       "field_code": "24",
       "field_name": "농림어업",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=seed-pe&stage=written"
     },
     "ergo-pe": {
@@ -1070,11 +1145,12 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제139회"
+        "제139회",
+        "제136회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=ergo-pe&stage=written"
     },
     "gas-pe": {
@@ -1085,11 +1161,12 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=gas-pe&stage=written"
     },
     "hyg-pe": {
@@ -1100,12 +1177,13 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=hyg-pe&stage=written"
     },
     "safe-chem-pe": {
@@ -1116,12 +1194,13 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=safe-chem-pe&stage=written"
     },
     "safe-con-pe": {
@@ -1132,12 +1211,13 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 92,
       "rounds": [
         "제140회",
-        "제139회"
+        "제139회",
+        "제138회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제139회, 제138회 · 공공누리)",
       "url": "./certs/national/index.html?cert=safe-con-pe&stage=written"
     },
     "safe-elec-pe": {
@@ -1148,12 +1228,13 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=safe-elec-pe&stage=written"
     },
     "safe-mech-pe": {
@@ -1164,12 +1245,13 @@
       "field_code": "25",
       "field_name": "안전관리",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제139회",
-        "제138회"
+        "제138회",
+        "제136회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제138회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=safe-mech-pe&stage=written"
     },
     "air-pe": {
@@ -1180,31 +1262,17 @@
       "field_code": "26",
       "field_name": "환경·에너지",
       "question_mode": "essay",
-      "question_count": 31,
+      "question_count": 62,
       "rounds": [
-        "제138회"
+        "제138회",
+        "제135회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제138회, 제135회 · 공공누리)",
       "url": "./certs/national/index.html?cert=air-pe&stage=written"
     },
     "noise-pe": {
       "id": "noise-pe",
       "name": "소음진동기술사",
-      "grade_id": "pe",
-      "grade_name": "기술사",
-      "field_code": "26",
-      "field_name": "환경·에너지",
-      "question_mode": "essay",
-      "question_count": 31,
-      "rounds": [
-        "제140회"
-      ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회 · 공공누리)",
-      "url": "./certs/national/index.html?cert=noise-pe&stage=written"
-    },
-    "waste-pe": {
-      "id": "waste-pe",
-      "name": "폐기물처리기술사",
       "grade_id": "pe",
       "grade_name": "기술사",
       "field_code": "26",
@@ -1216,6 +1284,23 @@
         "제137회"
       ],
       "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제137회 · 공공누리)",
+      "url": "./certs/national/index.html?cert=noise-pe&stage=written"
+    },
+    "waste-pe": {
+      "id": "waste-pe",
+      "name": "폐기물처리기술사",
+      "grade_id": "pe",
+      "grade_name": "기술사",
+      "field_code": "26",
+      "field_name": "환경·에너지",
+      "question_mode": "essay",
+      "question_count": 93,
+      "rounds": [
+        "제140회",
+        "제137회",
+        "제134회"
+      ],
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제137회, 제134회 · 공공누리)",
       "url": "./certs/national/index.html?cert=waste-pe&stage=written"
     },
     "water-pe": {
@@ -1226,12 +1311,13 @@
       "field_code": "26",
       "field_name": "환경·에너지",
       "question_mode": "essay",
-      "question_count": 62,
+      "question_count": 93,
       "rounds": [
         "제140회",
-        "제138회"
+        "제138회",
+        "제137회"
       ],
-      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회 · 공공누리)",
+      "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=water-pe&stage=written"
     },
     "cg-tech": {
@@ -1281,6 +1367,38 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2016년 1회, 2015년 5회)",
       "url": "./certs/national/index.html?cert=aero-tech&stage=written"
+    },
+    "airframe-tech": {
+      "id": "airframe-tech",
+      "name": "항공기체정비기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "09",
+      "field_name": "운전·운송",
+      "question_mode": "mcq4",
+      "question_count": 109,
+      "rounds": [
+        "2016년 2회",
+        "2016년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
+      "url": "./certs/national/index.html?cert=airframe-tech&stage=written"
+    },
+    "crane-tech": {
+      "id": "crane-tech",
+      "name": "기중기운전기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "09",
+      "field_name": "운전·운송",
+      "question_mode": "mcq4",
+      "question_count": 120,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=crane-tech&stage=written"
     },
     "excav-tech": {
       "id": "excav-tech",
@@ -1362,6 +1480,54 @@
       "source_label": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
       "url": "./certs/national/index.html?cert=hair-tech&stage=written"
     },
+    "laundry-tech": {
+      "id": "laundry-tech",
+      "name": "세탁기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "12",
+      "field_name": "이용·숙박·여행·오락·스포츠",
+      "question_mode": "mcq4",
+      "question_count": 118,
+      "rounds": [
+        "2016년 4회",
+        "2016년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 1회)",
+      "url": "./certs/national/index.html?cert=laundry-tech&stage=written"
+    },
+    "nail-tech": {
+      "id": "nail-tech",
+      "name": "미용사(네일)",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "12",
+      "field_name": "이용·숙박·여행·오락·스포츠",
+      "question_mode": "mcq4",
+      "question_count": 120,
+      "rounds": [
+        "2016년 07월 미용사(네일) 필기 기출문제 CBT",
+        "2016년 04월 미용사(네일) 필기 기출문제 CBT"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 07월 미용사(네일) 필기 기출문제 CBT, 2016년 04월 미용사(네일) 필기 기출문제 CBT)",
+      "url": "./certs/national/index.html?cert=nail-tech&stage=written"
+    },
+    "skin-tech": {
+      "id": "skin-tech",
+      "name": "미용사(피부)",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "12",
+      "field_name": "이용·숙박·여행·오락·스포츠",
+      "question_mode": "mcq4",
+      "question_count": 119,
+      "rounds": [
+        "2011년 5회",
+        "2011년 4회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
+      "url": "./certs/national/index.html?cert=skin-tech&stage=written"
+    },
     "bakery-tech": {
       "id": "bakery-tech",
       "name": "제과기능사",
@@ -1426,6 +1592,22 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=cadarch-tech&stage=written"
     },
+    "cadcivil-tech": {
+      "id": "cadcivil-tech",
+      "name": "전산응용토목제도기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "14",
+      "field_name": "건설",
+      "question_mode": "mcq4",
+      "question_count": 107,
+      "rounds": [
+        "2016년 4회",
+        "2015년 5회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2015년 5회)",
+      "url": "./certs/national/index.html?cert=cadcivil-tech&stage=written"
+    },
     "int-tech": {
       "id": "int-tech",
       "name": "실내건축기능사",
@@ -1458,6 +1640,22 @@
       "source_label": "국가기술자격 CBT 기출 (2021년 CBT-2 조경기능사 필기 기출문제 CBT, 2021년 CBT-1 조경기능사 필기 기출문제 CBT)",
       "url": "./certs/national/index.html?cert=land-tech&stage=written"
     },
+    "agri-mech-tech": {
+      "id": "agri-mech-tech",
+      "name": "농업기계정비기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 118,
+      "rounds": [
+        "2015년 5회",
+        "2015년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2015년 5회, 2015년 1회)",
+      "url": "./certs/national/index.html?cert=agri-mech-tech&stage=written"
+    },
     "auto-tech": {
       "id": "auto-tech",
       "name": "자동차정비기능사",
@@ -1474,6 +1672,38 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=auto-tech&stage=written"
     },
+    "autobody-tech": {
+      "id": "autobody-tech",
+      "name": "자동차차체수리기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 116,
+      "rounds": [
+        "2016년 2회",
+        "2015년 5회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2015년 5회)",
+      "url": "./certs/national/index.html?cert=autobody-tech&stage=written"
+    },
+    "autopaint-tech": {
+      "id": "autopaint-tech",
+      "name": "자동차보수도장기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 116,
+      "rounds": [
+        "2016년 2회",
+        "2015년 5회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2015년 5회)",
+      "url": "./certs/national/index.html?cert=autopaint-tech&stage=written"
+    },
     "cadmech-tech": {
       "id": "cadmech-tech",
       "name": "전산응용기계제도기능사",
@@ -1489,6 +1719,38 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=cadmech-tech&stage=written"
+    },
+    "equip-tech": {
+      "id": "equip-tech",
+      "name": "설비보전기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 113,
+      "rounds": [
+        "2016년 2회",
+        "2016년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
+      "url": "./certs/national/index.html?cert=equip-tech&stage=written"
+    },
+    "hvac-tech": {
+      "id": "hvac-tech",
+      "name": "공조냉동기계기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 117,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=hvac-tech&stage=written"
     },
     "lathe-tech": {
       "id": "lathe-tech",
@@ -1522,6 +1784,38 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
       "url": "./certs/national/index.html?cert=mill-tech&stage=written"
     },
+    "pneu-tech": {
+      "id": "pneu-tech",
+      "name": "공유압기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 93,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=pneu-tech&stage=written"
+    },
+    "sweld-tech": {
+      "id": "sweld-tech",
+      "name": "특수용접기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "question_mode": "mcq4",
+      "question_count": 109,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=sweld-tech&stage=written"
+    },
     "weld-tech": {
       "id": "weld-tech",
       "name": "용접기능사",
@@ -1537,6 +1831,54 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=weld-tech&stage=written"
+    },
+    "mt-tech": {
+      "id": "mt-tech",
+      "name": "자기비파괴검사기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "17",
+      "field_name": "재료",
+      "question_mode": "mcq4",
+      "question_count": 117,
+      "rounds": [
+        "2016년 4회",
+        "2016년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 1회)",
+      "url": "./certs/national/index.html?cert=mt-tech&stage=written"
+    },
+    "pt-tech": {
+      "id": "pt-tech",
+      "name": "침투비파괴검사기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "17",
+      "field_name": "재료",
+      "question_mode": "mcq4",
+      "question_count": 118,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=pt-tech&stage=written"
+    },
+    "rt-tech": {
+      "id": "rt-tech",
+      "name": "방사선비파괴검사기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "17",
+      "field_name": "재료",
+      "question_mode": "mcq4",
+      "question_count": 116,
+      "rounds": [
+        "2016년 2회",
+        "2016년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
+      "url": "./certs/national/index.html?cert=rt-tech&stage=written"
     },
     "ut-tech": {
       "id": "ut-tech",
@@ -1569,6 +1911,22 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=haz-tech&stage=written"
+    },
+    "ecad-tech": {
+      "id": "ecad-tech",
+      "name": "전자캐드기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "20",
+      "field_name": "전기·전자",
+      "question_mode": "mcq4",
+      "question_count": 102,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=ecad-tech&stage=written"
     },
     "elec-tech": {
       "id": "elec-tech",
@@ -1618,6 +1976,22 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=elx-tech&stage=written"
     },
+    "embed-tech": {
+      "id": "embed-tech",
+      "name": "임베디드기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "20",
+      "field_name": "전기·전자",
+      "question_mode": "mcq4",
+      "question_count": 106,
+      "rounds": [
+        "2016년 2회",
+        "2016년 1회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
+      "url": "./certs/national/index.html?cert=embed-tech&stage=written"
+    },
     "ieo-tech": {
       "id": "ieo-tech",
       "name": "정보기기운용기능사",
@@ -1649,6 +2023,22 @@
       ],
       "source_label": "국가기술자격 CBT 기출 (2011년 5회, 2011년 4회)",
       "url": "./certs/national/index.html?cert=prog-tech&stage=written"
+    },
+    "dtp-tech": {
+      "id": "dtp-tech",
+      "name": "전자출판기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "23",
+      "field_name": "인쇄·목재·가구·공예",
+      "question_mode": "mcq4",
+      "question_count": 117,
+      "rounds": [
+        "2016년 4회",
+        "2016년 2회"
+      ],
+      "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
+      "url": "./certs/national/index.html?cert=dtp-tech&stage=written"
     },
     "forest-tech": {
       "id": "forest-tech",
@@ -1771,19 +2161,19 @@
       "field_name": "정보통신",
       "agency": "한국산업인력공단 (Q-Net)",
       "question_mode": "multi_stage",
-      "question_count": 693,
+      "question_count": 703,
       "rounds": [
-        "제120~140회 전 교시 (670+20)",
+        "제120~140회 전 교시 (670+30)",
         "구술 면접 (3)"
       ],
-      "source_label": "★ 심화 전용 RDB (논술 690 + 면접 3)",
+      "source_label": "★ 심화 전용 RDB (논술 700 + 면접 3)",
       "url": "./certs/itpe/index.html",
       "is_flagship": true,
       "stages": [
         {
           "label": "필기",
           "url": "./certs/itpe/index.html",
-          "question_count": 690,
+          "question_count": 700,
           "rdb_status": "live"
         },
         {
@@ -1803,19 +2193,19 @@
       "field_name": "정보통신",
       "agency": "한국산업인력공단 (Q-Net)",
       "question_mode": "multi_stage",
-      "question_count": 773,
+      "question_count": 1144,
       "rounds": [
-        "필기 CBT 4회차 (313)",
+        "필기 CBT 8회차 (684)",
         "실기 2020~2026 전 회차 (440+20)"
       ],
-      "source_label": "★ 심화 전용 RDB (필기 CBT 313 + 실기 460)",
+      "source_label": "★ 심화 전용 RDB (필기 CBT 684 + 실기 460)",
       "url": "./certs/eip/index.html",
       "is_flagship": true,
       "stages": [
         {
           "label": "필기",
           "url": "./certs/eip-written/index.html",
-          "question_count": 313,
+          "question_count": 684,
           "rdb_status": "live"
         },
         {
@@ -1835,25 +2225,25 @@
       "field_name": "정보통신",
       "agency": "한국방송통신전파진흥원 (KCA 위탁)",
       "question_mode": "multi_stage",
-      "question_count": 325,
+      "question_count": 350,
       "rounds": [
-        "필기 5과목 (150)",
-        "실기 제10~26회 (160+15)"
+        "필기 5과목 (170)",
+        "실기 제10~26회 (160+20)"
       ],
-      "source_label": "★ 심화 전용 RDB (필기 150 + 실기 175)",
+      "source_label": "★ 심화 전용 RDB (필기 170 + 실기 180)",
       "url": "./certs/isec/index.html",
       "is_flagship": true,
       "stages": [
         {
           "label": "필기",
           "url": "./certs/isec-written/index.html",
-          "question_count": 150,
+          "question_count": 170,
           "rdb_status": "live"
         },
         {
           "label": "실기",
           "url": "./certs/isec/index.html",
-          "question_count": 175,
+          "question_count": 180,
           "rdb_status": "live"
         }
       ]
@@ -1867,25 +2257,25 @@
       "field_name": "정보통신",
       "agency": "한국데이터산업진흥원 (K-Data 위탁)",
       "question_mode": "multi_stage",
-      "question_count": 110,
+      "question_count": 126,
       "rounds": [
-        "필기 4과목 (64)",
-        "실기 작업형 1~3유형 (46)"
+        "필기 4과목 (74)",
+        "실기 작업형 1~3유형 (52)"
       ],
-      "source_label": "★ 심화 전용 RDB (필기 64 + 실기 46)",
+      "source_label": "★ 심화 전용 RDB (필기 74 + 실기 52)",
       "url": "./certs/bda/index.html",
       "is_flagship": true,
       "stages": [
         {
           "label": "필기",
           "url": "./certs/bda/index.html",
-          "question_count": 64,
+          "question_count": 74,
           "rdb_status": "live"
         },
         {
           "label": "실기",
           "url": "./certs/bda/index.html#practical",
-          "question_count": 46,
+          "question_count": 52,
           "rdb_status": "live"
         }
       ]

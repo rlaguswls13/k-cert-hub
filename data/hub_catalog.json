@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "K-Cert Hub — 국가·민간·AWS 자격증 통합 RDB 학습 & 정보공유 채널",
-    "version": "2.0.0",
-    "updated_at": "2026-11-26",
+    "version": "2.5.0",
+    "updated_at": "2026-12-02",
     "repo_url": "https://github.com/rlaguswls13/k-cert-hub",
     "pages_url": "https://rlaguswls13.github.io/k-cert-hub/"
   },
@@ -13,24 +13,24 @@
       "level": "기사 (Engineer)",
       "agency": "한국산업인력공단 (Q-Net)",
       "name": "정보처리기사",
-      "badge": "필기·실기 FULL LIVE",
+      "badge": "2027 4과목 반영 · FULL LIVE",
       "status": "active",
       "exam_structure": "written_and_practical",
       "available_stages": ["필기", "실기"],
       "url": "./certs/eip/index.html",
-      "question_count": 753,
+      "question_count": 1124,
       "predicted_count": 20,
-      "rounds_range": "실기 2020~2026년 22개 전 회차(440+20) · 필기 CBT 4회차(313)",
-      "exam_type": "필기 CBT 객관식 100문항(150분) / 실기 필답형 20문항(150분)",
+      "rounds_range": "실기 2020~2026년 22개 전 회차(440+20) · 필기 CBT 8회차(684)",
+      "exam_type": "2027~ 필기 4과목 80문항(120분) / 실기 필답형 20문항(150분)",
       "pass_criteria": "필기 과목당 40점·평균 60점 이상 / 실기 100점 중 60점 이상",
       "stages": {
         "written": {
           "status": "active",
-          "label": "필기 (5과목 CBT)",
-          "format": "객관식 4지선다 100문항 (SW설계·SW개발·DB구축·프로그래밍·구축관리) / 150분",
+          "label": "필기 (2027~ 4과목 CBT)",
+          "format": "객관식 4지선다 80문항 (2027.1.1~ SW개발 통합 4과목·120분 / 구 5과목)",
           "pass": "과목당 40점 이상, 전 과목 평균 60점 이상",
           "url": "./certs/eip-written/index.html",
-          "count_label": "전용 RDB 313문항 (+요약 60)"
+          "count_label": "전용 RDB 684문항 (8회차 + 요약 60)"
         },
         "practical": {
           "status": "active",
@@ -41,7 +41,7 @@
           "count_label": "전용 RDB 440+20문항 (22개 전 회차)"
         }
       },
-      "summary": "필기(2021~2022 4회차 실제 CBT 기출 313문항+5과목 요약)와 실기(2023년 1~3회 보강 포함 2020~2026 22개 전 회차 440문항+예상 20선) 전용 RDB를 완비했습니다.",
+      "summary": "필기(2020~2022 8개 실제 CBT 회차 684문항 + 2027 4과목 개편 필터)와 실기(2020~2026 22개 전 회차 440문항+예상 20선) 전용 RDB.",
       "key_tags": [
         "C포인터",
         "Java상속",
@@ -60,24 +60,24 @@
       "level": "기술사 (Professional Engineer)",
       "agency": "한국산업인력공단 (Q-Net)",
       "name": "정보관리기술사",
-      "badge": "필기 670+20 LIVE · 면접 가이드",
+      "badge": "필기 670+30 LIVE · 2027~30 반영",
       "status": "active",
       "exam_structure": "written_and_interview",
       "available_stages": ["필기", "실기"],
       "url": "./certs/itpe/index.html",
       "question_count": 670,
-      "predicted_count": 20,
-      "rounds_range": "필기 제120회(2020)~제140회(2026) 전 회차 1~4교시(670+20) + 구술 면접",
+      "predicted_count": 30,
+      "rounds_range": "필기 제120회(2020)~제140회(2026) 전 회차(670) + 2027 개정 예상 30선 + 구술 면접",
       "exam_type": "1차 필기 논술형 1~4교시(교시당 100분) / 2차 실기(구술 면접, 15~30분)",
       "pass_criteria": "필기·면접 각각 100점 만점 중 60점 이상",
       "stages": {
         "written": {
           "status": "active",
           "label": "필기 (논술 1~4교시)",
-          "format": "1교시 단답형 10문항 선택, 2~4교시 서술형 4문항 선택 / 교시당 100분",
+          "format": "1교시 단답형 10문항 선택, 2~4교시 서술형 4문항 선택 / 교시당 100분 (2027~ AI윤리·안전 강화)",
           "pass": "100점 만점 중 평균 60점 이상 (4단 목차·도해·비교표·실무 제언 채점)",
           "url": "./certs/itpe/index.html",
-          "count_label": "전용 RDB 670+20선 (120~140회 전 교시)"
+          "count_label": "전용 RDB 670+30선 (120~140회 + 2027 예상)"
         },
         "practical": {
           "status": "mini",
@@ -136,24 +136,24 @@
       "level": "기사 (Engineer)",
       "agency": "한국방송통신전파진흥원 (KCA) / KISA",
       "name": "정보보안기사",
-      "badge": "필기·실기 FULL LIVE",
+      "badge": "2027 KCA 반영 · FULL LIVE",
       "status": "active",
       "exam_structure": "written_and_practical",
       "available_stages": ["필기", "실기"],
       "url": "./certs/isec/index.html",
-      "question_count": 310,
-      "predicted_count": 15,
-      "rounds_range": "실기 제10회~제26회(160+15) · 필기 5과목 CBT(150)",
+      "question_count": 330,
+      "predicted_count": 20,
+      "rounds_range": "실기 제10~26회(160+20) · 필기 5과목 CBT+2027신설(170)",
       "exam_type": "필기 CBT 객관식 100문항(150분) / 실기 단답·서술·실무형(150분)",
       "pass_criteria": "필기 과목당 40점·평균 60점 이상 / 실기 100점 중 60점 이상",
       "stages": {
         "written": {
           "status": "active",
-          "label": "필기 (5과목 CBT)",
-          "format": "객관식 100문항 (시스템·네트워크·애플리케이션·정보보안일반·관리및법규) / 150분",
+          "label": "필기 (5과목 CBT · 2027 개정)",
+          "format": "객관식 100문항 (클라우드·SASE/ZTNA·REST API·PQC·CSAP 반영) / 150분",
           "pass": "과목당 40점 이상, 전 과목 평균 60점 이상",
           "url": "./certs/isec-written/index.html",
-          "count_label": "전용 RDB 150문항 (과목별 30)"
+          "count_label": "전용 RDB 170문항 (2027 신설영역 포함)"
         },
         "practical": {
           "status": "active",
@@ -161,10 +161,10 @@
           "format": "단답형(3점) + 서술형(12점) + 실무·로그·설정형(14점) / 150분",
           "pass": "100점 만점 중 60점 이상",
           "url": "./certs/isec/index.html",
-          "count_label": "전용 RDB 160+15문항 (제10~26회)"
+          "count_label": "전용 RDB 160+20문항 (2027 예상 5선 추가)"
         }
       },
-      "summary": "필기 5과목 CBT(2022~2025 복원 및 핵심 150문항)와 실기 제10회~제26회 복원·실무 160문항 + 예상 15선을 전용 RDB로 분리 구축했습니다.",
+      "summary": "필기 5과목(170문항)과 실기 제10회~제26회(160+예상 20선)에 2027 KCA 개정(클라우드/Trivy/SASE/ZTNA/PQC/CSAP)을 반영했습니다.",
       "key_tags": [
         "Snort룰작성",
         "iptables/ACL",
@@ -182,35 +182,35 @@
       "level": "기사 (Engineer)",
       "agency": "한국데이터산업진흥원 (K-Data)",
       "name": "빅데이터분석기사",
-      "badge": "필기·실기 FULL LIVE",
+      "badge": "2027 제14회~ 개정 · FULL LIVE",
       "status": "active",
       "exam_structure": "written_and_practical",
       "available_stages": ["필기", "실기"],
       "url": "./certs/bda/index.html",
-      "question_count": 110,
+      "question_count": 126,
       "predicted_count": 0,
-      "rounds_range": "필기 4과목(64문항) + 실기 작업형 제1·2·3유형(46문항)",
+      "rounds_range": "필기 4과목(74문항) + 실기 작업형 제1·2·3유형(52문항)",
       "exam_type": "필기 객관식 80문항(120분) / 실기 100% Python·R 작업형(180분)",
       "pass_criteria": "필기 과목당 40점·평균 60점 이상 / 실기 100점 중 60점 이상",
       "stages": {
         "written": {
           "status": "active",
           "label": "필기 (4과목 객관식)",
-          "format": "객관식 80문항 (분석기획·탐색·모델링·결과해석) / 120분",
+          "format": "객관식 80문항 (2027 제14회~ 기술트렌드·PCA 강화) / 120분",
           "pass": "과목당 40점 이상, 전 과목 평균 60점 이상",
           "url": "./certs/bda/index.html",
-          "count_label": "전용 RDB 64문항 (과목별 16)"
+          "count_label": "전용 RDB 74문항 (2027 개정 대비 포함)"
         },
         "practical": {
           "status": "active",
           "label": "실기 (작업형 제1~3유형)",
-          "format": "제1유형 전처리(3) + 제2유형 ML 모델링(1) + 제3유형 통계가설검정(2) / 180분",
+          "format": "제1유형 전처리·EDA(3) + 제2유형 ML(1) + 제3유형 통계검정(2) / 180분",
           "pass": "100점 만점 중 60점 이상 (Python/R 환경)",
           "url": "./certs/bda/index.html#practical",
-          "count_label": "전용 RDB 46문항 (1·2·3유형)"
+          "count_label": "전용 RDB 52문항 (데이터 탐색 작업 추가)"
         }
       },
-      "summary": "필기 4과목(64문항)과 실기 작업형 제1유형(pandas 20)·제2유형(sklearn 14)·제3유형(가설검정 12)을 한 앱에서 탭으로 분리 학습할 수 있는 전용 RDB.",
+      "summary": "필기 4과목(74문항)과 실기 작업형(52문항)에 2027 제14회 개정(기술트렌드·PCA·데이터 탐색 작업)을 반영한 전용 RDB.",
       "key_tags": [
         "pandas전처리",
         "RandomForest",
@@ -228,27 +228,27 @@
       "level": "국가공인 민간자격",
       "agency": "한국데이터산업진흥원 (K-Data)",
       "name": "SQLD (SQL 개발자)",
-      "badge": "2024 개정 FULL LIVE",
+      "badge": "50객관식 개정 FULL LIVE",
       "status": "active",
       "exam_structure": "written_only",
       "available_stages": ["필기"],
       "url": "./certs/sqld/index.html",
-      "question_count": 110,
+      "question_count": 125,
       "predicted_count": 0,
-      "rounds_range": "2024~2026년 개정 출제기준 반영 (객관식 100 + 단답형 10)",
-      "exam_type": "필기 단일시험 · 객관식 50문항 (1과목 10 + 2과목 40) / 90분 (실기 없음)",
+      "rounds_range": "제52회~2027 현행 출제기준 반영 (객관식 115 + 암기용 단답 10)",
+      "exam_type": "필기 단일시험 · 전 문항 객관식 50문항 (1과목 10 + 2과목 40) / 90분 (실기 없음)",
       "pass_criteria": "총점 60점 이상 (과목당 40% 미만 과락)",
       "stages": {
         "written": {
           "status": "active",
           "label": "필기 (단일시험 · 실기 없음)",
-          "format": "객관식 50문항 (1과목 데이터 모델링 10 + 2과목 SQL 기본 및 활용 40) / 90분",
+          "format": "전 문항 객관식 50문항 (1과목 모델링 10 + 2과목 SQL 40, 단답형 폐지) / 90분",
           "pass": "총점 60점 이상 (과목당 40% 미만 과락)",
           "url": "./certs/sqld/index.html",
-          "count_label": "전용 RDB 110문항 (50문항 모의고사)"
+          "count_label": "전용 RDB 125문항 (50객관식 최신경향 추가)"
         }
       },
-      "summary": "2024 개정 출제기준(1과목 모델링 28문항 + 2과목 SQL 기본·활용·신유형 82문항)과 50문항 실전 모의고사 타이머를 갖춘 SQLD 전용 RDB.",
+      "summary": "제52회~현행 50문항 100% 객관식 출제기준(1과목 32 + 2과목 93)과 실전 모의 타이머를 갖춘 SQLD 전용 RDB.",
       "key_tags": [
         "윈도우함수",
         "ROLLUP/CUBE",
@@ -266,27 +266,27 @@
       "level": "국가공인 민간자격",
       "agency": "한국데이터산업진흥원 (K-Data)",
       "name": "ADsP (데이터분석 준전문가)",
-      "badge": "필기 단일 FULL LIVE",
+      "badge": "50객관식 개편 FULL LIVE",
       "status": "active",
       "exam_structure": "written_only",
       "available_stages": ["필기"],
       "url": "./certs/adsp/index.html",
-      "question_count": 137,
+      "question_count": 157,
       "predicted_count": 0,
-      "rounds_range": "제15~36회 복원·퀴즈 + 출제기준 실전 (객관식 102 + 단답형 35)",
-      "exam_type": "필기 단일시험 · 객관식 40 + 단답형 10 (총 50문항) / 90분 (실기 없음)",
+      "rounds_range": "제15~36회 기출복원 + 제40~48회 50객관식 핵심 20선 (객관식 122 + 암기단답 35)",
+      "exam_type": "필기 단일시험 · 전 문항 객관식 50문항 (1과목 10 + 2과목 10 + 3과목 30, 단답형 폐지) / 90분",
       "pass_criteria": "총점 60점 이상 (과목당 40% 미만 과락)",
       "stages": {
         "written": {
           "status": "active",
-          "label": "필기 (단일시험 · 실기 없음)",
-          "format": "객관식 40문항 + 단답형 10문항 (총 50문항) / 90분",
+          "label": "필기 (단일시험 · 50객관식)",
+          "format": "전 문항 객관식 50문항 (제40회~ 단답형 폐지, 1과목 10 + 2과목 10 + 3과목 30) / 90분",
           "pass": "총점 60점 이상 (과목당 40% 미만 과락)",
           "url": "./certs/adsp/index.html",
-          "count_label": "전용 RDB 137문항 (3과목 완비)"
+          "count_label": "전용 RDB 157문항 (3과목 · 50객관식 대응)"
         }
       },
-      "summary": "제15회~36회 공개 기출·퀴즈 복원 129문항과 출제기준 핵심 8문항을 3과목(데이터 이해·분석 기획·데이터 분석)으로 정제한 전용 RDB.",
+      "summary": "제40회~현행 전 문항 객관식 50문항 출제기준에 맞춰 객관식 20선을 보강한 총 157문항 ADsP 전용 RDB.",
       "key_tags": [
         "연관규칙(LIFT)",
         "혼동행렬(F1)",
@@ -304,17 +304,17 @@
       "level": "Foundational · Associate · Professional",
       "agency": "Amazon Web Services (Pearson VUE)",
       "name": "AWS 공인 클라우드 자격 (대표 5종)",
-      "badge": "1레벨 허브 · 2레벨 5종 LIVE",
+      "badge": "1레벨 허브 · C03 반영 625문항",
       "status": "active",
       "exam_structure": "written_only",
       "available_stages": ["필기"],
       "url": "./certs/aws/index.html",
-      "question_count": 565,
+      "question_count": 625,
       "predicted_count": 0,
-      "rounds_range": "CLF-C02(140) · SAA-C03(150) · DVA-C02(85) · SOA-C02(100) · SAP-C02(90)",
+      "rounds_range": "CLF-C02(140) · SAA-C03(150) · DVA-C03(105) · SOA-C03(120) · SAP-C03(110)",
       "exam_type": "Pearson VUE 상시 CBT · 단일 선택 및 복수 선택(Select TWO/THREE)",
       "pass_criteria": "1000점 척도 평가 (Foundational 700 / Associate 720 / Professional 750)",
-      "summary": "AWS 1레벨 통합 허브 하위에 Foundational(CLF-C02), Associate 3종(SAA-C03·DVA-C02·SOA-C02), Professional(SAP-C02) 5개 2레벨 자격증 전용 RDB를 계층 구성했습니다.",
+      "summary": "AWS 1레벨 허브 하위에 2025~2026 최신 개편 코드(DVA-C03, SOA-C03 CloudOps, SAP-C03)를 포함한 5대 자격증 총 625문항 RDB를 구성했습니다.",
       "key_tags": [
         "VPC/IAM",
         "S3/CloudFront",
@@ -352,42 +352,42 @@
         },
         {
           "id": "aws-dva-c02",
-          "code": "DVA-C02",
+          "code": "DVA-C03",
           "name": "Developer - Associate",
-          "ko_name": "디벨로퍼 어소시에이트",
+          "ko_name": "디벨로퍼 어소시에이트 (2026.12~ · 구 DVA-C02 폐지)",
           "level": "Associate",
-          "question_count": 85,
+          "question_count": 105,
           "pass_score": "720 / 1000",
           "duration": "65문항 · 130분",
-          "source_summary": "공식 PDF 10 + Exam Guide 도메인 75",
+          "source_summary": "공식 PDF 10 + Exam Guide 75 + DVA-C03 AI·네이티브 20",
           "url": "./certs/aws/dva-c02/index.html",
-          "tags": ["Lambda/SAM", "DynamoDB", "CI/CD·X-Ray"]
+          "tags": ["Bedrock/Q Dev", "Lambda/SnapStart", "EventBridge/JWT"]
         },
         {
           "id": "aws-soa-c02",
-          "code": "SOA-C02",
-          "name": "SysOps Administrator - Associate",
-          "ko_name": "시스옵스 어드미니스트레이터 어소시에이트",
+          "code": "SOA-C03",
+          "name": "CloudOps Engineer - Associate",
+          "ko_name": "클라우드옵스 엔지니어 어소시에이트 (구 SysOps SOA-C02)",
           "level": "Associate",
-          "question_count": 100,
+          "question_count": 120,
           "pass_score": "720 / 1000",
           "duration": "65문항 · 130분",
-          "source_summary": "공식 PDF 10 + MIT 60 + Exam Guide 30",
+          "source_summary": "공식 PDF 10 + MIT 60 + Exam Guide 30 + SOA-C03 20",
           "url": "./certs/aws/soa-c02/index.html",
-          "tags": ["CloudWatch/SSM", "Auto Scaling", "VPC Flow Logs"]
+          "tags": ["CloudWatch/Signals", "Route 53 ARC", "VPC OAC/Backup"]
         },
         {
           "id": "aws-sap-c02",
-          "code": "SAP-C02",
+          "code": "SAP-C03",
           "name": "Solutions Architect - Professional",
-          "ko_name": "솔루션스 아키텍트 프로페셔널",
+          "ko_name": "솔루션스 아키텍트 프로페셔널 (2026.11~ · 구 SAP-C02 폐지)",
           "level": "Professional",
-          "question_count": 90,
+          "question_count": 110,
           "pass_score": "750 / 1000",
           "duration": "75문항 · 180분",
-          "source_summary": "공식 PDF 10 + Exam Guide 시나리오 80",
+          "source_summary": "공식 PDF 10 + Exam Guide 80 + SAP-C03 GenAI/PQC 20",
           "url": "./certs/aws/sap-c02/index.html",
-          "tags": ["Organizations/SCP", "하이브리드/BGP", "대규모 마이그레이션"]
+          "tags": ["Organizations/RCP", "GenAI/VPC Lattice", "PQC/Resilience Hub"]
         }
       ],
       "written_questions": [],

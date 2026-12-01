@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "version": "2.5.0",
+    "audited_at": "2026-12-02",
+    "summary": "2026~2027 Q-Net · KCA · K-Data · AWS 공식 홈페이지 출제기준·시험코드·종목개편 변경점 통합 현황"
+  },
+  "updates": [
+    {
+      "id": "aws-dva-c03",
+      "agency": "AWS",
+      "badge": "시험코드 개편 (2026.12~)",
+      "cert_name": "AWS Certified Developer - Associate",
+      "url": "./certs/aws/dva-c02/index.html",
+      "official_url": "https://aws.amazon.com/certification/certified-developer-associate/",
+      "effective_date": "2026-12-01 (DVA-C02 2026-11-30 폐지)",
+      "before": "DVA-C02 (전통 서버리스 · CI/CD 중심)",
+      "after": "DVA-C03 (4도메인: 개발 30% · 보안 26% · 테스트/배포 22% · 트러블슈팅/최적화 22%)",
+      "highlights": [
+        "AI 기반 개발 도구(Amazon Q Developer) 및 Amazon Bedrock SDK 통합 출제 반영",
+        "클라우드 네이티브 디버깅, Lambda SnapStart/Response Streaming, EventBridge Pipes 강화"
+      ],
+      "collection_delta": "신규 DVA-C03 핵심 20문항 추가 → 총 105문항"
+    },
+    {
+      "id": "aws-sap-c03",
+      "agency": "AWS",
+      "badge": "시험코드 개편 (2026.11~)",
+      "cert_name": "AWS Certified Solutions Architect - Professional",
+      "url": "./certs/aws/sap-c02/index.html",
+      "official_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+      "effective_date": "2026-11-17 (SAP-C02 2026-11-16 폐지)",
+      "before": "SAP-C02 (4도메인 · 조직/마이그레이션 중심)",
+      "after": "SAP-C03 (5도메인: 아키텍처 25% · 보안/거버넌스 25% · 운영자동화 20% · 비용 15% · 복원력 15%)",
+      "highlights": [
+        "생성형 AI · Agentic AI 멀티어카운트 설계, 양자내성암호(PQC), Resilience Hub/Zonal Autoshift 반영",
+        "AWS Organizations RCP(Resource Control Policies)와 SCP 연계 거버넌스 강화"
+      ],
+      "collection_delta": "신규 SAP-C03 핵심 20문항 추가 → 총 110문항"
+    },
+    {
+      "id": "aws-soa-c03",
+      "agency": "AWS",
+      "badge": "직무명·코드 개편 (2025.09~)",
+      "cert_name": "AWS Certified CloudOps Engineer - Associate",
+      "url": "./certs/aws/soa-c02/index.html",
+      "official_url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+      "effective_date": "2025-09-30 (SOA-C02 2025-09-29 폐지)",
+      "before": "SOA-C02 SysOps Administrator (6도메인)",
+      "after": "SOA-C03 CloudOps Engineer (5도메인: 모니터링/최적화 22% · 안정성 22% · 배포자동화 22% · 네트워킹 18% · 보안 16%)",
+      "highlights": [
+        "SysOps에서 CloudOps Engineer로 명칭 변경 및 비용·성능 도메인을 도메인 1로 통합",
+        "CloudWatch Application Signals, FIS 카오스 테스트, AWS Backup Air-gapped Vault 추가"
+      ],
+      "collection_delta": "신규 SOA-C03 CloudOps 20문항 추가 → 총 120문항"
+    },
+    {
+      "id": "qnet-eip-2027",
+      "agency": "Q-Net",
+      "badge": "필기 과목 축소 (2027.01~)",
+      "cert_name": "정보처리기사",
+      "url": "./certs/eip-written/index.html",
+      "official_url": "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1320&gSite=Q&gId=",
+      "effective_date": "2027-01-01 ~ 2029-12-31",
+      "before": "필기 5과목 100문항 (150분) / 실기 필답형 (150분)",
+      "after": "필기 4과목 80문항 (120분: SW개발·DB구축·프로그래밍·정보시스템구축관리) / 실기 유지",
+      "highlights": [
+        "기존 1과목(SW설계) 핵심 항목이 '제1과목 소프트웨어 개발'로 통합·흡수",
+        "과목당 20문항 총 80문항, 과락 40점·평균 60점 기준 동일 (실기 150분 유지)"
+      ],
+      "collection_delta": "도타비 Q-Net 실제 필기 4개 회차(2020~2021) 추가 수집 + 2027 4과목 모의모드 지원"
+    },
+    {
+      "id": "qnet-itpe-2027",
+      "agency": "Q-Net",
+      "badge": "신규 4개년 출제기준 (2027.01~)",
+      "cert_name": "정보관리기술사",
+      "url": "./certs/itpe/index.html",
+      "official_url": "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=0601&gSite=Q&gId=",
+      "effective_date": "2027-01-01 ~ 2030-12-31",
+      "before": "2023~2026 기준 (클라우드·빅데이터·보안 중심)",
+      "after": "2027~2030 기준 (AI 윤리 · 인공지능기본법 · SW 안전성 · 클라우드 인프라 아키텍처 강화)",
+      "highlights": [
+        "정보전략 및 관리 영역 내 AI 윤리 및 인공지능기본법(고영향 AI) 핵심 범위화",
+        "필기·면접 과정에서 기술사 직업윤리·품위 및 사회 파급력 의사결정 비중 강화"
+      ],
+      "collection_delta": "2027~2030 개정 예상 토픽 10선 추가 → 총 700토픽"
+    },
+    {
+      "id": "qnet-national-reorg",
+      "agency": "Q-Net",
+      "badge": "종목 신설·통합·전산기출 확장",
+      "cert_name": "국가기술자격 5대 등급 (프로그래밍기능사 · 컴퓨터시스템기사 등)",
+      "url": "./certs/national/index.html",
+      "official_url": "https://www.q-net.or.kr",
+      "effective_date": "2026-01-01 / 2027-01-01",
+      "before": "정보처리기능사(작업형) · 전자계산기(조직응용)기사 · 기존 110종 CBT",
+      "after": "프로그래밍기능사(2027 필답형) · 컴퓨터시스템기사 · 임베디드기능사 · 기상기후기사 · 스마트공장 신설",
+      "highlights": [
+        "2026년 통합·변경: 컴퓨터시스템기사, 임베디드기능사, 농업기계정비기능사, 정보통신기능사(통신선로 통합)",
+        "2027년 변경: 프로그래밍기능사 실기 작업형→필답형 전환, 기상기사→기상기후기사, 포장산업기사·석공예기능사 폐지"
+      ],
+      "collection_delta": "국가기술자격 22종 추가 + 기술사 Q-Net 공식 PDF 최대 3회차 심화 수집"
+    },
+    {
+      "id": "kca-isec-2027",
+      "agency": "KCA",
+      "badge": "신기술·클라우드 대폭 개정 (2027.01~)",
+      "cert_name": "정보보안기사 / 정보보안산업기사",
+      "url": "./certs/isec/index.html",
+      "official_url": "https://www.cq.or.kr",
+      "effective_date": "2027-01-01 ~ 2029-12-31 (2027 제1회~)",
+      "before": "온프레미스 시스템·네트워크·전통 암호·개인정보/기반시설 중심",
+      "after": "클라우드/컨테이너(Trivy·ScoutSuite) · SDN/SASE/ZTNA/XDR · REST API · PQC/딥페이크 · CSAP",
+      "highlights": [
+        "필기 5과목(100문항)·실기 필답형 틀 유지, 세부 평가항목에 클라우드·컨테이너·API 보안 대거 편입",
+        "2026 이전 필기 합격자도 2027 이후 실기 응시 시 개정 출제기준 적용"
+      ],
+      "collection_delta": "필기 신설영역 20문항 + 실기 개정 예상 5선 추가 → 필기 170 / 실기 180문항"
+    },
+    {
+      "id": "kdata-bda-2027",
+      "agency": "K-Data",
+      "badge": "제14회~ 출제기준 개정 (2027.01~)",
+      "cert_name": "빅데이터분석기사",
+      "url": "./certs/bda/index.html",
+      "official_url": "https://www.dataq.or.kr",
+      "effective_date": "2027-01-01 ~ 2030-12-31 (제14회~)",
+      "before": "필기 4과목 80문항 / 실기 작업형 제1·2·3유형",
+      "after": "빅데이터 기술 트렌드 분석 · 주성분분석(PCA) 강화 · 실기 '데이터 탐색 작업' 신설",
+      "highlights": [
+        "4과목 체계 유지하에 최신 기술 트렌드 및 차원축소(PCA) 비중 확대",
+        "실기 작업형 내 실무 데이터 탐색(EDA) 절차 강화"
+      ],
+      "collection_delta": "제14회 개정 대비 필기 10선 + 실기 EDA 6선 추가 → 총 126문항"
+    },
+    {
+      "id": "kdata-sqld-adsp",
+      "agency": "K-Data",
+      "badge": "전 문항 50객관식 확정 반영",
+      "cert_name": "SQLD · ADsP",
+      "url": "./certs/adsp/index.html",
+      "official_url": "https://www.dataq.or.kr",
+      "effective_date": "2024 개편 ~ 2026~2027 현행 유지",
+      "before": "구 표기: 객관식 40 + 단답형 10 (50문항)",
+      "after": "현행: SQLD 2과목 50문항 100% 객관식 / ADsP 3과목 50문항 100% 객관식 (단답형 폐지)",
+      "highlights": [
+        "ADsP 페이지/카탈로그의 구형 '객관식 40 + 단답형 10' 문구를 50문항 전 문항 객관식 기준으로 정정",
+        "SQLD 제52회~ 2과목 개편 및 최신 쿼리/통계 응용 객관식 세트 확충"
+      ],
+      "collection_delta": "SQLD +15문항(총 125) · ADsP +20문항(총 157)"
+    }
+  ]
+}

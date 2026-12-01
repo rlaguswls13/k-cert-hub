@@ -1,22 +1,23 @@
 {
   "meta": {
     "cert_id": "aws-dva-c02",
-    "exam_code": "DVA-C02",
+    "exam_code": "DVA-C03",
+    "legacy_code": "DVA-C02 (2026.11.30 폐지)",
     "level": "Associate",
     "cert_group": "AWS 클라우드 자격",
     "exam_stage": "필기",
-    "title": "AWS Certified Developer - Associate (DVA-C02) 전용 RDB & 실전 모의 학습 플랫폼",
-    "subtitle": "AWS 공식 Sample PDF 10문항 + DVA-C02 Exam Guide 4대 도메인 핵심문제 75문항 (총 85문항)",
-    "rounds_count": 4,
-    "questions_count": 85,
+    "title": "AWS Certified Developer - Associate (DVA-C03 · 구 DVA-C02) 전용 RDB 플랫폼",
+    "subtitle": "AWS 공식 Sample PDF 10문항 + DVA-C02/C03 Exam Guide 4대 도메인 핵심문제 95문항 (총 105문항)",
+    "rounds_count": 5,
+    "questions_count": 105,
     "official_pdf_count": 10,
-    "exam_guide_count": 75,
-    "exam_format": "객관식 단일선택 & 복수선택 (실제 시험 65문항 / 130분 / 합격 720점)",
+    "exam_guide_count": 95,
+    "exam_format": "객관식 단일선택 & 복수선택 (65문항 / 130분 / 합격 720점 · DVA-C03 AI·클라우드 네이티브 반영)",
     "sources": [
       "AWS Official Sample Questions PDF",
-      "DVA-C02 공식 Exam Guide 도메인 핵심문제"
+      "DVA-C02/C03 공식 Exam Guide 도메인 핵심문제"
     ],
-    "updated_at": "2026-11-26"
+    "updated_at": "2026-12-02"
   },
   "rounds": [
     {
@@ -46,36 +47,43 @@
       "source_type": "DVA-C02 공식 Exam Guide 도메인 핵심문제",
       "question_count": 25,
       "description": "SnapStart/DLQ Redrive/Transactions, Permissions Boundary, CloudWatch Logs Insights/ElastiCache/오류 진단"
+    },
+    {
+      "round_id": 5,
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "source_type": "DVA-C03 공식 Exam Guide 핵심문제",
+      "question_count": 20,
+      "description": "DVA-C03(2026.12 시행) 4대 도메인(30/26/22/22%): Amazon Bedrock SDK, Q Developer, Lambda SnapStart/Response Streaming, EventBridge Pipes, EMF"
     }
   ],
   "domains": [
     {
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
-      "description": "Lambda, API Gateway, DynamoDB(GSI/LSI/RCU/WCU), Step Functions, SQS/SNS/EventBridge, Kinesis, AppSync"
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "description": "AWS Lambda, API Gateway, DynamoDB, Bedrock SDK, EventBridge, Step Functions 기반 서버리스 및 AI 통합 개발"
     },
     {
       "domain_id": 2,
       "domain_code": "D2_SEC",
       "domain_name": "Domain 2: Security (26%)",
       "weight_pct": 26,
-      "description": "IAM Roles/Policies, STS, KMS Envelope Encryption, Secrets Manager, Parameter Store, Cognito, SigV4"
+      "description": "IAM STS/Role, Cognito, KMS, Secrets Manager, Bedrock Guardrails, API Gateway Authorizer 보안 구현"
     },
     {
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
-      "description": "AWS SAM, CodeBuild/CodePipeline/CodeDeploy(Blue-Green/Canary), Elastic Beanstalk, CloudFormation, ECS/ECR"
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
+      "description": "AWS SAM, CloudFormation, CodePipeline, CodeDeploy, AppConfig Feature Flags, Q Developer·Unit/Integration 테스트"
     },
     {
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
-      "description": "AWS X-Ray, CloudWatch Logs Insights/EMF/Agent, DynamoDB Accelerator(DAX), ElastiCache, 오류 코드 진단"
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "description": "CloudWatch Logs Insights/EMF/X-Ray, AWS Lambda SnapStart/Powertools, DynamoDB DAX/GSI 최적화 및 디버깅"
     }
   ],
   "qtypes": [
@@ -97,47 +105,47 @@
   "analytics": [
     {
       "domain_id": 1,
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
-      "total_questions": 27,
-      "share_pct": 31.8,
-      "single_count": 26,
-      "multi_count": 1,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "total_questions": 33,
+      "share_pct": 31.4,
+      "single_count": 31,
+      "multi_count": 2,
       "official_pdf_count": 3,
-      "guide_core_count": 24
+      "guide_core_count": 30
     },
     {
       "domain_id": 2,
       "domain_name": "Domain 2: Security (26%)",
       "weight_pct": 26,
-      "total_questions": 22,
-      "share_pct": 25.9,
-      "single_count": 18,
-      "multi_count": 4,
+      "total_questions": 27,
+      "share_pct": 25.7,
+      "single_count": 22,
+      "multi_count": 5,
       "official_pdf_count": 5,
-      "guide_core_count": 17
+      "guide_core_count": 22
     },
     {
       "domain_id": 3,
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
-      "total_questions": 20,
-      "share_pct": 23.5,
-      "single_count": 20,
-      "multi_count": 0,
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
+      "total_questions": 24,
+      "share_pct": 22.9,
+      "single_count": 23,
+      "multi_count": 1,
       "official_pdf_count": 0,
-      "guide_core_count": 20
+      "guide_core_count": 24
     },
     {
       "domain_id": 4,
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
-      "total_questions": 16,
-      "share_pct": 18.8,
-      "single_count": 15,
-      "multi_count": 1,
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "total_questions": 21,
+      "share_pct": 20.0,
+      "single_count": 19,
+      "multi_count": 2,
       "official_pdf_count": 2,
-      "guide_core_count": 14
+      "guide_core_count": 19
     }
   ],
   "questions": [
@@ -190,8 +198,8 @@
       "question_no": 2,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 2,
       "qtype_name": "복수 선택 (Select TWO)",
       "is_multi_select": true,
@@ -414,9 +422,9 @@
       "round_title": "공식 Sample PDF (10문항)",
       "question_no": 7,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -457,8 +465,8 @@
       "question_no": 8,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -498,9 +506,9 @@
       "round_title": "공식 Sample PDF (10문항)",
       "question_no": 9,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -541,8 +549,8 @@
       "question_no": 10,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -583,8 +591,8 @@
       "question_no": 11,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -625,8 +633,8 @@
       "question_no": 12,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -667,8 +675,8 @@
       "question_no": 13,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -709,8 +717,8 @@
       "question_no": 14,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -751,8 +759,8 @@
       "question_no": 15,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -793,8 +801,8 @@
       "question_no": 16,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -835,8 +843,8 @@
       "question_no": 17,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -877,8 +885,8 @@
       "question_no": 18,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -919,8 +927,8 @@
       "question_no": 19,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1217,9 +1225,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 26,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1259,9 +1267,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 27,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1301,9 +1309,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 28,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1343,9 +1351,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 29,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1385,9 +1393,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 30,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1427,9 +1435,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 31,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1469,9 +1477,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 32,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1511,9 +1519,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 33,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1553,9 +1561,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 34,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1595,9 +1603,9 @@
       "round_title": "실전 세트 1회 — 개발·보안·배포 핵심 (25문항)",
       "question_no": 35,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1638,8 +1646,8 @@
       "question_no": 36,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1680,8 +1688,8 @@
       "question_no": 37,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1722,8 +1730,8 @@
       "question_no": 38,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1764,8 +1772,8 @@
       "question_no": 39,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1806,8 +1814,8 @@
       "question_no": 40,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1848,8 +1856,8 @@
       "question_no": 41,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1890,8 +1898,8 @@
       "question_no": 42,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -1932,8 +1940,8 @@
       "question_no": 43,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2230,9 +2238,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 50,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2272,9 +2280,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 51,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2314,9 +2322,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 52,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2356,9 +2364,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 53,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2398,9 +2406,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 54,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2440,9 +2448,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 55,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2482,9 +2490,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 56,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2524,9 +2532,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 57,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2566,9 +2574,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 58,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2608,9 +2616,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 59,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2650,9 +2658,9 @@
       "round_title": "실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)",
       "question_no": 60,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2693,8 +2701,8 @@
       "question_no": 61,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2735,8 +2743,8 @@
       "question_no": 62,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2777,8 +2785,8 @@
       "question_no": 63,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2819,8 +2827,8 @@
       "question_no": 64,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2861,8 +2869,8 @@
       "question_no": 65,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2903,8 +2911,8 @@
       "question_no": 66,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -2945,8 +2953,8 @@
       "question_no": 67,
       "domain_id": 1,
       "domain_code": "D1_DEV",
-      "domain_name": "Domain 1: Development with AWS Services (32%)",
-      "weight_pct": 32,
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3196,9 +3204,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 73,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3238,9 +3246,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 74,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3280,9 +3288,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 75,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3322,9 +3330,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 76,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3364,9 +3372,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 77,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3406,9 +3414,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 78,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3448,9 +3456,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 79,
       "domain_id": 3,
-      "domain_code": "D3_DEP",
-      "domain_name": "Domain 3: Deployment (24%)",
-      "weight_pct": 24,
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3490,9 +3498,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 80,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3532,9 +3540,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 81,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 2,
       "qtype_name": "복수 선택 (Select TWO)",
       "is_multi_select": true,
@@ -3579,9 +3587,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 82,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3621,9 +3629,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 83,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3663,9 +3671,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 84,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3705,9 +3713,9 @@
       "round_title": "실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)",
       "question_no": 85,
       "domain_id": 4,
-      "domain_code": "D4_OPT",
-      "domain_name": "Domain 4: Troubleshooting & Optimization (18%)",
-      "weight_pct": 18,
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
       "qtype_id": 1,
       "qtype_name": "단일 선택 (Single Choice)",
       "is_multi_select": false,
@@ -3740,6 +3748,866 @@
       "core_keywords": "CloudWatch Lambda Insights, Extension Layer, Memory Spike, OOM, Monitoring",
       "explanation": "**CloudWatch Lambda Insights**는 Lambda Insights 확장 계층(Extension Layer)과 모니터링 권한을 활성화하면 각 함수 호출의 CPU 사용 시간, 실제 메모리 사용률(Max Memory Used vs Allocated), 네트워크 바이트, 콜드 스타트 지속 시간 등 시스템 수준 지표를 자동 수집해 CloudWatch 자동 대시보드로 시각화해 줍니다.",
       "source": "DVA-C02 공식 Exam Guide 도메인 핵심문제"
+    },
+    {
+      "round_id": 5,
+      "question_no": 1,
+      "domain_id": 1,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #1] Amazon Bedrock Runtime Converse API로 다중 파운데이션 모델 통합",
+      "question_text": "A developer is building an AI summarization microservice that must switch seamlessly between Anthropic Claude and Amazon Nova foundation models without rewriting request/response parsing code for each model provider.\n\nWhich Amazon Bedrock API operation meets this requirement?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Runtime Converse / ConverseStream API"
+        },
+        {
+          "key": "B",
+          "text": "Amazon S3 Multipart Upload API"
+        },
+        {
+          "key": "C",
+          "text": "AWS Glue StartJobRun API"
+        },
+        {
+          "key": "D",
+          "text": "Amazon EC2 RunInstances API"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Amazon Bedrock Runtime Converse / ConverseStream API",
+      "core_keywords": "Amazon Bedrock, Converse API, Multi-model, GenAI SDK",
+      "explanation": "정답: A\n• Bedrock Runtime `Converse` / `ConverseStream` API는 모델 제공사마다 다른 페이로드 형식을 단일 표준 인터페이스로 추상화해 모델 전환 비용을 없앱니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D1_DEV",
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 86
+    },
+    {
+      "round_id": 5,
+      "question_no": 2,
+      "domain_id": 1,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #2] AWS Lambda Response Streaming으로 첫 바이트 지연(TTFB) 단축",
+      "question_text": "서버리스 API에서 대용량 CSV/LLM 텍스트 응답을 생성할 때 일반 Lambda 6MB 페이로드 제한과 10초대 첫 바이트 지연(TTFB) 문제를 해결해 토큰을 생성 즉시 스트리밍 반환하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lambda Response Streaming + Function URL / API Gateway HTTP 응답 스트리밍 적용"
+        },
+        {
+          "key": "B",
+          "text": "Lambda 메모리를 128MB로 하향"
+        },
+        {
+          "key": "C",
+          "text": "DynamoDB 테이블에 Base64 저장 후 5분 주기 폴링"
+        },
+        {
+          "key": "D",
+          "text": "SQS Standard Queue로 HTTP 응답 직접 반환"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Lambda Response Streaming + Function URL / API Gateway HTTP 응답 스트리밍 적용",
+      "core_keywords": "Lambda Response Streaming, TTFB, 6MB Limit, Function URL",
+      "explanation": "정답: A\n• Lambda Response Streaming은 최대 20MB까지 점진적 스트리밍 응답을 지원하며, LLM 추론 등 긴 응답에서 TTFB를 수백 ms대로 획기적으로 낮춥니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D1_DEV",
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 87
+    },
+    {
+      "round_id": 5,
+      "question_no": 3,
+      "domain_id": 1,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #3] EventBridge Pipes로 DynamoDB Streams → SQS 직접 연계(Glue 코드 제거)",
+      "question_text": "DynamoDB Streams의 특정 `eventName == INSERT` 레코드만 필터링하고 필드를 일부 변환한 뒤 SQS FIFO 큐로 전달하려 합니다. 중간에 커스텀 Lambda 폴러 코드를 작성·유지보수하지 않는 서버리스 패턴은?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon EventBridge Pipes (Source: DynamoDB Streams → Filter/Enrichment → Target: SQS FIFO)"
+        },
+        {
+          "key": "B",
+          "text": "EC2 Auto Scaling Group에서 Python while-loop 데몬 실행"
+        },
+        {
+          "key": "C",
+          "text": "AWS Batch 컨테이너 1분 주기 크론 실행"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Redshift UNLOAD 스크립트"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Amazon EventBridge Pipes (Source: DynamoDB Streams → Filter/Enrichment → Target: SQS FIFO)",
+      "core_keywords": "EventBridge Pipes, DynamoDB Streams, Filter, Zero-Code",
+      "explanation": "정답: A\n• EventBridge Pipes는 Point-to-Point 소스와 대상을 연결하며 내장 이벤트 필터링·Step Functions/API Enrichment를 Lambda 글루 코드 없이 제공합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D1_DEV",
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 88
+    },
+    {
+      "round_id": 5,
+      "question_no": 4,
+      "domain_id": 1,
+      "qtype_id": 2,
+      "is_multi_select": true,
+      "select_count": 2,
+      "title": "[DVA-C03 #4] Step Functions Distributed Map으로 S3 수백만 파일 병렬 처리 (2개 선택)",
+      "question_text": "A developer must process 5 million JSON files stored in an Amazon S3 bucket within 15 minutes using AWS Lambda functions.\n\nWhich TWO Step Functions Distributed Map features support this scale cleanly?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Iterate directly over an S3 prefix or S3 Inventory manifest with up to 10,000 concurrent child executions."
+        },
+        {
+          "key": "B",
+          "text": "Export execution batch outputs automatically back to an S3 location for large result payloads."
+        },
+        {
+          "key": "C",
+          "text": "Limit concurrency strictly to 40 parallel iterations using Standard Map only."
+        },
+        {
+          "key": "D",
+          "text": "Store all 5 million JSON files inside a single Step Functions state payload (256 KB)."
+        },
+        {
+          "key": "E",
+          "text": "Disable IAM permissions on child workflow executions."
+        }
+      ],
+      "correct_keys": [
+        "A",
+        "B"
+      ],
+      "answer_text": "A) Iterate directly over an S3 prefix or S3 Inventory manifest with up to 10,000 concurrent child executions.\nB) Export execution batch outputs automatically back to an S3 location for large result payloads.",
+      "core_keywords": "Step Functions Distributed Map, S3 Batch, MaxConcurrency 10000",
+      "explanation": "정답: A, B\n• Step Functions Distributed Map은 최대 10,000개 동시 하위 실행과 256KB 상태 크기 제약을 우회하는 S3 결과 내보내기를 네이티브 지원합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D1_DEV",
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "qtype_name": "복수 선택 (Select TWO)",
+      "question_id": 89
+    },
+    {
+      "round_id": 5,
+      "question_no": 5,
+      "domain_id": 1,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #5] Amazon Bedrock Knowledge Bases(RAG) SDK RetrieveAndGenerate 활용",
+      "question_text": "사내 규정 PDF 문서를 S3에 적재한 뒤 별도 벡터 DB 인프라 구축·청킹·임베딩 코드 없이 단일 API 호출로 출처 인용 포함 RAG 응답을 얻으려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Knowledge Bases (`RetrieveAndGenerate` API)"
+        },
+        {
+          "key": "B",
+          "text": "Amazon RDS MySQL LIKE '%keyword%' 쿼리"
+        },
+        {
+          "key": "C",
+          "text": "AWS CloudFormation ValidateTemplate API"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Route 53 Hosted Zone"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Amazon Bedrock Knowledge Bases (`RetrieveAndGenerate` API)",
+      "core_keywords": "Bedrock Knowledge Bases, RAG, RetrieveAndGenerate, OpenSearch Serverless",
+      "explanation": "정답: A\n• Bedrock Knowledge Bases는 S3 문서의 자동 청킹·임베딩·벡터 검색 및 `RetrieveAndGenerate` 단일 API 출처 기반 응답을 완전 관리형으로 제공합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D1_DEV",
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 90
+    },
+    {
+      "round_id": 5,
+      "question_no": 6,
+      "domain_id": 1,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #6] DynamoDB Event Source Mapping 필터링으로 불필요 Lambda 호출 비용 절감",
+      "question_text": "DynamoDB Streams가 연결된 Lambda 함수가 `MODIFY`나 `REMOVE` 이벤트에도 매번 트리거되어 호출 비용이 낭비됩니다. Lambda 코드가 실행되기 전에 AWS 측에서 `INSERT`이면서 `status == 'PAID'`인 이벤트만 필터링하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lambda Event Source Mapping에 FilterCriteria JSON 패턴 설정"
+        },
+        {
+          "key": "B",
+          "text": "Lambda 핸들러 내부 첫 줄에 if문 배치 (호출 요금 발생)"
+        },
+        {
+          "key": "C",
+          "text": "DynamoDB GSI 삭제"
+        },
+        {
+          "key": "D",
+          "text": "S3 Lifecycle 규칙 추가"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Lambda Event Source Mapping에 FilterCriteria JSON 패턴 설정",
+      "core_keywords": "Lambda Event Source Mapping, FilterCriteria, DynamoDB Streams",
+      "explanation": "정답: A\n• Event Source Mapping 레벨의 FilterCriteria는 조건 불일치 이벤트를 Lambda 호출 전에 폐기하므로 불필요한 Lambda 실행 시간 및 호출 요금이 0원이 됩니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D1_DEV",
+      "domain_name": "Domain 1: Development with AWS Services (30%)",
+      "weight_pct": 30,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 91
+    },
+    {
+      "round_id": 5,
+      "question_no": 7,
+      "domain_id": 2,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #7] Amazon Bedrock Guardrails로 프롬프트 인젝션 및 PII 유출 차단",
+      "question_text": "생성형 AI 챗봇 개발 시 사용자가 시스템 프롬프트 탈취(Prompt Injection)를 시도하거나 모델 응답에 주민등록번호·금지 주제가 포함되는 것을 애플리케이션 계층에서 일관되게 차단·마스킹하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Guardrails 생성 후 ApplyGuardrail 또는 InvokeModel 파라미터에 연결"
+        },
+        {
+          "key": "B",
+          "text": "CloudFront Cache Policy TTL 상향"
+        },
+        {
+          "key": "C",
+          "text": "EC2 Security Group 443 포트 차단"
+        },
+        {
+          "key": "D",
+          "text": "DynamoDB TTL을 1일로 설정"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Amazon Bedrock Guardrails 생성 후 ApplyGuardrail 또는 InvokeModel 파라미터에 연결",
+      "core_keywords": "Bedrock Guardrails, Prompt Attack, PII Masking, GenAI Security",
+      "explanation": "정답: A\n• Amazon Bedrock Guardrails는 유해 콘텐츠·거부 주제·프롬프트 공격(Prompt Attack) 탐지 및 PII 익명화/차단을 모델과 독립적인 정책으로 강제합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D2_SEC",
+      "domain_name": "Domain 2: Security (26%)",
+      "weight_pct": 26,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 92
+    },
+    {
+      "round_id": 5,
+      "question_no": 8,
+      "domain_id": 2,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #8] API Gateway HTTP API + Cognito JWT Authorizer 최소 지연 인증",
+      "question_text": "SPA 웹 앱이 Amazon Cognito User Pools에서 발급받은 JWT Access Token을 검증해 백엔드 Lambda를 호출하려 합니다. 커스텀 Authorizer Lambda 유지보수 비용과 콜드 스타트 지연을 없애려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "API Gateway HTTP API에 네이티브 JWT Authorizer(Cognito Issuer URL + Audience) 구성"
+        },
+        {
+          "key": "B",
+          "text": "모든 Lambda 함수 안에 RSA 공개키 하드코딩"
+        },
+        {
+          "key": "C",
+          "text": "Cognito User Pool 비밀번호 평문 헤더 전송"
+        },
+        {
+          "key": "D",
+          "text": "VPC NACL에 JWT 정규표현식 등록"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) API Gateway HTTP API에 네이티브 JWT Authorizer(Cognito Issuer URL + Audience) 구성",
+      "core_keywords": "API Gateway HTTP API, JWT Authorizer, Cognito, Zero Lambda",
+      "explanation": "정답: A\n• API Gateway HTTP API의 네이티브 JWT Authorizer는 별도 Authorizer Lambda 호출 없이 Cognito JWKS를 자동 검증해 지연 시간과 비용을 크게 절감합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D2_SEC",
+      "domain_name": "Domain 2: Security (26%)",
+      "weight_pct": 26,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 93
+    },
+    {
+      "round_id": 5,
+      "question_no": 9,
+      "domain_id": 2,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #9] IAM Roles Anywhere로 온프레미스 개발 서버에 단기 STS 자격증명 발급",
+      "question_text": "외부 온프레미스 빌드 에이전트가 정적 IAM Access Key를 파일로 보관하지 않고, 사내 X.509 클라이언트 인증서(PKI)를 기반으로 AWS STS 임시 자격증명을 발급받아 ECR·S3에 접근하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "IAM Roles Anywhere (Private CA / Trust Anchor + Profile) 구성"
+        },
+        {
+          "key": "B",
+          "text": "Root 계정 Access Key 생성 및 환경변수 영구 저장"
+        },
+        {
+          "key": "C",
+          "text": "EC2 Key Pair(.pem)를 빌드 스크립트에 커밋"
+        },
+        {
+          "key": "D",
+          "text": "S3 버킷 AllUsers Public Write 허용"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) IAM Roles Anywhere (Private CA / Trust Anchor + Profile) 구성",
+      "core_keywords": "IAM Roles Anywhere, STS Temporary Credentials, X.509",
+      "explanation": "정답: A\n• IAM Roles Anywhere는 AWS 외부 워크로드가 X.509 인증서를 제시하면 IAM Role을 Assume해 단기 STS 자격증명을 받도록 해 정적 Access Key 제거가 가능합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D2_SEC",
+      "domain_name": "Domain 2: Security (26%)",
+      "weight_pct": 26,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 94
+    },
+    {
+      "round_id": 5,
+      "question_no": 10,
+      "domain_id": 2,
+      "qtype_id": 2,
+      "is_multi_select": true,
+      "select_count": 2,
+      "title": "[DVA-C03 #10] AWS KMS Client-Side Encryption vs Envelope Encryption 개발 패턴 (2개 선택)",
+      "question_text": "A developer must encrypt sensitive 250 MB medical records before uploading to S3 and cannot send plaintext data keys over the network repeatedly.\n\nWhich TWO AWS KMS Envelope Encryption practices apply?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Call KMS `GenerateDataKey` to receive a plaintext data key and an encrypted data key."
+        },
+        {
+          "key": "B",
+          "text": "Encrypt the 250 MB payload locally with the plaintext data key, store the encrypted data key as metadata/envelope, and wipe the plaintext key from memory."
+        },
+        {
+          "key": "C",
+          "text": "Pass the entire 250 MB payload directly to the KMS `Encrypt` API call (4 KB limit)."
+        },
+        {
+          "key": "D",
+          "text": "Store the plaintext data key unencrypted next to the S3 object name."
+        },
+        {
+          "key": "E",
+          "text": "Hardcode one static AES key inside container image layers."
+        }
+      ],
+      "correct_keys": [
+        "A",
+        "B"
+      ],
+      "answer_text": "A) Call KMS `GenerateDataKey` to receive a plaintext data key and an encrypted data key.\nB) Encrypt the 250 MB payload locally with the plaintext data key, store the encrypted data key as metadata/envelope, and wipe the plaintext key from memory.",
+      "core_keywords": "KMS Envelope Encryption, GenerateDataKey, 4KB Limit",
+      "explanation": "정답: A, B\n• KMS `Encrypt` API는 최대 4KB 페이로드 제한이 있으므로, 대용량 파일은 `GenerateDataKey`로 발급받은 DEK로 로컬 암호화한 뒤 암호화된 DEK를 함께 저장하고 평문 DEK는 즉시 메모리에서 폐기(봉투 암호화)합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D2_SEC",
+      "domain_name": "Domain 2: Security (26%)",
+      "weight_pct": 26,
+      "qtype_name": "복수 선택 (Select TWO)",
+      "question_id": 95
+    },
+    {
+      "round_id": 5,
+      "question_no": 11,
+      "domain_id": 2,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #11] VPC PrivateLink + IAM Condition `aws:SourceVpce`로 내부 API 격리",
+      "question_text": "프라이빗 API Gateway 엔드포인트가 인가된 특정 VPC 엔드포인트(`vpce-12345678`)에서 유입된 요청만 허용하고 동일 리전 내 다른 VPC에서의 우회 호출을 원천 차단하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "API Gateway 리소스 정책에 `Condition: StringEquals: aws:SourceVpce: vpce-12345678` Deny 규칙 추가"
+        },
+        {
+          "key": "B",
+          "text": "API Gateway Endpoint Type을 EDGE로 변경"
+        },
+        {
+          "key": "C",
+          "text": "CORS Access-Control-Allow-Origin: * 설정"
+        },
+        {
+          "key": "D",
+          "text": "Route 53 가중치 라우팅 100% 설정"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) API Gateway 리소스 정책에 `Condition: StringEquals: aws:SourceVpce: vpce-12345678` Deny 규칙 추가",
+      "core_keywords": "Private API Gateway, aws:SourceVpce, Resource Policy",
+      "explanation": "정답: A\n• Private API Gateway의 리소스 정책에서 `aws:SourceVpce` 조건 키를 검증하면 허용된 VPC 엔드포인트 외 모든 트래픽을 거부할 수 있습니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D2_SEC",
+      "domain_name": "Domain 2: Security (26%)",
+      "weight_pct": 26,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 96
+    },
+    {
+      "round_id": 5,
+      "question_no": 12,
+      "domain_id": 3,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #12] AWS AppConfig Feature Flag 배포 및 자동 롤백 전략",
+      "question_text": "새로운 추천 알고리즘 코드를 재배포나 서버 재시작 없이 특정 비율(카나리아 10%) 사용자에게 점진 노출하고, CloudWatch Error Alarm 발생 시 1분 이내 자동 원복(Rollback)하는 기능 플래그 서비스는?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS AppConfig (Feature Flags + Deployment Strategy + CloudWatch Validator/Monitor)"
+        },
+        {
+          "key": "B",
+          "text": "AWS CloudFormation DeletionPolicy: Retain"
+        },
+        {
+          "key": "C",
+          "text": "Amazon S3 Glacier Instant Retrieval"
+        },
+        {
+          "key": "D",
+          "text": "AWS Direct Connect"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) AWS AppConfig (Feature Flags + Deployment Strategy + CloudWatch Validator/Monitor)",
+      "core_keywords": "AWS AppConfig, Feature Flags, Canary Rollback, Lambda Extension",
+      "explanation": "정답: A\n• AWS AppConfig는 JSON Schema 검증, 점진적 배포 전략, CloudWatch 경보 연동 자동 롤백과 Lambda Extension 캐싱을 지원하는 관리형 기능 플래그 서비스입니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 97
+    },
+    {
+      "round_id": 5,
+      "question_no": 13,
+      "domain_id": 3,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #13] AWS SAM `sam sync --watch`와 로컬/클라우드 통합 테스트 개발 루프",
+      "question_text": "서버리스 앱 개발 시 IAM·DynamoDB·Step Functions 등 실제 클라우드 리소스와의 통합을 로컬 모킹 한계 없이 빠르게 테스트하기 위해 코드 저장 시 클라우드의 개발 스택에 증분 변경을 즉시 동기화하는 SAM CLI 기능은?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "`sam sync --watch` (AWS SAM Accelerate)"
+        },
+        {
+          "key": "B",
+          "text": "`sam package --offline-only`"
+        },
+        {
+          "key": "C",
+          "text": "`aws s3 cp --recursive`"
+        },
+        {
+          "key": "D",
+          "text": "`git rebase --interactive`"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) `sam sync --watch` (AWS SAM Accelerate)",
+      "core_keywords": "AWS SAM Accelerate, sam sync, Developer Productivity",
+      "explanation": "정답: A\n• `sam sync --watch`는 전체 CloudFormation 변경 세트 배포를 거치지 않고 Lambda 코드 API 등을 직접 업데이트해 개발 테스트 피드백 루프를 수 초 단위로 단축합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 98
+    },
+    {
+      "round_id": 5,
+      "question_no": 14,
+      "domain_id": 3,
+      "qtype_id": 2,
+      "is_multi_select": true,
+      "select_count": 2,
+      "title": "[DVA-C03 #14] Amazon Q Developer · 단위 테스트 자동 생성 및 보안 스캔 활용 (2개 선택)",
+      "question_text": "A development team adopts Amazon Q Developer in their IDE and CodePipeline workflow under the DVA-C03 Testing & Deployment domain.\n\nWhich TWO tasks are key supported capabilities?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Generate unit tests and inline code suggestions directly inside the IDE."
+        },
+        {
+          "key": "B",
+          "text": "Perform automated code security vulnerability scanning and suggest remediation patches."
+        },
+        {
+          "key": "C",
+          "text": "Bypass IAM Role permissions to write directly to another customer's AWS account."
+        },
+        {
+          "key": "D",
+          "text": "Physically replace AWS Hardware Security Modules (CloudHSM)."
+        },
+        {
+          "key": "E",
+          "text": "Store customer plaintext passwords inside Git commit history."
+        }
+      ],
+      "correct_keys": [
+        "A",
+        "B"
+      ],
+      "answer_text": "A) Generate unit tests and inline code suggestions directly inside the IDE.\nB) Perform automated code security vulnerability scanning and suggest remediation patches.",
+      "core_keywords": "Amazon Q Developer, Unit Testing, Security Scan, DVA-C03",
+      "explanation": "정답: A, B\n• DVA-C03에서는 Amazon Q Developer 등 AI 기반 개발 도구를 활용한 단위 테스트 작성, 코드 리팩토링, 보안 취약점 스캔 및 수정 제안 역량을 다룹니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
+      "qtype_name": "복수 선택 (Select TWO)",
+      "question_id": 99
+    },
+    {
+      "round_id": 5,
+      "question_no": 15,
+      "domain_id": 3,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #15] CodePipeline V2 Trigger 필터링과 Rollback Stage 제어",
+      "question_text": "모노레포(Git)에서 `/services/billing/**` 경로가 변경될 때만 Billing 파이프라인을 자동 실행하고, 배포 실패 시 직전 정상 실행 스테이지 상태로 되돌리려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS CodePipeline V2 Git Push Trigger (`filePaths` include 필터) 및 스테이지 롤백 구성"
+        },
+        {
+          "key": "B",
+          "text": "모든 서비스가 단일 S3 버킷 덮어쓰기 실행"
+        },
+        {
+          "key": "C",
+          "text": "EC2 인스턴스 수동 SSH 배포"
+        },
+        {
+          "key": "D",
+          "text": "Route 53 Health Check 삭제"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) AWS CodePipeline V2 Git Push Trigger (`filePaths` include 필터) 및 스테이지 롤백 구성",
+      "core_keywords": "CodePipeline V2, Trigger Filters, Monorepo, Rollback",
+      "explanation": "정답: A\n• CodePipeline V2는 Git 파일 경로·브랜치·태그 기반 Trigger 필터링과 선언적 스테이지 롤백, 파이프라인 변수를 네이티브 지원합니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D3_TEST_DEP",
+      "domain_name": "Domain 3: Testing and Deployment (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 100
+    },
+    {
+      "round_id": 5,
+      "question_no": 16,
+      "domain_id": 4,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #16] AWS Lambda SnapStart로 Java/.NET/Python 콜드 스타트 90% 이상 단축",
+      "question_text": "Java Spring Boot 기반 AWS Lambda 함수가 Init 단계의 클래스 로딩으로 인해 콜드 스타트 지연(4~6초)을 겪고 있습니다. Provisioned Concurrency의 상시 과금 부담 없이 마이크로VM 메모리·디스크 스냅샷 복원으로 초기화 지연을 수백 ms로 줄이려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "published Lambda 버전에 AWS Lambda SnapStart 활성화 (`Runtime` Init 스냅샷)"
+        },
+        {
+          "key": "B",
+          "text": "Lambda 메모리를 최저치인 128MB로 제한"
+        },
+        {
+          "key": "C",
+          "text": "X-Ray 트레이싱 비활성화"
+        },
+        {
+          "key": "D",
+          "text": "API Gateway 타임아웃을 1초로 설정"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) published Lambda 버전에 AWS Lambda SnapStart 활성화 (`Runtime` Init 스냅샷)",
+      "core_keywords": "Lambda SnapStart, Cold Start, Firecracker Snapshot",
+      "explanation": "정답: A\n• Lambda SnapStart는 함수 버전 게시 시 초기화 단계를 실행해 Firecracker microVM 스냅샷을 캐싱하므로 상시 프로비저닝 비용 없이 콜드 스타트를 크게 단축합니다(단, 스냅샷 복원 시 고유성·네트워크 연결 재수립 Hook 주의).",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 101
+    },
+    {
+      "round_id": 5,
+      "question_no": 17,
+      "domain_id": 4,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #17] CloudWatch Embedded Metric Format(EMF)으로 비동기 커스텀 지표 기록",
+      "question_text": "고성능 Lambda 함수가 동기식 `PutMetricData` API 호출에 따른 네트워크 지연·비용 없이 CloudWatch Logs 표준 출력(JSON)만으로 커스텀 비즈니스 지표를 자동 추출·시각화하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "CloudWatch Embedded Metric Format (EMF) JSON 로그 출력 (Lambda Powertools Metrics 활용)"
+        },
+        {
+          "key": "B",
+          "text": "1초마다 CloudFormation CreateStack 호출"
+        },
+        {
+          "key": "C",
+          "text": "DynamoDB Scan 전체 테이블 주기적 호출"
+        },
+        {
+          "key": "D",
+          "text": "S3 Select로 로그 실시간 변환"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) CloudWatch Embedded Metric Format (EMF) JSON 로그 출력 (Lambda Powertools Metrics 활용)",
+      "core_keywords": "CloudWatch EMF, Lambda Powertools, Custom Metrics",
+      "explanation": "정답: A\n• CloudWatch EMF는 구조화된 JSON 로그를 stdout에 기록하면 CloudWatch Logs가 백그라운드에서 비동기로 커스텀 메트릭을 추출하므로 API 호출 대기 지연이 발생하지 않습니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 102
+    },
+    {
+      "round_id": 5,
+      "question_no": 18,
+      "domain_id": 4,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #18] DynamoDB Hot Partition 탐지 및 Write Sharding 해결",
+      "question_text": "특정 이벤트 날짜(`2026-12-01`)를 Partition Key로 사용하는 DynamoDB 테이블에서 온디맨드/프로비저닝 용량이 충분함에도 `ProvisionedThroughputExceededException` 스로틀링이 집중 발생합니다. 근본 원인과 해결책은?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hot Partition 현상 → Partition Key 끝에 랜덤/해시 접미사(`#0`~`#9`)를 붙이는 Write Sharding 적용"
+        },
+        {
+          "key": "B",
+          "text": "Sort Key 제거 후 Scan 전환"
+        },
+        {
+          "key": "C",
+          "text": "모든 속성을 KMS 고객 관리형 키 10개로 다중 암호화"
+        },
+        {
+          "key": "D",
+          "text": "CloudFront Cache TTL 늘리기"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Hot Partition 현상 → Partition Key 끝에 랜덤/해시 접미사(`#0`~`#9`)를 붙이는 Write Sharding 적용",
+      "core_keywords": "DynamoDB, Hot Partition, Write Sharding, Throttling",
+      "explanation": "정답: A\n• 단일 파티션 키에 트래픽이 쏠리면 파티션당 초당 처리 한도(WCUs 1,000 / RCUs 3,000)에 걸려 스로틀링이 발생하며, Write Sharding으로 키를 여러 물리 파티션에 분산해야 해결됩니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 103
+    },
+    {
+      "round_id": 5,
+      "question_no": 19,
+      "domain_id": 4,
+      "qtype_id": 2,
+      "is_multi_select": true,
+      "select_count": 2,
+      "title": "[DVA-C03 #19] AWS X-Ray Annotation vs Metadata 활용한 분산 추적 디버깅 (2개 선택)",
+      "question_text": "A developer instruments Lambda and ECS services with AWS X-Ray / OpenTelemetry and needs to filter traces by `tenantId == 'acme'` in the X-Ray console while attaching full debug JSON payloads for engineers.\n\nWhich TWO practices should be used?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Record `tenantId` as an X-Ray **Annotation** so it is indexed and searchable via filter expressions."
+        },
+        {
+          "key": "B",
+          "text": "Attach the large diagnostic debug JSON object as X-Ray **Metadata** (not indexed)."
+        },
+        {
+          "key": "C",
+          "text": "Store full debug JSON payloads inside an Annotation expecting unlimited indexing."
+        },
+        {
+          "key": "D",
+          "text": "Turn off active sampling permanently for 100% of health check pings at high QPS."
+        },
+        {
+          "key": "E",
+          "text": "Replace trace headers by deleting `X-Amzn-Trace-Id`."
+        }
+      ],
+      "correct_keys": [
+        "A",
+        "B"
+      ],
+      "answer_text": "A) Record `tenantId` as an X-Ray **Annotation** so it is indexed and searchable via filter expressions.\nB) Attach the large diagnostic debug JSON object as X-Ray **Metadata** (not indexed).",
+      "core_keywords": "AWS X-Ray, Annotation, Metadata, Distributed Tracing",
+      "explanation": "정답: A, B\n• X-Ray에서 **Annotation**은 key-value 문자열/숫자/불리언으로 색인되어 필터 검색이 가능하고, **Metadata**는 색인되지 않는 대용량 디버그 JSON 객체 첨부 용도입니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "qtype_name": "복수 선택 (Select TWO)",
+      "question_id": 104
+    },
+    {
+      "round_id": 5,
+      "question_no": 20,
+      "domain_id": 4,
+      "qtype_id": 1,
+      "is_multi_select": false,
+      "select_count": 1,
+      "title": "[DVA-C03 #20] Lambda SQS `ReportBatchItemFailures` 부분 배치 실패 처리",
+      "question_text": "SQS 배치(Size 10)를 처리하는 Lambda 함수에서 9개 메시지는 성공하고 1개 메시지만 DB 일시 오류로 실패했습니다. 이미 처리 완료된 9개 메시지가 중복 재실행되지 않고 실패한 1건만 재시도되도록 하려면?",
+      "code_or_log": "",
+      "options": [
+        {
+          "key": "A",
+          "text": "Event Source Mapping에서 `FunctionResponseTypes: ['ReportBatchItemFailures']` 활성화 후 실패한 `itemIdentifier`만 `batchItemFailures` 배열로 반환"
+        },
+        {
+          "key": "B",
+          "text": "Lambda가 전체 배치에 예외를 던져 10건 모두 재처리"
+        },
+        {
+          "key": "C",
+          "text": "SQS Visibility Timeout을 0초로 설정"
+        },
+        {
+          "key": "D",
+          "text": "DLQ(Dead Letter Queue) 제거"
+        }
+      ],
+      "correct_keys": [
+        "A"
+      ],
+      "answer_text": "A) Event Source Mapping에서 `FunctionResponseTypes: ['ReportBatchItemFailures']` 활성화 후 실패한 `itemIdentifier`만 `batchItemFailures` 배열로 반환",
+      "core_keywords": "Lambda SQS, ReportBatchItemFailures, Partial Batch Response",
+      "explanation": "정답: A\n• `ReportBatchItemFailures`를 활성화하고 실패한 메시지의 `messageId`만 `batchItemFailures`로 반환하면 성공한 메시지는 SQS에서 정상 삭제되고 실패 항목만 재시도(이후 DLQ 이동)됩니다.",
+      "source": "DVA-C03 공식 Exam Guide 핵심문제",
+      "round_title": "실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)",
+      "domain_code": "D4_TROUBLE_OPT",
+      "domain_name": "Domain 4: Troubleshooting and Optimization (22%)",
+      "weight_pct": 22,
+      "qtype_name": "단일 선택 (Single Choice)",
+      "question_id": 105
     }
   ]
 }

@@ -1,30 +1,13 @@
 BEGIN TRANSACTION;
-CREATE TABLE analytics (
-        domain_id INTEGER PRIMARY KEY REFERENCES domains(domain_id),
-        exam_stage TEXT NOT NULL,
-        domain_name TEXT NOT NULL,
-        total_questions INTEGER NOT NULL,
-        share_pct REAL NOT NULL,
-        round_appearances INTEGER NOT NULL,
-        latest_year INTEGER NOT NULL,
-        primary_qtype TEXT NOT NULL,
-        repo_source_count INTEGER NOT NULL,
-        kdata_source_count INTEGER NOT NULL
-    );
-INSERT INTO "analytics" VALUES(1,'필기','1과목 빅데이터 분석 기획',16,14.5,11,2026,'필기 객관식 (4지선다)',0,16);
-INSERT INTO "analytics" VALUES(2,'필기','2과목 빅데이터 탐색',16,14.5,11,2026,'필기 객관식 (4지선다)',0,16);
-INSERT INTO "analytics" VALUES(3,'필기','3과목 빅데이터 모델링',16,14.5,11,2026,'필기 객관식 (4지선다)',2,14);
-INSERT INTO "analytics" VALUES(4,'필기','4과목 빅데이터 결과 해석',16,14.5,11,2026,'필기 객관식 (4지선다)',0,16);
-INSERT INTO "analytics" VALUES(5,'실기','작업형 제1유형 (전처리·집계)',20,18.2,10,2025,'실기 제1유형 (단일값 산출)',20,0);
-INSERT INTO "analytics" VALUES(6,'실기','작업형 제2유형 (모델링·예측)',14,12.7,11,2026,'실기 제2유형 (CSV 예측 제출)',5,9);
-INSERT INTO "analytics" VALUES(7,'실기','작업형 제3유형 (통계 가설검정)',12,10.9,6,2025,'실기 제3유형 (통계·p-value)',9,3);
-CREATE TABLE domains (
-        domain_id INTEGER PRIMARY KEY,
-        exam_stage TEXT NOT NULL CHECK (exam_stage IN ('필기', '실기')),
-        domain_code TEXT NOT NULL UNIQUE,
-        domain_name TEXT NOT NULL,
-        description TEXT NOT NULL
-    );
+CREATE TABLE analytics (domain_id INTEGER PRIMARY KEY REFERENCES domains(domain_id), exam_stage TEXT NOT NULL, domain_name TEXT NOT NULL, total_questions INTEGER NOT NULL, share_pct REAL NOT NULL, round_appearances INTEGER NOT NULL, latest_year INTEGER NOT NULL, primary_qtype TEXT NOT NULL, repo_source_count INTEGER NOT NULL, kdata_source_count INTEGER NOT NULL);
+INSERT INTO "analytics" VALUES(1,'필기','1과목 빅데이터 분석 기획',19,25.7,12,2027,'필기 객관식 (4지선다)',0,19);
+INSERT INTO "analytics" VALUES(2,'필기','2과목 빅데이터 탐색',19,25.7,12,2027,'필기 객관식 (4지선다)',0,19);
+INSERT INTO "analytics" VALUES(3,'필기','3과목 빅데이터 모델링',18,24.3,12,2027,'필기 객관식 (4지선다)',2,16);
+INSERT INTO "analytics" VALUES(4,'필기','4과목 빅데이터 결과 해석',18,24.3,12,2027,'필기 객관식 (4지선다)',0,18);
+INSERT INTO "analytics" VALUES(5,'실기','작업형 제1유형 (전처리·집계)',23,44.2,11,2027,'실기 제1유형 (단일값 산출)',20,3);
+INSERT INTO "analytics" VALUES(6,'실기','작업형 제2유형 (모델링·예측)',15,28.8,12,2027,'실기 제2유형 (CSV 예측 제출)',5,10);
+INSERT INTO "analytics" VALUES(7,'실기','작업형 제3유형 (통계 가설검정)',14,26.9,7,2027,'실기 제3유형 (통계·p-value)',9,5);
+CREATE TABLE domains (domain_id INTEGER PRIMARY KEY, exam_stage TEXT NOT NULL CHECK (exam_stage IN ('필기', '실기')), domain_code TEXT NOT NULL UNIQUE, domain_name TEXT NOT NULL, description TEXT NOT NULL);
 INSERT INTO "domains" VALUES(1,'필기','WR_PLAN','1과목 빅데이터 분석 기획','빅데이터 이해, 데이터 거버넌스·개인정보보호, 분석 과제 발굴 및 KDD/CRISP-DM 방법론, 분산 수집·저장 아키텍처');
 INSERT INTO "domains" VALUES(2,'필기','WR_EXPLORE','2과목 빅데이터 탐색','데이터 정제(결측·이상치), 변환·차원축소·불균형 처리, EDA 요약통계, 확률분포·표본추출·가설검정·시각화');
 INSERT INTO "domains" VALUES(3,'필기','WR_MODEL','3과목 빅데이터 모델링','데이터 분할·교차검증, 회귀·분류·앙상블·SVM·군집·연관·시계열, 딥러닝(CNN/RNN/Transformer) 및 하이퍼파라미터 튜닝');
@@ -32,37 +15,12 @@ INSERT INTO "domains" VALUES(4,'필기','WR_INTERP','4과목 빅데이터 결과
 INSERT INTO "domains" VALUES(5,'실기','PR_T1','작업형 제1유형 (전처리·집계)','pandas/numpy 기반 정렬, 결측치 대치, 이상치(IQR/표준편차), 스케일링, groupby 집계, 시계열·문자열·병합/재구조화');
 INSERT INTO "domains" VALUES(6,'실기','PR_T2','작업형 제2유형 (모델링·예측)','scikit-learn/XGBoost/LightGBM 분류·회귀 파이프라인, 전처리·인코딩·교차검증, ROC-AUC/RMSE/F1 평가 및 CSV 제출');
 INSERT INTO "domains" VALUES(7,'실기','PR_T3','작업형 제3유형 (통계 가설검정)','scipy.stats·statsmodels 기반 t-검정, ANOVA, 카이제곱, 다중/로지스틱 회귀, 오즈비·p-value·신뢰구간 산출');
-CREATE TABLE qtypes (
-        qtype_id INTEGER PRIMARY KEY,
-        qtype_code TEXT NOT NULL UNIQUE,
-        qtype_name TEXT NOT NULL,
-        exam_stage TEXT NOT NULL CHECK (exam_stage IN ('필기', '실기')),
-        default_score REAL NOT NULL
-    );
+CREATE TABLE qtypes (qtype_id INTEGER PRIMARY KEY, qtype_code TEXT NOT NULL UNIQUE, qtype_name TEXT NOT NULL, exam_stage TEXT NOT NULL CHECK (exam_stage IN ('필기', '실기')), default_score REAL NOT NULL);
 INSERT INTO "qtypes" VALUES(1,'MCQ_4','필기 객관식 (4지선다)','필기',1.25);
 INSERT INTO "qtypes" VALUES(2,'PRAC_T1','실기 제1유형 (단일값 산출)','실기',10.0);
 INSERT INTO "qtypes" VALUES(3,'PRAC_T2','실기 제2유형 (CSV 예측 제출)','실기',40.0);
 INSERT INTO "qtypes" VALUES(4,'PRAC_T3','실기 제3유형 (통계·p-value)','실기',10.0);
-CREATE TABLE questions (
-        question_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        exam_stage TEXT NOT NULL CHECK (exam_stage IN ('필기', '실기')),
-        round_id INTEGER NOT NULL REFERENCES rounds(round_id),
-        question_no INTEGER NOT NULL,
-        domain_id INTEGER NOT NULL REFERENCES domains(domain_id),
-        qtype_id INTEGER NOT NULL REFERENCES qtypes(qtype_id),
-        title TEXT NOT NULL,
-        question_text TEXT NOT NULL,
-        options_json TEXT NOT NULL,
-        correct_choice INTEGER,
-        code_or_log TEXT NOT NULL,
-        answer_text TEXT NOT NULL,
-        solution_code TEXT NOT NULL,
-        core_keywords TEXT NOT NULL,
-        explanation TEXT NOT NULL,
-        source TEXT NOT NULL,
-        source_url TEXT NOT NULL,
-        escalation_note TEXT NOT NULL
-    );
+CREATE TABLE questions (question_id INTEGER PRIMARY KEY AUTOINCREMENT, exam_stage TEXT NOT NULL CHECK (exam_stage IN ('필기', '실기')), round_id INTEGER NOT NULL REFERENCES rounds(round_id), question_no INTEGER NOT NULL, domain_id INTEGER NOT NULL REFERENCES domains(domain_id), qtype_id INTEGER NOT NULL REFERENCES qtypes(qtype_id), title TEXT NOT NULL, question_text TEXT NOT NULL, options_json TEXT NOT NULL, correct_choice INTEGER, code_or_log TEXT NOT NULL, answer_text TEXT NOT NULL, solution_code TEXT NOT NULL, core_keywords TEXT NOT NULL, explanation TEXT NOT NULL, source TEXT NOT NULL, source_url TEXT NOT NULL, escalation_note TEXT NOT NULL);
 INSERT INTO "questions" VALUES(1,'필기',2,1,1,1,'DIKW 피라미드 계층 구조 구분','지식경영 및 데이터 분석 기획의 DIKW 피라미드에서 개별 사실이나 수치에 맥락(Context)과 의미를 부여하여 의사결정에 활용할 수 있는 형태로 가공한 단계는 무엇인가?','["① 데이터(Data)", "② 정보(Information)", "③ 지식(Knowledge)", "④ 지혜(Wisdom)"]',2,'','② 정보(Information)','','DIKW, 데이터, 정보, 지식, 지혜','DIKW 피라미드는 Data(가공 전 순수 사실) → Information(맥락·의미가 부여된 가공 데이터) → Knowledge(정보의 패턴화·규칙화된 내재화) → Wisdom(창의적 판단·통찰 적용) 순으로 발전합니다.','한국데이터산업진흥원(K-Data) 출제기준 기반 창작·재구성','','기초 필수 개념으로 지문 사례 매칭형으로 반복 출제');
 INSERT INTO "questions" VALUES(2,'필기',3,2,1,1,'개인정보보호법상 가명정보·익명정보 구분','데이터 3법(개인정보보호법)상 추가 정보의 사용·결합 없이는 특정 개인을 알아볼 수 없도록 처리한 정보로서, 통계 작성·과학적 연구·공익적 기록 보존 등을 위해 정보주체 동의 없이 처리 가능한 정보는?','["① 일반 개인정보", "② 민감정보", "③ 가명정보", "④ 익명정보"]',3,'','③ 가명정보','','가명정보, 익명정보, 데이터3법, 결합전문기관','가명정보는 추가 정보 없이는 특정 개인을 식별할 수 없도록 가명처리한 정보로 통계·연구·공익적 기록 목적 시 동의 없이 활용 가능하며, 결합 시에는 지정된 결합전문기관을 거쳐야 합니다. 익명정보는 어떠한 수단으로도 개인 식별이 불가능해 법 적용 대상에서 제외됩니다.','한국데이터산업진흥원(K-Data) 출제기준 기반 창작·재구성','','개인정보 비식별 조치(k-익명성, l-다양성, t-근접성)와 연계 출제');
 INSERT INTO "questions" VALUES(3,'필기',4,3,1,1,'비식별 프라이버시 보호 모델 (k-익명성·l-다양성·t-근접성)','동일한 준식별자(Quasi-identifier) 값을 가지는 레코드 집합(동질 집합) 내에서 민감한 속성값이 서로 다른 최소 l개 이상의 다양성을 갖도록 보장하여 동질성 공격과 배경지식 공격을 방어하는 모델은?','["① k-익명성(k-Anonymity)", "② l-다양성(l-Diversity)", "③ t-근접성(t-Closeness)", "④ 차분 프라이버시(Differential Privacy)"]',2,'','② l-다양성(l-Diversity)','','k-익명성, l-다양성, t-근접성, 동질집합','k-익명성은 동질 집합 내 레코드 수가 최소 k개 이상 되도록 보장하지만 민감 속성이 모두 같을 때 취약(동질성 공격)합니다. l-다양성은 동질 집합 내 민감 속성값 종류가 최소 l개 이상이 되도록 보완하며, t-근접성은 전체 분포와 동질 집합 내 민감 속성 분포 간 거리를 t 이하로 제한합니다.','한국데이터산업진흥원(K-Data) 출제기준 기반 창작·재구성','','비식별 조치 3대 모델 비교는 단골 출제');
@@ -1293,14 +1251,65 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 # print(vif_df[vif_df[''feature''] != ''const''])
 # 비교: model_before.aic vs model_after.aic (낮을수록 우수)
 print(''VIF & AIC comparison template ready'')','VIF, variance_inflation_factor, add_constant, AIC','variance_inflation_factor를 계산할 때는 반드시 sm.add_constant(X)로 상수항(절편)을 추가한 행렬을 입력해야 정확한 VIF 값이 산출됩니다.','한국데이터산업진흥원(K-Data) 출제기준 기반 창작·재구성','','제10·11회 작업형3 회귀 모형 진단 심화');
-CREATE TABLE rounds (
-        round_id INTEGER PRIMARY KEY,
-        round_title TEXT NOT NULL,
-        exam_year INTEGER NOT NULL,
-        exam_stage TEXT NOT NULL,
-        agency TEXT NOT NULL,
-        key_trend TEXT NOT NULL
-    );
+INSERT INTO "questions" VALUES(111,'필기',13,65,1,1,'[2027 제14회] 빅데이터 기술 트렌드 — Data Mesh 도메인 지향 분산 아키텍처','2027 개정 필기 1과목에 강화된 ''빅데이터 기술 트렌드 분석'' 중, 중앙 집중식 모놀리식 데이터 레이크 병목을 해결하기 위해 도메인 팀이 데이터를 제품(Data as a Product)으로 직접 소유·제공하는 아키텍처 패러다임은?','["① Data Mesh", "② Waterfall OLTP", "③ Token Ring", "④ FTP Batch Mirror"]',1,'','① Data Mesh','','Data Mesh, 빅데이터 기술 트렌드, Data as a Product','Data Mesh는 도메인 주도 분산 소유권, 데이터 제품화, 셀프서비스 인프라, 연합 거버넌스의 4원칙을 특징으로 합니다.','2027 K-Data 제14회 개정 출제기준 대비','','1과목 신설 기술 트렌드');
+INSERT INTO "questions" VALUES(112,'필기',13,66,1,1,'[2027 제14회] Lakehouse 오픈 테이블 포맷(Apache Iceberg · Delta Lake)','객체 스토리지(S3) 위에서 ACID 트랜잭션, 스키마 진화, 타임 트래블(Time Travel) 조회를 동시에 지원해 데이터 레이크와 DW를 통합하는 Lakehouse의 오픈 테이블 포맷이 아닌 것은?','["① Apache Iceberg", "② Delta Lake", "③ Apache Hudi", "④ Telnet RFC 854"]',4,'','④ Telnet RFC 854','','Lakehouse, Apache Iceberg, Delta Lake, ACID','Apache Iceberg, Delta Lake, Apache Hudi는 대표 Lakehouse 오픈 테이블 포맷입니다.','2027 K-Data 제14회 개정 출제기준 대비','','1과목 Lakehouse 트렌드');
+INSERT INTO "questions" VALUES(113,'필기',13,67,1,1,'[2027 제14회] LLM RAG 파이프라인과 벡터 데이터베이스(Vector DB) 인덱스','생성형 AI 기반 비정형 텍스트 검색(RAG)에서 고차원 임베딩 벡터 간 코사인 유사도 근사 최근접 이웃(ANN) 탐색을 초고속 수행하는 그래프 기반 인덱스 구조는?','["① HNSW (Hierarchical Navigable Small World)", "② B-Tree Sequential Scan", "③ Bubble Sort", "④ Kruskal MST"]',1,'','① HNSW (Hierarchical Navigable Small World)','','Vector DB, HNSW, ANN, RAG, 임베딩','HNSW는 다층 근접 그래프 기반 ANN 알고리즘으로, 고차원 벡터 DB 검색에서 높은 Recall과 낮은 지연을 제공합니다.','2027 K-Data 제14회 개정 출제기준 대비','','1과목 생성형AI/벡터DB');
+INSERT INTO "questions" VALUES(114,'필기',13,68,2,1,'[2027 제14회] 주성분분석(PCA) 고유값·누적 분산 설명 비율 해석','2027 개정 출제기준에서 비중이 확대된 주성분분석(PCA)에서 10개 수치 변수를 표준화(`StandardScaler`)한 뒤 공분산 행렬의 고유값(Eigenvalue)이 `[4.2, 2.8, 1.5, 0.7, ...]`일 때, 제1·제2 주성분만으로 설명되는 누적 분산 비율은?','["① 42%", "② 55%", "③ 70%", "④ 85%"]',3,'','③ 70%','','PCA, 주성분분석, 고유값, 누적분산비율','상관(표준화 공분산) 행렬 고유값 합 = 변수 개수 10. (4.2 + 2.8) / 10 = 7.0 / 10 = 70%입니다.','2027 K-Data 제14회 개정 출제기준 대비','','2과목 PCA 계산 필수');
+INSERT INTO "questions" VALUES(115,'필기',13,69,2,1,'[2027 제14회] PCA 적용 전 표준화(Scaling)와 Scree Plot / Kaiser 기준','서로 단위(연봉 원 단위 vs 나이 세 단위)가 다른 변수들에 PCA를 적용할 때 발생할 수 있는 문제와, 적절한 주성분 개수를 선택하기 위한 Kaiser 기준의 의미로 옳은 것은?','["① 스케일링 없이 PCA 시 분산이 큰 단위 변수(연봉)가 제1주성분을 왜곡하므로 표준화 후 고유값 1.0 이상인 주성분을 선택", "② PCA는 범주형 문자열에만 직접 적용", "③ 고유값이 가장 작은 성분부터 우선 선택", "④ 스케일링 시 모든 분산이 0이 됨"]',1,'','① 스케일링 없이 PCA 시 분산이 큰 단위 변수(연봉)가 제1주성분을 왜곡하므로 표준화 후 고유값 1.0 이상인 주성분을 선택','','PCA 표준화, Scree Plot, Kaiser 기준','변수 단위가 다르면 표준화(상관행렬 기반 PCA)가 필수이며, Kaiser 기준은 평균 고유값 1.0 이상 주성분을 채택합니다.','2027 K-Data 제14회 개정 출제기준 대비','','2과목 PCA 해석');
+INSERT INTO "questions" VALUES(116,'필기',13,70,2,1,'[2027 제14회] 고차원 탐색에서의 차원의 저주와 t-SNE / UMAP vs PCA','비선형 고차원 데이터의 국소(Local) 군집 구조를 2차원으로 시각화하는 데 강점이 있으나 새로운 테스트 데이터의 일관된 변환 행렬을 직접 제공하지 않아 예측 파이프라인 전처리보다 탐색적 시각화에 주로 쓰이는 기법은?','["① t-SNE", "② One-Hot Encoding", "③ Min-Max Scaling", "④ Pearson 상관계수"]',1,'','① t-SNE','','t-SNE, PCA 비교, 차원축소, 비선형 시각화','PCA는 선형 직교 변환 행렬(`transform`)을 학습해 신규 데이터 적용이 가능하지만 t-SNE는 주로 고차원 탐색 시각화 용도입니다.','2027 K-Data 제14회 개정 출제기준 대비','','2과목 탐색/차원축소');
+INSERT INTO "questions" VALUES(117,'필기',13,71,3,1,'[2027 제14회] 규제 회귀(Ridge L2 vs Lasso L1 vs ElasticNet) 변수 선택','다중공선성이 존재하는 고차원 회귀 문제에서 불필요한 변수의 회귀계수를 정확히 `0`으로 수축시켜 자동 변수 선택(Feature Selection) 효과를 제공하는 규제는?','["① Lasso (L1 규제)", "② Ridge (L2 규제)", "③ 단순 최소제곱법(OLS)", "④ k-NN (k=1)"]',1,'','① Lasso (L1 규제)','','Lasso, L1 규제, Ridge, 다중공선성','L1 규제(Lasso)는 절댓값 페널티 마름모 제약으로 인해 덜 중요한 계수를 정확히 0으로 만들어 희소 모델과 변수 선택 효과를 줍니다.','2027 K-Data 제14회 개정 출제기준 대비','','3과목 모델링 핵심');
+INSERT INTO "questions" VALUES(118,'필기',13,72,3,1,'[2027 제14회] 시계열 교차검증(TimeSeriesSplit)과 데이터 누수 방지','주가·수요 예측 같은 시계열 모델 평가 시 무작위 K-Fold 교차검증을 사용하면 발생하는 심각한 문제와 올바른 검증 방법은?','["① 미래 시점 데이터가 학습셋에 섞이는 시간 역전 데이터 누수(Look-ahead Leakage) 발생 → TimeSeriesSplit(Expanding/Rolling Window) 적용", "② 정확도가 무조건 0%가 됨 → 셔플 100회 수행", "③ 결측치가 자동 복제됨 → 상수 0 대치", "④ 학습 데이터가 무한 증가함"]',1,'','① 미래 시점 데이터가 학습셋에 섞이는 시간 역전 데이터 누수(Look-ahead Leakage) 발생 → TimeSeriesSplit(Expanding/Rolling Window) 적용','','TimeSeriesSplit, Data Leakage, 시계열 교차검증','시계열에서는 미래 관측치가 학습에 포함되지 않도록 시간 순서를 보존하는 Expanding/Sliding Window(`TimeSeriesSplit`)를 사용해야 합니다.','2027 K-Data 제14회 개정 출제기준 대비','','3과목 시계열 검증');
+INSERT INTO "questions" VALUES(119,'필기',13,73,4,1,'[2027 제14회] 불균형 분류 모델 평가 — ROC-AUC vs PR-AUC(Precision-Recall)','양성(사기 거래) 비율이 0.5% 미만인 극심한 클래스 불균형(Imbalanced) 데이터에서 모델 변별력을 평가할 때, 참음성(TN)이 너무 커 낙관적 착시를 일으킬 수 있는 ROC-AUC보다 권장되는 지표는?','["① PR-AUC (Precision-Recall Area Under Curve) 및 F1 / Matthews 상관계수(MCC)", "② 단순 Accuracy(정확도)", "③ R² 결정계수", "④ RMSE"]',1,'','① PR-AUC (Precision-Recall Area Under Curve) 및 F1 / Matthews 상관계수(MCC)','','PR-AUC, ROC-AUC, 불균형 데이터, F1-score','양성 비율이 극히 낮을 때는 TN을 분모/축에 포함하지 않는 Precision-Recall Curve(PR-AUC)가 소수 클래스 탐지 성능을 훨씬 정직하게 반영합니다.','2027 K-Data 제14회 개정 출제기준 대비','','4과목 평가 지표 심화');
+INSERT INTO "questions" VALUES(120,'필기',13,74,4,1,'[2027 제14회] 설명 가능한 AI(XAI) SHAP vs Permutation Feature Importance','트리 앙상블 모델에서 개별 예측 건마다 각 특성이 예측값을 기본 기대값 대비 얼마나 증가·감소시켰는지 게임이론의 섀플리 값으로 분해 설명하는 XAI 기법은?','["① SHAP (SHapley Additive exPlanations)", "② K-Means Silhouette", "③ Apriori Support", "④ Shapiro-Wilk 검정"]',1,'','① SHAP (SHapley Additive exPlanations)','','SHAP, XAI, 지역적 설명, Feature Importance','SHAP은 전역(Global) 중요도뿐 아니라 개별 샘플(Local) 수준에서 각 피처의 양/음 기여도 방향까지 정확히 계산합니다.','2027 K-Data 제14회 개정 출제기준 대비','','4과목 XAI 결과해석');
+INSERT INTO "questions" VALUES(121,'실기',13,47,5,2,'[작업형1·데이터탐색] 그룹별 이상치(IQR) 경계 초과 건수 탐색 및 조건 집계','2027 개정 실기 ''데이터 탐색 작업'' 대비 문제입니다. 데이터셋에서 `category`별 `price`의 제1사분위(Q1), 제3사분위(Q3), IQR(Q3-Q1)을 구하고, `Q3 + 1.5 * IQR`을 초과하는 이상치 행의 총 개수를 정수로 출력하시오.','[]',NULL,'pandas.DataFrame.groupby().transform','그룹별 transform(''quantile'') 기반 IQR 상한 초과 행 count 출력','import pandas as pd
+q1 = df.groupby(''category'')[''price''].transform(''quantile'', 0.25)
+q3 = df.groupby(''category'')[''price''].transform(''quantile'', 0.75)
+iqr = q3 - q1
+outliers = df[df[''price''] > q3 + 1.5 * iqr]
+print(len(outliers))','데이터 탐색 작업, IQR, groupby transform, 이상치 탐지','그룹별 통계량을 원 행 길이 그대로 매핑할 때는 `.groupby().transform()`을 쓰면 인덱스 정렬 오류 없이 즉시 필터링할 수 있습니다.','2027 K-Data 제14회 개정 실기 ''데이터 탐색 작업'' 대비','','2027 개정 실기 데이터 탐색(EDA) 신설 포인트');
+INSERT INTO "questions" VALUES(122,'실기',13,48,5,2,'[작업형1·데이터탐색] 시계열 날짜 파싱 후 월별 전월 대비 증감률(pct_change) 최대 월 찾기','날짜 문자열 컬럼 `order_date`를 `datetime`으로 변환해 연-월(`YYYY-MM`)별 `sales` 합계를 구하고, 전월 대비 매출 증가율(`pct_change`)이 가장 큰 연-월의 증가율(%)을 소수점 둘째 자리까지 반올림해 출력하시오.','[]',NULL,'pandas.to_datetime, Series.pct_change','to_datetime + dt.to_period(''M'') 집계 + pct_change().max()','import pandas as pd
+df[''order_date''] = pd.to_datetime(df[''order_date''])
+monthly = df.groupby(df[''order_date''].dt.to_period(''M''))[''sales''].sum().sort_index()
+max_pct = (monthly.pct_change() * 100).max()
+print(round(max_pct, 2))','to_datetime, pct_change, 시계열 EDA, 반올림','`dt.to_period(''M'')`으로 월별 집계 후 `.sort_index()`로 시간순 정렬해야 `pct_change()`가 정확히 전월 대비로 계산됩니다.','2027 K-Data 제14회 개정 실기 ''데이터 탐색 작업'' 대비','','2027 개정 실기 데이터 탐색(EDA) 신설 포인트');
+INSERT INTO "questions" VALUES(123,'실기',13,49,5,2,'[작업형1·PCA 탐색] sklearn PCA 적용 후 분산 설명률 80% 이상 달성 최소 주성분 수','수치형 피처 DataFrame `X`를 `StandardScaler`로 표준화한 뒤 `PCA`를 적합하여, 누적 분산 설명 비율(`cumsum(explained_variance_ratio_)`)이 0.80 이상이 되는 최소 주성분 개수와 제1주성분 설명 비율(소수 넷째 자리 반올림)을 구하시오.','[]',NULL,'sklearn.preprocessing.StandardScaler, sklearn.decomposition.PCA','np.argmax(np.cumsum(pca.explained_variance_ratio_) >= 0.80) + 1','import numpy as np
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+X_scaled = StandardScaler().fit_transform(X)
+pca = PCA().fit(X_scaled)
+cum_var = np.cumsum(pca.explained_variance_ratio_)
+n_comp = int(np.argmax(cum_var >= 0.80) + 1)
+print(n_comp, round(float(pca.explained_variance_ratio_[0]), 4))','PCA, StandardScaler, explained_variance_ratio_, 누적분산','2027 개정 출제기준에 PCA 비중이 강화되었습니다. `PCA()`에 `n_components=None`으로 먼저 적합한 뒤 `np.cumsum()`을 확인하면 최소 차원 수를 바로 구할 수 있습니다.','2027 K-Data 제14회 개정 실기 ''데이터 탐색 작업'' 대비','','2027 개정 실기 데이터 탐색(EDA) 신설 포인트');
+INSERT INTO "questions" VALUES(124,'실기',13,50,6,3,'[작업형2·모델링] 수치·범주 혼합 데이터 탐색 후 Pipeline + HistGradientBoosting / RandomForest 제출','학습 데이터에 수치형 결측치와 미지 범주(Unseen Category)가 함께 포함될 때, `ColumnTransformer` + `SimpleImputer` + `OneHotEncoder(handle_unknown=''ignore'')` 파이프라인으로 데이터 누수 없이 검증 AUC 및 테스트 CSV(`pred` 확률)를 생성하시오.','[]',NULL,'sklearn.compose.ColumnTransformer, sklearn.pipeline.Pipeline','ColumnTransformer + handle_unknown=''ignore'' + predict_proba[:, 1] 제출','from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.ensemble import RandomForestClassifier
+num_cols = X_train.select_dtypes(exclude=''object'').columns
+cat_cols = X_train.select_dtypes(include=''object'').columns
+pre = ColumnTransformer([
+    (''num'', SimpleImputer(strategy=''median''), num_cols),
+    (''cat'', Pipeline([(''imp'', SimpleImputer(strategy=''most_frequent'')), (''ohe'', OneHotEncoder(handle_unknown=''ignore''))]), cat_cols)
+])
+pipe = Pipeline([(''pre'', pre), (''clf'', RandomForestClassifier(n_estimators=200, random_state=42))])
+pipe.fit(X_train, y_train)
+prob = pipe.predict_proba(X_test)[:, 1]
+pd.DataFrame({''pred'': prob}).to_csv(''result.csv'', index=False)','ColumnTransformer, handle_unknown, Data Leakage 방지, predict_proba','테스트셋에만 등장하는 범주 오류를 막으려면 `OneHotEncoder(handle_unknown=''ignore'')`와 `Pipeline` 일체형 전처리가 가장 안전합니다.','2027 K-Data 제14회 개정 실기 ''데이터 탐색 작업'' 대비','','2027 개정 실기 데이터 탐색(EDA) 신설 포인트');
+INSERT INTO "questions" VALUES(125,'실기',13,51,7,4,'[작업형3·통계가설] Shapiro-Wilk 정규성 검정 분기 후 독립표본 t-검정 vs Mann-Whitney U 검정','두 실험군 A, B의 측정값에 대해 각각 `shapiro` 정규성 검정(유의수준 0.05)을 수행한 뒤, 두 집단 모두 정규성을 만족하면 `ttest_ind`, 하나라도 만족하지 않으면 비모수 `mannwhitneyu` 검정의 p-value를 소수점 넷째 자리까지 출력하시오.','[]',NULL,'scipy.stats.shapiro, scipy.stats.mannwhitneyu','shapiro p>=0.05 여부에 따른 ttest_ind / mannwhitneyu 분기','from scipy import stats
+pa = stats.shapiro(A).pvalue
+pb = stats.shapiro(B).pvalue
+if pa >= 0.05 and pb >= 0.05:
+    res = stats.ttest_ind(A, B)
+else:
+    res = stats.mannwhitneyu(A, B, alternative=''two-sided'')
+print(round(res.pvalue, 4))','shapiro, ttest_ind, mannwhitneyu, 비모수검정','2027 실기 데이터 탐색과 연계해 정규성 만족 여부에 따른 모수/비모수 검정 분기 패턴이 핵심 출제 포인트입니다.','2027 K-Data 제14회 개정 실기 ''데이터 탐색 작업'' 대비','','2027 개정 실기 데이터 탐색(EDA) 신설 포인트');
+INSERT INTO "questions" VALUES(126,'실기',13,52,7,4,'[작업형3·통계가설] 로지스틱 회귀 오즈비(Odds Ratio) 및 신뢰구간 산출','`statsmodels.api.Logit`으로 이진 분류 모형을 적합한 뒤 특정 독립변수 `age`의 회귀계수로부터 오즈비(`exp(coef)`)와 `age`의 p-value를 소수 넷째 자리까지 출력하시오.','[]',NULL,'statsmodels.api.Logit, numpy.exp','np.exp(model.params[''age'']) 및 model.pvalues[''age''] 산출','import numpy as np
+import statsmodels.api as sm
+X_const = sm.add_constant(X)
+model = sm.Logit(y, X_const).fit(disp=False)
+odds_ratio = np.exp(model.params[''age''])
+print(round(odds_ratio, 4), round(model.pvalues[''age''], 4))','Logit, Odds Ratio, np.exp, pvalues','로지스틱 회귀의 계수 β에 자연지수 `np.exp(β)`를 취하면 해당 변수가 1단위 증가할 때 성공(y=1) 오즈가 몇 배 변하는지(Odds Ratio) 얻을 수 있습니다.','2027 K-Data 제14회 개정 실기 ''데이터 탐색 작업'' 대비','','2027 개정 실기 데이터 탐색(EDA) 신설 포인트');
+CREATE TABLE rounds (round_id INTEGER PRIMARY KEY, round_title TEXT NOT NULL, exam_year INTEGER NOT NULL, exam_stage TEXT NOT NULL, agency TEXT NOT NULL, key_trend TEXT NOT NULL);
 INSERT INTO "rounds" VALUES(1,'공식 예시문제 (K-Data)',2021,'공통','한국데이터산업진흥원(K-Data)','공식 공개 작업형 제1·2·3유형 표준 입출력·평가 템플릿');
 INSERT INTO "rounds" VALUES(2,'제2회 (2021년 상반기)',2021,'공통','한국데이터산업진흥원(K-Data)','첫 실기 시행 · pandas 정렬/결측치/이상치 및 백화점 고객 분류');
 INSERT INTO "rounds" VALUES(3,'제3회 (2021년 하반기)',2021,'공통','한국데이터산업진흥원(K-Data)','사분위수·중앙값 전처리, 여행자보험 분류 & 대학원 합격률 회귀');
@@ -1313,6 +1322,7 @@ INSERT INTO "rounds" VALUES(9,'제9회 (2024년 하반기)',2024,'공통','한�
 INSERT INTO "rounds" VALUES(10,'제10회 (2025년 상반기)',2025,'공통','한국데이터산업진흥원(K-Data)','포아송·이항분포·신뢰구간, 문자열/타임델타 전처리, MLOps 드리프트');
 INSERT INTO "rounds" VALUES(11,'제11회 (2025년 하반기)',2025,'공통','한국데이터산업진흥원(K-Data)','다중공선성·모형 적합도(AIC/BIC), 규제회귀, 비모수 검정 통합');
 INSERT INTO "rounds" VALUES(12,'제12회 (2026년 대비)',2026,'공통','한국데이터산업진흥원(K-Data)','전 영역 통합 고빈출 핵심 패턴 및 최신 실기 파이프라인');
+INSERT INTO "rounds" VALUES(13,'제14회 · 2027 개정 출제기준 대비 16선',2027,'공통','한국데이터산업진흥원(K-Data)','2027~2030 개정 출제기준(제14회~): 빅데이터 기술 트렌드 분석, 주성분분석(PCA) 심화, 실기 ''데이터 탐색 작업(EDA)'' 강화');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('questions',110);
+INSERT INTO "sqlite_sequence" VALUES('questions',126);
 COMMIT;

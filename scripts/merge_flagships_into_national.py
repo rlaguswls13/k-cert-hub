@@ -91,6 +91,8 @@ def load_eip_bundle() -> tuple[dict, list[dict]]:
             }
         )
 
+    w_cnt = len(ew.get("questions", []))
+    p_cnt = len(ep.get("questions", [])) + len(ep.get("predicted_questions", []))
     cert_info = {
         "id": "eip",
         "name": "정보처리기사",
@@ -101,13 +103,13 @@ def load_eip_bundle() -> tuple[dict, list[dict]]:
         "agency": "한국산업인력공단 (Q-Net)",
         "question_mode": "multi_stage",
         "question_count": len(qs),
-        "rounds": ["필기 CBT 4회차 (313)", "실기 2020~2026 전 회차 (440+20)"],
-        "source_label": "★ 심화 전용 RDB (필기 CBT 313 + 실기 460)",
+        "rounds": [f"필기 CBT {len(ew.get('rounds', []))}회차 ({w_cnt})", f"실기 2020~2026 전 회차 ({len(ep.get('questions', []))}+{len(ep.get('predicted_questions', []))})"],
+        "source_label": f"★ 심화 전용 RDB (필기 CBT {w_cnt} + 실기 {p_cnt})",
         "url": "./certs/eip/index.html",
         "is_flagship": True,
         "stages": [
-            {"label": "필기", "url": "./certs/eip-written/index.html", "question_count": len(ew.get("questions", [])), "rdb_status": "live"},
-            {"label": "실기", "url": "./certs/eip/index.html", "question_count": len(ep.get("questions", [])) + len(ep.get("predicted_questions", [])), "rdb_status": "live"},
+            {"label": "필기", "url": "./certs/eip-written/index.html", "question_count": w_cnt, "rdb_status": "live"},
+            {"label": "실기", "url": "./certs/eip/index.html", "question_count": p_cnt, "rdb_status": "live"},
         ],
     }
     return cert_info, qs
@@ -169,7 +171,9 @@ def load_itpe_bundle() -> tuple[dict, list[dict]]:
             }
         )
 
-    written_cnt = len(it.get("questions", [])) + len(it.get("predicted_topics", []))
+    past_cnt = len(it.get("questions", []))
+    pred_cnt = len(it.get("predicted_topics", []))
+    written_cnt = past_cnt + pred_cnt
     cert_info = {
         "id": "itpe",
         "name": "정보관리기술사",
@@ -180,8 +184,8 @@ def load_itpe_bundle() -> tuple[dict, list[dict]]:
         "agency": "한국산업인력공단 (Q-Net)",
         "question_mode": "multi_stage",
         "question_count": len(qs),
-        "rounds": ["제120~140회 전 교시 (670+20)", "구술 면접 (3)"],
-        "source_label": "★ 심화 전용 RDB (논술 690 + 면접 3)",
+        "rounds": [f"제120~140회 전 교시 ({past_cnt}+{pred_cnt})", f"구술 면접 ({len(mini_interview)})"],
+        "source_label": f"★ 심화 전용 RDB (논술 {written_cnt} + 면접 {len(mini_interview)})",
         "url": "./certs/itpe/index.html",
         "is_flagship": True,
         "stages": [
@@ -249,6 +253,10 @@ def load_isec_bundle() -> tuple[dict, list[dict]]:
             }
         )
 
+    iw_cnt = len(iw.get("questions", []))
+    ip_past = len(ip.get("questions", []))
+    ip_pred = len(ip.get("predicted", []))
+    ip_cnt = ip_past + ip_pred
     cert_info = {
         "id": "isec",
         "name": "정보보안기사",
@@ -259,13 +267,13 @@ def load_isec_bundle() -> tuple[dict, list[dict]]:
         "agency": "한국방송통신전파진흥원 (KCA 위탁)",
         "question_mode": "multi_stage",
         "question_count": len(qs),
-        "rounds": ["필기 5과목 (150)", "실기 제10~26회 (160+15)"],
-        "source_label": "★ 심화 전용 RDB (필기 150 + 실기 175)",
+        "rounds": [f"필기 5과목 ({iw_cnt})", f"실기 제10~26회 ({ip_past}+{ip_pred})"],
+        "source_label": f"★ 심화 전용 RDB (필기 {iw_cnt} + 실기 {ip_cnt})",
         "url": "./certs/isec/index.html",
         "is_flagship": True,
         "stages": [
-            {"label": "필기", "url": "./certs/isec-written/index.html", "question_count": len(iw.get("questions", [])), "rdb_status": "live"},
-            {"label": "실기", "url": "./certs/isec/index.html", "question_count": len(ip.get("questions", [])) + len(ip.get("predicted", [])), "rdb_status": "live"},
+            {"label": "필기", "url": "./certs/isec-written/index.html", "question_count": iw_cnt, "rdb_status": "live"},
+            {"label": "실기", "url": "./certs/isec/index.html", "question_count": ip_cnt, "rdb_status": "live"},
         ],
     }
     return cert_info, qs
@@ -312,8 +320,8 @@ def load_bda_bundle() -> tuple[dict, list[dict]]:
         "agency": "한국데이터산업진흥원 (K-Data 위탁)",
         "question_mode": "multi_stage",
         "question_count": len(qs),
-        "rounds": ["필기 4과목 (64)", "실기 작업형 1~3유형 (46)"],
-        "source_label": "★ 심화 전용 RDB (필기 64 + 실기 46)",
+        "rounds": [f"필기 4과목 ({written_cnt})", f"실기 작업형 1~3유형 ({practical_cnt})"],
+        "source_label": f"★ 심화 전용 RDB (필기 {written_cnt} + 실기 {practical_cnt})",
         "url": "./certs/bda/index.html",
         "is_flagship": True,
         "stages": [

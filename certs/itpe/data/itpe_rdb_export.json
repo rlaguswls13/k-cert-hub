@@ -38803,6 +38803,384 @@
         ]
       },
       "model_answer_text": "인공지능기본법과 CAT(AI 신뢰성 검인증)에서 요구하는 안전성·신뢰성을 실무에서 어떻게 측정할 것인가에 대한 해답으로, 적대적 취약점을 검증하는 AI 레드티밍(AI Red Teaming)과 RAG 정량 평가 지표인 RAGAS(Faithfulness, Relevancy, Context Precision/Recall)를 함께 제시하면 최고 수준의 답안이 된다."
+    },
+    {
+      "pred_id": 21,
+      "target_period": "2~4교시 서술형 (25점)",
+      "domain_name": "[Law/Gov] IT 법제도 · AI거버넌스 · 공공정책",
+      "question_format": "법제도/거버넌스형",
+      "imminence_badge": "2027 출제기준 신설 (인공지능기본법)",
+      "basis": "Q-Net 2027~2030 출제기준 'AI 윤리 및 인공지능기본법' 전면 반영",
+      "question_header": "인공지능기본법상 고영향 AI(High-Impact AI)의 사업자 책무(위험관리·설명가능성·이용자 보호) 및 국가 AI 안전·신뢰 거버넌스 구축 방안",
+      "standard_outline": [
+        "1. 리드문: AI 혁신과 안전의 균형을 위한 인공지능기본법 고영향 AI 규제 프레임워크",
+        "2. 고영향 AI 판별 기준 및 사전 고지·영향평가·인간 감독(Human Oversight) 거버넌스 개념도",
+        "3. 생성형 AI vs 고영향 AI 사업자 의무 및 위험관리·설명책임 비교표",
+        "4. AI 안전연구소(AISI) 및 민간 자율 검인증(CAT) 연계 실무 제언"
+      ],
+      "core_keywords": "인공지능기본법, 고영향 AI, AI 영향평가, 워터마크 사전고지, AI 안전연구소, 투명성·설명책임",
+      "comparison_table": {
+        "headers": [
+          "구분",
+          "생성형 AI",
+          "고영향 AI (High-Impact AI)"
+        ],
+        "rows": [
+          [
+            "적용 대상",
+            "텍스트·이미지 등 생성 모델",
+            "의료·에너지·채용·대출 등 생명·안전·기본권 중대 영향"
+          ],
+          [
+            "핵심 의무",
+            "생성물 워터마크·AI 활용 사전 고지",
+            "위험관리방안 수립·영향평가 노력·인간 감독·이용자 보호"
+          ],
+          [
+            "검증 방향",
+            "출력 안전성·저작권 필터링",
+            "데이터 편향·설명가능성·비상 정지 통제"
+          ]
+        ]
+      },
+      "model_answer_text": "고영향 AI 사업자는 위험관리체계 수립, 주요 결정 기준 설명, 이용자 보호 및 사람의 관리·감독 체계를 내재화(Ethics by Design)해야 합니다."
+    },
+    {
+      "pred_id": 22,
+      "target_period": "1교시 단답형 (10점)",
+      "domain_name": "[Law/Gov] IT 법제도 · AI거버넌스 · 공공정책",
+      "question_format": "윤리/규범형",
+      "imminence_badge": "2027 출제기준 신설 (AI 윤리·기술사 소양)",
+      "basis": "2027~2030 기술사 필기·면접 'AI 윤리 및 기술사 품위' 강화",
+      "question_header": "AI 윤리 3대 기본원칙(인간 존엄성·사회 공공선·기술 합목적성)과 AI Lifecycle 기반 Ethics by Design 적용 방안",
+      "standard_outline": [
+        "1. 정의: AI 시스템의 사회적 파급력 통제 및 신뢰성 확보를 위한 AI 윤리 10대 핵심요건과 3대 원칙",
+        "2. 기획→학습→추론→운영 전 주기에 윤리 원칙을 내재화하는 Ethics by Design 프레임워크",
+        "3. 주요 AI 윤리 리스크(알고리즘 편향, 블랙박스, 책임 공백) 대응 매트릭스",
+        "4. 기술사로서 발주·감리 현장의 AI 윤리 점검 체크리스트"
+      ],
+      "core_keywords": "AI 윤리기준, Ethics by Design, 알고리즘 편향, 공정성(Fairness), 투명성, 기술사 윤리",
+      "comparison_table": {
+        "headers": [
+          "리스크",
+          "원인",
+          "기술적 완화 방안"
+        ],
+        "rows": [
+          [
+            "데이터 편향",
+            "불균형 학습 표본",
+            "Re-sampling, Fairness Metric 모니터링"
+          ],
+          [
+            "불투명성",
+            "복잡한 딥러닝 블랙박스",
+            "SHAP/LIME 등 XAI 설명기법, Model Card"
+          ]
+        ]
+      },
+      "model_answer_text": "AI 윤리는 선언적 구호에 그치지 않고 데이터 수집~모델 배포(MLOps) 게이트 내 정량 지표(Bias/Fairness/XAI)로 자동 검증되어야 합니다."
+    },
+    {
+      "pred_id": 23,
+      "target_period": "2~4교시 서술형 (25점)",
+      "domain_name": "[SW/Arch] 소프트웨어공학 · 아키텍처 · 테스트",
+      "question_format": "안전공학/아키텍처형",
+      "imminence_badge": "2027 출제기준 신설 (SW 안전성)",
+      "basis": "Q-Net 2027 출제기준 '소프트웨어 안전성 확보 방안' 구체화 반영",
+      "question_header": "자율주행·의료·국방 등 Safety-Critical 시스템의 소프트웨어 안전성(Software Safety) 확보를 위한 STPA 위험원 분석 및 ISO 26262 / IEC 61508 적용 방안",
+      "standard_outline": [
+        "1. 리드문: 단순 결함(Defect)을 넘어 인명·환경 위해를 방지하는 SW 안전공학의 필수성",
+        "2. 제어 루프 기반 STPA(System-Theoretic Process Analysis) 위험원 식별 구조도",
+        "3. 전통적 FTA/FMEA vs STPA 위험 분석 기법 비교표",
+        "4. V-Model 기반 ASIL/SIL 등급별 정적분석·MC/DC 커버리지·감리 검증 제언"
+      ],
+      "core_keywords": "SW 안전성, STPA, FTA/FMEA, ASIL/SIL, ISO 26262, MC/DC 커버리지, Safety Case",
+      "comparison_table": {
+        "headers": [
+          "기법",
+          "분석 관점",
+          "복잡 SW 시스템 적합성"
+        ],
+        "rows": [
+          [
+            "FTA / FMEA",
+            "단일 부품 고장·신뢰도 연쇄 중심",
+            "컴포넌트 상호작용 오류 포착 한계"
+          ],
+          [
+            "STPA",
+            "시스템 제어 구조 내 안전 제약 위반(UCA) 분석",
+            "AI·소프트웨어 통합 제어계 분석에 최적"
+          ]
+        ]
+      },
+      "model_answer_text": "소프트웨어 안전은 개별 모듈 신뢰도를 넘어 전체 제어 루프의 불안전 제어 행위(UCA)를 STPA로 식별하고 MC/DC 테스트 및 Safety Case로 입증해야 합니다."
+    },
+    {
+      "pred_id": 24,
+      "target_period": "2~4교시 서술형 (25점)",
+      "domain_name": "[Sec] 정보보안 · 암호 · 개인정보보호",
+      "question_format": "보안아키텍처형",
+      "imminence_badge": "2027 핵심 국가보안체계 (N2SF)",
+      "basis": "국가 망보안체계(N2SF) 가이드라인 전환에 따른 공공·금융 아키텍처 출제",
+      "question_header": "획일적 물리적 망분리에서 데이터 중요도 기반 차등 통제로 전환하는 국가 망보안체계(N2SF: C/S/O 등급)의 보안 아키텍처 및 클라우드·AI 연계 전략",
+      "standard_outline": [
+        "1. 리드문: AI·SaaS 활용 가로막던 일률적 망분리 한계 극복을 위한 N2SF 패러다임 전환",
+        "2. 기밀(C)·민감(S)·공개(O) 등급별 업무 영역 분할 및 Cross-Domain 정보 흐름 통제 아키텍처",
+        "3. 기존 망분리(물리적 격리) vs N2SF 3대 등급별 보안 통제(인증·접근·데이터) 비교표",
+        "4. 제로트러스트(ZTNA) 및 CDS(Cross-Domain Solution) 연계 단계적 전환 로드맵"
+      ],
+      "core_keywords": "N2SF, 기밀(C)/민감(S)/공개(O), Zero Trust, CDS, 망분리 개선, VDI/RBI",
+      "comparison_table": {
+        "headers": [
+          "등급",
+          "대상 정보",
+          "통제 및 AI·클라우드 활용 방향"
+        ],
+        "rows": [
+          [
+            "Classified (기밀)",
+            "국가안보·외교·핵심 기밀",
+            "엄격한 격리·내부망 전용 환경"
+          ],
+          [
+            "Sensitive (민감)",
+            "대국민 비공개 행정·내부업무",
+            "ZTNA + 가명화/승인 연동 조건부 클라우드"
+          ],
+          [
+            "Open (공개)",
+            "대국민 공개정보·일반 연구",
+            "상용 생성형 AI·SaaS 자유 활용"
+          ]
+        ]
+      },
+      "model_answer_text": "N2SF의 핵심은 모든 데이터를 동일 강도로 막는 대신 C/S/O 등급에 맞춰 Zero Trust와 CDS를 통해 안전하게 외부 AI·클라우드를 활용하는 것입니다."
+    },
+    {
+      "pred_id": 25,
+      "target_period": "1교시 단답형 (10점)",
+      "domain_name": "[NW/Cloud] 네트워크 · 클라우드 · 차세대통신",
+      "question_format": "클라우드인프라형",
+      "imminence_badge": "2027 출제기준 강화 (가상화·인프라)",
+      "basis": "2027~2030 Q-Net '가상화 및 클라우드 인프라 아키텍처' 구체화 반영",
+      "question_header": "전가상화(VM) · 컨테이너(Container) · 마이크로VM(MicroVM, Firecracker)의 격리 구조 비교 및 서버리스·AI 추론 인프라 적용 기준",
+      "standard_outline": [
+        "1. 정의: 하드웨어/OS 자원 추상화 및 멀티테넌트 워크로드 격리를 위한 3대 가상화 패러다임",
+        "2. 하이퍼바이저 vs 호스트 커널 공유 vs 경량 KVM MicroVM 계층 아키텍처 비교도",
+        "3. VM vs 컨테이너 vs MicroVM(Firecracker/Kata) 비교표 (부팅속도·메모리·보안격리)",
+        "4. 워크로드 특성(레거시·MSA·서버리스/AI 샌드박스)별 인프라 선택 기준"
+      ],
+      "core_keywords": "MicroVM, Firecracker, Kata Containers, KVM, 컨테이너 격리, 서버리스 인프라",
+      "comparison_table": {
+        "headers": [
+          "구분",
+          "VM (전가상화)",
+          "Container (Docker)",
+          "MicroVM (Firecracker)"
+        ],
+        "rows": [
+          [
+            "격리 계층",
+            "하드웨어(하이퍼바이저)",
+            "호스트 OS 커널(Namespace/Cgroup)",
+            "초경량 KVM 하이퍼바이저"
+          ],
+          [
+            "콜드스타트/오버헤드",
+            "수십 초 / 높음",
+            "수백 ms / 매우 낮음",
+            "100ms대 / 낮음(서버리스·멀티테넌트 최적)"
+          ]
+        ]
+      },
+      "model_answer_text": "서버리스 함수나 신뢰 불가 AI 코드 샌드박스 실행에서는 컨테이너의 민첩성과 VM 수준의 하드웨어 격리를 결합한 MicroVM이 표준입니다."
+    },
+    {
+      "pred_id": 26,
+      "target_period": "2~4교시 서술형 (25점)",
+      "domain_name": "[AI/Data] 인공지능 · 빅데이터 · 통계",
+      "question_format": "신기술/Agentic AI형",
+      "imminence_badge": "최신 실무 핵심 (Agentic AI · MCP/A2A)",
+      "basis": "멀티 에이전트 오케스트레이션 및 MCP 표준 프로토콜 급부상",
+      "question_header": "자율형 에이전트 시스템(Agentic AI)의 아키텍처 구성요소와 외부 도구·에이전트 간 상호운용성 확보를 위한 MCP(Model Context Protocol) 및 A2A(Agent2Agent) 표준화 전략",
+      "standard_outline": [
+        "1. 리드문: 단순 질의응답 LLM을 넘어 계획·도구실행·자기성찰을 수행하는 Agentic AI 진화",
+        "2. Reasoning Core, Memory(Short/Long-Term), Tool/MCP Client-Server 연동 아키텍처",
+        "3. MCP(모델-도구/컨텍스트 표준) vs A2A(에이전트 간 협업 표준) 비교표",
+        "4. 무한 루프·권한 오남용(Confused Deputy) 방지 및 Human-in-the-Loop 통제 제언"
+      ],
+      "core_keywords": "Agentic AI, MCP, A2A, Tool Use, Short/Long-Term Memory, Human-in-the-Loop",
+      "comparison_table": {
+        "headers": [
+          "프로토콜",
+          "연결 대상",
+          "핵심 역할"
+        ],
+        "rows": [
+          [
+            "MCP",
+            "AI 에이전트 ↔ 외부 도구/데이터소스",
+            "N×M 통합 복잡도를 표준 JSON-RPC 인터페이스로 해결"
+          ],
+          [
+            "A2A",
+            "이기종 AI 에이전트 ↔ AI 에이전트",
+            "Agent Card 기반 역량 탐색·장기 태스크 협업"
+          ]
+        ]
+      },
+      "model_answer_text": "Agentic AI 엔터프라이즈 도입 시 MCP로 도구 결합 복잡도를 낮추되 OAuth2 최소권한 위임과 고위험 액션 HITL 승인을 반드시 강제해야 합니다."
+    },
+    {
+      "pred_id": 27,
+      "target_period": "1교시 단답형 (10점)",
+      "domain_name": "[Sec] 정보보안 · 암호 · 개인정보보호",
+      "question_format": "암호/전환로드맵형",
+      "imminence_badge": "2027 전환 필수 (PQC 크립토 어질리티)",
+      "basis": "Q-Net·KCA 공통 양자내성암호 전환 및 암호 민첩성",
+      "question_header": "양자내성암호(PQC) 전환을 위한 암호 민첩성(Crypto-Agility) 및 하이브리드 PQC(전통 암호+PQC 결합) 구축 방안",
+      "standard_outline": [
+        "1. 정의: Harvest Now Decrypt Later 위협 대응과 알고리즘 무중단 교체를 지원하는 Crypto-Agility",
+        "2. CBOM(암호화 자재명세서) 식별 → 하이브리드 키 교환(X25519+ML-KEM) → 순수 PQC 이행 로드맵",
+        "3. 기존 하드코딩 암호 구조 vs Crypto-Agility 기반 추상화 아키텍처 비교표",
+        "4. 인증서 크기 증가에 따른 네트워크 MTU·핸드셰이크 성능 영향 점검 제언"
+      ],
+      "core_keywords": "Crypto-Agility, CBOM, Hybrid PQC, ML-KEM, Harvest Now Decrypt Later",
+      "comparison_table": {
+        "headers": [
+          "구분",
+          "전통 고정 암호 구현",
+          "Crypto-Agility 아키텍처"
+        ],
+        "rows": [
+          [
+            "교체 방식",
+            "코드 수정·재컴파일 필수",
+            "정책/설정 기반 동적 알고리즘 스위칭"
+          ],
+          [
+            "가시성",
+            "산재된 키·알고리즘 파악 불가",
+            "CBOM 기반 전사 암호 자산 식별"
+          ]
+        ]
+      },
+      "model_answer_text": "PQC 전환의 핵심은 단일 알고리즘 적용이 아니라 CBOM으로 전사 암호 자산을 식별하고 하이브리드 구간을 거쳐 무중단 교체 가능한 Crypto-Agility를 갖추는 것입니다."
+    },
+    {
+      "pred_id": 28,
+      "target_period": "1교시 단답형 (10점)",
+      "domain_name": "[ITBiz/PM] 프로젝트관리 · IT경영 · 감리 · BPR",
+      "question_format": "감리/직업윤리형",
+      "imminence_badge": "2027 출제기준 강화 (기술사 소양·감리)",
+      "basis": "2027~2030 기술사 사회 파급력·직업윤리·감리 의사결정 평가",
+      "question_header": "정보시스템 감리 현장 및 공공 IT 사업에서 발주자의 부당한 보안·품질 검증 생략 요구 발생 시 기술사의 직업윤리적 의사결정 절차 및 리스크 거버넌스",
+      "standard_outline": [
+        "1. 정의: 기술사법상 성실·품위 유지와 공공 안전·복리 최우선 원칙 기반의 전문가 책임",
+        "2. 법적 근거 확인 → 정량 위험 분석 → 단계적 오픈 등 현실 대안 제시 → 공식 문서화 4단계 프로세스",
+        "3. 무원칙 수용 vs 일방 중단 vs 단계적 대안 합의 비교표",
+        "4. 감리 시정조치 이행 확인 및 사후 감사 추적성 확보 방안"
+      ],
+      "core_keywords": "기술사 윤리, 공공 복리, 감리 시정조치, 리스크 수용/전가/완화, 단계적 이행",
+      "comparison_table": {
+        "headers": [
+          "대응 전략",
+          "단기 일정",
+          "법적/보안 리스크"
+        ],
+        "rows": [
+          [
+            "검증 생략 강행",
+            "준수",
+            "법규 위반·대규모 침해사고 책임"
+          ],
+          [
+            "핵심기능 우선+보안선행",
+            "최소 조정",
+            "법적 의무 준수 및 단계적 리스크 통제"
+          ]
+        ]
+      },
+      "model_answer_text": "기술사는 발주자의 부당 요구에 대해 법규와 공공 안전 기준을 근거로 수용 불가 원칙을 명확히 하되, 단계적 전환과 필수 보안점검 병행이라는 현실적 대안을 제시해야 합니다."
+    },
+    {
+      "pred_id": 29,
+      "target_period": "2~4교시 서술형 (25점)",
+      "domain_name": "[DB] 데이터베이스 · 데이터모델링 · 분산데이터",
+      "question_format": "데이터/AI인프라형",
+      "imminence_badge": "2027 AI·데이터 융합 (벡터 DB · Lakehouse)",
+      "basis": "RAG·생성형 AI 확장에 따른 멀티모달 데이터 아키텍처 핵심",
+      "question_header": "대규모 기업 RAG(Retrieval-Augmented Generation)를 위한 Hybrid Search(BM25+Vector DB) 인덱싱(HNSW vs IVF) 및 Apache Iceberg 기반 Data Lakehouse 연계 아키텍처",
+      "standard_outline": [
+        "1. 리드문: 비정형 임베딩 검색(Vector)과 정형 데이터 거버넌스(Lakehouse)의 통합 필요성",
+        "2. Iceberg 스냅샷 CDC → 청킹·임베딩 파이프라인 → HNSW+BM25 RRF(Reciprocal Rank Fusion) 아키텍처",
+        "3. Vector Index(HNSW vs IVF-PQ) 및 Hybrid Search 결합 방식 비교표",
+        "4. 문서 단위 ACL(접근통제) 동기화 및 벡터 인덱스 드리프트 방지 제언"
+      ],
+      "core_keywords": "Vector DB, HNSW, IVF-PQ, Hybrid Search, RRF, Apache Iceberg, Lakehouse",
+      "comparison_table": {
+        "headers": [
+          "인덱스",
+          "메모리/속도",
+          "적합 워크로드"
+        ],
+        "rows": [
+          [
+            "HNSW",
+            "높은 메모리 사용, 매우 높은 Recall·초고속 탐색",
+            "실시간 고정확도 프로덕션 RAG"
+          ],
+          [
+            "IVF-PQ",
+            "양자화로 메모리 대폭 절감, 대용량 수억 건 적합",
+            "메모리 제약 하의 초거대 벡터 컬렉션"
+          ]
+        ]
+      },
+      "model_answer_text": "실무 RAG 정확도는 단순 벡터 유사도만으로는 부족하므로 어휘 검색(BM25)과 의미 검색(HNSW)을 RRF로 결합하고 ACL 메타데이터 필터를 강제해야 합니다."
+    },
+    {
+      "pred_id": 30,
+      "target_period": "1교시 단답형 (10점)",
+      "domain_name": "[CA/OS] 컴퓨터구조 · 운영체제 · 양자컴퓨팅",
+      "question_format": "신기술/기초구조형",
+      "imminence_badge": "2027 출제기준 (AI반도체·가속기)",
+      "basis": "고성능 AI 추론·학습을 위한 NPU·CXL·PIM 메모리 아키텍처",
+      "question_header": "대규모 AI 모델의 메모리 대역폭 병목(Memory Wall) 해소를 위한 CXL(Compute Express Link) 3.x 메모리 풀링과 HBM / PIM(Processing-in-Memory) 아키텍처 비교",
+      "standard_outline": [
+        "1. 정의: 폰 노이만 구조의 데이터 이동 병목을 극복하는 차세대 AI 메모리·인터커넥트 기술",
+        "2. PCIe 6.0 기반 CXL 캐시 일관성(CXL.cache/mem) 및 메모리 풀 공유 구조도",
+        "3. HBM vs CXL Memory Pooling vs PIM 비교표 (대역폭·용량확장·연산위치)",
+        "4. LLM Prefill(연산집약) vs Decode(메모리대역폭집약) 단계별 이기종 가속기 배치 전략"
+      ],
+      "core_keywords": "CXL 3.x, HBM, PIM, Memory Wall, LLM KV-Cache, 이기종 컴퓨팅",
+      "comparison_table": {
+        "headers": [
+          "기술",
+          "핵심 해결 과제",
+          "주요 적용 구간"
+        ],
+        "rows": [
+          [
+            "HBM",
+            "TSV 적층을 통한 초고대역폭 확보",
+            "GPU/NPU 내부 고속 연산 메모리"
+          ],
+          [
+            "CXL",
+            "서로 다른 가속기/서버 간 대용량 메모리 풀 공유",
+            "KV-Cache 확장·메모리 탄력 할당"
+          ],
+          [
+            "PIM",
+            "메모리 내부 연산기 배치로 데이터 이동 최소화",
+            "Decode 등 메모리 바운드 LLM 추론"
+          ]
+        ]
+      },
+      "model_answer_text": "LLM 서빙 비용 최적화는 연산 위주 Prefill과 메모리 대역폭 위주 Decode 특성을 구분해 HBM·CXL·PIM 자원을 적재적소에 조합하는 데 있습니다."
     }
   ]
 }

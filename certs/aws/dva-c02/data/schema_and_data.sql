@@ -1,67 +1,24 @@
 BEGIN TRANSACTION;
-CREATE TABLE categories_domain (
-        domain_id INTEGER PRIMARY KEY,
-        domain_code TEXT NOT NULL UNIQUE,
-        domain_name TEXT NOT NULL,
-        weight_pct INTEGER NOT NULL,
-        description TEXT NOT NULL
-    );
-INSERT INTO "categories_domain" VALUES(1,'D1_DEV','Domain 1: Development with AWS Services (32%)',32,'Lambda, API Gateway, DynamoDB(GSI/LSI/RCU/WCU), Step Functions, SQS/SNS/EventBridge, Kinesis, AppSync');
-INSERT INTO "categories_domain" VALUES(2,'D2_SEC','Domain 2: Security (26%)',26,'IAM Roles/Policies, STS, KMS Envelope Encryption, Secrets Manager, Parameter Store, Cognito, SigV4');
-INSERT INTO "categories_domain" VALUES(3,'D3_DEP','Domain 3: Deployment (24%)',24,'AWS SAM, CodeBuild/CodePipeline/CodeDeploy(Blue-Green/Canary), Elastic Beanstalk, CloudFormation, ECS/ECR');
-INSERT INTO "categories_domain" VALUES(4,'D4_OPT','Domain 4: Troubleshooting & Optimization (18%)',18,'AWS X-Ray, CloudWatch Logs Insights/EMF/Agent, DynamoDB Accelerator(DAX), ElastiCache, 오류 코드 진단');
-CREATE TABLE categories_qtype (
-        qtype_id INTEGER PRIMARY KEY,
-        qtype_code TEXT NOT NULL UNIQUE,
-        qtype_name TEXT NOT NULL,
-        is_multi_select INTEGER NOT NULL,
-        description TEXT NOT NULL
-    );
+CREATE TABLE categories_domain (domain_id INTEGER PRIMARY KEY, domain_code TEXT NOT NULL UNIQUE, domain_name TEXT NOT NULL, weight_pct INTEGER NOT NULL, description TEXT NOT NULL);
+INSERT INTO "categories_domain" VALUES(1,'D1_DEV','Domain 1: Development with AWS Services (30%)',30,'AWS Lambda, API Gateway, DynamoDB, Bedrock SDK, EventBridge, Step Functions 기반 서버리스 및 AI 통합 개발');
+INSERT INTO "categories_domain" VALUES(2,'D2_SEC','Domain 2: Security (26%)',26,'IAM STS/Role, Cognito, KMS, Secrets Manager, Bedrock Guardrails, API Gateway Authorizer 보안 구현');
+INSERT INTO "categories_domain" VALUES(3,'D3_TEST_DEP','Domain 3: Testing and Deployment (22%)',22,'AWS SAM, CloudFormation, CodePipeline, CodeDeploy, AppConfig Feature Flags, Q Developer·Unit/Integration 테스트');
+INSERT INTO "categories_domain" VALUES(4,'D4_TROUBLE_OPT','Domain 4: Troubleshooting and Optimization (22%)',22,'CloudWatch Logs Insights/EMF/X-Ray, AWS Lambda SnapStart/Powertools, DynamoDB DAX/GSI 최적화 및 디버깅');
+CREATE TABLE categories_qtype (qtype_id INTEGER PRIMARY KEY, qtype_code TEXT NOT NULL UNIQUE, qtype_name TEXT NOT NULL, is_multi_select INTEGER NOT NULL, description TEXT NOT NULL);
 INSERT INTO "categories_qtype" VALUES(1,'SINGLE','단일 선택 (Single Choice)',0,'4지선다 중 가장 적합한 정답 1개 선택');
 INSERT INTO "categories_qtype" VALUES(2,'MULTI2','복수 선택 (Select TWO)',1,'5지선다 중 조건을 충족하는 정답 2개 선택');
-CREATE TABLE domain_analytics (
-        domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id),
-        domain_name TEXT NOT NULL,
-        weight_pct INTEGER NOT NULL,
-        total_questions INTEGER NOT NULL,
-        share_pct REAL NOT NULL,
-        single_count INTEGER NOT NULL,
-        multi_count INTEGER NOT NULL,
-        official_pdf_count INTEGER NOT NULL,
-        guide_core_count INTEGER NOT NULL
-    );
-INSERT INTO "domain_analytics" VALUES(1,'Domain 1: Development with AWS Services (32%)',32,27,31.8,26,1,3,24);
-INSERT INTO "domain_analytics" VALUES(2,'Domain 2: Security (26%)',26,22,25.9,18,4,5,17);
-INSERT INTO "domain_analytics" VALUES(3,'Domain 3: Deployment (24%)',24,20,23.5,20,0,0,20);
-INSERT INTO "domain_analytics" VALUES(4,'Domain 4: Troubleshooting & Optimization (18%)',18,16,18.8,15,1,2,14);
-CREATE TABLE exam_rounds (
-        round_id INTEGER PRIMARY KEY,
-        round_title TEXT NOT NULL,
-        source_type TEXT NOT NULL,
-        question_count INTEGER NOT NULL,
-        description TEXT NOT NULL
-    );
+CREATE TABLE domain_analytics (domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id), domain_name TEXT NOT NULL, weight_pct INTEGER NOT NULL, total_questions INTEGER NOT NULL, share_pct REAL NOT NULL, single_count INTEGER NOT NULL, multi_count INTEGER NOT NULL, official_pdf_count INTEGER NOT NULL, guide_core_count INTEGER NOT NULL);
+INSERT INTO "domain_analytics" VALUES(1,'Domain 1: Development with AWS Services (30%)',30,33,31.4,31,2,3,30);
+INSERT INTO "domain_analytics" VALUES(2,'Domain 2: Security (26%)',26,27,25.7,22,5,5,22);
+INSERT INTO "domain_analytics" VALUES(3,'Domain 3: Testing and Deployment (22%)',22,24,22.9,23,1,0,24);
+INSERT INTO "domain_analytics" VALUES(4,'Domain 4: Troubleshooting and Optimization (22%)',22,21,20.0,19,2,2,19);
+CREATE TABLE exam_rounds (round_id INTEGER PRIMARY KEY, round_title TEXT NOT NULL, source_type TEXT NOT NULL, question_count INTEGER NOT NULL, description TEXT NOT NULL);
 INSERT INTO "exam_rounds" VALUES(1,'공식 Sample PDF (10문항)','AWS Official Sample Questions PDF',10,'AWS 공식 DVA-C02 Sample Questions PDF 전 문항 (원문 선택지 + 한국어 핵심 요약/해설)');
 INSERT INTO "exam_rounds" VALUES(2,'실전 세트 1회 — 개발·보안·배포 핵심 (25문항)','DVA-C02 공식 Exam Guide 도메인 핵심문제',25,'Lambda/API Gateway/DynamoDB, IAM/KMS/STS, SAM/CodeDeploy, X-Ray/DAX 균형 출제');
 INSERT INTO "exam_rounds" VALUES(3,'실전 세트 2회 — 서버리스·CI/CD·컨테이너 (25문항)','DVA-C02 공식 Exam Guide 도메인 핵심문제',25,'Kinesis/EventBridge/Step Functions, SigV4/Cognito/VPC, CodePipeline/CloudFormation/Beanstalk');
 INSERT INTO "exam_rounds" VALUES(4,'실전 세트 3회 — 트러블슈팅·최적화 종합 (25문항)','DVA-C02 공식 Exam Guide 도메인 핵심문제',25,'SnapStart/DLQ Redrive/Transactions, Permissions Boundary, CloudWatch Logs Insights/ElastiCache/오류 진단');
-CREATE TABLE questions (
-        question_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id),
-        question_no INTEGER NOT NULL,
-        domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id),
-        qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id),
-        select_count INTEGER NOT NULL,
-        title TEXT NOT NULL,
-        question_text TEXT NOT NULL,
-        code_or_log TEXT DEFAULT '',
-        options_json TEXT NOT NULL,
-        correct_keys_json TEXT NOT NULL,
-        answer_text TEXT NOT NULL,
-        core_keywords TEXT NOT NULL,
-        explanation TEXT NOT NULL,
-        source TEXT NOT NULL
-    );
+INSERT INTO "exam_rounds" VALUES(5,'실전 세트 4회 — DVA-C03 (2026.12 개정) AI 개발·클라우드 네이티브 (20문항)','DVA-C03 공식 Exam Guide 핵심문제',20,'DVA-C03(2026.12 시행) 4대 도메인(30/26/22/22%): Amazon Bedrock SDK, Q Developer, Lambda SnapStart/Response Streaming, EventBridge Pipes, EMF');
+CREATE TABLE questions (question_id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id), question_no INTEGER NOT NULL, domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id), qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id), select_count INTEGER NOT NULL, title TEXT NOT NULL, question_text TEXT NOT NULL, code_or_log TEXT DEFAULT '', options_json TEXT NOT NULL, correct_keys_json TEXT NOT NULL, answer_text TEXT NOT NULL, core_keywords TEXT NOT NULL, explanation TEXT NOT NULL, source TEXT NOT NULL);
 INSERT INTO "questions" VALUES(1,1,1,2,1,1,'[공식 샘플 #1] RDS MySQL 자격증명 보안 저장 및 자동 로테이션 (Secrets Manager)','A company is migrating a legacy application to Amazon EC2 instances. The application uses a user name and password that are stored in the source code to connect to a MySQL database. The company will migrate the database to an Amazon RDS for MySQL DB instance. As part of the migration, the company needs to implement a secure way to store and automatically rotate the database credentials.
 
 Which solution will meet these requirements?
@@ -270,36 +227,60 @@ INSERT INTO "questions" VALUES(82,4,82,4,1,1,'DynamoDB `ProvisionedThroughputExc
 INSERT INTO "questions" VALUES(83,4,83,4,1,1,'Lambda `Task timed out` 및 메모리/CPU 비례 할당 성능 최적화','대용량 이미지 리사이징 및 암호화 해시 연산(CPU-bound)을 수행하는 Lambda 함수가 메모리 128MB, 타임아웃 10초 설정에서 빈번하게 `Task timed out after 10.00 seconds` 에러로 실패한다. 메모리를 1,024MB로 늘려 테스트했더니 실행 시간이 1.2초로 단축되었고 오히려 건당 비용도 감소했다. 그 이유는?','','[{"key": "A", "text": "AWS Lambda는 할당된 **메모리 크기에 비례하여 vCPU 성능과 네트워크 대역폭을 함께 할당**하기 때문에(1,769MB에서 1 vCPU) CPU 집약적 작업 시간이 크게 줄어 총 GB-sec 비용이 감소할 수 있다."}, {"key": "B", "text": "메모리를 늘리면 10초 타임아웃 제한이 자동으로 15분으로 변경되기 때문이다."}, {"key": "C", "text": "1,024MB 이상부터는 Lambda CPU 과금이 무료이기 때문이다."}, {"key": "D", "text": "메모리를 늘리면 S3 버킷이 자동으로 SSD 캐싱으로 전환되기 때문이다."}]','["A"]','A) AWS Lambda는 할당된 **메모리 크기에 비례하여 vCPU 성능과 네트워크 대역폭을 함께 할당**하기 때문에(1,769MB에서 1 vCPU) CPU 집약적 작업 시간이 크게 줄어 총 GB-sec 비용이 감소할 수 있다.','Lambda Memory, vCPU Scaling, Power Tuning, GB-seconds, Task timed out','AWS Lambda는 CPU를 직접 설정하는 대신 **Memory 설정(128MB ~ 10,240MB)**에 비례해 vCPU 코어와 네트워크 대역폭을 할당합니다(약 1,769MB = 1 vCPU). 따라서 CPU-bound 작업에서는 메모리를 높여 실행 시간을 대폭 줄이면 `메모리 × 시간(GB-sec)` 총 비용이 오히려 낮아질 수 있으며, **AWS Lambda Power Tuning** 오픈소스 도구를 통해 최적 비용·성능 균형점을 찾을 수 있습니다.','DVA-C02 공식 Exam Guide 도메인 핵심문제');
 INSERT INTO "questions" VALUES(84,4,84,4,1,1,'API Gateway 403 Missing Authentication Token vs Invalid API Key 원인 진단','클라이언트가 API Gateway REST API(`https://xxx.execute-api.us-east-1.amazonaws.com/prod/items`)를 호출하려다 실수로 경로 끝에 `/item`(단수)으로 오타를 내어 `GET` 요청을 보냈는데, **HTTP 403 `{"message": "Missing Authentication Token"}`** 응답이 돌아왔다. 이 메시지가 발생하는 대표적인 원인은?','','[{"key": "A", "text": "API Key가 필수인데 `x-api-key` 헤더를 누락했다. (이 경우 `Forbidden` 반환)"}, {"key": "B", "text": "요청한 리소스 경로(`/item`) 또는 HTTP 메서드가 API Gateway Stage에 **정의·배포되어 있지 않은 경우**에도 보안상 404 대신 `403 Missing Authentication Token`을 반환한다."}, {"key": "C", "text": "KMS 키가 비활성화되었기 때문이다."}, {"key": "D", "text": "Lambda 함수 내부에서 `KeyError` 예외가 발생했기 때문이다."}]','["B"]','B) 요청한 리소스 경로(`/item`) 또는 HTTP 메서드가 API Gateway Stage에 **정의·배포되어 있지 않은 경우**에도 보안상 404 대신 `403 Missing Authentication Token`을 반환한다.','API Gateway, 403 Missing Authentication Token, Undefined Resource, Stage Deployment','API Gateway 트러블슈팅의 대표 함정 문제입니다! 존재하지 않는 API 경로를 호출하거나, 메서드를 수정한 뒤 **Deploy API(Stage 재배포)**를 하지 않았거나, 루트 URL만 호출해 매칭되는 리소스·메서드가 없을 때 API Gateway는 공격자에게 경로 존재 여부를 노출하지 않기 위해 `403 Missing Authentication Token`을 반환합니다.','DVA-C02 공식 Exam Guide 도메인 핵심문제');
 INSERT INTO "questions" VALUES(85,4,85,4,1,1,'AWS Lambda Insights를 활용한 서버리스 시스템 리소스·콜드스타트 심층 진단','프로덕션 Lambda 함수들에서 간헐적인 메모리 스파이크(`Runtime.ExitError` OOM), 파일 디스크립터 누수, 네트워크 송수신 지연, 콜드 스타트 비율을 함수 코드 수정 없이 시스템 레벨(CPU, Memory, Network, Init Duration) 대시보드로 추적하고 싶다. 활성화해야 할 모니터링 기능은?','','[{"key": "A", "text": "**Amazon CloudWatch Lambda Insights** (Lambda Insights Extension Layer 추가 + 실행 역할에 `CloudWatchLambdaInsightsExecutionRolePolicy` 연결)"}, {"key": "B", "text": "VPC Flow Logs만 활성화"}, {"key": "C", "text": "AWS Trusted Advisor만 조회"}, {"key": "D", "text": "CloudFormation Drift Detection 실행"}]','["A"]','A) **Amazon CloudWatch Lambda Insights** (Lambda Insights Extension Layer 추가 + 실행 역할에 `CloudWatchLambdaInsightsExecutionRolePolicy` 연결)','CloudWatch Lambda Insights, Extension Layer, Memory Spike, OOM, Monitoring','**CloudWatch Lambda Insights**는 Lambda Insights 확장 계층(Extension Layer)과 모니터링 권한을 활성화하면 각 함수 호출의 CPU 사용 시간, 실제 메모리 사용률(Max Memory Used vs Allocated), 네트워크 바이트, 콜드 스타트 지속 시간 등 시스템 수준 지표를 자동 수집해 CloudWatch 자동 대시보드로 시각화해 줍니다.','DVA-C02 공식 Exam Guide 도메인 핵심문제');
-CREATE VIEW v_mode_exam AS
-    SELECT q.question_id, q.round_id, r.round_title, q.question_no,
-           q.domain_id, d.domain_code, d.domain_name, d.weight_pct,
-           q.qtype_id, t.qtype_name, t.is_multi_select, q.select_count,
-           q.title, q.question_text, q.code_or_log, q.options_json, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id
-    JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
-CREATE VIEW v_mode_compare AS
-    SELECT q.question_id, q.round_id, r.round_title, q.question_no,
-           q.domain_id, d.domain_code, d.domain_name, d.weight_pct,
-           q.qtype_id, t.qtype_name, t.is_multi_select, q.select_count,
-           q.title, q.question_text, q.code_or_log, q.options_json,
-           q.correct_keys_json, q.answer_text, q.core_keywords, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id
-    JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
-CREATE VIEW v_mode_explanation AS
-    SELECT q.question_id, q.round_id, r.round_title, q.question_no,
-           q.domain_id, d.domain_code, d.domain_name, d.weight_pct,
-           q.qtype_id, t.qtype_name, t.is_multi_select, q.select_count,
-           q.title, q.question_text, q.code_or_log, q.options_json,
-           q.correct_keys_json, q.answer_text, q.core_keywords,
-           q.explanation, q.source
-    FROM questions q
-    JOIN exam_rounds r ON q.round_id = r.round_id
-    JOIN categories_domain d ON q.domain_id = d.domain_id
-    JOIN categories_qtype t ON q.qtype_id = t.qtype_id;
+INSERT INTO "questions" VALUES(86,5,1,1,1,1,'[DVA-C03 #1] Amazon Bedrock Runtime Converse API로 다중 파운데이션 모델 통합','A developer is building an AI summarization microservice that must switch seamlessly between Anthropic Claude and Amazon Nova foundation models without rewriting request/response parsing code for each model provider.
+
+Which Amazon Bedrock API operation meets this requirement?','','[{"key": "A", "text": "Amazon Bedrock Runtime Converse / ConverseStream API"}, {"key": "B", "text": "Amazon S3 Multipart Upload API"}, {"key": "C", "text": "AWS Glue StartJobRun API"}, {"key": "D", "text": "Amazon EC2 RunInstances API"}]','["A"]','A) Amazon Bedrock Runtime Converse / ConverseStream API','Amazon Bedrock, Converse API, Multi-model, GenAI SDK','정답: A
+• Bedrock Runtime `Converse` / `ConverseStream` API는 모델 제공사마다 다른 페이로드 형식을 단일 표준 인터페이스로 추상화해 모델 전환 비용을 없앱니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(87,5,2,1,1,1,'[DVA-C03 #2] AWS Lambda Response Streaming으로 첫 바이트 지연(TTFB) 단축','서버리스 API에서 대용량 CSV/LLM 텍스트 응답을 생성할 때 일반 Lambda 6MB 페이로드 제한과 10초대 첫 바이트 지연(TTFB) 문제를 해결해 토큰을 생성 즉시 스트리밍 반환하려면?','','[{"key": "A", "text": "Lambda Response Streaming + Function URL / API Gateway HTTP 응답 스트리밍 적용"}, {"key": "B", "text": "Lambda 메모리를 128MB로 하향"}, {"key": "C", "text": "DynamoDB 테이블에 Base64 저장 후 5분 주기 폴링"}, {"key": "D", "text": "SQS Standard Queue로 HTTP 응답 직접 반환"}]','["A"]','A) Lambda Response Streaming + Function URL / API Gateway HTTP 응답 스트리밍 적용','Lambda Response Streaming, TTFB, 6MB Limit, Function URL','정답: A
+• Lambda Response Streaming은 최대 20MB까지 점진적 스트리밍 응답을 지원하며, LLM 추론 등 긴 응답에서 TTFB를 수백 ms대로 획기적으로 낮춥니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(88,5,3,1,1,1,'[DVA-C03 #3] EventBridge Pipes로 DynamoDB Streams → SQS 직접 연계(Glue 코드 제거)','DynamoDB Streams의 특정 `eventName == INSERT` 레코드만 필터링하고 필드를 일부 변환한 뒤 SQS FIFO 큐로 전달하려 합니다. 중간에 커스텀 Lambda 폴러 코드를 작성·유지보수하지 않는 서버리스 패턴은?','','[{"key": "A", "text": "Amazon EventBridge Pipes (Source: DynamoDB Streams → Filter/Enrichment → Target: SQS FIFO)"}, {"key": "B", "text": "EC2 Auto Scaling Group에서 Python while-loop 데몬 실행"}, {"key": "C", "text": "AWS Batch 컨테이너 1분 주기 크론 실행"}, {"key": "D", "text": "Amazon Redshift UNLOAD 스크립트"}]','["A"]','A) Amazon EventBridge Pipes (Source: DynamoDB Streams → Filter/Enrichment → Target: SQS FIFO)','EventBridge Pipes, DynamoDB Streams, Filter, Zero-Code','정답: A
+• EventBridge Pipes는 Point-to-Point 소스와 대상을 연결하며 내장 이벤트 필터링·Step Functions/API Enrichment를 Lambda 글루 코드 없이 제공합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(89,5,4,1,2,2,'[DVA-C03 #4] Step Functions Distributed Map으로 S3 수백만 파일 병렬 처리 (2개 선택)','A developer must process 5 million JSON files stored in an Amazon S3 bucket within 15 minutes using AWS Lambda functions.
+
+Which TWO Step Functions Distributed Map features support this scale cleanly?','','[{"key": "A", "text": "Iterate directly over an S3 prefix or S3 Inventory manifest with up to 10,000 concurrent child executions."}, {"key": "B", "text": "Export execution batch outputs automatically back to an S3 location for large result payloads."}, {"key": "C", "text": "Limit concurrency strictly to 40 parallel iterations using Standard Map only."}, {"key": "D", "text": "Store all 5 million JSON files inside a single Step Functions state payload (256 KB)."}, {"key": "E", "text": "Disable IAM permissions on child workflow executions."}]','["A", "B"]','A) Iterate directly over an S3 prefix or S3 Inventory manifest with up to 10,000 concurrent child executions.
+B) Export execution batch outputs automatically back to an S3 location for large result payloads.','Step Functions Distributed Map, S3 Batch, MaxConcurrency 10000','정답: A, B
+• Step Functions Distributed Map은 최대 10,000개 동시 하위 실행과 256KB 상태 크기 제약을 우회하는 S3 결과 내보내기를 네이티브 지원합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(90,5,5,1,1,1,'[DVA-C03 #5] Amazon Bedrock Knowledge Bases(RAG) SDK RetrieveAndGenerate 활용','사내 규정 PDF 문서를 S3에 적재한 뒤 별도 벡터 DB 인프라 구축·청킹·임베딩 코드 없이 단일 API 호출로 출처 인용 포함 RAG 응답을 얻으려면?','','[{"key": "A", "text": "Amazon Bedrock Knowledge Bases (`RetrieveAndGenerate` API)"}, {"key": "B", "text": "Amazon RDS MySQL LIKE ''%keyword%'' 쿼리"}, {"key": "C", "text": "AWS CloudFormation ValidateTemplate API"}, {"key": "D", "text": "Amazon Route 53 Hosted Zone"}]','["A"]','A) Amazon Bedrock Knowledge Bases (`RetrieveAndGenerate` API)','Bedrock Knowledge Bases, RAG, RetrieveAndGenerate, OpenSearch Serverless','정답: A
+• Bedrock Knowledge Bases는 S3 문서의 자동 청킹·임베딩·벡터 검색 및 `RetrieveAndGenerate` 단일 API 출처 기반 응답을 완전 관리형으로 제공합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(91,5,6,1,1,1,'[DVA-C03 #6] DynamoDB Event Source Mapping 필터링으로 불필요 Lambda 호출 비용 절감','DynamoDB Streams가 연결된 Lambda 함수가 `MODIFY`나 `REMOVE` 이벤트에도 매번 트리거되어 호출 비용이 낭비됩니다. Lambda 코드가 실행되기 전에 AWS 측에서 `INSERT`이면서 `status == ''PAID''`인 이벤트만 필터링하려면?','','[{"key": "A", "text": "Lambda Event Source Mapping에 FilterCriteria JSON 패턴 설정"}, {"key": "B", "text": "Lambda 핸들러 내부 첫 줄에 if문 배치 (호출 요금 발생)"}, {"key": "C", "text": "DynamoDB GSI 삭제"}, {"key": "D", "text": "S3 Lifecycle 규칙 추가"}]','["A"]','A) Lambda Event Source Mapping에 FilterCriteria JSON 패턴 설정','Lambda Event Source Mapping, FilterCriteria, DynamoDB Streams','정답: A
+• Event Source Mapping 레벨의 FilterCriteria는 조건 불일치 이벤트를 Lambda 호출 전에 폐기하므로 불필요한 Lambda 실행 시간 및 호출 요금이 0원이 됩니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(92,5,7,2,1,1,'[DVA-C03 #7] Amazon Bedrock Guardrails로 프롬프트 인젝션 및 PII 유출 차단','생성형 AI 챗봇 개발 시 사용자가 시스템 프롬프트 탈취(Prompt Injection)를 시도하거나 모델 응답에 주민등록번호·금지 주제가 포함되는 것을 애플리케이션 계층에서 일관되게 차단·마스킹하려면?','','[{"key": "A", "text": "Amazon Bedrock Guardrails 생성 후 ApplyGuardrail 또는 InvokeModel 파라미터에 연결"}, {"key": "B", "text": "CloudFront Cache Policy TTL 상향"}, {"key": "C", "text": "EC2 Security Group 443 포트 차단"}, {"key": "D", "text": "DynamoDB TTL을 1일로 설정"}]','["A"]','A) Amazon Bedrock Guardrails 생성 후 ApplyGuardrail 또는 InvokeModel 파라미터에 연결','Bedrock Guardrails, Prompt Attack, PII Masking, GenAI Security','정답: A
+• Amazon Bedrock Guardrails는 유해 콘텐츠·거부 주제·프롬프트 공격(Prompt Attack) 탐지 및 PII 익명화/차단을 모델과 독립적인 정책으로 강제합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(93,5,8,2,1,1,'[DVA-C03 #8] API Gateway HTTP API + Cognito JWT Authorizer 최소 지연 인증','SPA 웹 앱이 Amazon Cognito User Pools에서 발급받은 JWT Access Token을 검증해 백엔드 Lambda를 호출하려 합니다. 커스텀 Authorizer Lambda 유지보수 비용과 콜드 스타트 지연을 없애려면?','','[{"key": "A", "text": "API Gateway HTTP API에 네이티브 JWT Authorizer(Cognito Issuer URL + Audience) 구성"}, {"key": "B", "text": "모든 Lambda 함수 안에 RSA 공개키 하드코딩"}, {"key": "C", "text": "Cognito User Pool 비밀번호 평문 헤더 전송"}, {"key": "D", "text": "VPC NACL에 JWT 정규표현식 등록"}]','["A"]','A) API Gateway HTTP API에 네이티브 JWT Authorizer(Cognito Issuer URL + Audience) 구성','API Gateway HTTP API, JWT Authorizer, Cognito, Zero Lambda','정답: A
+• API Gateway HTTP API의 네이티브 JWT Authorizer는 별도 Authorizer Lambda 호출 없이 Cognito JWKS를 자동 검증해 지연 시간과 비용을 크게 절감합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(94,5,9,2,1,1,'[DVA-C03 #9] IAM Roles Anywhere로 온프레미스 개발 서버에 단기 STS 자격증명 발급','외부 온프레미스 빌드 에이전트가 정적 IAM Access Key를 파일로 보관하지 않고, 사내 X.509 클라이언트 인증서(PKI)를 기반으로 AWS STS 임시 자격증명을 발급받아 ECR·S3에 접근하려면?','','[{"key": "A", "text": "IAM Roles Anywhere (Private CA / Trust Anchor + Profile) 구성"}, {"key": "B", "text": "Root 계정 Access Key 생성 및 환경변수 영구 저장"}, {"key": "C", "text": "EC2 Key Pair(.pem)를 빌드 스크립트에 커밋"}, {"key": "D", "text": "S3 버킷 AllUsers Public Write 허용"}]','["A"]','A) IAM Roles Anywhere (Private CA / Trust Anchor + Profile) 구성','IAM Roles Anywhere, STS Temporary Credentials, X.509','정답: A
+• IAM Roles Anywhere는 AWS 외부 워크로드가 X.509 인증서를 제시하면 IAM Role을 Assume해 단기 STS 자격증명을 받도록 해 정적 Access Key 제거가 가능합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(95,5,10,2,2,2,'[DVA-C03 #10] AWS KMS Client-Side Encryption vs Envelope Encryption 개발 패턴 (2개 선택)','A developer must encrypt sensitive 250 MB medical records before uploading to S3 and cannot send plaintext data keys over the network repeatedly.
+
+Which TWO AWS KMS Envelope Encryption practices apply?','','[{"key": "A", "text": "Call KMS `GenerateDataKey` to receive a plaintext data key and an encrypted data key."}, {"key": "B", "text": "Encrypt the 250 MB payload locally with the plaintext data key, store the encrypted data key as metadata/envelope, and wipe the plaintext key from memory."}, {"key": "C", "text": "Pass the entire 250 MB payload directly to the KMS `Encrypt` API call (4 KB limit)."}, {"key": "D", "text": "Store the plaintext data key unencrypted next to the S3 object name."}, {"key": "E", "text": "Hardcode one static AES key inside container image layers."}]','["A", "B"]','A) Call KMS `GenerateDataKey` to receive a plaintext data key and an encrypted data key.
+B) Encrypt the 250 MB payload locally with the plaintext data key, store the encrypted data key as metadata/envelope, and wipe the plaintext key from memory.','KMS Envelope Encryption, GenerateDataKey, 4KB Limit','정답: A, B
+• KMS `Encrypt` API는 최대 4KB 페이로드 제한이 있으므로, 대용량 파일은 `GenerateDataKey`로 발급받은 DEK로 로컬 암호화한 뒤 암호화된 DEK를 함께 저장하고 평문 DEK는 즉시 메모리에서 폐기(봉투 암호화)합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(96,5,11,2,1,1,'[DVA-C03 #11] VPC PrivateLink + IAM Condition `aws:SourceVpce`로 내부 API 격리','프라이빗 API Gateway 엔드포인트가 인가된 특정 VPC 엔드포인트(`vpce-12345678`)에서 유입된 요청만 허용하고 동일 리전 내 다른 VPC에서의 우회 호출을 원천 차단하려면?','','[{"key": "A", "text": "API Gateway 리소스 정책에 `Condition: StringEquals: aws:SourceVpce: vpce-12345678` Deny 규칙 추가"}, {"key": "B", "text": "API Gateway Endpoint Type을 EDGE로 변경"}, {"key": "C", "text": "CORS Access-Control-Allow-Origin: * 설정"}, {"key": "D", "text": "Route 53 가중치 라우팅 100% 설정"}]','["A"]','A) API Gateway 리소스 정책에 `Condition: StringEquals: aws:SourceVpce: vpce-12345678` Deny 규칙 추가','Private API Gateway, aws:SourceVpce, Resource Policy','정답: A
+• Private API Gateway의 리소스 정책에서 `aws:SourceVpce` 조건 키를 검증하면 허용된 VPC 엔드포인트 외 모든 트래픽을 거부할 수 있습니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(97,5,12,3,1,1,'[DVA-C03 #12] AWS AppConfig Feature Flag 배포 및 자동 롤백 전략','새로운 추천 알고리즘 코드를 재배포나 서버 재시작 없이 특정 비율(카나리아 10%) 사용자에게 점진 노출하고, CloudWatch Error Alarm 발생 시 1분 이내 자동 원복(Rollback)하는 기능 플래그 서비스는?','','[{"key": "A", "text": "AWS AppConfig (Feature Flags + Deployment Strategy + CloudWatch Validator/Monitor)"}, {"key": "B", "text": "AWS CloudFormation DeletionPolicy: Retain"}, {"key": "C", "text": "Amazon S3 Glacier Instant Retrieval"}, {"key": "D", "text": "AWS Direct Connect"}]','["A"]','A) AWS AppConfig (Feature Flags + Deployment Strategy + CloudWatch Validator/Monitor)','AWS AppConfig, Feature Flags, Canary Rollback, Lambda Extension','정답: A
+• AWS AppConfig는 JSON Schema 검증, 점진적 배포 전략, CloudWatch 경보 연동 자동 롤백과 Lambda Extension 캐싱을 지원하는 관리형 기능 플래그 서비스입니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(98,5,13,3,1,1,'[DVA-C03 #13] AWS SAM `sam sync --watch`와 로컬/클라우드 통합 테스트 개발 루프','서버리스 앱 개발 시 IAM·DynamoDB·Step Functions 등 실제 클라우드 리소스와의 통합을 로컬 모킹 한계 없이 빠르게 테스트하기 위해 코드 저장 시 클라우드의 개발 스택에 증분 변경을 즉시 동기화하는 SAM CLI 기능은?','','[{"key": "A", "text": "`sam sync --watch` (AWS SAM Accelerate)"}, {"key": "B", "text": "`sam package --offline-only`"}, {"key": "C", "text": "`aws s3 cp --recursive`"}, {"key": "D", "text": "`git rebase --interactive`"}]','["A"]','A) `sam sync --watch` (AWS SAM Accelerate)','AWS SAM Accelerate, sam sync, Developer Productivity','정답: A
+• `sam sync --watch`는 전체 CloudFormation 변경 세트 배포를 거치지 않고 Lambda 코드 API 등을 직접 업데이트해 개발 테스트 피드백 루프를 수 초 단위로 단축합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(99,5,14,3,2,2,'[DVA-C03 #14] Amazon Q Developer · 단위 테스트 자동 생성 및 보안 스캔 활용 (2개 선택)','A development team adopts Amazon Q Developer in their IDE and CodePipeline workflow under the DVA-C03 Testing & Deployment domain.
+
+Which TWO tasks are key supported capabilities?','','[{"key": "A", "text": "Generate unit tests and inline code suggestions directly inside the IDE."}, {"key": "B", "text": "Perform automated code security vulnerability scanning and suggest remediation patches."}, {"key": "C", "text": "Bypass IAM Role permissions to write directly to another customer''s AWS account."}, {"key": "D", "text": "Physically replace AWS Hardware Security Modules (CloudHSM)."}, {"key": "E", "text": "Store customer plaintext passwords inside Git commit history."}]','["A", "B"]','A) Generate unit tests and inline code suggestions directly inside the IDE.
+B) Perform automated code security vulnerability scanning and suggest remediation patches.','Amazon Q Developer, Unit Testing, Security Scan, DVA-C03','정답: A, B
+• DVA-C03에서는 Amazon Q Developer 등 AI 기반 개발 도구를 활용한 단위 테스트 작성, 코드 리팩토링, 보안 취약점 스캔 및 수정 제안 역량을 다룹니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(100,5,15,3,1,1,'[DVA-C03 #15] CodePipeline V2 Trigger 필터링과 Rollback Stage 제어','모노레포(Git)에서 `/services/billing/**` 경로가 변경될 때만 Billing 파이프라인을 자동 실행하고, 배포 실패 시 직전 정상 실행 스테이지 상태로 되돌리려면?','','[{"key": "A", "text": "AWS CodePipeline V2 Git Push Trigger (`filePaths` include 필터) 및 스테이지 롤백 구성"}, {"key": "B", "text": "모든 서비스가 단일 S3 버킷 덮어쓰기 실행"}, {"key": "C", "text": "EC2 인스턴스 수동 SSH 배포"}, {"key": "D", "text": "Route 53 Health Check 삭제"}]','["A"]','A) AWS CodePipeline V2 Git Push Trigger (`filePaths` include 필터) 및 스테이지 롤백 구성','CodePipeline V2, Trigger Filters, Monorepo, Rollback','정답: A
+• CodePipeline V2는 Git 파일 경로·브랜치·태그 기반 Trigger 필터링과 선언적 스테이지 롤백, 파이프라인 변수를 네이티브 지원합니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(101,5,16,4,1,1,'[DVA-C03 #16] AWS Lambda SnapStart로 Java/.NET/Python 콜드 스타트 90% 이상 단축','Java Spring Boot 기반 AWS Lambda 함수가 Init 단계의 클래스 로딩으로 인해 콜드 스타트 지연(4~6초)을 겪고 있습니다. Provisioned Concurrency의 상시 과금 부담 없이 마이크로VM 메모리·디스크 스냅샷 복원으로 초기화 지연을 수백 ms로 줄이려면?','','[{"key": "A", "text": "published Lambda 버전에 AWS Lambda SnapStart 활성화 (`Runtime` Init 스냅샷)"}, {"key": "B", "text": "Lambda 메모리를 최저치인 128MB로 제한"}, {"key": "C", "text": "X-Ray 트레이싱 비활성화"}, {"key": "D", "text": "API Gateway 타임아웃을 1초로 설정"}]','["A"]','A) published Lambda 버전에 AWS Lambda SnapStart 활성화 (`Runtime` Init 스냅샷)','Lambda SnapStart, Cold Start, Firecracker Snapshot','정답: A
+• Lambda SnapStart는 함수 버전 게시 시 초기화 단계를 실행해 Firecracker microVM 스냅샷을 캐싱하므로 상시 프로비저닝 비용 없이 콜드 스타트를 크게 단축합니다(단, 스냅샷 복원 시 고유성·네트워크 연결 재수립 Hook 주의).','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(102,5,17,4,1,1,'[DVA-C03 #17] CloudWatch Embedded Metric Format(EMF)으로 비동기 커스텀 지표 기록','고성능 Lambda 함수가 동기식 `PutMetricData` API 호출에 따른 네트워크 지연·비용 없이 CloudWatch Logs 표준 출력(JSON)만으로 커스텀 비즈니스 지표를 자동 추출·시각화하려면?','','[{"key": "A", "text": "CloudWatch Embedded Metric Format (EMF) JSON 로그 출력 (Lambda Powertools Metrics 활용)"}, {"key": "B", "text": "1초마다 CloudFormation CreateStack 호출"}, {"key": "C", "text": "DynamoDB Scan 전체 테이블 주기적 호출"}, {"key": "D", "text": "S3 Select로 로그 실시간 변환"}]','["A"]','A) CloudWatch Embedded Metric Format (EMF) JSON 로그 출력 (Lambda Powertools Metrics 활용)','CloudWatch EMF, Lambda Powertools, Custom Metrics','정답: A
+• CloudWatch EMF는 구조화된 JSON 로그를 stdout에 기록하면 CloudWatch Logs가 백그라운드에서 비동기로 커스텀 메트릭을 추출하므로 API 호출 대기 지연이 발생하지 않습니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(103,5,18,4,1,1,'[DVA-C03 #18] DynamoDB Hot Partition 탐지 및 Write Sharding 해결','특정 이벤트 날짜(`2026-12-01`)를 Partition Key로 사용하는 DynamoDB 테이블에서 온디맨드/프로비저닝 용량이 충분함에도 `ProvisionedThroughputExceededException` 스로틀링이 집중 발생합니다. 근본 원인과 해결책은?','','[{"key": "A", "text": "Hot Partition 현상 → Partition Key 끝에 랜덤/해시 접미사(`#0`~`#9`)를 붙이는 Write Sharding 적용"}, {"key": "B", "text": "Sort Key 제거 후 Scan 전환"}, {"key": "C", "text": "모든 속성을 KMS 고객 관리형 키 10개로 다중 암호화"}, {"key": "D", "text": "CloudFront Cache TTL 늘리기"}]','["A"]','A) Hot Partition 현상 → Partition Key 끝에 랜덤/해시 접미사(`#0`~`#9`)를 붙이는 Write Sharding 적용','DynamoDB, Hot Partition, Write Sharding, Throttling','정답: A
+• 단일 파티션 키에 트래픽이 쏠리면 파티션당 초당 처리 한도(WCUs 1,000 / RCUs 3,000)에 걸려 스로틀링이 발생하며, Write Sharding으로 키를 여러 물리 파티션에 분산해야 해결됩니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(104,5,19,4,2,2,'[DVA-C03 #19] AWS X-Ray Annotation vs Metadata 활용한 분산 추적 디버깅 (2개 선택)','A developer instruments Lambda and ECS services with AWS X-Ray / OpenTelemetry and needs to filter traces by `tenantId == ''acme''` in the X-Ray console while attaching full debug JSON payloads for engineers.
+
+Which TWO practices should be used?','','[{"key": "A", "text": "Record `tenantId` as an X-Ray **Annotation** so it is indexed and searchable via filter expressions."}, {"key": "B", "text": "Attach the large diagnostic debug JSON object as X-Ray **Metadata** (not indexed)."}, {"key": "C", "text": "Store full debug JSON payloads inside an Annotation expecting unlimited indexing."}, {"key": "D", "text": "Turn off active sampling permanently for 100% of health check pings at high QPS."}, {"key": "E", "text": "Replace trace headers by deleting `X-Amzn-Trace-Id`."}]','["A", "B"]','A) Record `tenantId` as an X-Ray **Annotation** so it is indexed and searchable via filter expressions.
+B) Attach the large diagnostic debug JSON object as X-Ray **Metadata** (not indexed).','AWS X-Ray, Annotation, Metadata, Distributed Tracing','정답: A, B
+• X-Ray에서 **Annotation**은 key-value 문자열/숫자/불리언으로 색인되어 필터 검색이 가능하고, **Metadata**는 색인되지 않는 대용량 디버그 JSON 객체 첨부 용도입니다.','DVA-C03 공식 Exam Guide 핵심문제');
+INSERT INTO "questions" VALUES(105,5,20,4,1,1,'[DVA-C03 #20] Lambda SQS `ReportBatchItemFailures` 부분 배치 실패 처리','SQS 배치(Size 10)를 처리하는 Lambda 함수에서 9개 메시지는 성공하고 1개 메시지만 DB 일시 오류로 실패했습니다. 이미 처리 완료된 9개 메시지가 중복 재실행되지 않고 실패한 1건만 재시도되도록 하려면?','','[{"key": "A", "text": "Event Source Mapping에서 `FunctionResponseTypes: [''ReportBatchItemFailures'']` 활성화 후 실패한 `itemIdentifier`만 `batchItemFailures` 배열로 반환"}, {"key": "B", "text": "Lambda가 전체 배치에 예외를 던져 10건 모두 재처리"}, {"key": "C", "text": "SQS Visibility Timeout을 0초로 설정"}, {"key": "D", "text": "DLQ(Dead Letter Queue) 제거"}]','["A"]','A) Event Source Mapping에서 `FunctionResponseTypes: [''ReportBatchItemFailures'']` 활성화 후 실패한 `itemIdentifier`만 `batchItemFailures` 배열로 반환','Lambda SQS, ReportBatchItemFailures, Partial Batch Response','정답: A
+• `ReportBatchItemFailures`를 활성화하고 실패한 메시지의 `messageId`만 `batchItemFailures`로 반환하면 성공한 메시지는 SQS에서 정상 삭제되고 실패 항목만 재시도(이후 DLQ 이동)됩니다.','DVA-C03 공식 Exam Guide 핵심문제');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('questions',85);
+INSERT INTO "sqlite_sequence" VALUES('questions',105);
 COMMIT;
