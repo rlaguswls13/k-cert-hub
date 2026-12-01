@@ -924,7 +924,7 @@
 
     <!-- Main Navigation Tabs -->
     <nav class="tab-bar" aria-label="필기 CBT 학습 메뉴">
-      <button type="button" class="tab-btn active" id="tab-questions" onclick="switchTab('questions')">📚 필기 CBT 문제풀이 (313)</button>
+      <button type="button" class="tab-btn active" id="tab-questions" onclick="switchTab('questions')">📚 필기 CBT 문제풀이 (684)</button>
       <button type="button" class="tab-btn" id="tab-analytics" onclick="switchTab('analytics')">📊 5과목 출제·과락 진단표</button>
       <button type="button" class="tab-btn" id="tab-notes" onclick="switchTab('notes')">📖 5과목 핵심 요약 노트</button>
     </nav>
@@ -937,13 +937,14 @@
         <div>
           <label for="filterRound" class="visually-hidden">회차 선택</label>
           <select id="filterRound" onchange="onFilterChange()">
-            <option value="ALL">전체 회차 (4개 회차)</option>
+            <option value="ALL">전체 회차 (8개 회차)</option>
           </select>
         </div>
         <div>
           <label for="filterDomain" class="visually-hidden">과목 선택</label>
           <select id="filterDomain" onchange="onFilterChange()">
-            <option value="ALL">전체 5과목</option>
+            <option value="ALL">전체 5과목 (2027 4과목)</option>
+            <option value="2027_1">🆕 2027 1과목 SW개발·설계통합</option>
           </select>
         </div>
         <div>
