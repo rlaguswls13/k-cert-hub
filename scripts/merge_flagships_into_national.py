@@ -365,7 +365,7 @@ def main() -> None:
             ),
         )
         cur.executemany(
-            "INSERT INTO questions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO questions (qid, cert_id, round_label, stage, period, q_no, question_type, stem, options_json, answer, accuracy, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 (
                     q["qid"],
@@ -404,7 +404,7 @@ def main() -> None:
         grade_counts[gid] = grade_counts.get(gid, 0) + 1
         grade_q_counts[gid] = grade_q_counts.get(gid, 0) + int(cinfo["question_count"])
 
-    manifest["meta"]["version"] = "2.4.0"
+    manifest["meta"]["version"] = "2.6.0"
     manifest["meta"]["total_certs"] = len(certs_map)
     manifest["meta"]["total_questions"] = sum(int(c["question_count"]) for c in certs_map.values())
     manifest["meta"]["by_grade_certs"] = grade_counts

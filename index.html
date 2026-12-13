@@ -483,7 +483,7 @@
               </span>
             </div>
             <p class="text-[11px] mt-0.5 hidden sm:block" style="color: var(--text-muted);">
-              국가 자격증 5대 등급 (136종 Live) · 공인 민간자격 (SQLD · ADsP) · AWS 대표 5종 (C03 반영 625) 통합 RDB
+              국가 자격증 5대 등급 (219종 Live) · 공인 민간자격 (SQLD · ADsP) · AWS 대표 5종 (C03 반영 625) 통합 RDB
             </p>
           </div>
         </div>
@@ -493,7 +493,7 @@
           <a href="./certs/national/index.html"
              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-written hover:opacity-90">
             <span>🏛️ 국가 자격증</span>
-            <span id="headerNatCount" class="opacity-80">136</span>
+            <span id="headerNatCount" class="opacity-80">219</span>
           </a>
           <button type="button" onclick="jumpToStudyPillar('민간자격')"
              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-practical hover:opacity-90">
@@ -603,7 +603,7 @@
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="자격증 분류 필터">
             <button type="button" onclick="filterCertCards('ALL')" id="certFilter-ALL"
-              class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">전체 (국가 136 Live · 민간 2 · AWS 5)</button>
+              class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">전체 (국가 219 Live · 민간 2 · AWS 5)</button>
             <button type="button" onclick="filterCertCards('국가기술자격')" id="certFilter-국가기술자격"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🏛️ 국가 자격증 (245종)</button>
             <button type="button" onclick="filterCertCards('민간자격')" id="certFilter-민간자격"
@@ -643,7 +643,7 @@
         </div>
       </details>
 
-      <!-- 4-Level National Certification Directory (Lv.0 Unified: 4 Flagship + 132 Collected = 136 Live / 245 Catalog) -->
+      <!-- 4-Level National Certification Directory (Lv.0 Unified: 4 Flagship + 215 Collected = 219 Live / 245 Catalog) -->
       <section id="national-directory" class="surface-card rounded-2xl p-5 flex flex-col gap-4" aria-labelledby="nationalDirectoryHeading">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -656,7 +656,7 @@
               🏛️ 국가 자격증 (Q-Net · KCA · K-Data 통합) 4계층 학습 디렉토리
             </h3>
             <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong>으로 통일해, 정처기·정보관리기술사·보안기사·빅분기 포함 <strong>136종 Live RDB</strong>를 한곳에서 제공합니다.
+              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong>으로 통일해, 정처기·정보관리기술사·보안기사·빅분기 포함 <strong>219종 Live RDB</strong>를 한곳에서 제공합니다.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -770,7 +770,7 @@
           <div>
             <h2 class="text-base font-bold" style="color: var(--text-main);">🔍 전 자격증 RDB 통합 검색 (필기 · 실기 구분)</h2>
             <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-              국내 6대 자격(정처기 필·실기, 기술사, 보안기사 필·실기, 빅분기 필·실기, SQLD, ADsP) + AWS 대표 5종을 통합 검색합니다.
+              국가기술자격 219종 Live RDB + 공인 민간자격 2종(SQLD, ADsP) + AWS 대표 5종을 통합 검색합니다.
             </p>
           </div>
           <span id="searchStatsBadge" class="px-3 py-1 rounded-full text-xs font-bold badge-accent">
@@ -968,7 +968,7 @@
   <footer class="border-t py-5 px-4 mt-8 text-xs" style="border-color: var(--border); background: var(--bg-card); color: var(--text-muted);">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div>
-        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가 자격증 5대 등급 (136종 Live) · 공인 민간자격 (SQLD·ADsP) · AWS 5종 (C03 반영) 통합 RDB 학습 플랫폼
+        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가 자격증 5대 등급 (219종 Live) · 공인 민간자격 (SQLD·ADsP) · AWS 5종 (C03 반영) 통합 RDB 학습 플랫폼
       </div>
       <div class="flex flex-wrap gap-3">
         <a href="./certs/national/index.html" class="hover:underline" style="color: var(--written);">국가 자격증 허브</a>
@@ -1454,13 +1454,32 @@
         });
       }
 
-      // 7. National Certifications Unified Index (기술사 · 기능장 · 기사 · 산업기사 · 기능사 110종)
+      // 7. National Certifications Unified Index (기술사 · 기능장 · 기사 · 산업기사 · 기능사 전 종목)
       if (natSearchIndex && Array.isArray(natSearchIndex.rows)) {
         const natCertSeen = new Map();
+        const isV2 = natSearchIndex.format === 'v2' && Array.isArray(natSearchIndex.certs) && Array.isArray(natSearchIndex.rounds);
         natSearchIndex.rows.forEach(row => {
-          const [cid, gid, gname, cname, stage, round, period, qno, qid, stem, ans, acc] = row;
+          let cid, gid, gname, cname, stage, round, period, qno, qid, stem, ans, acc;
+          if (isV2) {
+            const [cIdx, rIdx, qn, qId, st, an, ac] = row;
+            [cid, gid, gname, cname] = natSearchIndex.certs[cIdx] || [];
+            [stage, round, period] = natSearchIndex.rounds[rIdx] || ['필기', '', 'CBT'];
+            qno = qn;
+            qid = qId;
+            stem = st;
+            ans = an;
+            acc = ac;
+          } else {
+            [cid, gid, gname, cname, stage, round, period, qno, qid, stem, ans, acc] = row;
+          }
+          if (!cid) return;
           if (!natCertSeen.has(cid)) natCertSeen.set(cid, { cid, gid, gname, cname });
           const cleanTitle = stem.length > 110 ? `${stem.slice(0, 110)}...` : stem;
+          const explanationText = (acc !== null && acc !== undefined)
+            ? `수험생 정답률: ${acc}% (도타비 국가기술자격 CBT 기출)`
+            : (period === 'CBT'
+              ? `국가기술자격 필기 CBT 기출 (${round})`
+              : `Q-Net 공식 공개 기출문제 (${round} ${period})`);
           UNIFIED_INDEX.push({
             cert: cname,
             subCode: cid,
@@ -1471,9 +1490,7 @@
             title: cleanTitle,
             question: stem,
             answer: ans || '',
-            explanation: (acc !== null && acc !== undefined)
-              ? `수험생 정답률: ${acc}% (도타비 국가기술자격 CBT 기출)`
-              : `Q-Net 공식 공개 기출문제 (${round} ${period})`,
+            explanation: explanationText,
             link: `./certs/national/index.html?cert=${encodeURIComponent(cid)}&qid=${encodeURIComponent(qid)}`
           });
         });
@@ -1500,7 +1517,7 @@
 
           const certGrp = document.createElement('optgroup');
           certGrp.dataset.natGroup = '1';
-          certGrp.label = `📚 신규 수집 국가자격 (${natCertSeen.size}종목)`;
+          certGrp.label = `📚 국가자격 수집 종목 (${natCertSeen.size}종목)`;
           Array.from(natCertSeen.values())
             .sort((a, b) => a.cname.localeCompare(b.cname, 'ko'))
             .forEach(c => {

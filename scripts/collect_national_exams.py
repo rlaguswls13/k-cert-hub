@@ -139,6 +139,7 @@ GUNSYS_TO_CERT_ID: dict[str, str] = {
 PE_NAME_ALIASES = {
     "품질관리기술사": "품질경영기술사",
     "건설기계기술사": "",
+    "기계기술사": "기계제작기술사",
 }
 
 
@@ -512,6 +513,7 @@ def write_sqlite_db(banks: list[dict]) -> None:
             answer INTEGER,
             accuracy INTEGER,
             source TEXT NOT NULL,
+            explanation TEXT NOT NULL DEFAULT '',
             FOREIGN KEY (cert_id) REFERENCES certifications(cert_id)
         );
         CREATE INDEX idx_q_cert ON questions(cert_id);
@@ -537,7 +539,7 @@ def write_sqlite_db(banks: list[dict]) -> None:
             ),
         )
         cur.executemany(
-            "INSERT INTO questions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO questions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 (
                     q["qid"],
@@ -552,6 +554,7 @@ def write_sqlite_db(banks: list[dict]) -> None:
                     q["answer"],
                     q["accuracy"],
                     q["source"],
+                    q.get("explanation", ""),
                 )
                 for q in b["questions"]
             ],

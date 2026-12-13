@@ -506,10 +506,14 @@
 
       if (BANK.meta.question_mode === 'mcq4') {
         state.mode = 'solve';
+        const hasAccuracy = BANK.questions.some(q => q.accuracy !== null && q.accuracy !== undefined);
+        const killerBtnHtml = hasAccuracy
+          ? `<button type="button" onclick="setMode('killer')" id="mBtn-killer" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🔥 오답률 높은 문항만 (&lt;55%)</button>`
+          : '';
         modeDiv.innerHTML = `
           <button type="button" onclick="setMode('solve')" id="mBtn-solve" class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">✏️ 실전 풀이 (즉시 채점)</button>
           <button type="button" onclick="setMode('reveal')" id="mBtn-reveal" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">👁️ 정답 바로보기</button>
-          <button type="button" onclick="setMode('killer')" id="mBtn-killer" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🔥 오답률 높은 문항만 (&lt;55%)</button>
+          ${killerBtnHtml}
         `;
         subSel.innerHTML = `
           <option value="ALL">풀이 상태 전체</option>
@@ -560,7 +564,7 @@
           if (state.mode === 'unmastered' && peMastered[q.qid]) return false;
         }
         if (query) {
-          const hay = `${q.stem} ${(q.options || []).join(' ')} ${q.round_label} ${q.period}`.toLowerCase();
+          const hay = `${q.stem} ${(q.options || []).join(' ')} ${q.explanation || ''} ${q.round_label} ${q.period}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -640,6 +644,12 @@
                </div>`
             : '';
 
+          const explanationHtml = (showAnswer && q.explanation)
+            ? `<div class="mt-1 p-3 rounded-xl surface-elevated text-xs leading-relaxed whitespace-pre-line" style="color: var(--text-secondary);">
+                 <strong style="color: var(--text-main);">💡 핵심 해설</strong><br />${escapeHtml(q.explanation)}
+               </div>`
+            : '';
+
           return `
             <article id="card-${escapeHtml(q.qid)}" class="${deferredCls} ${highlightCls} surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -653,6 +663,7 @@
               <div class="text-sm font-bold leading-relaxed whitespace-pre-line" style="color: var(--text-main);">${escapeHtml(q.stem)}</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
               ${feedbackHtml}
+              ${explanationHtml}
             </article>
           `;
         }
