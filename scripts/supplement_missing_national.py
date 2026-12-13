@@ -54,8 +54,10 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 # Explicit official/renamed slug overrides on moducbt.com
 MODUCBT_SLUG_OVERRIDES: dict[str, str] = {
-    "met-eng": "기상기사-필기-기출-과년도-암기장",       # 기상기후기사 (구 기상기사)
-    "food-eng": "식품안전기사-필기-기출-과년도-암기장",  # 식품기사 (식품안전기사 연계)
+    "met-eng": "기상기사-필기-기출-과년도-암기장",          # 기상기후기사 (구 기상기사)
+    "food-eng": "식품안전기사-필기-기출-과년도-암기장",     # 식품기사 (식품안전기사 연계)
+    "print-eng": "인쇄설계기사-필기-기출-과년도-암기장",    # 인쇄기사 (인쇄설계기사 연계)
+    "print-ind": "디지털인쇄산업기사-필기-기출-과년도-암기장",  # 인쇄산업기사 (디지털인쇄산업기사 연계)
 }
 
 # Explicit board paths on comcbt.com for certs unavailable in moducbt OBJECTIVE
@@ -555,8 +557,9 @@ def rebuild_unified_outputs(banks_by_id: dict[str, dict]) -> None:
 
         payload = {
             "meta": {
-                "version": "2.6.0",
+                "version": "2.7.0",
                 "cert_id": cid,
+                "bank_type": b.get("bank_type", "past_exam"),
                 "question_mode": b["question_mode"],
                 "source_label": b["source_label"],
                 "rounds": b["rounds"],
@@ -574,6 +577,7 @@ def rebuild_unified_outputs(banks_by_id: dict[str, dict]) -> None:
             "grade_name": c["grade_name"],
             "field_code": c["field_code"],
             "field_name": c["field_name"],
+            "bank_type": b.get("bank_type", "past_exam"),
             "question_mode": b["question_mode"],
             "question_count": qcount,
             "rounds": b["rounds"],
@@ -614,13 +618,19 @@ def rebuild_unified_outputs(banks_by_id: dict[str, dict]) -> None:
                 ]
             )
 
+    by_bank_type: dict[str, int] = {}
+    for cinfo in manifest_certs.values():
+        bt = cinfo.get("bank_type", "past_exam")
+        by_bank_type[bt] = by_bank_type.get(bt, 0) + 1
+
     manifest = {
         "meta": {
-            "version": "2.6.0",
+            "version": "2.7.0",
             "total_certs": len(banks),
             "total_questions": len(search_rows),
             "by_grade_certs": grade_counts,
             "by_grade_questions": grade_q_counts,
+            "by_bank_type": by_bank_type,
         },
         "certs": manifest_certs,
     }
@@ -670,6 +680,7 @@ def main() -> None:
         cid = data["meta"]["cert_id"]
         banks_by_id[cid] = {
             "cert": data["cert"],
+            "bank_type": data["meta"].get("bank_type", "past_exam"),
             "question_mode": data["meta"]["question_mode"],
             "source_label": data["meta"]["source_label"],
             "rounds": data["meta"]["rounds"],

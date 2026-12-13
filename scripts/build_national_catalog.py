@@ -516,10 +516,15 @@ def build_catalog() -> dict:
         for g in grades:
             for item in g["items"]:
                 cid = item["id"]
-                if cid in FLAGSHIP_IDS or cid not in bank_manifest:
+                if cid in FLAGSHIP_IDS:
+                    item["bank_type"] = "past_exam"
+                    continue
+                if cid not in bank_manifest:
                     continue
                 m = bank_manifest[cid]
+                bank_type = m.get("bank_type", "past_exam")
                 item["rdb_status"] = "live"
+                item["bank_type"] = bank_type
                 if not item.get("note"):
                     item["note"] = m["source_label"]
                 for st in item["stages"]:
@@ -527,6 +532,7 @@ def build_catalog() -> dict:
                         st["url"] = m["url"]
                         st["question_count"] = m["question_count"]
                         st["rdb_status"] = "live"
+                        st["bank_type"] = bank_type
 
     total_items = sum(len(g["items"]) for g in grades)
     live_items = sum(1 for g in grades for item in g["items"] if item["rdb_status"] == "live")
@@ -536,7 +542,7 @@ def build_catalog() -> dict:
             "top_category_id": "national",
             "top_category_name": "국가 자격증",
             "primary_agency": "한국산업인력공단 (Q-Net)",
-            "version": "2.6.0",
+            "version": "2.7.0",
             "updated_at": "2026-12-13",
             "qnet_portal_url": QNET_SEARCH_URL,
             "field_count": len(OCCUPATIONAL_FIELDS),

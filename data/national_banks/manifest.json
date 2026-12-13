@@ -1,21 +1,25 @@
 {
   "meta": {
-    "version": "2.6.0",
-    "total_certs": 219,
-    "total_questions": 29997,
+    "version": "2.7.0",
+    "total_certs": 245,
+    "total_questions": 30817,
     "by_grade_certs": {
-      "eng": 57,
-      "ind": 42,
-      "mc": 17,
-      "pe": 41,
-      "tech": 62
+      "eng": 65,
+      "ind": 47,
+      "mc": 20,
+      "pe": 43,
+      "tech": 70
     },
     "by_grade_questions": {
-      "eng": 10973,
-      "ind": 6207,
-      "mc": 1913,
-      "pe": 3833,
-      "tech": 7071
+      "eng": 11304,
+      "ind": 6436,
+      "mc": 1973,
+      "pe": 3873,
+      "tech": 7231
+    },
+    "by_bank_type": {
+      "past_exam": 221,
+      "syllabus_mock": 24
     }
   },
   "certs": {
@@ -26,6 +30,7 @@
       "grade_name": "기사",
       "field_code": "01",
       "field_name": "사업관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 197,
       "rounds": [
@@ -42,6 +47,7 @@
       "grade_name": "기사",
       "field_code": "01",
       "field_name": "사업관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 173,
       "rounds": [
@@ -51,6 +57,25 @@
       "source_label": "모두CBT 필기 기출 (2022년 2회, 2022년 1회)",
       "url": "./certs/national/index.html?cert=qm-eng&stage=written"
     },
+    "bio-eng": {
+      "id": "bio-eng",
+      "name": "생물공학기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "04",
+      "field_name": "교육·자연과학·사회과학",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 효소·미생물공학",
+        "2과목 분자생물·유전공학",
+        "3과목 생물반응공학·배양",
+        "4과목 분리정제·생물공정안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 생물공학기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=bio-eng&stage=written"
+    },
     "met-eng": {
       "id": "met-eng",
       "name": "기상기후기사",
@@ -58,6 +83,7 @@
       "grade_name": "기사",
       "field_code": "04",
       "field_name": "교육·자연과학·사회과학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 175,
       "rounds": [
@@ -74,6 +100,7 @@
       "grade_name": "기사",
       "field_code": "05",
       "field_name": "법률·경찰·소방·교도·국방",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 138,
       "rounds": [
@@ -90,6 +117,7 @@
       "grade_name": "기사",
       "field_code": "05",
       "field_name": "법률·경찰·소방·교도·국방",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 146,
       "rounds": [
@@ -106,6 +134,7 @@
       "grade_name": "기사",
       "field_code": "06",
       "field_name": "보건·의료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 192,
       "rounds": [
@@ -122,6 +151,7 @@
       "grade_name": "기사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 196,
       "rounds": [
@@ -138,6 +168,7 @@
       "grade_name": "기사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 194,
       "rounds": [
@@ -154,6 +185,7 @@
       "grade_name": "기사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 179,
       "rounds": [
@@ -170,6 +202,7 @@
       "grade_name": "기사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 170,
       "rounds": [
@@ -186,6 +219,7 @@
       "grade_name": "기사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 161,
       "rounds": [
@@ -202,6 +236,7 @@
       "grade_name": "기사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 200,
       "rounds": [
@@ -218,6 +253,7 @@
       "grade_name": "기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 179,
       "rounds": [
@@ -234,6 +270,7 @@
       "grade_name": "기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 186,
       "rounds": [
@@ -250,6 +287,7 @@
       "grade_name": "기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 185,
       "rounds": [
@@ -266,6 +304,7 @@
       "grade_name": "기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 152,
       "rounds": [
@@ -282,6 +321,7 @@
       "grade_name": "기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 227,
       "rounds": [
@@ -298,6 +338,7 @@
       "grade_name": "기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 173,
       "rounds": [
@@ -314,6 +355,7 @@
       "grade_name": "기사",
       "field_code": "15",
       "field_name": "광업자원",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 189,
       "rounds": [
@@ -330,6 +372,7 @@
       "grade_name": "기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 176,
       "rounds": [
@@ -346,6 +389,7 @@
       "grade_name": "기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 136,
       "rounds": [
@@ -362,6 +406,7 @@
       "grade_name": "기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 152,
       "rounds": [
@@ -378,6 +423,7 @@
       "grade_name": "기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -394,6 +440,7 @@
       "grade_name": "기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 156,
       "rounds": [
@@ -403,6 +450,26 @@
       "source_label": "모두CBT 필기 기출 (2026년 1회, 2025년 3회)",
       "url": "./certs/national/index.html?cert=hvac-eng&stage=written"
     },
+    "meca-eng": {
+      "id": "meca-eng",
+      "name": "메카트로닉스기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "16",
+      "field_name": "기계",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 공업역학·기계요소",
+        "2과목 공유압·액추에이터",
+        "3과목 제어공학·센서",
+        "4과목 PLC·시퀀스·자동화",
+        "4과목 동역학·안전·품질"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 메카트로닉스기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=meca-eng&stage=written"
+    },
     "weld-eng": {
       "id": "weld-eng",
       "name": "용접기사",
@@ -410,6 +477,7 @@
       "grade_name": "기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 169,
       "rounds": [
@@ -426,6 +494,7 @@
       "grade_name": "기사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 172,
       "rounds": [
@@ -442,6 +511,7 @@
       "grade_name": "기사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 153,
       "rounds": [
@@ -458,6 +528,7 @@
       "grade_name": "기사",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 160,
       "rounds": [
@@ -474,6 +545,7 @@
       "grade_name": "기사",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 105,
       "rounds": [
@@ -490,6 +562,7 @@
       "grade_name": "기사",
       "field_code": "19",
       "field_name": "섬유·의복",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 186,
       "rounds": [
@@ -499,6 +572,25 @@
       "source_label": "전자문제집 CBT 교사용 PDF (2008년 2회, 2006년 2회)",
       "url": "./certs/national/index.html?cert=apparel-eng&stage=written"
     },
+    "tex-eng": {
+      "id": "tex-eng",
+      "name": "섬유기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "19",
+      "field_name": "섬유·의복",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 섬유재료학",
+        "2과목 방적·제직·편성",
+        "3과목 염색·가공·고분자",
+        "4과목 섬유물성·시험·품질"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 섬유기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=tex-eng&stage=written"
+    },
     "elec-eng": {
       "id": "elec-eng",
       "name": "전기기사",
@@ -506,6 +598,7 @@
       "grade_name": "기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 132,
       "rounds": [
@@ -522,6 +615,7 @@
       "grade_name": "기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 148,
       "rounds": [
@@ -538,6 +632,7 @@
       "grade_name": "기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 133,
       "rounds": [
@@ -554,6 +649,7 @@
       "grade_name": "기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 123,
       "rounds": [
@@ -563,6 +659,25 @@
       "source_label": "모두CBT 필기 기출 (2022년 2회, 2022년 1회)",
       "url": "./certs/national/index.html?cert=elx-eng&stage=written"
     },
+    "semi-eng": {
+      "id": "semi-eng",
+      "name": "반도체설계기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "20",
+      "field_name": "전기·전자",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 반도체 소자",
+        "2과목 디지털·아날로그 회로",
+        "3과목 HDL·디지털 시스템 설계",
+        "4과목 IC 레이아웃·검증·공정"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 반도체설계기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=semi-eng&stage=written"
+    },
     "bcast-eng": {
       "id": "bcast-eng",
       "name": "방송통신기사",
@@ -570,6 +685,7 @@
       "grade_name": "기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 178,
       "rounds": [
@@ -586,6 +702,7 @@
       "grade_name": "기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 187,
       "rounds": [
@@ -595,6 +712,25 @@
       "source_label": "국가기술자격 CBT 기출 (2022년 1회, 2021년 3회)",
       "url": "./certs/national/index.html?cert=comp-sys-eng&stage=written"
     },
+    "emb-eng": {
+      "id": "emb-eng",
+      "name": "임베디드기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 마이크로프로세서",
+        "2과목 임베디드 운영체제",
+        "3과목 인터페이스·통신",
+        "4과목 임베디드 SW·펌웨어"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 임베디드기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=emb-eng&stage=written"
+    },
     "ic-eng": {
       "id": "ic-eng",
       "name": "정보통신기사",
@@ -602,6 +738,7 @@
       "grade_name": "기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 200,
       "rounds": [
@@ -611,6 +748,44 @@
       "source_label": "모두CBT 필기 기출 (2026년 2회, 2026년 1회)",
       "url": "./certs/national/index.html?cert=ic-eng&stage=written"
     },
+    "robohw-eng": {
+      "id": "robohw-eng",
+      "name": "로봇하드웨어개발기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 로봇 기구·메커니즘",
+        "2과목 구동기·동력전달",
+        "3과목 센서·전장·전원",
+        "4과목 동역학·소재·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 로봇하드웨어개발기사 2024~2028 출제기준)",
+      "url": "./certs/national/index.html?cert=robohw-eng&stage=written"
+    },
+    "robosw-eng": {
+      "id": "robosw-eng",
+      "name": "로봇소프트웨어개발기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 ROS2·로봇 미들웨어",
+        "2과목 인지·SLAM·비전",
+        "3과목 경로계획·항법",
+        "4과목 모션제어·안전·SW공학"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 로봇소프트웨어개발기사 2024~2028 출제기준)",
+      "url": "./certs/national/index.html?cert=robosw-eng&stage=written"
+    },
     "wireless-eng": {
       "id": "wireless-eng",
       "name": "무선설비기사",
@@ -618,6 +793,7 @@
       "grade_name": "기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 177,
       "rounds": [
@@ -634,6 +810,7 @@
       "grade_name": "기사",
       "field_code": "22",
       "field_name": "식품가공",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 159,
       "rounds": [
@@ -643,6 +820,23 @@
       "source_label": "모두CBT 필기 기출 (2025년 3회, 2025년 2회)",
       "url": "./certs/national/index.html?cert=food-eng&stage=written"
     },
+    "print-eng": {
+      "id": "print-eng",
+      "name": "인쇄기사",
+      "grade_id": "eng",
+      "grade_name": "기사",
+      "field_code": "23",
+      "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
+      "question_mode": "mcq4",
+      "question_count": 191,
+      "rounds": [
+        "2020년 1회",
+        "2017년 1회"
+      ],
+      "source_label": "모두CBT 필기 기출 (2020년 1회, 2017년 1회)",
+      "url": "./certs/national/index.html?cert=print-eng&stage=written"
+    },
     "forest-eng": {
       "id": "forest-eng",
       "name": "산림기사",
@@ -650,6 +844,7 @@
       "grade_name": "기사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 196,
       "rounds": [
@@ -666,6 +861,7 @@
       "grade_name": "기사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 189,
       "rounds": [
@@ -682,6 +878,7 @@
       "grade_name": "기사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 199,
       "rounds": [
@@ -698,6 +895,7 @@
       "grade_name": "기사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 200,
       "rounds": [
@@ -714,6 +912,7 @@
       "grade_name": "기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 233,
       "rounds": [
@@ -730,6 +929,7 @@
       "grade_name": "기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 155,
       "rounds": [
@@ -746,6 +946,7 @@
       "grade_name": "기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 186,
       "rounds": [
@@ -762,6 +963,7 @@
       "grade_name": "기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 199,
       "rounds": [
@@ -778,6 +980,7 @@
       "grade_name": "기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 228,
       "rounds": [
@@ -794,6 +997,7 @@
       "grade_name": "기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 192,
       "rounds": [
@@ -810,6 +1014,7 @@
       "grade_name": "기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 194,
       "rounds": [
@@ -826,6 +1031,7 @@
       "grade_name": "기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 152,
       "rounds": [
@@ -842,6 +1048,7 @@
       "grade_name": "기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 150,
       "rounds": [
@@ -858,6 +1065,7 @@
       "grade_name": "기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 200,
       "rounds": [
@@ -874,6 +1082,7 @@
       "grade_name": "기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 149,
       "rounds": [
@@ -890,6 +1099,7 @@
       "grade_name": "산업기사",
       "field_code": "01",
       "field_name": "사업관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -906,6 +1116,7 @@
       "grade_name": "산업기사",
       "field_code": "02",
       "field_name": "경영·회계·사무",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 156,
       "rounds": [
@@ -922,6 +1133,7 @@
       "grade_name": "산업기사",
       "field_code": "05",
       "field_name": "법률·경찰·소방·교도·국방",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 150,
       "rounds": [
@@ -938,6 +1150,7 @@
       "grade_name": "산업기사",
       "field_code": "05",
       "field_name": "법률·경찰·소방·교도·국방",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 154,
       "rounds": [
@@ -954,6 +1167,7 @@
       "grade_name": "산업기사",
       "field_code": "06",
       "field_name": "보건·의료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 175,
       "rounds": [
@@ -970,6 +1184,7 @@
       "grade_name": "산업기사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 197,
       "rounds": [
@@ -986,6 +1201,7 @@
       "grade_name": "산업기사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 76,
       "rounds": [
@@ -1001,6 +1217,7 @@
       "grade_name": "산업기사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 70,
       "rounds": [
@@ -1009,6 +1226,44 @@
       "source_label": "모두CBT 필기 기출 (2020년 1회)",
       "url": "./certs/national/index.html?cert=aero-ind&stage=written"
     },
+    "rail-ind": {
+      "id": "rail-ind",
+      "name": "철도차량산업기사",
+      "grade_id": "ind",
+      "grade_name": "산업기사",
+      "field_code": "09",
+      "field_name": "운전·운송",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 철도차량공학",
+        "2과목 동력·추진·제동",
+        "3과목 대차·주행·차체",
+        "4과목 검수·비파괴·철도안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 철도차량산업기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=rail-ind&stage=written"
+    },
+    "flower-ind": {
+      "id": "flower-ind",
+      "name": "화훼장식산업기사",
+      "grade_id": "ind",
+      "grade_name": "산업기사",
+      "field_code": "12",
+      "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 화훼장식 디자인·색채",
+        "2과목 절화 수명·보존·소재",
+        "3과목 제작 기법·와이어링",
+        "4과목 화훼유통·창업·품질"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 화훼장식산업기사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=flower-ind&stage=written"
+    },
     "arch-ind": {
       "id": "arch-ind",
       "name": "건축산업기사",
@@ -1016,6 +1271,7 @@
       "grade_name": "산업기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 176,
       "rounds": [
@@ -1032,6 +1288,7 @@
       "grade_name": "산업기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 175,
       "rounds": [
@@ -1048,6 +1305,7 @@
       "grade_name": "산업기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 153,
       "rounds": [
@@ -1064,6 +1322,7 @@
       "grade_name": "산업기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 147,
       "rounds": [
@@ -1080,6 +1339,7 @@
       "grade_name": "산업기사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 123,
       "rounds": [
@@ -1096,6 +1356,7 @@
       "grade_name": "산업기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 149,
       "rounds": [
@@ -1112,6 +1373,7 @@
       "grade_name": "산업기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 140,
       "rounds": [
@@ -1128,6 +1390,7 @@
       "grade_name": "산업기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 132,
       "rounds": [
@@ -1144,6 +1407,7 @@
       "grade_name": "산업기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 127,
       "rounds": [
@@ -1160,6 +1424,7 @@
       "grade_name": "산업기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 145,
       "rounds": [
@@ -1169,6 +1434,25 @@
       "source_label": "국가기술자격 CBT 기출 (2020년 3회, 2020년 1회)",
       "url": "./certs/national/index.html?cert=mech-maint-ind&stage=written"
     },
+    "smartfac-ind": {
+      "id": "smartfac-ind",
+      "name": "스마트공장산업기사",
+      "grade_id": "ind",
+      "grade_name": "산업기사",
+      "field_code": "16",
+      "field_name": "기계",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 스마트제조·아키텍처",
+        "2과목 산업통신·IIoT·SCADA",
+        "3과목 설비관리·OEE·품질데이터",
+        "4과목 디지털트윈·AI·보안"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 스마트공장산업기사 2026 신설 출제기준)",
+      "url": "./certs/national/index.html?cert=smartfac-ind&stage=written"
+    },
     "weld-ind": {
       "id": "weld-ind",
       "name": "용접산업기사",
@@ -1176,6 +1460,7 @@
       "grade_name": "산업기사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 108,
       "rounds": [
@@ -1192,6 +1477,7 @@
       "grade_name": "산업기사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 154,
       "rounds": [
@@ -1208,6 +1494,7 @@
       "grade_name": "산업기사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -1224,6 +1511,7 @@
       "grade_name": "산업기사",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -1240,6 +1528,7 @@
       "grade_name": "산업기사",
       "field_code": "19",
       "field_name": "섬유·의복",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 153,
       "rounds": [
@@ -1256,6 +1545,7 @@
       "grade_name": "산업기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 146,
       "rounds": [
@@ -1272,6 +1562,7 @@
       "grade_name": "산업기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 161,
       "rounds": [
@@ -1288,6 +1579,7 @@
       "grade_name": "산업기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 132,
       "rounds": [
@@ -1304,6 +1596,7 @@
       "grade_name": "산업기사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -1320,6 +1613,7 @@
       "grade_name": "산업기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 143,
       "rounds": [
@@ -1336,6 +1630,7 @@
       "grade_name": "산업기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 189,
       "rounds": [
@@ -1352,6 +1647,7 @@
       "grade_name": "산업기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 145,
       "rounds": [
@@ -1361,6 +1657,25 @@
       "source_label": "모두CBT 필기 기출 (2022년 2회, 2022년 1회)",
       "url": "./certs/national/index.html?cert=ic-ind&stage=written"
     },
+    "isec-ind": {
+      "id": "isec-ind",
+      "name": "정보보안산업기사",
+      "grade_id": "ind",
+      "grade_name": "산업기사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 시스템 보안",
+        "2과목 네트워크 보안",
+        "3과목 애플리케이션 보안",
+        "4과목 정보보안 일반"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (KCA 정보보안산업기사 2027~2029 출제기준)",
+      "url": "./certs/national/index.html?cert=isec-ind&stage=written"
+    },
     "wireless-ind": {
       "id": "wireless-ind",
       "name": "무선설비산업기사",
@@ -1368,6 +1683,7 @@
       "grade_name": "산업기사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 137,
       "rounds": [
@@ -1384,6 +1700,7 @@
       "grade_name": "산업기사",
       "field_code": "22",
       "field_name": "식품가공",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 199,
       "rounds": [
@@ -1400,6 +1717,7 @@
       "grade_name": "산업기사",
       "field_code": "23",
       "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 152,
       "rounds": [
@@ -1409,6 +1727,23 @@
       "source_label": "전자문제집 CBT 교사용 PDF (2016년 3회, 2009년 3회)",
       "url": "./certs/national/index.html?cert=jewelry-ind&stage=written"
     },
+    "print-ind": {
+      "id": "print-ind",
+      "name": "인쇄산업기사",
+      "grade_id": "ind",
+      "grade_name": "산업기사",
+      "field_code": "23",
+      "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
+      "question_mode": "mcq4",
+      "question_count": 149,
+      "rounds": [
+        "2019년 1회",
+        "2014년 1회"
+      ],
+      "source_label": "모두CBT 필기 기출 (2019년 1회, 2014년 1회)",
+      "url": "./certs/national/index.html?cert=print-ind&stage=written"
+    },
     "forest-ind": {
       "id": "forest-ind",
       "name": "산림산업기사",
@@ -1416,6 +1751,7 @@
       "grade_name": "산업기사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 156,
       "rounds": [
@@ -1432,6 +1768,7 @@
       "grade_name": "산업기사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 158,
       "rounds": [
@@ -1448,6 +1785,7 @@
       "grade_name": "산업기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 191,
       "rounds": [
@@ -1464,6 +1802,7 @@
       "grade_name": "산업기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 158,
       "rounds": [
@@ -1480,6 +1819,7 @@
       "grade_name": "산업기사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 192,
       "rounds": [
@@ -1496,6 +1836,7 @@
       "grade_name": "산업기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 155,
       "rounds": [
@@ -1512,6 +1853,7 @@
       "grade_name": "산업기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 157,
       "rounds": [
@@ -1528,6 +1870,7 @@
       "grade_name": "산업기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 156,
       "rounds": [
@@ -1544,6 +1887,7 @@
       "grade_name": "산업기사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 158,
       "rounds": [
@@ -1553,6 +1897,25 @@
       "source_label": "모두CBT 필기 기출 (2020년 2회, 2020년 1회)",
       "url": "./certs/national/index.html?cert=water-ind&stage=written"
     },
+    "beauty-mc": {
+      "id": "beauty-mc",
+      "name": "미용장",
+      "grade_id": "mc",
+      "grade_name": "기능장",
+      "field_code": "12",
+      "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 모발과학·모발생리",
+        "2과목 퍼머넌트·염색·탈색",
+        "3과목 피부미용·두피·화장품",
+        "4과목 커트·업스타일·위생법규"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 미용장 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=beauty-mc&stage=written"
+    },
     "bakery-mc": {
       "id": "bakery-mc",
       "name": "제과기능장",
@@ -1560,6 +1923,7 @@
       "grade_name": "기능장",
       "field_code": "13",
       "field_name": "음식서비스",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -1576,6 +1940,7 @@
       "grade_name": "기능장",
       "field_code": "13",
       "field_name": "음식서비스",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -1592,6 +1957,7 @@
       "grade_name": "기능장",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 110,
       "rounds": [
@@ -1608,6 +1974,7 @@
       "grade_name": "기능장",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 109,
       "rounds": [
@@ -1624,6 +1991,7 @@
       "grade_name": "기능장",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -1640,6 +2008,7 @@
       "grade_name": "기능장",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 104,
       "rounds": [
@@ -1656,6 +2025,7 @@
       "grade_name": "기능장",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 109,
       "rounds": [
@@ -1672,6 +2042,7 @@
       "grade_name": "기능장",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -1688,6 +2059,7 @@
       "grade_name": "기능장",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -1704,6 +2076,7 @@
       "grade_name": "기능장",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 108,
       "rounds": [
@@ -1720,6 +2093,7 @@
       "grade_name": "기능장",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -1736,6 +2110,7 @@
       "grade_name": "기능장",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 115,
       "rounds": [
@@ -1752,6 +2127,7 @@
       "grade_name": "기능장",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 91,
       "rounds": [
@@ -1761,6 +2137,25 @@
       "source_label": "국가기술자격 CBT 기출 (2018년 63회, 2017년 62회)",
       "url": "./certs/national/index.html?cert=elec-mc&stage=written"
     },
+    "elx-mc": {
+      "id": "elx-mc",
+      "name": "전자기기기능장",
+      "grade_id": "mc",
+      "grade_name": "기능장",
+      "field_code": "20",
+      "field_name": "전기·전자",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 전자회로",
+        "2과목 디지털·논리회로",
+        "3과목 전자계측·마이크로컴퓨터",
+        "4과목 공업경영·품질·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 전자기기기능장 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=elx-mc&stage=written"
+    },
     "comm-mc": {
       "id": "comm-mc",
       "name": "통신설비기능장",
@@ -1768,6 +2163,7 @@
       "grade_name": "기능장",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 113,
       "rounds": [
@@ -1784,6 +2180,7 @@
       "grade_name": "기능장",
       "field_code": "23",
       "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -1793,6 +2190,25 @@
       "source_label": "전자문제집 CBT 교사용 PDF (2005년 38회, 2004년 36회)",
       "url": "./certs/national/index.html?cert=jewelry-mc&stage=written"
     },
+    "forest-mc": {
+      "id": "forest-mc",
+      "name": "산림기능장",
+      "grade_id": "mc",
+      "grade_name": "기능장",
+      "field_code": "24",
+      "field_name": "농림어업",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 조림·육림·산림생태",
+        "2과목 산림보호·병해충·산불",
+        "3과목 임도·사방·산림토목",
+        "4과목 임업기계·측정·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 산림기능장 2026 신설 출제기준)",
+      "url": "./certs/national/index.html?cert=forest-mc&stage=written"
+    },
     "gas-mc": {
       "id": "gas-mc",
       "name": "가스기능장",
@@ -1800,6 +2216,7 @@
       "grade_name": "기능장",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -1816,6 +2233,7 @@
       "grade_name": "기능장",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -1832,6 +2250,7 @@
       "grade_name": "기술사",
       "field_code": "01",
       "field_name": "사업관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -1848,6 +2267,7 @@
       "grade_name": "기술사",
       "field_code": "01",
       "field_name": "사업관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1865,6 +2285,7 @@
       "grade_name": "기술사",
       "field_code": "04",
       "field_name": "교육·자연과학·사회과학",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -1881,6 +2302,7 @@
       "grade_name": "기술사",
       "field_code": "05",
       "field_name": "법률·경찰·소방·교도·국방",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1898,6 +2320,7 @@
       "grade_name": "기술사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 31,
       "rounds": [
@@ -1913,6 +2336,7 @@
       "grade_name": "기술사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1930,6 +2354,7 @@
       "grade_name": "기술사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1947,6 +2372,7 @@
       "grade_name": "기술사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1964,6 +2390,7 @@
       "grade_name": "기술사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1981,6 +2408,7 @@
       "grade_name": "기술사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -1998,6 +2426,7 @@
       "grade_name": "기술사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2015,6 +2444,7 @@
       "grade_name": "기술사",
       "field_code": "15",
       "field_name": "광업자원",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2024,6 +2454,22 @@
       "source_label": "Q-Net 공식 기출문제 PDF (제139회, 제136회 · 공공누리)",
       "url": "./certs/national/index.html?cert=exp-pe&stage=written"
     },
+    "res-pe": {
+      "id": "res-pe",
+      "name": "자원관리기술사",
+      "grade_id": "pe",
+      "grade_name": "기술사",
+      "field_code": "15",
+      "field_name": "광업자원",
+      "bank_type": "syllabus_mock",
+      "question_mode": "essay",
+      "question_count": 20,
+      "rounds": [
+        "공식 출제기준 예상"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 자원관리기술사 출제기준)",
+      "url": "./certs/national/index.html?cert=res-pe&stage=written"
+    },
     "hvac-pe": {
       "id": "hvac-pe",
       "name": "공조냉동기계기술사",
@@ -2031,6 +2477,7 @@
       "grade_name": "기술사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2048,6 +2495,7 @@
       "grade_name": "기술사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2064,6 +2512,7 @@
       "grade_name": "기술사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2081,6 +2530,7 @@
       "grade_name": "기술사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2097,6 +2547,7 @@
       "grade_name": "기술사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2113,6 +2564,7 @@
       "grade_name": "기술사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2129,6 +2581,7 @@
       "grade_name": "기술사",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2145,6 +2598,7 @@
       "grade_name": "기술사",
       "field_code": "19",
       "field_name": "섬유·의복",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2161,6 +2615,7 @@
       "grade_name": "기술사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2178,6 +2633,7 @@
       "grade_name": "기술사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2194,6 +2650,7 @@
       "grade_name": "기술사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2211,6 +2668,7 @@
       "grade_name": "기술사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2221,6 +2679,22 @@
       "source_label": "Q-Net 공식 기출문제 PDF (제140회, 제138회, 제137회 · 공공누리)",
       "url": "./certs/national/index.html?cert=csa-pe&stage=written"
     },
+    "ic-pe": {
+      "id": "ic-pe",
+      "name": "정보통신기술사",
+      "grade_id": "pe",
+      "grade_name": "기술사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "bank_type": "syllabus_mock",
+      "question_mode": "essay",
+      "question_count": 20,
+      "rounds": [
+        "공식 출제기준 예상"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 정보통신기술사 2025~2029 출제기준)",
+      "url": "./certs/national/index.html?cert=ic-pe&stage=written"
+    },
     "food-pe": {
       "id": "food-pe",
       "name": "식품기술사",
@@ -2228,6 +2702,7 @@
       "grade_name": "기술사",
       "field_code": "22",
       "field_name": "식품가공",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2245,6 +2720,7 @@
       "grade_name": "기술사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2261,6 +2737,7 @@
       "grade_name": "기술사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2278,6 +2755,7 @@
       "grade_name": "기술사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2294,6 +2772,7 @@
       "grade_name": "기술사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2310,6 +2789,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2326,6 +2806,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2342,6 +2823,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2359,6 +2841,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2376,6 +2859,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 92,
       "rounds": [
@@ -2393,6 +2877,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2410,6 +2895,7 @@
       "grade_name": "기술사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2427,6 +2913,7 @@
       "grade_name": "기술사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2443,6 +2930,7 @@
       "grade_name": "기술사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 62,
       "rounds": [
@@ -2459,6 +2947,7 @@
       "grade_name": "기술사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2476,6 +2965,7 @@
       "grade_name": "기술사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "essay",
       "question_count": 93,
       "rounds": [
@@ -2493,6 +2983,7 @@
       "grade_name": "기능사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -2509,6 +3000,7 @@
       "grade_name": "기능사",
       "field_code": "08",
       "field_name": "문화·예술·디자인·방송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -2525,6 +3017,7 @@
       "grade_name": "기능사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 111,
       "rounds": [
@@ -2541,6 +3034,7 @@
       "grade_name": "기능사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 109,
       "rounds": [
@@ -2557,6 +3051,7 @@
       "grade_name": "기능사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2573,6 +3068,7 @@
       "grade_name": "기능사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -2589,6 +3085,7 @@
       "grade_name": "기능사",
       "field_code": "09",
       "field_name": "운전·운송",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -2605,6 +3102,7 @@
       "grade_name": "기능사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2621,6 +3119,7 @@
       "grade_name": "기능사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2637,6 +3136,7 @@
       "grade_name": "기능사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2653,6 +3153,7 @@
       "grade_name": "기능사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -2669,6 +3170,7 @@
       "grade_name": "기능사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2685,6 +3187,7 @@
       "grade_name": "기능사",
       "field_code": "12",
       "field_name": "이용·숙박·여행·오락·스포츠",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -2701,6 +3204,7 @@
       "grade_name": "기능사",
       "field_code": "13",
       "field_name": "음식서비스",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2717,6 +3221,7 @@
       "grade_name": "기능사",
       "field_code": "13",
       "field_name": "음식서비스",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -2733,6 +3238,7 @@
       "grade_name": "기능사",
       "field_code": "13",
       "field_name": "음식서비스",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2749,6 +3255,7 @@
       "grade_name": "기능사",
       "field_code": "13",
       "field_name": "음식서비스",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -2765,6 +3272,7 @@
       "grade_name": "기능사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -2781,6 +3289,7 @@
       "grade_name": "기능사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 107,
       "rounds": [
@@ -2790,6 +3299,25 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2015년 5회)",
       "url": "./certs/national/index.html?cert=cadcivil-tech&stage=written"
     },
+    "form-tech": {
+      "id": "form-tech",
+      "name": "거푸집기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "14",
+      "field_name": "건설",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 거푸집 재료·공구",
+        "2과목 거푸집 구조·측압",
+        "3과목 시공·조립·해체",
+        "4과목 측량·도면·작업안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 거푸집기능사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=form-tech&stage=written"
+    },
     "int-tech": {
       "id": "int-tech",
       "name": "실내건축기능사",
@@ -2797,6 +3325,7 @@
       "grade_name": "기능사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -2813,6 +3342,7 @@
       "grade_name": "기능사",
       "field_code": "14",
       "field_name": "건설",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -2822,6 +3352,44 @@
       "source_label": "국가기술자격 CBT 기출 (2021년 CBT-2 조경기능사 필기 기출문제 CBT, 2021년 CBT-1 조경기능사 필기 기출문제 CBT)",
       "url": "./certs/national/index.html?cert=land-tech&stage=written"
     },
+    "rebar-tech": {
+      "id": "rebar-tech",
+      "name": "철근기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "14",
+      "field_name": "건설",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 철근 재료·규격",
+        "2과목 피복두께·정착·이음",
+        "3과목 부재별 배근 실무",
+        "4과목 도면판독·결속·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 철근기능사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=rebar-tech&stage=written"
+    },
+    "drill-tech": {
+      "id": "drill-tech",
+      "name": "시추기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "15",
+      "field_name": "광업자원",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 지질·암석·시추기초",
+        "2과목 원위치시험·시료채취",
+        "3과목 시추장비·이수·케이싱",
+        "4과목 주상도·폐공·작업안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 시추기능사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=drill-tech&stage=written"
+    },
     "agri-mech-tech": {
       "id": "agri-mech-tech",
       "name": "농업기계정비기능사",
@@ -2829,6 +3397,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -2845,6 +3414,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -2861,6 +3431,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -2877,6 +3448,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -2893,6 +3465,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 96,
       "rounds": [
@@ -2909,6 +3482,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 113,
       "rounds": [
@@ -2925,6 +3499,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -2941,6 +3516,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 105,
       "rounds": [
@@ -2957,6 +3533,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 101,
       "rounds": [
@@ -2966,6 +3543,25 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 2회, 2016년 1회)",
       "url": "./certs/national/index.html?cert=mill-tech&stage=written"
     },
+    "moto-tech": {
+      "id": "moto-tech",
+      "name": "이륜자동차정비기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 이륜차 기관(엔진)",
+        "2과목 동력전달·CVT·구동",
+        "3과목 섀시·제동·조향",
+        "4과목 전기장치·배출가스·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 이륜자동차정비기능사 2026 신설 출제기준)",
+      "url": "./certs/national/index.html?cert=moto-tech&stage=written"
+    },
     "pneu-tech": {
       "id": "pneu-tech",
       "name": "공유압기능사",
@@ -2973,6 +3569,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 93,
       "rounds": [
@@ -2982,6 +3579,25 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=pneu-tech&stage=written"
     },
+    "smartfac-tech": {
+      "id": "smartfac-tech",
+      "name": "스마트공장기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "16",
+      "field_name": "기계",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 스마트공장 기초",
+        "2과목 센서·공유압 기초",
+        "3과목 PLC·시퀀스 기초",
+        "4과목 설비점검·품질·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 스마트공장기능사 2026 신설 출제기준)",
+      "url": "./certs/national/index.html?cert=smartfac-tech&stage=written"
+    },
     "sweld-tech": {
       "id": "sweld-tech",
       "name": "특수용접기능사",
@@ -2989,6 +3605,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 109,
       "rounds": [
@@ -3005,6 +3622,7 @@
       "grade_name": "기능사",
       "field_code": "16",
       "field_name": "기계",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 109,
       "rounds": [
@@ -3021,6 +3639,7 @@
       "grade_name": "기능사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 105,
       "rounds": [
@@ -3037,6 +3656,7 @@
       "grade_name": "기능사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -3053,6 +3673,7 @@
       "grade_name": "기능사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -3069,6 +3690,7 @@
       "grade_name": "기능사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -3085,6 +3707,7 @@
       "grade_name": "기능사",
       "field_code": "17",
       "field_name": "재료",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -3094,6 +3717,25 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=ut-tech&stage=written"
     },
+    "bioproc-tech": {
+      "id": "bioproc-tech",
+      "name": "바이오공정기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "18",
+      "field_name": "화학",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 바이오공정 기초·멸균",
+        "2과목 세포배양·발효공정",
+        "3과목 하류공정(분리·정제)",
+        "4과목 GMP 품질·안전관리"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 바이오공정기능사 2026 신설 출제기준)",
+      "url": "./certs/national/index.html?cert=bioproc-tech&stage=written"
+    },
     "chem-ana-tech": {
       "id": "chem-ana-tech",
       "name": "화학분석기능사",
@@ -3101,6 +3743,7 @@
       "grade_name": "기능사",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -3117,6 +3760,7 @@
       "grade_name": "기능사",
       "field_code": "18",
       "field_name": "화학",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -3126,6 +3770,25 @@
       "source_label": "국가기술자격 CBT 기출 (2016년 4회, 2016년 2회)",
       "url": "./certs/national/index.html?cert=haz-tech&stage=written"
     },
+    "tailor-tech": {
+      "id": "tailor-tech",
+      "name": "양장기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "19",
+      "field_name": "섬유·의복",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 의복구성·체촌",
+        "2과목 패턴전개·재봉봉제",
+        "3과목 봉제기법·가봉·부자재",
+        "4과목 피복재료·디자인·안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 양장기능사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=tailor-tech&stage=written"
+    },
     "ecad-tech": {
       "id": "ecad-tech",
       "name": "전자캐드기능사",
@@ -3133,6 +3796,7 @@
       "grade_name": "기능사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 102,
       "rounds": [
@@ -3149,6 +3813,7 @@
       "grade_name": "기능사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 106,
       "rounds": [
@@ -3165,6 +3830,7 @@
       "grade_name": "기능사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -3181,6 +3847,7 @@
       "grade_name": "기능사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 102,
       "rounds": [
@@ -3197,6 +3864,7 @@
       "grade_name": "기능사",
       "field_code": "20",
       "field_name": "전기·전자",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 106,
       "rounds": [
@@ -3213,6 +3881,7 @@
       "grade_name": "기능사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 106,
       "rounds": [
@@ -3222,6 +3891,25 @@
       "source_label": "모두CBT 필기 기출 (2022년 1회, 2014년 1회)",
       "url": "./certs/national/index.html?cert=bcast-tech&stage=written"
     },
+    "comm-line-tech": {
+      "id": "comm-line-tech",
+      "name": "통신선로기능사",
+      "grade_id": "tech",
+      "grade_name": "기능사",
+      "field_code": "21",
+      "field_name": "정보통신",
+      "bank_type": "syllabus_mock",
+      "question_mode": "mcq4",
+      "question_count": 20,
+      "rounds": [
+        "1과목 통신선로 개요·광섬유",
+        "2과목 평형·동축 케이블",
+        "3과목 선로 시공·접지·방호",
+        "4과목 기술기준·작업안전"
+      ],
+      "source_label": "📘 공식 출제기준 핵심 모의/예상 (KCA 통신선로기능사 필기 출제기준)",
+      "url": "./certs/national/index.html?cert=comm-line-tech&stage=written"
+    },
     "ic-tech": {
       "id": "ic-tech",
       "name": "정보통신기능사",
@@ -3229,6 +3917,7 @@
       "grade_name": "기능사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 114,
       "rounds": [
@@ -3245,6 +3934,7 @@
       "grade_name": "기능사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 118,
       "rounds": [
@@ -3261,6 +3951,7 @@
       "grade_name": "기능사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 115,
       "rounds": [
@@ -3277,6 +3968,7 @@
       "grade_name": "기능사",
       "field_code": "21",
       "field_name": "정보통신",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 105,
       "rounds": [
@@ -3293,6 +3985,7 @@
       "grade_name": "기능사",
       "field_code": "22",
       "field_name": "식품가공",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -3309,6 +4002,7 @@
       "grade_name": "기능사",
       "field_code": "23",
       "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 117,
       "rounds": [
@@ -3325,6 +4019,7 @@
       "grade_name": "기능사",
       "field_code": "23",
       "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 105,
       "rounds": [
@@ -3341,6 +4036,7 @@
       "grade_name": "기능사",
       "field_code": "23",
       "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 113,
       "rounds": [
@@ -3357,6 +4053,7 @@
       "grade_name": "기능사",
       "field_code": "23",
       "field_name": "인쇄·목재·가구·공예",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -3373,6 +4070,7 @@
       "grade_name": "기능사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -3389,6 +4087,7 @@
       "grade_name": "기능사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -3405,6 +4104,7 @@
       "grade_name": "기능사",
       "field_code": "24",
       "field_name": "농림어업",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -3421,6 +4121,7 @@
       "grade_name": "기능사",
       "field_code": "25",
       "field_name": "안전관리",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 120,
       "rounds": [
@@ -3437,6 +4138,7 @@
       "grade_name": "기능사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -3453,6 +4155,7 @@
       "grade_name": "기능사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 119,
       "rounds": [
@@ -3469,6 +4172,7 @@
       "grade_name": "기능사",
       "field_code": "26",
       "field_name": "환경·에너지",
+      "bank_type": "past_exam",
       "question_mode": "mcq4",
       "question_count": 116,
       "rounds": [
@@ -3508,7 +4212,8 @@
           "question_count": 3,
           "rdb_status": "mini"
         }
-      ]
+      ],
+      "bank_type": "past_exam"
     },
     "eip": {
       "id": "eip",
@@ -3540,7 +4245,8 @@
           "question_count": 460,
           "rdb_status": "live"
         }
-      ]
+      ],
+      "bank_type": "past_exam"
     },
     "isec": {
       "id": "isec",
@@ -3572,7 +4278,8 @@
           "question_count": 180,
           "rdb_status": "live"
         }
-      ]
+      ],
+      "bank_type": "past_exam"
     },
     "bda": {
       "id": "bda",
@@ -3604,7 +4311,8 @@
           "question_count": 52,
           "rdb_status": "live"
         }
-      ]
+      ],
+      "bank_type": "past_exam"
     }
   }
 }

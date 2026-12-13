@@ -483,7 +483,7 @@
               </span>
             </div>
             <p class="text-[11px] mt-0.5 hidden sm:block" style="color: var(--text-muted);">
-              국가 자격증 5대 등급 (219종 Live) · 공인 민간자격 (SQLD · ADsP) · AWS 대표 5종 (C03 반영 625) 통합 RDB
+              국가 자격증 5대 등급 (245종 전 종목 Live · 실기출 221 · 출제기준 모의 24) · 공인 민간자격 (SQLD · ADsP) · AWS 대표 5종 (C03 반영 625) 통합 RDB
             </p>
           </div>
         </div>
@@ -493,7 +493,7 @@
           <a href="./certs/national/index.html"
              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-written hover:opacity-90">
             <span>🏛️ 국가 자격증</span>
-            <span id="headerNatCount" class="opacity-80">219</span>
+            <span id="headerNatCount" class="opacity-80">245</span>
           </a>
           <button type="button" onclick="jumpToStudyPillar('민간자격')"
              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 badge-practical hover:opacity-90">
@@ -603,7 +603,7 @@
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="자격증 분류 필터">
             <button type="button" onclick="filterCertCards('ALL')" id="certFilter-ALL"
-              class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">전체 (국가 219 Live · 민간 2 · AWS 5)</button>
+              class="px-3 py-1.5 rounded-lg text-xs pill-btn-active transition">전체 (국가 245 Live · 민간 2 · AWS 5)</button>
             <button type="button" onclick="filterCertCards('국가기술자격')" id="certFilter-국가기술자격"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-btn transition">🏛️ 국가 자격증 (245종)</button>
             <button type="button" onclick="filterCertCards('민간자격')" id="certFilter-민간자격"
@@ -643,7 +643,7 @@
         </div>
       </details>
 
-      <!-- 4-Level National Certification Directory (Lv.0 Unified: 4 Flagship + 215 Collected = 219 Live / 245 Catalog) -->
+      <!-- 4-Level National Certification Directory (Lv.0 Unified: 4 Flagship + 217 Past Exam + 24 Syllabus Mock = 245 / 245 Live) -->
       <section id="national-directory" class="surface-card rounded-2xl p-5 flex flex-col gap-4" aria-labelledby="nationalDirectoryHeading">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -656,7 +656,7 @@
               🏛️ 국가 자격증 (Q-Net · KCA · K-Data 통합) 4계층 학습 디렉토리
             </h3>
             <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong>으로 통일해, 정처기·정보관리기술사·보안기사·빅분기 포함 <strong>219종 Live RDB</strong>를 한곳에서 제공합니다.
+              <strong>국가자격증 구분(기술사·기능장·기사·산업기사·기능사)</strong> ➔ <strong>구분 종목(26개 직무분야)</strong> ➔ <strong>시험 종목 구분(필기·실기·면접)</strong>으로 통일해, 정처기·정보관리기술사·보안기사·빅분기 포함 <strong>245종 전 종목 Live (실기출 221 · 출제기준 모의 24)</strong>를 한곳에서 제공합니다.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -770,7 +770,7 @@
           <div>
             <h2 class="text-base font-bold" style="color: var(--text-main);">🔍 전 자격증 RDB 통합 검색 (필기 · 실기 구분)</h2>
             <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-              국가기술자격 219종 Live RDB + 공인 민간자격 2종(SQLD, ADsP) + AWS 대표 5종을 통합 검색합니다.
+              국가기술자격 245종 전 종목 Live (실기출 221 + 출제기준 모의 24) + 공인 민간자격 2종(SQLD, ADsP) + AWS 대표 5종을 통합 검색합니다.
             </p>
           </div>
           <span id="searchStatsBadge" class="px-3 py-1 rounded-full text-xs font-bold badge-accent">
@@ -968,7 +968,7 @@
   <footer class="border-t py-5 px-4 mt-8 text-xs" style="border-color: var(--border); background: var(--bg-card); color: var(--text-muted);">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div>
-        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가 자격증 5대 등급 (219종 Live) · 공인 민간자격 (SQLD·ADsP) · AWS 5종 (C03 반영) 통합 RDB 학습 플랫폼
+        <strong style="color: var(--text-main);">K-Cert Hub</strong> — 국가 자격증 5대 등급 (245종 전 종목 Live) · 공인 민간자격 (SQLD·ADsP) · AWS 5종 (C03 반영) 통합 RDB 학습 플랫폼
       </div>
       <div class="flex flex-wrap gap-3">
         <a href="./certs/national/index.html" class="hover:underline" style="color: var(--written);">국가 자격증 허브</a>
@@ -1477,9 +1477,11 @@
           const cleanTitle = stem.length > 110 ? `${stem.slice(0, 110)}...` : stem;
           const explanationText = (acc !== null && acc !== undefined)
             ? `수험생 정답률: ${acc}% (도타비 국가기술자격 CBT 기출)`
-            : (period === 'CBT'
-              ? `국가기술자격 필기 CBT 기출 (${round})`
-              : `Q-Net 공식 공개 기출문제 (${round} ${period})`);
+            : (period === '출제기준 모의'
+              ? `공식 출제기준 핵심 모의/예상 (${round})`
+              : (period === 'CBT'
+                ? `국가기술자격 필기 CBT 기출 (${round})`
+                : `Q-Net 공식 공개 기출문제 (${round} ${period})`));
           UNIFIED_INDEX.push({
             cert: cname,
             subCode: cid,
@@ -2259,9 +2261,8 @@
           }
           return true;
         }).sort((a, b) => {
-          const af = FLAGSHIP_NAT_IDS.has(a.id) ? 2 : (a.rdb_status === 'live' ? 1 : 0);
-          const bf = FLAGSHIP_NAT_IDS.has(b.id) ? 2 : (b.rdb_status === 'live' ? 1 : 0);
-          return bf - af;
+          const rank = (x) => FLAGSHIP_NAT_IDS.has(x.id) ? 3 : (x.rdb_status === 'live' ? (x.bank_type === 'syllabus_mock' ? 1 : 2) : 0);
+          return rank(b) - rank(a);
         });
 
         matchedTotal += filteredItems.length;
@@ -2271,11 +2272,13 @@
         const openAttr = (hasActiveFilter || g.id === 'eng') ? ' open' : '';
         const cardsHtml = filteredItems.map(item => {
           const isFlagship = FLAGSHIP_NAT_IDS.has(item.id);
+          const isMock = item.bank_type === 'syllabus_mock';
           const stageChips = (item.stages || []).map(st => {
             const cls = st.type === 'written' ? 'badge-written' : 'badge-practical';
             const icon = st.type === 'written' ? '📝' : (st.type === 'interview' ? '🎤' : '⚙️');
             if (st.rdb_status === 'live' && st.url) {
-              return `<a href="${escapeHtml(st.url)}" class="px-2 py-1 rounded-md text-[11px] font-bold ${cls} hover:opacity-90 transition">${icon} ${escapeHtml(st.label)} RDB (${st.question_count}) →</a>`;
+              const kindLbl = isMock ? '모의' : 'RDB';
+              return `<a href="${escapeHtml(st.url)}" class="px-2 py-1 rounded-md text-[11px] font-bold ${cls} hover:opacity-90 transition">${icon} ${escapeHtml(st.label)} ${kindLbl} (${st.question_count}) →</a>`;
             }
             if (st.rdb_status === 'mini') {
               return `<button type="button" onclick="openMiniStudyPack('${escapeHtml(item.id)}', '실기')" class="px-2 py-1 rounded-md text-[11px] font-bold ${cls} hover:opacity-90 transition">${icon} ${escapeHtml(st.label)} 미니팩 (${st.question_count}) →</button>`;
@@ -2287,7 +2290,9 @@
           const statusChip = isFlagship
             ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-amber">★ 심화 전용 RDB</span>'
             : (item.rdb_status === 'live'
-                ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-practical">✅ RDB Live</span>'
+                ? (isMock
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-written">📘 출제기준 모의</span>'
+                    : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-practical">✅ RDB Live</span>')
                 : `<span class="text-[10px] font-semibold" style="color: var(--text-muted);">${escapeHtml(item.agency.replace('한국산업인력공단 ', '').replace('한국방송통신전파진흥원 ', '').replace('한국데이터산업진흥원 ', ''))}</span>`);
           return `
             <article class="surface-elevated rounded-xl p-3.5 flex flex-col justify-between gap-2.5" style="${isFlagship ? 'border-color: var(--accent-border);' : ''}">

@@ -451,13 +451,16 @@
                     </div>
                   `;
                 }
+                const isMock = c.bank_type === 'syllabus_mock';
+                const badgeCls = isMock ? 'badge-written' : 'badge-practical';
+                const badgeTxt = isMock ? `📘 모의 ${c.question_count}문항 →` : `${c.question_count}문항 →`;
                 return `
                   <a href="./index.html?cert=${encodeURIComponent(c.id)}" class="surface-elevated rounded-xl p-3 flex items-center justify-between gap-2 hover:border-blue-400 transition">
                     <div class="min-w-0">
                       <div class="text-[10px] font-bold" style="color: var(--accent);">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</div>
                       <div class="text-xs font-extrabold truncate" style="color: var(--text-main);">${escapeHtml(c.name)}</div>
                     </div>
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-practical shrink-0">${c.question_count}문항 →</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls} shrink-0">${badgeTxt}</span>
                   </a>
                 `;
               }).join('')}
@@ -670,6 +673,15 @@
 
         // 기술사 논술·단답 카드
         const done = !!peMastered[q.qid];
+        const peGuideHtml = q.explanation
+          ? `<div class="p-3 rounded-xl surface-elevated text-xs flex flex-col gap-1 leading-relaxed" style="color: var(--text-secondary);">
+               <strong style="color: var(--text-main);">💡 핵심 키워드 · 4단 구상 가이드 (${q.period === '1교시' ? '10점 · 10분 목표' : '25점 · 25분 목표'})</strong>
+               <div>${escapeHtml(q.explanation)}</div>
+             </div>`
+          : `<div class="p-3 rounded-xl surface-elevated text-xs flex flex-col gap-1" style="color: var(--text-secondary);">
+               <strong style="color: var(--text-main);">📐 기술사 4단 답안 구상 가이드 (${q.period === '1교시' ? '10점 · 10분 목표' : '25점 · 25분 목표'})</strong>
+               <div>I. 개요(정의·등장배경) → II. 아키텍처·구성도(도해) → III. 비교표·기술요소 → IV. 실무 제언·보안/표준 연계</div>
+             </div>`;
         return `
           <article id="card-${escapeHtml(q.qid)}" class="${deferredCls} ${highlightCls} surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -683,10 +695,7 @@
               </button>
             </div>
             <div class="text-sm font-bold leading-relaxed whitespace-pre-line" style="color: var(--text-main);">${escapeHtml(q.stem)}</div>
-            <div class="p-3 rounded-xl surface-elevated text-xs flex flex-col gap-1" style="color: var(--text-secondary);">
-              <strong style="color: var(--text-main);">📐 기술사 4단 답안 구상 가이드 (${q.period === '1교시' ? '10점 · 10분 목표' : '25점 · 25분 목표'})</strong>
-              <div>I. 개요(정의·등장배경) → II. 아키텍처·구성도(도해) → III. 비교표·기술요소 → IV. 실무 제언·보안/표준 연계</div>
-            </div>
+            ${peGuideHtml}
           </article>
         `;
       }).join('');
@@ -757,13 +766,19 @@
       document.getElementById('calendarJumpLink').href = `../../calendar/index.html?grade=${encodeURIComponent(c.grade_id)}&cert=${encodeURIComponent(c.id)}`;
       document.getElementById('qnetJumpLink').href = c.qnet_url || 'https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=';
 
+      const isMock = BANK.meta.bank_type === 'syllabus_mock';
+      const statusBadge = isMock
+        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-written">📘 공식 출제기준 모의/예상 (${BANK.meta.question_count}문항)</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-practical">✅ RDB Live (${BANK.meta.question_count}문항)</span>`;
       document.getElementById('heroBadges').innerHTML = `
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-accent">${escapeHtml(c.grade_name)}</span>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-written">${escapeHtml(c.field_code)}. ${escapeHtml(c.field_name)}</span>
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-practical">✅ RDB Live (${BANK.meta.question_count}문항)</span>
+        ${statusBadge}
       `;
-      document.getElementById('heroTitle').textContent = `${c.name}${c.alias ? ` (${c.alias})` : ''} 기출문제 은행`;
-      document.getElementById('heroDesc').textContent = `출처: ${BANK.meta.source_label} · 시행기관: ${c.agency}`;
+      document.getElementById('heroTitle').textContent = `${c.name}${c.alias ? ` (${c.alias})` : ''} ${isMock ? '출제기준 모의문제 은행' : '기출문제 은행'}`;
+      document.getElementById('heroDesc').textContent = isMock
+        ? `본 종목은 CBT 비공개·신설·실기 중심 종목으로, 공식 출제기준 기반 핵심 모의·예상문제를 제공합니다. (${BANK.meta.source_label} · 시행기관: ${c.agency})`
+        : `출처: ${BANK.meta.source_label} · 시행기관: ${c.agency}`;
 
       loadSavedProgress();
       setupControls();

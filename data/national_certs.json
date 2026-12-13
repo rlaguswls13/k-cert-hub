@@ -3,13 +3,13 @@
     "top_category_id": "national",
     "top_category_name": "국가 자격증",
     "primary_agency": "한국산업인력공단 (Q-Net)",
-    "version": "2.6.0",
+    "version": "2.7.0",
     "updated_at": "2026-12-13",
     "qnet_portal_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
     "field_count": 26,
     "grade_count": 5,
     "total_items": 245,
-    "live_rdb_items": 219
+    "live_rdb_items": 245
   },
   "occupational_fields": [
     {
@@ -186,7 +186,8 @@
               "question_count": 3,
               "rdb_status": "mini"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "csa-pe",
@@ -207,7 +208,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=csa-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -217,7 +219,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ic-pe",
@@ -228,7 +231,7 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "네트워크·유무선 통신·전파·차세대망 기술",
           "stages": [
@@ -236,9 +239,10 @@
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=ic-pe&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "interview",
@@ -248,7 +252,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "qm-pe",
@@ -269,7 +274,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=qm-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -279,7 +285,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pack-pe",
@@ -300,7 +307,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=pack-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -310,7 +318,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "met-pe",
@@ -331,7 +340,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=met-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -341,7 +351,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fire-pe",
@@ -362,7 +373,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=fire-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -372,7 +384,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pd-pe",
@@ -393,7 +406,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=pd-pe&stage=written",
               "question_count": 31,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -403,7 +417,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "rail-pe",
@@ -424,7 +439,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=rail-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -434,7 +450,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "aero-pe",
@@ -455,7 +472,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=aero-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -465,7 +483,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "arch-str-pe",
@@ -486,7 +505,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=arch-str-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -496,7 +516,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "arch-con-pe",
@@ -517,7 +538,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=arch-con-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -527,7 +549,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "civil-con-pe",
@@ -548,7 +571,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=civil-con-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -558,7 +582,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "survey-pe",
@@ -579,7 +604,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=survey-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -589,7 +615,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "res-pe",
@@ -600,17 +627,18 @@
           "field_name": "광업자원",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_pe",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 자원관리기술사 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "논술형 1~4교시 (교시당 100분)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=res-pe&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "interview",
@@ -620,7 +648,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "exp-pe",
@@ -641,7 +670,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=exp-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -651,7 +681,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mech-pe",
@@ -672,7 +703,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=mech-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -682,7 +714,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "hvac-pe",
@@ -703,7 +736,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=hvac-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -713,7 +747,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "veh-pe",
@@ -734,7 +769,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=veh-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -744,7 +780,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "metal-pe",
@@ -765,7 +802,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=metal-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -775,7 +813,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "surface-pe",
@@ -796,7 +835,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=surface-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -806,7 +846,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ndt-pe",
@@ -827,7 +868,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=ndt-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -837,7 +879,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "chem-pe",
@@ -858,7 +901,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=chem-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -868,7 +912,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "tex-pe",
@@ -889,7 +934,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=tex-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -899,7 +945,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pwr-pe",
@@ -920,7 +967,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=pwr-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -930,7 +978,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elec-arch-pe",
@@ -951,7 +1000,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=elec-arch-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -961,7 +1011,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elx-pe",
@@ -982,7 +1033,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=elx-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -992,7 +1044,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "food-pe",
@@ -1013,7 +1066,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=food-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1023,7 +1077,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "seed-pe",
@@ -1044,7 +1099,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=seed-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1054,7 +1110,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "forest-pe",
@@ -1075,7 +1132,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=forest-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1085,7 +1143,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "live-pe",
@@ -1106,7 +1165,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=live-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1116,7 +1176,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "aqua-pe",
@@ -1137,7 +1198,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=aqua-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1147,7 +1209,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "safe-mech-pe",
@@ -1168,7 +1231,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=safe-mech-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1178,7 +1242,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "safe-elec-pe",
@@ -1199,7 +1264,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=safe-elec-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1209,7 +1275,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "safe-chem-pe",
@@ -1230,7 +1297,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=safe-chem-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1240,7 +1308,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "safe-con-pe",
@@ -1261,7 +1330,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=safe-con-pe&stage=written",
               "question_count": 92,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1271,7 +1341,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ergo-pe",
@@ -1292,7 +1363,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=ergo-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1302,7 +1374,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "gas-pe",
@@ -1323,7 +1396,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=gas-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1333,7 +1407,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "hyg-pe",
@@ -1354,7 +1429,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=hyg-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1364,7 +1440,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "air-pe",
@@ -1385,7 +1462,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=air-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1395,7 +1473,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "water-pe",
@@ -1416,7 +1495,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=water-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1426,7 +1506,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "waste-pe",
@@ -1447,7 +1528,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=waste-pe&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1457,7 +1539,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "noise-pe",
@@ -1478,7 +1561,8 @@
               "format": "논술형 1~4교시 (교시당 100분)",
               "url": "./certs/national/index.html?cert=noise-pe&stage=written",
               "question_count": 62,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "interview",
@@ -1488,7 +1572,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         }
       ]
     },
@@ -1524,7 +1609,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=comm-mc&stage=written",
               "question_count": 113,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1534,7 +1620,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elec-mc",
@@ -1555,7 +1642,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=elec-mc&stage=written",
               "question_count": 91,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1565,7 +1653,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elx-mc",
@@ -1576,17 +1665,18 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 전자기기기능장 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=elx-mc&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -1596,7 +1686,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "beauty-mc",
@@ -1607,17 +1698,18 @@
           "field_name": "이용·숙박·여행·오락·스포츠",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 미용장 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=beauty-mc&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -1627,7 +1719,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "cook-mc",
@@ -1648,7 +1741,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=cook-mc&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1658,7 +1752,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bakery-mc",
@@ -1679,7 +1774,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=bakery-mc&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1689,7 +1785,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "arch-mc",
@@ -1710,7 +1807,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=arch-mc&stage=written",
               "question_count": 110,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1720,7 +1818,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pipe-mc",
@@ -1741,7 +1840,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=pipe-mc&stage=written",
               "question_count": 109,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1751,7 +1851,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mach-mc",
@@ -1772,7 +1873,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=mach-mc&stage=written",
               "question_count": 104,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1782,7 +1884,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "auto-mc",
@@ -1803,7 +1906,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=auto-mc&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1813,7 +1917,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "weld-mc",
@@ -1834,7 +1939,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=weld-mc&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1844,7 +1950,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mold-mc",
@@ -1865,7 +1972,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=mold-mc&stage=written",
               "question_count": 109,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1875,7 +1983,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "metal-mc",
@@ -1896,7 +2005,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=metal-mc&stage=written",
               "question_count": 108,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1906,7 +2016,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "surface-mc",
@@ -1927,7 +2038,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=surface-mc&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1937,7 +2049,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "cast-mc",
@@ -1958,7 +2071,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=cast-mc&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1968,7 +2082,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "haz-mc",
@@ -1989,7 +2104,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=haz-mc&stage=written",
               "question_count": 115,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -1999,7 +2115,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "jewelry-mc",
@@ -2020,7 +2137,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=jewelry-mc&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2030,7 +2148,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "forest-mc",
@@ -2041,7 +2160,7 @@
           "field_name": "농림어업",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_mc",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026.01.01 신설 종목",
           "stages": [
@@ -2049,9 +2168,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=forest-mc&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -2061,7 +2181,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "gas-mc",
@@ -2082,7 +2203,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=gas-mc&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2092,7 +2214,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "energy-mc",
@@ -2113,7 +2236,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=energy-mc&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2123,7 +2247,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         }
       ]
     },
@@ -2169,7 +2294,8 @@
               "question_count": 460,
               "rdb_status": "live"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "comp-sys-eng",
@@ -2190,7 +2316,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=comp-sys-eng&stage=written",
               "question_count": 187,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2200,7 +2327,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "isec",
@@ -2231,7 +2359,8 @@
               "question_count": 180,
               "rdb_status": "live"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bda",
@@ -2262,7 +2391,8 @@
               "question_count": 52,
               "rdb_status": "live"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ic-eng",
@@ -2283,7 +2413,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=ic-eng&stage=written",
               "question_count": 200,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2293,7 +2424,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "emb-eng",
@@ -2304,17 +2436,18 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 임베디드기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=emb-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -2324,7 +2457,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "robosw-eng",
@@ -2335,17 +2469,18 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 로봇소프트웨어개발기사 2024~2028 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=robosw-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -2355,7 +2490,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "robohw-eng",
@@ -2366,17 +2502,18 @@
           "field_name": "정보통신",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 로봇하드웨어개발기사 2024~2028 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=robohw-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -2386,7 +2523,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "wireless-eng",
@@ -2407,7 +2545,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=wireless-eng&stage=written",
               "question_count": 177,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2417,7 +2556,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bcast-eng",
@@ -2438,7 +2578,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=bcast-eng&stage=written",
               "question_count": 178,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2448,7 +2589,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "qm-eng",
@@ -2469,7 +2611,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=qm-eng&stage=written",
               "question_count": 173,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2479,7 +2622,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pack-eng",
@@ -2500,7 +2644,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=pack-eng&stage=written",
               "question_count": 197,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2510,7 +2655,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bio-eng",
@@ -2521,17 +2667,18 @@
           "field_name": "교육·자연과학·사회과학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 생물공학기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=bio-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -2541,7 +2688,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "met-eng",
@@ -2562,7 +2710,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=met-eng&stage=written",
               "question_count": 175,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2572,7 +2721,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fire-el-eng",
@@ -2593,7 +2743,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=fire-el-eng&stage=written",
               "question_count": 138,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2603,7 +2754,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fire-me-eng",
@@ -2624,7 +2776,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=fire-me-eng&stage=written",
               "question_count": 146,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2634,7 +2787,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "biomed-eng",
@@ -2655,7 +2809,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=biomed-eng&stage=written",
               "question_count": 192,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2665,7 +2820,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "visual-eng",
@@ -2686,7 +2842,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=visual-eng&stage=written",
               "question_count": 179,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2696,7 +2853,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "prod-eng",
@@ -2717,7 +2875,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=prod-eng&stage=written",
               "question_count": 194,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2727,7 +2886,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "color-eng",
@@ -2748,7 +2908,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=color-eng&stage=written",
               "question_count": 196,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2758,7 +2919,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "rail-eng",
@@ -2779,7 +2941,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=rail-eng&stage=written",
               "question_count": 161,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2789,7 +2952,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "aero-eng",
@@ -2810,7 +2974,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=aero-eng&stage=written",
               "question_count": 170,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2820,7 +2985,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "flower-eng",
@@ -2841,7 +3007,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=flower-eng&stage=written",
               "question_count": 200,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2851,7 +3018,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "arch-eng",
@@ -2872,7 +3040,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=arch-eng&stage=written",
               "question_count": 179,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2882,7 +3051,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "civil-eng",
@@ -2903,7 +3073,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=civil-eng&stage=written",
               "question_count": 185,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2913,7 +3084,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "int-eng",
@@ -2934,7 +3106,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=int-eng&stage=written",
               "question_count": 152,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2944,7 +3117,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "archev-eng",
@@ -2965,7 +3139,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=archev-eng&stage=written",
               "question_count": 186,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -2975,7 +3150,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "land-eng",
@@ -2996,7 +3172,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=land-eng&stage=written",
               "question_count": 227,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3006,7 +3183,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "survey-eng",
@@ -3027,7 +3205,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=survey-eng&stage=written",
               "question_count": 173,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3037,7 +3216,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "exp-eng",
@@ -3058,7 +3238,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=exp-eng&stage=written",
               "question_count": 189,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3068,7 +3249,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "genmech-eng",
@@ -3089,7 +3271,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=genmech-eng&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3099,7 +3282,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "hvac-eng",
@@ -3120,7 +3304,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=hvac-eng&stage=written",
               "question_count": 156,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3130,7 +3315,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "meca-eng",
@@ -3141,17 +3327,18 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 메카트로닉스기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=meca-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -3161,7 +3348,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "constmech-eng",
@@ -3182,7 +3370,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=constmech-eng&stage=written",
               "question_count": 136,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3192,7 +3381,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "auto-eng",
@@ -3213,7 +3403,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=auto-eng&stage=written",
               "question_count": 176,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3223,7 +3414,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "equip-eng",
@@ -3244,7 +3436,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=equip-eng&stage=written",
               "question_count": 152,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3254,7 +3447,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "weld-eng",
@@ -3275,7 +3469,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=weld-eng&stage=written",
               "question_count": 169,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3285,7 +3480,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "metal-eng",
@@ -3306,7 +3502,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=metal-eng&stage=written",
               "question_count": 172,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3316,7 +3513,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ut-eng",
@@ -3337,7 +3535,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=ut-eng&stage=written",
               "question_count": 153,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3347,7 +3546,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "chem-eng",
@@ -3368,7 +3568,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=chem-eng&stage=written",
               "question_count": 105,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3378,7 +3579,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "chem-ana-eng",
@@ -3399,7 +3601,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=chem-ana-eng&stage=written",
               "question_count": 160,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3409,7 +3612,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "tex-eng",
@@ -3420,17 +3624,18 @@
           "field_name": "섬유·의복",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 섬유기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=tex-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -3440,7 +3645,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "apparel-eng",
@@ -3461,7 +3667,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=apparel-eng&stage=written",
               "question_count": 186,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3471,7 +3678,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elec-eng",
@@ -3492,7 +3700,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=elec-eng&stage=written",
               "question_count": 132,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3502,7 +3711,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "eleccon-eng",
@@ -3523,7 +3733,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=eleccon-eng&stage=written",
               "question_count": 148,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3533,7 +3744,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elx-eng",
@@ -3554,7 +3766,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=elx-eng&stage=written",
               "question_count": 123,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3564,7 +3777,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "semi-eng",
@@ -3575,17 +3789,18 @@
           "field_name": "전기·전자",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 반도체설계기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=semi-eng&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -3595,7 +3810,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "elev-eng",
@@ -3616,7 +3832,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=elev-eng&stage=written",
               "question_count": 133,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3626,7 +3843,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "food-eng",
@@ -3647,7 +3865,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=food-eng&stage=written",
               "question_count": 159,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3657,7 +3876,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "print-eng",
@@ -3668,17 +3888,18 @@
           "field_name": "인쇄·목재·가구·공예",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_eng",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "모두CBT 필기 기출 (2020년 1회, 2017년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=print-eng&stage=written",
+              "question_count": 191,
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3688,7 +3909,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "seed-eng",
@@ -3709,7 +3931,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=seed-eng&stage=written",
               "question_count": 200,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3719,7 +3942,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "forest-eng",
@@ -3740,7 +3964,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=forest-eng&stage=written",
               "question_count": 196,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3750,7 +3975,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "plant-eng",
@@ -3771,7 +3997,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=plant-eng&stage=written",
               "question_count": 199,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3781,7 +4008,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "org-eng",
@@ -3802,7 +4030,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=org-eng&stage=written",
               "question_count": 189,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3812,7 +4041,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "indsafe-eng",
@@ -3833,7 +4063,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=indsafe-eng&stage=written",
               "question_count": 228,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3843,7 +4074,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "consafe-eng",
@@ -3864,7 +4096,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=consafe-eng&stage=written",
               "question_count": 233,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3874,7 +4107,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "gas-eng",
@@ -3895,7 +4129,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=gas-eng&stage=written",
               "question_count": 186,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3905,7 +4140,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ergo-eng",
@@ -3926,7 +4162,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=ergo-eng&stage=written",
               "question_count": 155,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3936,7 +4173,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "hyg-eng",
@@ -3957,7 +4195,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=hyg-eng&stage=written",
               "question_count": 199,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3967,7 +4206,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "air-eng",
@@ -3988,7 +4228,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=air-eng&stage=written",
               "question_count": 192,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -3998,7 +4239,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "water-eng",
@@ -4019,7 +4261,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=water-eng&stage=written",
               "question_count": 149,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4029,7 +4272,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "waste-eng",
@@ -4050,7 +4294,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=waste-eng&stage=written",
               "question_count": 200,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4060,7 +4305,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "noise-eng",
@@ -4081,7 +4327,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=noise-eng&stage=written",
               "question_count": 152,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4091,7 +4338,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "energy-eng",
@@ -4112,7 +4360,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=energy-eng&stage=written",
               "question_count": 194,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4122,7 +4371,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "solar-eng",
@@ -4143,7 +4393,8 @@
               "format": "객관식 4지선다 80~100문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=solar-eng&stage=written",
               "question_count": 150,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4153,7 +4404,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         }
       ]
     },
@@ -4189,7 +4441,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=eip-ind&stage=written",
               "question_count": 189,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4199,7 +4452,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "isec-ind",
@@ -4210,7 +4464,7 @@
           "field_name": "정보통신",
           "agency": "한국방송통신전파진흥원 (KCA 위탁)",
           "schedule_group": "kca_sec",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2027년 KCA 제1·2·4회 시행 (제3회 미실시) · 신규 출제기준 적용",
           "stages": [
@@ -4218,9 +4472,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=isec-ind&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -4230,7 +4485,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "ic-ind",
@@ -4251,7 +4507,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=ic-ind&stage=written",
               "question_count": 145,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4261,7 +4518,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "wireless-ind",
@@ -4282,7 +4540,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=wireless-ind&stage=written",
               "question_count": 137,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4292,7 +4551,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bcast-ind",
@@ -4313,7 +4573,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=bcast-ind&stage=written",
               "question_count": 143,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4323,7 +4584,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "oa-ind",
@@ -4344,7 +4606,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=oa-ind&stage=written",
               "question_count": 156,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4354,7 +4617,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "qm-ind",
@@ -4375,7 +4639,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=qm-ind&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4385,7 +4650,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fire-el-ind",
@@ -4406,7 +4672,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=fire-el-ind&stage=written",
               "question_count": 150,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4416,7 +4683,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fire-me-ind",
@@ -4437,7 +4705,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=fire-me-ind&stage=written",
               "question_count": 154,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4447,7 +4716,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "biomed-ind",
@@ -4468,7 +4738,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=biomed-ind&stage=written",
               "question_count": 175,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4478,7 +4749,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "visual-ind",
@@ -4499,7 +4771,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=visual-ind&stage=written",
               "question_count": 76,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4509,7 +4782,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "color-ind",
@@ -4530,7 +4804,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=color-ind&stage=written",
               "question_count": 197,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4540,7 +4815,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "rail-ind",
@@ -4551,17 +4827,18 @@
           "field_name": "운전·운송",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 철도차량산업기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=rail-ind&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -4571,7 +4848,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "aero-ind",
@@ -4592,7 +4870,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=aero-ind&stage=written",
               "question_count": 70,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4602,7 +4881,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "flower-ind",
@@ -4613,17 +4893,18 @@
           "field_name": "이용·숙박·여행·오락·스포츠",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 화훼장식산업기사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=flower-ind&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -4633,7 +4914,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "arch-ind",
@@ -4654,7 +4936,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=arch-ind&stage=written",
               "question_count": 176,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4664,7 +4947,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "civil-ind",
@@ -4685,7 +4969,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=civil-ind&stage=written",
               "question_count": 175,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4695,7 +4980,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "int-ind",
@@ -4716,7 +5002,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=int-ind&stage=written",
               "question_count": 153,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4726,7 +5013,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "land-ind",
@@ -4747,7 +5035,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=land-ind&stage=written",
               "question_count": 147,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4757,7 +5046,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "survey-ind",
@@ -4778,7 +5068,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=survey-ind&stage=written",
               "question_count": 123,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4788,7 +5079,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mdes-ind",
@@ -4809,7 +5101,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=mdes-ind&stage=written",
               "question_count": 127,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4819,7 +5112,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "cnc-ind",
@@ -4840,7 +5134,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=cnc-ind&stage=written",
               "question_count": 140,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4850,7 +5145,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mech-maint-ind",
@@ -4871,7 +5167,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=mech-maint-ind&stage=written",
               "question_count": 145,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4881,7 +5178,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "smartfac-ind",
@@ -4892,7 +5190,7 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026.01.01 신설 종목",
           "stages": [
@@ -4900,9 +5198,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=smartfac-ind&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -4912,7 +5211,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "hvac-ind",
@@ -4933,7 +5233,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=hvac-ind&stage=written",
               "question_count": 132,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4943,7 +5244,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "auto-ind",
@@ -4964,7 +5266,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=auto-ind&stage=written",
               "question_count": 149,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -4974,7 +5277,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "weld-ind",
@@ -4995,7 +5299,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=weld-ind&stage=written",
               "question_count": 108,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5005,7 +5310,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "metal-ind",
@@ -5026,7 +5332,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=metal-ind&stage=written",
               "question_count": 154,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5036,7 +5343,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ut-ind",
@@ -5057,7 +5365,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=ut-ind&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5067,7 +5376,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "haz-ind",
@@ -5088,7 +5398,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=haz-ind&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5098,7 +5409,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fashion-ind",
@@ -5119,7 +5431,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=fashion-ind&stage=written",
               "question_count": 153,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5129,7 +5442,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elec-ind",
@@ -5150,7 +5464,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=elec-ind&stage=written",
               "question_count": 146,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5160,7 +5475,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "eleccon-ind",
@@ -5181,7 +5497,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=eleccon-ind&stage=written",
               "question_count": 161,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5191,7 +5508,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elx-ind",
@@ -5212,7 +5530,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=elx-ind&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5222,7 +5541,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elev-ind",
@@ -5243,7 +5563,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=elev-ind&stage=written",
               "question_count": 132,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5253,7 +5574,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "food-ind",
@@ -5274,7 +5596,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=food-ind&stage=written",
               "question_count": 199,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5284,7 +5607,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "print-ind",
@@ -5295,17 +5619,18 @@
           "field_name": "인쇄·목재·가구·공예",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_ind",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "모두CBT 필기 기출 (2019년 1회, 2014년 1회)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=print-ind&stage=written",
+              "question_count": 149,
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5315,7 +5640,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "jewelry-ind",
@@ -5336,7 +5662,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=jewelry-ind&stage=written",
               "question_count": 152,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5346,7 +5673,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "forest-ind",
@@ -5367,7 +5695,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=forest-ind&stage=written",
               "question_count": 156,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5377,7 +5706,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "plant-ind",
@@ -5398,7 +5728,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=plant-ind&stage=written",
               "question_count": 158,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5408,7 +5739,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "indsafe-ind",
@@ -5429,7 +5761,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=indsafe-ind&stage=written",
               "question_count": 192,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5439,7 +5772,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "consafe-ind",
@@ -5460,7 +5794,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=consafe-ind&stage=written",
               "question_count": 191,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5470,7 +5805,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "gas-ind",
@@ -5491,7 +5827,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=gas-ind&stage=written",
               "question_count": 158,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5501,7 +5838,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "air-ind",
@@ -5522,7 +5860,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=air-ind&stage=written",
               "question_count": 155,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5532,7 +5871,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "water-ind",
@@ -5553,7 +5893,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=water-ind&stage=written",
               "question_count": 158,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5563,7 +5904,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "energy-ind",
@@ -5584,7 +5926,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=energy-ind&stage=written",
               "question_count": 157,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5594,7 +5937,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "solar-ind",
@@ -5615,7 +5959,8 @@
               "format": "객관식 4지선다 60~80문항 (과목당 30분 · CBT)",
               "url": "./certs/national/index.html?cert=solar-ind&stage=written",
               "question_count": 156,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5625,7 +5970,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         }
       ]
     },
@@ -5661,7 +6007,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=prog-tech&stage=written",
               "question_count": 115,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5671,7 +6018,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ieo-tech",
@@ -5692,7 +6040,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=ieo-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5702,7 +6051,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ic-tech",
@@ -5723,7 +6073,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=ic-tech&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5733,7 +6084,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "comm-line-tech",
@@ -5744,7 +6096,7 @@
           "field_name": "정보통신",
           "agency": "한국방송통신전파진흥원 (KCA 위탁)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026년 통신기기·통신선로기능사 → 정보통신기능사 통합 이력",
           "stages": [
@@ -5752,9 +6104,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=comm-line-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -5764,7 +6117,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "wireless-tech",
@@ -5785,7 +6139,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=wireless-tech&stage=written",
               "question_count": 105,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5795,7 +6150,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bcast-tech",
@@ -5816,7 +6172,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=bcast-tech&stage=written",
               "question_count": 106,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5826,7 +6183,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "cg-tech",
@@ -5847,7 +6205,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=cg-tech&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5857,7 +6216,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "web-tech",
@@ -5878,7 +6238,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=web-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5888,7 +6249,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "fork-tech",
@@ -5909,7 +6271,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=fork-tech&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5919,7 +6282,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "excav-tech",
@@ -5940,7 +6304,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=excav-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5950,7 +6315,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "crane-tech",
@@ -5971,7 +6337,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=crane-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -5981,7 +6348,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "aero-tech",
@@ -6002,7 +6370,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=aero-tech&stage=written",
               "question_count": 111,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6012,7 +6381,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "airframe-tech",
@@ -6033,7 +6403,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=airframe-tech&stage=written",
               "question_count": 109,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6043,7 +6414,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "hair-tech",
@@ -6064,7 +6436,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=hair-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6074,7 +6447,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "skin-tech",
@@ -6095,7 +6469,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=skin-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6105,7 +6480,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "nail-tech",
@@ -6126,7 +6502,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=nail-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6136,7 +6513,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "laundry-tech",
@@ -6157,7 +6535,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=laundry-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6167,7 +6546,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bar-tech",
@@ -6188,7 +6568,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=bar-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6198,7 +6579,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "flower-tech",
@@ -6219,7 +6601,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=flower-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6229,7 +6612,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "kcook-tech",
@@ -6250,7 +6634,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=kcook-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6260,7 +6645,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "wcook-tech",
@@ -6281,7 +6667,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=wcook-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6291,7 +6678,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bakery-tech",
@@ -6312,7 +6700,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=bakery-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6322,7 +6711,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bread-tech",
@@ -6343,7 +6733,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=bread-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6353,7 +6744,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "cadarch-tech",
@@ -6374,7 +6766,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=cadarch-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6384,7 +6777,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "cadcivil-tech",
@@ -6405,7 +6799,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=cadcivil-tech&stage=written",
               "question_count": 107,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6415,7 +6810,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "int-tech",
@@ -6436,7 +6832,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=int-tech&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6446,7 +6843,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "land-tech",
@@ -6467,7 +6865,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=land-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6477,7 +6876,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "form-tech",
@@ -6488,17 +6888,18 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 거푸집기능사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=form-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -6508,7 +6909,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "rebar-tech",
@@ -6519,17 +6921,18 @@
           "field_name": "건설",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 철근기능사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=rebar-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -6539,7 +6942,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "drill-tech",
@@ -6550,17 +6954,18 @@
           "field_name": "광업자원",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 시추기능사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=drill-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -6570,7 +6975,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "cadmech-tech",
@@ -6591,7 +6997,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=cadmech-tech&stage=written",
               "question_count": 96,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6601,7 +7008,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "lathe-tech",
@@ -6622,7 +7030,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=lathe-tech&stage=written",
               "question_count": 105,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6632,7 +7041,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mill-tech",
@@ -6653,7 +7063,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=mill-tech&stage=written",
               "question_count": 101,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6663,7 +7074,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "auto-tech",
@@ -6684,7 +7096,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=auto-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6694,7 +7107,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "autopaint-tech",
@@ -6715,7 +7129,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=autopaint-tech&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6725,7 +7140,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "autobody-tech",
@@ -6746,7 +7162,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=autobody-tech&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6756,7 +7173,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "moto-tech",
@@ -6767,7 +7185,7 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026.01.01 신설 종목",
           "stages": [
@@ -6775,9 +7193,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=moto-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -6787,7 +7206,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "agri-mech-tech",
@@ -6808,7 +7228,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=agri-mech-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6818,7 +7239,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "hvac-tech",
@@ -6839,7 +7261,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=hvac-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6849,7 +7272,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "weld-tech",
@@ -6870,7 +7294,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=weld-tech&stage=written",
               "question_count": 109,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6880,7 +7305,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "sweld-tech",
@@ -6901,7 +7327,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=sweld-tech&stage=written",
               "question_count": 109,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6911,7 +7338,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pneu-tech",
@@ -6932,7 +7360,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=pneu-tech&stage=written",
               "question_count": 93,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6942,7 +7371,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "equip-tech",
@@ -6963,7 +7393,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=equip-tech&stage=written",
               "question_count": 113,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -6973,7 +7404,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "smartfac-tech",
@@ -6984,7 +7416,7 @@
           "field_name": "기계",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026.01.01 신설 종목",
           "stages": [
@@ -6992,9 +7424,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=smartfac-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -7004,7 +7437,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "metal-tech",
@@ -7025,7 +7459,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=metal-tech&stage=written",
               "question_count": 105,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7035,7 +7470,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ut-tech",
@@ -7056,7 +7492,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=ut-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7066,7 +7503,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "rt-tech",
@@ -7087,7 +7525,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=rt-tech&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7097,7 +7536,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "mt-tech",
@@ -7118,7 +7558,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=mt-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7128,7 +7569,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "pt-tech",
@@ -7149,7 +7591,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=pt-tech&stage=written",
               "question_count": 118,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7159,7 +7602,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "haz-tech",
@@ -7180,7 +7624,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=haz-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7190,7 +7635,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "chem-ana-tech",
@@ -7211,7 +7657,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=chem-ana-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7221,7 +7668,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "bioproc-tech",
@@ -7232,7 +7680,7 @@
           "field_name": "화학",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
           "note": "2026.01.01 신설 종목",
           "stages": [
@@ -7240,9 +7688,10 @@
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=bioproc-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -7252,7 +7701,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "tailor-tech",
@@ -7263,17 +7713,18 @@
           "field_name": "섬유·의복",
           "agency": "한국산업인력공단 (Q-Net)",
           "schedule_group": "qnet_tech",
-          "rdb_status": "catalog",
+          "rdb_status": "live",
           "qnet_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-          "note": "",
+          "note": "📘 공식 출제기준 핵심 모의/예상 (Q-Net 양장기능사 필기 출제기준)",
           "stages": [
             {
               "type": "written",
               "label": "필기",
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
-              "url": "",
-              "question_count": 0,
-              "rdb_status": "catalog"
+              "url": "./certs/national/index.html?cert=tailor-tech&stage=written",
+              "question_count": 20,
+              "rdb_status": "live",
+              "bank_type": "syllabus_mock"
             },
             {
               "type": "practical",
@@ -7283,7 +7734,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "syllabus_mock"
         },
         {
           "id": "elec-tech",
@@ -7304,7 +7756,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=elec-tech&stage=written",
               "question_count": 106,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7314,7 +7767,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elx-tech",
@@ -7335,7 +7789,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=elx-tech&stage=written",
               "question_count": 102,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7345,7 +7800,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "ecad-tech",
@@ -7366,7 +7822,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=ecad-tech&stage=written",
               "question_count": 102,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7376,7 +7833,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "embed-tech",
@@ -7397,7 +7855,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=embed-tech&stage=written",
               "question_count": 106,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7407,7 +7866,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "elev-tech",
@@ -7428,7 +7888,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=elev-tech&stage=written",
               "question_count": 114,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7438,7 +7899,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "foodproc-tech",
@@ -7459,7 +7921,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=foodproc-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7469,7 +7932,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "print-tech",
@@ -7490,7 +7954,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=print-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7500,7 +7965,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "dtp-tech",
@@ -7521,7 +7987,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=dtp-tech&stage=written",
               "question_count": 117,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7531,7 +7998,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "furn-tech",
@@ -7552,7 +8020,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=furn-tech&stage=written",
               "question_count": 105,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7562,7 +8031,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "jewelry-tech",
@@ -7583,7 +8053,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=jewelry-tech&stage=written",
               "question_count": 113,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7593,7 +8064,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "seed-tech",
@@ -7614,7 +8086,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=seed-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7624,7 +8097,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "forest-tech",
@@ -7645,7 +8119,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=forest-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7655,7 +8130,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "org-tech",
@@ -7676,7 +8152,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=org-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7686,7 +8163,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "gas-tech",
@@ -7707,7 +8185,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=gas-tech&stage=written",
               "question_count": 120,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7717,7 +8196,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "energy-tech",
@@ -7738,7 +8218,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=energy-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7748,7 +8229,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "env-tech",
@@ -7769,7 +8251,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=env-tech&stage=written",
               "question_count": 119,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7779,7 +8262,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         },
         {
           "id": "solar-tech",
@@ -7800,7 +8284,8 @@
               "format": "객관식 4지선다 60문항 (60분 · CBT)",
               "url": "./certs/national/index.html?cert=solar-tech&stage=written",
               "question_count": 116,
-              "rdb_status": "live"
+              "rdb_status": "live",
+              "bank_type": "past_exam"
             },
             {
               "type": "practical",
@@ -7810,7 +8295,8 @@
               "question_count": 0,
               "rdb_status": "catalog"
             }
-          ]
+          ],
+          "bank_type": "past_exam"
         }
       ]
     }

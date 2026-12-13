@@ -404,11 +404,19 @@ def main() -> None:
         grade_counts[gid] = grade_counts.get(gid, 0) + 1
         grade_q_counts[gid] = grade_q_counts.get(gid, 0) + int(cinfo["question_count"])
 
-    manifest["meta"]["version"] = "2.6.0"
+    by_bank_type: dict[str, int] = {}
+    for cinfo in certs_map.values():
+        if cinfo.get("is_flagship"):
+            cinfo.setdefault("bank_type", "past_exam")
+        bt = cinfo.get("bank_type", "past_exam")
+        by_bank_type[bt] = by_bank_type.get(bt, 0) + 1
+
+    manifest["meta"]["version"] = "2.7.0"
     manifest["meta"]["total_certs"] = len(certs_map)
     manifest["meta"]["total_questions"] = sum(int(c["question_count"]) for c in certs_map.values())
     manifest["meta"]["by_grade_certs"] = grade_counts
     manifest["meta"]["by_grade_questions"] = grade_q_counts
+    manifest["meta"]["by_bank_type"] = by_bank_type
     manifest["certs"] = certs_map
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
