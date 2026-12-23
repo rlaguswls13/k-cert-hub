@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "client": "ca-pub-6011985416388051",
+  "mode": "manual_side_rails_only",
+  "minViewportWidth": 1680,
+  "railWidth": 160,
+  "railHeight": 600,
+  "topOffset": 96,
+  "slots": {
+    "left": "",
+    "right": ""
+  },
+  "excludePaths": [],
+  "notes": "1) Google AdSense 콘솔 → 광고 → 사이트별(rlaguswls13.github.io) → 자동 광고 → '제외된 페이지'에 rlaguswls13.github.io/k-cert-hub/* 를 추가해 본문·전면(Vignette)·앵커 자동 광고가 K-Cert Hub에 노출되지 않도록 설정합니다. 2) 광고 → 광고 단위 기준 → 디스플레이 광고(수직형 160×600 고정 크기 권장) 단위를 1~2개 생성한 뒤 발급된 10자리 숫자 data-ad-slot ID를 slots.left / slots.right에 입력하고 배포하면 수동 사이드 레일 광고만 활성화됩니다. (미입력 상태에서는 adsbygoogle.js를 로드하지 않습니다.)"
+}

@@ -1,0 +1,109 @@
+/* K-Cert Hub — Manual Google AdSense Side Rails (160x600, zero-CLS) */
+.kcert-ad-rail {
+  position: fixed;
+  top: 96px;
+  width: 160px;
+  z-index: 30;
+  contain: layout style paint;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.kcert-ad-rail[hidden] {
+  display: none !important;
+}
+
+.kcert-ad-rail--left {
+  left: 16px;
+}
+
+.kcert-ad-rail--right {
+  right: 16px;
+}
+
+.kcert-ad-rail__label {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #525c68);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-elevated, #efece6);
+  border: 1px solid var(--border, #d8d5cc);
+  user-select: none;
+}
+
+.kcert-ad-rail__slot {
+  width: 160px;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, #d8d5cc);
+  box-shadow: 0 1px 3px rgba(31, 41, 51, 0.06);
+  box-sizing: border-box;
+}
+
+.kcert-ad-rail__slot > ins.adsbygoogle {
+  display: inline-block;
+  width: 160px;
+  height: 600px;
+}
+
+.kcert-ad-rail__preview {
+  width: 160px;
+  height: 600px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--border-strong, #bdb8ac);
+  background: var(--bg-card, #ffffff);
+  color: var(--text-muted, #525c68);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  text-align: center;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.kcert-ad-rail__preview strong {
+  color: var(--text-main, #1f2933);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kcert-ad-rail__preview span {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+:root[data-theme="dark"] .kcert-ad-rail__slot {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="dark"] .kcert-ad-rail__preview {
+  border-color: var(--border-strong, #475569);
+}
+
+@media (max-width: 1559px) {
+  .kcert-ad-rail {
+    display: none !important;
+  }
+}
+
+@media print {
+  .kcert-ad-rail {
+    display: none !important;
+  }
+}
