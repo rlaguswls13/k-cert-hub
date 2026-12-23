@@ -72,16 +72,27 @@
 
   function measureTopOffset(configTopOffset) {
     var base = Number(configTopOffset) || 96;
-    var headers = document.querySelectorAll('header');
+    var els = document.querySelectorAll('header, .topbar, .hub-topbar');
+    var maxVisibleBottom = 0;
+    var topbarHeight = 0;
     var maxHeaderHeight = 0;
-    for (var i = 0; i < headers.length; i++) {
-      var rect = headers[i].getBoundingClientRect();
-      if (rect.height > maxHeaderHeight) {
-        maxHeaderHeight = rect.height;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var rect = el.getBoundingClientRect();
+      if (rect.height <= 0) continue;
+      if (rect.top >= -1 && rect.top < 240) {
+        maxVisibleBottom = Math.max(maxVisibleBottom, Math.ceil(rect.bottom));
+      }
+      if (el.tagName === 'HEADER') {
+        if (rect.height < 220) {
+          maxHeaderHeight = Math.max(maxHeaderHeight, rect.height);
+        }
+      } else if (!el.closest('header') && rect.height < 120) {
+        topbarHeight += rect.height;
       }
     }
-    var computed = Math.max(base, Math.ceil(maxHeaderHeight) + 16);
-    return Math.min(144, computed);
+    var headerClearance = Math.max(maxVisibleBottom, Math.ceil(topbarHeight + maxHeaderHeight));
+    return Math.min(240, Math.max(base, headerClearance + 16));
   }
 
   function ensureAdSenseScript(client) {
@@ -162,7 +173,7 @@
     var clientWidth = document.documentElement.clientWidth || window.innerWidth;
     var clientHeight = document.documentElement.clientHeight || window.innerHeight;
     var topPx = measureTopOffset(config.topOffset);
-    var minViewportHeight = topPx + railHeight + 36;
+    var minViewportHeight = topPx + railHeight + 90;
     var requiredSideSpace = railWidth + 24;
 
     var client = typeof config.client === 'string' ? config.client.trim() : '';
