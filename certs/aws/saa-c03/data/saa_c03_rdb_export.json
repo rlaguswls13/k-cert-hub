@@ -8134,11 +8134,26 @@
       "title": "[SAA-C03 #1] 프라이빗 VPC 내 서버리스 RAG 아키텍처 (2개 선택)",
       "question_text": "금융회사가 인터넷 노출 없이 사내 PDF 문서를 기반으로 생성형 AI RAG 시스템을 구축하려 합니다. 벡터 저장소와 Bedrock 호출 트래픽을 모두 AWS 백본망 내부로만 유지하고 운영 오버헤드를 최소화할 조합 2가지는?",
       "choices": [
-        "Amazon Bedrock Knowledge Bases에 S3 문서 버킷과 Amazon OpenSearch Serverless 벡터 스토어를 연결한다.",
-        "Bedrock Runtime용 VPC Interface Endpoint(PrivateLink)를 구성해 프라이빗 서브넷에서 호출한다.",
-        "모든 문서를 퍼블릭 S3 버킷에 업로드하고 NAT Gateway를 통해 외부 API를 호출한다.",
-        "EC2 GPU 클러스터를 수동으로 24시간 상시 구동하고 오픈소스 DB를 직접 패치한다.",
-        "IAM 루트 액세스 키를 Lambda 환경변수에 하드코딩한다."
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Knowledge Bases에 S3 문서 버킷과 Amazon OpenSearch Serverless 벡터 스토어를 연결한다."
+        },
+        {
+          "key": "B",
+          "text": "Bedrock Runtime용 VPC Interface Endpoint(PrivateLink)를 구성해 프라이빗 서브넷에서 호출한다."
+        },
+        {
+          "key": "C",
+          "text": "모든 문서를 퍼블릭 S3 버킷에 업로드하고 NAT Gateway를 통해 외부 API를 호출한다."
+        },
+        {
+          "key": "D",
+          "text": "EC2 GPU 클러스터를 수동으로 24시간 상시 구동하고 오픈소스 DB를 직접 패치한다."
+        },
+        {
+          "key": "E",
+          "text": "IAM 루트 액세스 키를 Lambda 환경변수에 하드코딩한다."
+        }
       ],
       "answer_index": null,
       "answer_indices": [
@@ -8175,10 +8190,22 @@
       "title": "[SAA-C03 #2] Bedrock Guardrails + KMS CMK 기반 규제 준수",
       "question_text": "헬스케어 기업이 Amazon Bedrock 호출 시 환자 개인건강정보(PHI) 노출을 차단하고, 고객 관리형 키(CMK)로 모델 커스터마이징 데이터와 호출 로그를 암호화하며 감사 추적을 남겨야 합니다. 가장 적절한 설계는?",
       "choices": [
-        "Bedrock Guardrails(PII 마스킹/차단) + SSE-KMS(CMK) 암호화 + Model Invocation Logging(CloudWatch/S3) 활성화",
-        "퍼블릭 ALB 뒤에 자체 HTTP 프록시만 배치하고 암호화 해제",
-        "CloudTrail을 비활성화하고 IAM *:* 관리자 권한 부여",
-        "프롬프트 로그를 이메일로 담당자에게 매시간 전송"
+        {
+          "key": "A",
+          "text": "Bedrock Guardrails(PII 마스킹/차단) + SSE-KMS(CMK) 암호화 + Model Invocation Logging(CloudWatch/S3) 활성화"
+        },
+        {
+          "key": "B",
+          "text": "퍼블릭 ALB 뒤에 자체 HTTP 프록시만 배치하고 암호화 해제"
+        },
+        {
+          "key": "C",
+          "text": "CloudTrail을 비활성화하고 IAM *:* 관리자 권한 부여"
+        },
+        {
+          "key": "D",
+          "text": "프롬프트 로그를 이메일로 담당자에게 매시간 전송"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8214,10 +8241,22 @@
       "title": "[SAA-C03 #3] Amazon VPC Lattice 제로트러스트 서비스 간 통신",
       "question_text": "서로 다른 AWS 계정과 중복되지 않는 여러 VPC(EKS, ECS, Lambda 혼재)에 배포된 마이크로서비스들이 복잡한 Transit Gateway/Peering 라우팅이나 사이드카 프록시 없이 mTLS·IAM AuthPolicy 기반 서비스 간 인증과 트래픽 가중치 라우팅을 구현하려면?",
       "choices": [
-        "Amazon VPC Lattice 서비스 네트워크 및 IAM Auth Policy 적용",
-        "모든 서비스에 퍼블릭 IPv4와 0.0.0.0/0 보안그룹 허용",
-        "VPC마다 ClassicLink 활성화",
-        "DNS 라운드 로빈만으로 인증 처리"
+        {
+          "key": "A",
+          "text": "Amazon VPC Lattice 서비스 네트워크 및 IAM Auth Policy 적용"
+        },
+        {
+          "key": "B",
+          "text": "모든 서비스에 퍼블릭 IPv4와 0.0.0.0/0 보안그룹 허용"
+        },
+        {
+          "key": "C",
+          "text": "VPC마다 ClassicLink 활성화"
+        },
+        {
+          "key": "D",
+          "text": "DNS 라운드 로빈만으로 인증 처리"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8253,10 +8292,22 @@
       "title": "[SAA-C03 #4] IAM Access Analyzer 기반 최소 권한 정책 자동 생성",
       "question_text": "개발팀이 초기 테스트 동안 넓은 권한으로 동작하던 EC2/ECS 작업 역할을 프로덕션 배포 전 실제 호출 이력(CloudTrail)에 근거해 최소 권한 IAM 정책으로 축소하려 합니다. 가장 운영 효율적인 방법은?",
       "choices": [
-        "IAM Access Analyzer 정책 생성 기능을 사용해 CloudTrail 최근 활동 기반 최소 권한 정책 초안 생성",
-        "보안팀이 수작업으로 6개월치 모든 CloudTrail JSON을 엑셀로 분류",
-        "AdministratorAccess를 그대로 유지하고 SCP만 제거",
-        "모든 역할을 단일 공유 IAM User 액세스 키로 통합"
+        {
+          "key": "A",
+          "text": "IAM Access Analyzer 정책 생성 기능을 사용해 CloudTrail 최근 활동 기반 최소 권한 정책 초안 생성"
+        },
+        {
+          "key": "B",
+          "text": "보안팀이 수작업으로 6개월치 모든 CloudTrail JSON을 엑셀로 분류"
+        },
+        {
+          "key": "C",
+          "text": "AdministratorAccess를 그대로 유지하고 SCP만 제거"
+        },
+        {
+          "key": "D",
+          "text": "모든 역할을 단일 공유 IAM User 액세스 키로 통합"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8292,10 +8343,22 @@
       "title": "[SAA-C03 #5] CloudFront Origin Access Control(OAC) + SSE-KMS S3",
       "question_text": "민감 리포트를 SSE-KMS 고객 관리형 키로 암호화해 S3에 저장하고 CloudFront로 전 세계 권한 사용자에게만 제공해야 합니다. 기존 OAI 대신 권장되는 아키텍처는?",
       "choices": [
-        "CloudFront OAC(SigV4) 구성 + S3 버킷 정책 및 KMS 키 정책에 cloudfront.amazonaws.com 서비스 주체 허용",
-        "S3 버킷에 퍼블릭 읽기 권한 부여 후 KMS 암호화 해제",
-        "CloudFront OAI로 SSE-KMS 버킷 직접 연결",
-        "모든 사용자에게 AWS 콘솔 읽기 전용 계정 발급"
+        {
+          "key": "A",
+          "text": "CloudFront OAC(SigV4) 구성 + S3 버킷 정책 및 KMS 키 정책에 cloudfront.amazonaws.com 서비스 주체 허용"
+        },
+        {
+          "key": "B",
+          "text": "S3 버킷에 퍼블릭 읽기 권한 부여 후 KMS 암호화 해제"
+        },
+        {
+          "key": "C",
+          "text": "CloudFront OAI로 SSE-KMS 버킷 직접 연결"
+        },
+        {
+          "key": "D",
+          "text": "모든 사용자에게 AWS 콘솔 읽기 전용 계정 발급"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8331,10 +8394,22 @@
       "title": "[SAA-C03 #6] AWS Backup Logically Air-Gapped Vault 랜섬웨어 복원력",
       "question_text": "운영 계정 관리자 자격증명이 탈취되어도 백업이 영구 삭제되지 않도록 AWS 소유 KMS 키로 격리된 불변(WORM) 볼트에 백업을 보관하고, 사고 발생 시 별도 클린룸 계정으로 즉시 복구할 수 있는 설계는?",
       "choices": [
-        "AWS Backup Logically Air-Gapped Vault 구성 및 AWS RAM을 통한 복구 계정 공유",
-        "동일 계정의 표준 EBS 스냅샷만 주간 보관",
-        "EC2 인스턴스 스토어에 로컬 rsync 백업",
-        "S3 버킷에 버전 관리 없이 단일 복사본 저장"
+        {
+          "key": "A",
+          "text": "AWS Backup Logically Air-Gapped Vault 구성 및 AWS RAM을 통한 복구 계정 공유"
+        },
+        {
+          "key": "B",
+          "text": "동일 계정의 표준 EBS 스냅샷만 주간 보관"
+        },
+        {
+          "key": "C",
+          "text": "EC2 인스턴스 스토어에 로컬 rsync 백업"
+        },
+        {
+          "key": "D",
+          "text": "S3 버킷에 버전 관리 없이 단일 복사본 저장"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8370,10 +8445,22 @@
       "title": "[SAA-C03 #7] Route 53 ARC Zonal Shift / Zonal Autoshift",
       "question_text": "단일 가용 영역(AZ)에 일시적 네트워크 저하·전원 이상이 발생했을 때, 애플리케이션 재배포 없이 AWS가 또는 운영자가 신속히 문제 AZ에서 정상 AZ로 ALB/NLB 트래픽을 우회하고 회복 시 자동 복귀하도록 구성하려면?",
       "choices": [
-        "Amazon Route 53 Application Recovery Controller (ARC) Zonal Shift 및 Zonal Autoshift 활성화",
-        "수동으로 매시간 Route 53 A 레코드 TTL을 86400초로 변경",
-        "모든 리소스를 단일 AZ에 몰아 배치",
-        "S3 정적 리다이렉트로 동적 API 트래픽 전환"
+        {
+          "key": "A",
+          "text": "Amazon Route 53 Application Recovery Controller (ARC) Zonal Shift 및 Zonal Autoshift 활성화"
+        },
+        {
+          "key": "B",
+          "text": "수동으로 매시간 Route 53 A 레코드 TTL을 86400초로 변경"
+        },
+        {
+          "key": "C",
+          "text": "모든 리소스를 단일 AZ에 몰아 배치"
+        },
+        {
+          "key": "D",
+          "text": "S3 정적 리다이렉트로 동적 API 트래픽 전환"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8409,10 +8496,22 @@
       "title": "[SAA-C03 #8] EventBridge Pipes 기반 무서버리스 점대점 통합",
       "question_text": "SQS 큐에 적재된 주문 이벤트를 필터링하고 Lambda로 경량 변환한 뒤 Step Functions 워크플로우를 실행하려 합니다. 폴링·재시도·배치 처리용 글루(Glue) 코드를 직접 작성하지 않고 구현하려면?",
       "choices": [
-        "Amazon EventBridge Pipes (Source: SQS → Filter → Enrichment: Lambda → Target: Step Functions)",
-        "EC2에 상시 Python while True 폴링 데몬 배포",
-        "S3 정적 이벤트로 직접 Step Functions 호출 불가하므로 crontab 사용",
-        "SNS SMS 토픽으로 JSON 페이로드 전체 브로드캐스트"
+        {
+          "key": "A",
+          "text": "Amazon EventBridge Pipes (Source: SQS → Filter → Enrichment: Lambda → Target: Step Functions)"
+        },
+        {
+          "key": "B",
+          "text": "EC2에 상시 Python while True 폴링 데몬 배포"
+        },
+        {
+          "key": "C",
+          "text": "S3 정적 이벤트로 직접 Step Functions 호출 불가하므로 crontab 사용"
+        },
+        {
+          "key": "D",
+          "text": "SNS SMS 토픽으로 JSON 페이로드 전체 브로드캐스트"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8448,10 +8547,22 @@
       "title": "[SAA-C03 #9] RDS Proxy + Multi-AZ Failover 커넥션 급증 방어",
       "question_text": "수백 개의 AWS Lambda 동시 실행이 Aurora PostgreSQL에 직접 연결하면서 DB 커넥션 고갈이 발생하고, 장애 조치(Failover) 시 수십 초간 애플리케이션 오류가 이어집니다. 가장 효과적인 해결책은?",
       "choices": [
-        "Amazon RDS Proxy를 Lambda와 Aurora 사이에 배치해 커넥션 풀링 및 빠른 Failover 지원",
-        "Lambda 최대 동시성을 1로 제한",
-        "Aurora 인스턴스에 퍼블릭 IP를 부여해 외부 NAT 경유 연결",
-        "매 Lambda 호출마다 새 Read Replica 생성"
+        {
+          "key": "A",
+          "text": "Amazon RDS Proxy를 Lambda와 Aurora 사이에 배치해 커넥션 풀링 및 빠른 Failover 지원"
+        },
+        {
+          "key": "B",
+          "text": "Lambda 최대 동시성을 1로 제한"
+        },
+        {
+          "key": "C",
+          "text": "Aurora 인스턴스에 퍼블릭 IP를 부여해 외부 NAT 경유 연결"
+        },
+        {
+          "key": "D",
+          "text": "매 Lambda 호출마다 새 Read Replica 생성"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8487,10 +8598,22 @@
       "title": "[SAA-C03 #10] S3 Express One Zone 기반 초저지연 ML 학습 스토리지",
       "question_text": "수백 대의 GPU 노드가 수억 개의 작은 학습 샤드 파일을 반복 읽는 분산 ML 작업에서 S3 Standard 대비 한 자릿수 밀리초(1~2ms) 지연시간과 높은 요청 처리량을 최소 변경으로 달성하려면?",
       "choices": [
-        "동일 AZ에 배치된 S3 Express One Zone (Directory Bucket) 사용",
-        "S3 Glacier Flexible Retrieval 사용",
-        "CloudFront 오리진을 NFS로 마운트",
-        "EBS gp2 볼륨에 매일 수동 복사"
+        {
+          "key": "A",
+          "text": "동일 AZ에 배치된 S3 Express One Zone (Directory Bucket) 사용"
+        },
+        {
+          "key": "B",
+          "text": "S3 Glacier Flexible Retrieval 사용"
+        },
+        {
+          "key": "C",
+          "text": "CloudFront 오리진을 NFS로 마운트"
+        },
+        {
+          "key": "D",
+          "text": "EBS gp2 볼륨에 매일 수동 복사"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8526,10 +8649,22 @@
       "title": "[SAA-C03 #11] Aurora Zero-ETL integration with Amazon Redshift",
       "question_text": "운영 중인 Amazon Aurora MySQL의 트랜잭션 변경 데이터를 별도 Glue/DMS ETL 파이프라인 작성·유지보수 없이 수 초 이내에 Amazon Redshift 데이터 웨어하우스로 거의 실시간 복제해 분석하려면?",
       "choices": [
-        "Amazon Aurora Zero-ETL integration with Amazon Redshift 구성",
-        "매일 자정 mysqldump를 크론으로 S3 업로드 후 수동 COPY",
-        "Lambda로 행 단위 INSERT마다 Redshift 직접 동기 호출",
-        "EC2에 자체 Kafka + Debezium 클러스터 수동 운영"
+        {
+          "key": "A",
+          "text": "Amazon Aurora Zero-ETL integration with Amazon Redshift 구성"
+        },
+        {
+          "key": "B",
+          "text": "매일 자정 mysqldump를 크론으로 S3 업로드 후 수동 COPY"
+        },
+        {
+          "key": "C",
+          "text": "Lambda로 행 단위 INSERT마다 Redshift 직접 동기 호출"
+        },
+        {
+          "key": "D",
+          "text": "EC2에 자체 Kafka + Debezium 클러스터 수동 운영"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8564,10 +8699,22 @@
       "title": "[SAA-C03 #12] CloudFront Origin Shield 캐시 적중률 극대화",
       "question_text": "여러 지역 엣지 캐시가 미스 발생 시 동시에 온프레미스 오리진 서버로 대량 요청을 보내 병목이 발생합니다. 글로벌 오리진 부하를 최소화하고 캐시 히트율을 극대화할 CloudFront 기능은?",
       "choices": [
-        "CloudFront Origin Shield 활성화 (단일 중앙 캐시 계층 추가)",
-        "TTL을 0초로 설정",
-        "모든 엣지 로케이션 비활성화",
-        "Lambda@Edge로 모든 요청을 직접 오리진으로 포워딩"
+        {
+          "key": "A",
+          "text": "CloudFront Origin Shield 활성화 (단일 중앙 캐시 계층 추가)"
+        },
+        {
+          "key": "B",
+          "text": "TTL을 0초로 설정"
+        },
+        {
+          "key": "C",
+          "text": "모든 엣지 로케이션 비활성화"
+        },
+        {
+          "key": "D",
+          "text": "Lambda@Edge로 모든 요청을 직접 오리진으로 포워딩"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8602,11 +8749,26 @@
       "title": "[SAA-C03 #13] Amazon EKS FinOps — Karpenter + Graviton4 + Spot (2개 선택)",
       "question_text": "Amazon EKS 마이크로서비스 클러스터의 컴퓨팅 비용을 최대 60% 절감하면서 트래픽 급증 시 수십 초 내에 Pod 요구 리소스에 맞는 최적 노드를 자동 프로비저닝·통합(Consolidation)하려는 조합 2가지는?",
       "choices": [
-        "Karpenter(또는 EKS Auto Mode)를 도입해 Pod 기반 동적 노드 프로비저닝과 유휴 노드 통합(Consolidation)을 적용한다.",
-        "상태 비저장 워크로드를 ARM64(AWS Graviton) 및 Spot 인스턴스 풀로 다중화해 실행한다.",
-        "모든 Pod에 과도한 CPU/메모리 requests를 고정하고 1년 내내 최대치로 유지한다.",
-        "Cluster Autoscaler를 끄고 수동으로 m5.24xlarge 노드를 상시 배치한다.",
-        "로그 출력을 모두 S3 Glacier 대신 고가 EBS io2로 장기 보관한다."
+        {
+          "key": "A",
+          "text": "Karpenter(또는 EKS Auto Mode)를 도입해 Pod 기반 동적 노드 프로비저닝과 유휴 노드 통합(Consolidation)을 적용한다."
+        },
+        {
+          "key": "B",
+          "text": "상태 비저장 워크로드를 ARM64(AWS Graviton) 및 Spot 인스턴스 풀로 다중화해 실행한다."
+        },
+        {
+          "key": "C",
+          "text": "모든 Pod에 과도한 CPU/메모리 requests를 고정하고 1년 내내 최대치로 유지한다."
+        },
+        {
+          "key": "D",
+          "text": "Cluster Autoscaler를 끄고 수동으로 m5.24xlarge 노드를 상시 배치한다."
+        },
+        {
+          "key": "E",
+          "text": "로그 출력을 모두 S3 Glacier 대신 고가 EBS io2로 장기 보관한다."
+        }
       ],
       "answer_index": null,
       "answer_indices": [
@@ -8644,10 +8806,22 @@
       "title": "[SAA-C03 #14] 퍼블릭 IPv4 과금 절감 및 VPC IPAM 설계",
       "question_text": "수천 대의 내부 배치 EC2·NAT·Fargate 태스크가 불필요하게 할당된 퍼블릭 IPv4 주소로 인해 월별 네트워크 비용이 급증했습니다. 보안과 비용을 동시에 개선하는 최적 설계는?",
       "choices": [
-        "프라이빗 서브넷으로 워크로드 이동 + S3/DynamoDB Gateway VPC Endpoint + 필요 시 IPv6/egress-only IGW 전환",
-        "모든 서브넷에 퍼블릭 IPv4 자동 할당 유지",
-        "VPC마다 추가 NAT Gateway 5개씩 분산 배치",
-        "EBS 스냅샷을 삭제해 IPv4 비용 상쇄"
+        {
+          "key": "A",
+          "text": "프라이빗 서브넷으로 워크로드 이동 + S3/DynamoDB Gateway VPC Endpoint + 필요 시 IPv6/egress-only IGW 전환"
+        },
+        {
+          "key": "B",
+          "text": "모든 서브넷에 퍼블릭 IPv4 자동 할당 유지"
+        },
+        {
+          "key": "C",
+          "text": "VPC마다 추가 NAT Gateway 5개씩 분산 배치"
+        },
+        {
+          "key": "D",
+          "text": "EBS 스냅샷을 삭제해 IPv4 비용 상쇄"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [
@@ -8683,10 +8857,22 @@
       "title": "[SAA-C03 #15] S3 Storage Lens + Intelligent-Tiering 자동 비용 최적화",
       "question_text": "수백 개 버킷에 수 페타바이트의 객체가 저장되어 있으며 어떤 접두사가 액세스되지 않는지 예측할 수 없습니다. 수동 분석 없이 검색 오버헤드 없는 자동 계층 이동과 조직 전체 스토리지 가시화를 동시에 달성하려면?",
       "choices": [
-        "S3 Intelligent-Tiering(모니터링 수수료만, 검색 수수료 없음) + S3 Storage Lens 조직 대시보드 활성화",
-        "모든 객체를 수동으로 S3 Glacier Deep Archive로 즉시 이동",
-        "모든 버킷을 S3 Express One Zone으로 일괄 복사",
-        "CloudTrail 데이터 이벤트를 매일 수작업 집계"
+        {
+          "key": "A",
+          "text": "S3 Intelligent-Tiering(모니터링 수수료만, 검색 수수료 없음) + S3 Storage Lens 조직 대시보드 활성화"
+        },
+        {
+          "key": "B",
+          "text": "모든 객체를 수동으로 S3 Glacier Deep Archive로 즉시 이동"
+        },
+        {
+          "key": "C",
+          "text": "모든 버킷을 S3 Express One Zone으로 일괄 복사"
+        },
+        {
+          "key": "D",
+          "text": "CloudTrail 데이터 이벤트를 매일 수작업 집계"
+        }
       ],
       "answer_index": 0,
       "answer_indices": [

@@ -226,7 +226,7 @@ def expand_saa_c03() -> tuple[int, int]:
             "language": "ko",
             "title": title,
             "question_text": stem,
-            "choices": choices,
+            "choices": [{"key": LETTERS[i], "text": c} for i, c in enumerate(choices)],
             "answer_index": None if is_multi else ans_indices[0],
             "answer_indices": ans_indices,
             "answer_keys": keys,

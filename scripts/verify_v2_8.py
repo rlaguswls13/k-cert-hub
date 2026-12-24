@@ -51,6 +51,12 @@ def main() -> None:
             fail(f"{rel}: duplicate question_id detected")
         for q in qs:
             ch = q.get("choices") or []
+            if "saa-c03" in rel:
+                if not ch or any(not (isinstance(c, dict) and c.get("key") and c.get("text")) for c in ch):
+                    fail(f"{rel} Q{q['question_id']}: choices must be {{key, text}} dicts")
+            elif q.get("qtype_id") != 2 or ("adsp" not in rel and "sqld" not in rel):
+                if not ch or any(not (isinstance(c, str) and c.strip()) for c in ch):
+                    fail(f"{rel} Q{q['question_id']}: choices must be non-empty strings")
             if q.get("qtype_id") == 2 and "adsp" not in rel and "sqld" not in rel:
                 idxs = q.get("answer_indices") or []
                 if not idxs or any(not (0 <= i < len(ch)) for i in idxs):
