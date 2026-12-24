@@ -964,7 +964,7 @@
           <select id="filterSource">
             <option value="ALL">전체 출처</option>
             <option value="AWS Official Sample Questions PDF">AWS Official Sample Questions PDF (10)</option>
-            <option value="SAP-C02 공식 Exam Guide 아키텍처 시나리오">SAP-C02 공식 Exam Guide 시나리오 (80)</option>
+            <option value="SAP-C02 공식 Exam Guide 아키텍처 시나리오">SAP-C03/C02 공식 Exam Guide 시나리오 (80)</option>
             <option value="SAP-C03 공식 Exam Guide 아키텍처 시나리오">SAP-C03 공식 Exam Guide 시나리오 (20)</option>
           </select>
         </div>
@@ -1077,7 +1077,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>K-Cert Hub · AWS Certified Solutions Architect - Professional (SAP-C02) RDB Study App</span>
+    <span>K-Cert Hub · AWS Certified Solutions Architect - Professional (SAP-C03 · 구 SAP-C02) RDB Study App</span>
     <span id="footerMeta">시험 기준: 180분 · 75문항 · 합격 750/1000점</span>
   </footer>
 
@@ -1244,7 +1244,7 @@
           } else {
             stopTimer();
             announce('설정한 시험 시간이 종료되었습니다.');
-            alert('설정한 SAP-C02 시험 시간이 종료되었습니다!');
+            alert('설정한 SAP-C03 시험 시간이 종료되었습니다!');
           }
         }, 1000);
       }
@@ -1377,7 +1377,7 @@
         <div class="explain-box">
           <div class="explain-label">💡 아키텍처 심층 해설 및 오답 분석</div>
           <div>${formatRichText(q.explanation)}</div>
-          <div class="exam-tip">🎯 SAP-C02 실전 포인트: ${formatRichText(q.exam_tip)}</div>
+          <div class="exam-tip">🎯 SAP-C03 실전 포인트: ${formatRichText(q.exam_tip)}</div>
         </div>
       `;
 

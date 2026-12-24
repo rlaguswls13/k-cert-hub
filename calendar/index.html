@@ -431,6 +431,7 @@
           <button type="button" onclick="setGradeFilter('eng')" id="gradeBtn-eng" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기사</button>
           <button type="button" onclick="setGradeFilter('ind')" id="gradeBtn-ind" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">산업기사</button>
           <button type="button" onclick="setGradeFilter('tech')" id="gradeBtn-tech" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">기능사</button>
+          <button type="button" onclick="setGradeFilter('private')" id="gradeBtn-private" class="px-2.5 py-1 rounded-lg text-xs font-semibold pill-btn transition">공인민간 (SQLD·ADsP)</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -710,6 +711,9 @@
         if (state.stage !== 'ALL' && ev.stage !== state.stage) return false;
         if (state.grade !== 'ALL' && !(ev.grade_ids || []).includes(state.grade)) return false;
 
+        if (state.grade === 'private') {
+          return true;
+        }
         if (selectedCertObj) {
           if (!(ev.schedule_groups || []).includes(selectedCertObj.schedule_group)) return false;
         } else if (state.field !== 'ALL') {
@@ -748,7 +752,7 @@
         certSel.value = state.cert;
       }
 
-      ['ALL', 'pe', 'mc', 'eng', 'ind', 'tech'].forEach(g => {
+      ['ALL', 'pe', 'mc', 'eng', 'ind', 'tech', 'private'].forEach(g => {
         const btn = document.getElementById(`gradeBtn-${g}`);
         if (!btn) return;
         btn.className = g === state.grade
@@ -1122,20 +1126,38 @@
       );
       const shownLiveCerts = relatedLiveCerts.slice(0, 10);
       const remainLive = relatedLiveCerts.length - shownLiveCerts.length;
-      const liveLinksHtml = relatedLiveCerts.length
+      const privateLinks = [];
+      if ((ev.schedule_groups || []).includes('kdata_sqld')) {
+        privateLinks.push({ label: 'SQLD 전용 RDB →', href: '../certs/sqld/index.html' });
+      }
+      if ((ev.schedule_groups || []).includes('kdata_adsp')) {
+        privateLinks.push({ label: 'ADsP 전용 RDB →', href: '../certs/adsp/index.html' });
+      }
+      const isKdataEv = (ev.schedule_groups || []).some(sg => sg.startsWith('kdata_'));
+      const sourceHref = isKdataEv ? 'https://www.dataq.or.kr' : SCHEDULE.meta.source_url;
+      const sourceLabel = isKdataEv ? 'K-Data (dataq.or.kr) 공식 확인 ↗' : 'Q-Net 공식 페이지에서 확인 ↗';
+
+      const liveLinksHtml = privateLinks.length
         ? `<div class="p-3 rounded-xl flex flex-col gap-2" style="background: var(--bg-elevated); border: 1px solid var(--border);">
-             <div class="text-xs font-extrabold" style="color: var(--text-main);">📚 바로 학습 가능한 전용 RDB 종목 (${relatedLiveCerts.length}종)</div>
+             <div class="text-xs font-extrabold" style="color: var(--text-main);">📚 바로 학습 가능한 공인 민간자격 전용 RDB</div>
              <div class="flex flex-wrap gap-1.5">
-               ${shownLiveCerts.map(c => {
-                 const stageMatch = c.stages.find(s => s.label === ev.stage) || c.stages[0];
-                 const rawUrl = stageMatch?.url || '';
-                 const href = rawUrl.startsWith('./') ? `../${rawUrl.slice(2)}` : rawUrl;
-                 return href ? `<a href="${escapeHtml(href)}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition" style="background: var(--accent);">${escapeHtml(c.name)} ${escapeHtml(stageMatch.label)} RDB →</a>` : '';
-               }).join('')}
-               ${remainLive > 0 ? `<a href="../index.html#national-directory" class="px-2.5 py-1 rounded-lg text-xs font-bold pill-btn transition">외 ${remainLive}종 전체 보기 →</a>` : ''}
+               ${privateLinks.map(lk => `<a href="${escapeHtml(lk.href)}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition" style="background: var(--accent);">${escapeHtml(lk.label)}</a>`).join('')}
              </div>
            </div>`
-        : '';
+        : (relatedLiveCerts.length
+            ? `<div class="p-3 rounded-xl flex flex-col gap-2" style="background: var(--bg-elevated); border: 1px solid var(--border);">
+                 <div class="text-xs font-extrabold" style="color: var(--text-main);">📚 바로 학습 가능한 전용 RDB 종목 (${relatedLiveCerts.length}종)</div>
+                 <div class="flex flex-wrap gap-1.5">
+                   ${shownLiveCerts.map(c => {
+                     const stageMatch = c.stages.find(s => s.label === ev.stage) || c.stages[0];
+                     const rawUrl = stageMatch?.url || '';
+                     const href = rawUrl.startsWith('./') ? `../${rawUrl.slice(2)}` : rawUrl;
+                     return href ? `<a href="${escapeHtml(href)}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition" style="background: var(--accent);">${escapeHtml(c.name)} ${escapeHtml(stageMatch.label)} RDB →</a>` : '';
+                   }).join('')}
+                   ${remainLive > 0 ? `<a href="../index.html#national-directory" class="px-2.5 py-1 rounded-lg text-xs font-bold pill-btn transition">외 ${remainLive}종 전체 보기 →</a>` : ''}
+                 </div>
+               </div>`
+            : '');
 
       document.getElementById('eventDetailTitle').textContent = ev.title;
       document.getElementById('eventDetailBody').innerHTML = `
@@ -1159,8 +1181,8 @@
         </div>
         ${liveLinksHtml}
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border);">
-          <a href="${escapeHtml(SCHEDULE.meta.source_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn transition">
-            Q-Net 공식 페이지에서 확인 ↗
+          <a href="${escapeHtml(sourceHref)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-xs font-bold pill-btn transition">
+            ${escapeHtml(sourceLabel)}
           </a>
           <button type="button" onclick="downloadIcs([ '${escapeHtml(ev.id)}' ], 'kcert_${escapeHtml(ev.id)}.ics')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white transition"

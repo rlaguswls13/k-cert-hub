@@ -2,7 +2,7 @@
   "meta": {
     "version": "2.7.0",
     "total_certs": 245,
-    "total_questions": 30817,
+    "total_questions": 31334,
     "by_grade_certs": {
       "eng": 65,
       "ind": 47,
@@ -11,7 +11,7 @@
       "tech": 70
     },
     "by_grade_questions": {
-      "eng": 11304,
+      "eng": 11821,
       "ind": 6436,
       "mc": 1973,
       "pe": 3873,
@@ -4224,19 +4224,19 @@
       "field_name": "정보통신",
       "agency": "한국산업인력공단 (Q-Net)",
       "question_mode": "multi_stage",
-      "question_count": 1144,
+      "question_count": 1361,
       "rounds": [
-        "필기 CBT 8회차 (684)",
+        "필기 CBT 11회차 (901)",
         "실기 2020~2026 전 회차 (440+20)"
       ],
-      "source_label": "★ 심화 전용 RDB (필기 CBT 684 + 실기 460)",
+      "source_label": "★ 심화 전용 RDB (필기 CBT 901 + 실기 460)",
       "url": "./certs/eip/index.html",
       "is_flagship": true,
       "stages": [
         {
           "label": "필기",
           "url": "./certs/eip-written/index.html",
-          "question_count": 684,
+          "question_count": 901,
           "rdb_status": "live"
         },
         {
@@ -4257,19 +4257,19 @@
       "field_name": "정보통신",
       "agency": "한국방송통신전파진흥원 (KCA 위탁)",
       "question_mode": "multi_stage",
-      "question_count": 350,
+      "question_count": 650,
       "rounds": [
-        "필기 5과목 (170)",
+        "필기 5과목 (470)",
         "실기 제10~26회 (160+20)"
       ],
-      "source_label": "★ 심화 전용 RDB (필기 170 + 실기 180)",
+      "source_label": "★ 심화 전용 RDB (필기 470 + 실기 180)",
       "url": "./certs/isec/index.html",
       "is_flagship": true,
       "stages": [
         {
           "label": "필기",
           "url": "./certs/isec-written/index.html",
-          "question_count": 170,
+          "question_count": 470,
           "rdb_status": "live"
         },
         {

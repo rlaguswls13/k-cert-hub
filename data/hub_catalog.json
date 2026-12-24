@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "K-Cert Hub — 국가·민간·AWS 자격증 통합 RDB 학습 & 정보공유 채널",
-    "version": "2.7.0",
-    "updated_at": "2026-12-13",
+    "version": "2.8.0",
+    "updated_at": "2026-12-25",
     "repo_url": "https://github.com/rlaguswls13/k-cert-hub",
     "pages_url": "https://rlaguswls13.github.io/k-cert-hub/"
   },
@@ -18,9 +18,9 @@
       "exam_structure": "written_and_practical",
       "available_stages": ["필기", "실기"],
       "url": "./certs/eip/index.html",
-      "question_count": 1124,
+      "question_count": 1361,
       "predicted_count": 20,
-      "rounds_range": "실기 2020~2026년 22개 전 회차(440+20) · 필기 CBT 8회차(684)",
+      "rounds_range": "실기 2020~2026년 22개 전 회차(440+20) · 필기 CBT 11회차(901)",
       "exam_type": "2027~ 필기 4과목 80문항(120분) / 실기 필답형 20문항(150분)",
       "pass_criteria": "필기 과목당 40점·평균 60점 이상 / 실기 100점 중 60점 이상",
       "stages": {
@@ -30,7 +30,7 @@
           "format": "객관식 4지선다 80문항 (2027.1.1~ SW개발 통합 4과목·120분 / 구 5과목)",
           "pass": "과목당 40점 이상, 전 과목 평균 60점 이상",
           "url": "./certs/eip-written/index.html",
-          "count_label": "전용 RDB 684문항 (8회차 + 요약 60)"
+          "count_label": "전용 RDB 901문항 (11회차 + 요약 60)"
         },
         "practical": {
           "status": "active",
@@ -41,7 +41,7 @@
           "count_label": "전용 RDB 440+20문항 (22개 전 회차)"
         }
       },
-      "summary": "필기(2020~2022 8개 실제 CBT 회차 684문항 + 2027 4과목 개편 필터)와 실기(2020~2026 22개 전 회차 440문항+예상 20선) 전용 RDB.",
+      "summary": "필기(2020~2026 11개 CBT 회차 901문항 + 2027 4과목 개편 필터)와 실기(2020~2026 22개 전 회차 440문항+예상 20선) 전용 RDB.",
       "key_tags": [
         "C포인터",
         "Java상속",
@@ -141,9 +141,9 @@
       "exam_structure": "written_and_practical",
       "available_stages": ["필기", "실기"],
       "url": "./certs/isec/index.html",
-      "question_count": 330,
+      "question_count": 650,
       "predicted_count": 20,
-      "rounds_range": "실기 제10~26회(160+20) · 필기 5과목 CBT+2027신설(170)",
+      "rounds_range": "실기 제10~26회(160+20) · 필기 2022~2026 기출복원+2027신설(470)",
       "exam_type": "필기 CBT 객관식 100문항(150분) / 실기 단답·서술·실무형(150분)",
       "pass_criteria": "필기 과목당 40점·평균 60점 이상 / 실기 100점 중 60점 이상",
       "stages": {
@@ -153,7 +153,7 @@
           "format": "객관식 100문항 (클라우드·SASE/ZTNA·REST API·PQC·CSAP 반영) / 150분",
           "pass": "과목당 40점 이상, 전 과목 평균 60점 이상",
           "url": "./certs/isec-written/index.html",
-          "count_label": "전용 RDB 170문항 (2027 신설영역 포함)"
+          "count_label": "전용 RDB 470문항 (2026 1·2·4회 복원 + 2027 신설)"
         },
         "practical": {
           "status": "active",
@@ -164,7 +164,7 @@
           "count_label": "전용 RDB 160+20문항 (2027 예상 5선 추가)"
         }
       },
-      "summary": "필기 5과목(170문항)과 실기 제10회~제26회(160+예상 20선)에 2027 KCA 개정(클라우드/Trivy/SASE/ZTNA/PQC/CSAP)을 반영했습니다.",
+      "summary": "필기 5과목(470문항, 2026 1·2·4회 기출복원 포함)과 실기 제10회~제26회(160+예상 20선)에 2027 KCA 개정을 반영했습니다.",
       "key_tags": [
         "Snort룰작성",
         "iptables/ACL",
@@ -233,9 +233,9 @@
       "exam_structure": "written_only",
       "available_stages": ["필기"],
       "url": "./certs/sqld/index.html",
-      "question_count": 125,
+      "question_count": 220,
       "predicted_count": 0,
-      "rounds_range": "제52회~2027 현행 출제기준 반영 (객관식 115 + 암기용 단답 10)",
+      "rounds_range": "제52회~2027 현행 출제기준 반영 + 2026 50객관식 실전 2회 (객관식 210 + 암기단답 10)",
       "exam_type": "필기 단일시험 · 전 문항 객관식 50문항 (1과목 10 + 2과목 40) / 90분 (실기 없음)",
       "pass_criteria": "총점 60점 이상 (과목당 40% 미만 과락)",
       "stages": {
@@ -245,10 +245,10 @@
           "format": "전 문항 객관식 50문항 (1과목 모델링 10 + 2과목 SQL 40, 단답형 폐지) / 90분",
           "pass": "총점 60점 이상 (과목당 40% 미만 과락)",
           "url": "./certs/sqld/index.html",
-          "count_label": "전용 RDB 125문항 (50객관식 최신경향 추가)"
+          "count_label": "전용 RDB 220문항 (2026 50객관식 실전 2회 추가)"
         }
       },
-      "summary": "제52회~현행 50문항 100% 객관식 출제기준(1과목 32 + 2과목 93)과 실전 모의 타이머를 갖춘 SQLD 전용 RDB.",
+      "summary": "제52회~현행 50문항 100% 객관식 출제기준(1과목 47 + 2과목 173)과 2026 기출유형 실전 2회를 갖춘 SQLD 전용 RDB.",
       "key_tags": [
         "윈도우함수",
         "ROLLUP/CUBE",
@@ -271,9 +271,9 @@
       "exam_structure": "written_only",
       "available_stages": ["필기"],
       "url": "./certs/adsp/index.html",
-      "question_count": 157,
+      "question_count": 253,
       "predicted_count": 0,
-      "rounds_range": "제15~36회 기출복원 + 제40~48회 50객관식 핵심 20선 (객관식 122 + 암기단답 35)",
+      "rounds_range": "제15~36회 복원 + 제40~48회 핵심 20선 + 2026 실전 2회 (객관식 218 + 암기단답 35)",
       "exam_type": "필기 단일시험 · 전 문항 객관식 50문항 (1과목 10 + 2과목 10 + 3과목 30, 단답형 폐지) / 90분",
       "pass_criteria": "총점 60점 이상 (과목당 40% 미만 과락)",
       "stages": {
@@ -283,10 +283,10 @@
           "format": "전 문항 객관식 50문항 (제40회~ 단답형 폐지, 1과목 10 + 2과목 10 + 3과목 30) / 90분",
           "pass": "총점 60점 이상 (과목당 40% 미만 과락)",
           "url": "./certs/adsp/index.html",
-          "count_label": "전용 RDB 157문항 (3과목 · 50객관식 대응)"
+          "count_label": "전용 RDB 253문항 (3과목 · 2026 실전 2회 추가)"
         }
       },
-      "summary": "제40회~현행 전 문항 객관식 50문항 출제기준에 맞춰 객관식 20선을 보강한 총 157문항 ADsP 전용 RDB.",
+      "summary": "제40회~현행 전 문항 객관식 50문항 출제기준과 2026 기출유형 실전 2회(+96)를 보강한 총 253문항 ADsP 전용 RDB.",
       "key_tags": [
         "연관규칙(LIFT)",
         "혼동행렬(F1)",
@@ -304,17 +304,17 @@
       "level": "Foundational · Associate · Professional",
       "agency": "Amazon Web Services (Pearson VUE)",
       "name": "AWS 공인 클라우드 자격 (대표 5종)",
-      "badge": "1레벨 허브 · C03 반영 625문항",
+      "badge": "1레벨 허브 · 2026~2027 반영 655문항",
       "status": "active",
       "exam_structure": "written_only",
       "available_stages": ["필기"],
       "url": "./certs/aws/index.html",
-      "question_count": 625,
+      "question_count": 655,
       "predicted_count": 0,
-      "rounds_range": "CLF-C02(140) · SAA-C03(150) · DVA-C03(105) · SOA-C03(120) · SAP-C03(110)",
+      "rounds_range": "CLF-C02(155) · SAA-C03(165) · DVA-C03(105) · SOA-C03(120) · SAP-C03(110)",
       "exam_type": "Pearson VUE 상시 CBT · 단일 선택 및 복수 선택(Select TWO/THREE)",
       "pass_criteria": "1000점 척도 평가 (Foundational 700 / Associate 720 / Professional 750)",
-      "summary": "AWS 1레벨 허브 하위에 2025~2026 최신 개편 코드(DVA-C03, SOA-C03 CloudOps, SAP-C03)를 포함한 5대 자격증 총 625문항 RDB를 구성했습니다.",
+      "summary": "AWS 1레벨 허브 하위에 2025~2026 최신 개편 코드(DVA-C03, SOA-C03 CloudOps, SAP-C03)와 CLF-C02·SAA-C03 GenAI/RAG 심화를 반영한 총 655문항 RDB를 구성했습니다.",
       "key_tags": [
         "VPC/IAM",
         "S3/CloudFront",
@@ -330,12 +330,12 @@
           "name": "Cloud Practitioner",
           "ko_name": "클라우드 프랙티셔너",
           "level": "Foundational",
-          "question_count": 140,
+          "question_count": 155,
           "pass_score": "700 / 1000",
           "duration": "65문항 · 90분",
-          "source_summary": "공식 PDF 10 + MIT 오픈뱅크 130",
+          "source_summary": "공식 PDF 10 + MIT 130 + 2026~2027 GenAI 15",
           "url": "./certs/aws/clf-c02/index.html",
-          "tags": ["클라우드 개념", "공동 책임 모델", "요금/지원"]
+          "tags": ["클라우드 개념", "공동 책임 모델", "Bedrock/Amazon Q"]
         },
         {
           "id": "aws-saa-c03",
@@ -343,12 +343,12 @@
           "name": "Solutions Architect - Associate",
           "ko_name": "솔루션스 아키텍트 어소시에이트",
           "level": "Associate",
-          "question_count": 150,
+          "question_count": 165,
           "pass_score": "720 / 1000",
           "duration": "65문항 · 130분",
-          "source_summary": "공식 PDF 10 + MIT 오픈뱅크 140",
+          "source_summary": "공식 PDF 10 + MIT 140 + 2026~2027 RAG/Lattice 15",
           "url": "./certs/aws/saa-c03/index.html",
-          "tags": ["보안/VPC", "고가용성/DR", "성능·비용 최적화"]
+          "tags": ["Serverless RAG", "VPC Lattice", "고가용성/FinOps"]
         },
         {
           "id": "aws-dva-c02",
@@ -394,54 +394,54 @@
       "practical_questions": []
     }
   ],
-  "schedules_2026": [
+  "schedules_2027": [
     {
       "cert_name": "정보처리기사",
-      "category": "국가기술자격 (기사)",
-      "round": "2026년 정기 1회 / 2회 / 3회",
-      "written_period": "필기 CBT: 2~3월(1회) · 5월(2회) · 7~8월(3회)",
-      "practical_period": "실기 필답형: 4월(1회) · 7월(2회) · 10월(3회)",
-      "tip": "필기 313문항 RDB로 60점 돌파 후, 실기 22개 전 회차(440+20)에서 C/Java/Python 코드 추론과 SQL 집중 훈련"
+      "category": "국가기술자격 (기사 · Q-Net)",
+      "round": "2027년 정기 1회 / 2회 / 3회",
+      "written_period": "필기 CBT: 2.12~3.2(1회) · 5.7~5.26(2회) · 8.13~9.1(3회) (4과목 80문항)",
+      "practical_period": "실기 필답형: 4.17~5.4(1회) · 7.10~7.28(2회) · 10.30~11.19(3회)",
+      "tip": "필기 11회차(901문항)로 2027 4과목 개편 돌파 후, 실기 22개 전 회차(440+20)에서 코드 추론·SQL 집중 훈련"
     },
     {
       "cert_name": "정보보안기사",
       "category": "국가기술자격 (기사 · KCA)",
-      "round": "제25회(상반기) · 제26회(하반기)",
-      "written_period": "필기 CBT: 3월(상반기) · 8월(하반기)",
-      "practical_period": "실기 필답형: 5월(상반기) · 10~11월(하반기)",
-      "tip": "필기 5과목 RDB(150문항)와 실기 제10~26회(160+15문항)의 Snort·iptables·PAM·개인정보법 수치 병행 학습"
+      "round": "2027년 제1회 · 제2회 · 제4회 (연 3회)",
+      "written_period": "필기 CBT: 2.10~3.5(1회) · 5.24~6.14(2회) · 9.13~10.8(4회)",
+      "practical_period": "실기 필답형: 4.10~4.25(1회) · 7.24~8.6(2회) · 11.13~11.28(4회)",
+      "tip": "필기 5과목(470문항 · 2026 복원+2027 신설)과 실기 제10~26회(160+20)의 클라우드·SASE/ZTNA·Snort/iptables 병행"
     },
     {
       "cert_name": "정보관리기술사",
-      "category": "국가기술자격 (기술사)",
-      "round": "제138회 · 제139회 · 제140회 (및 2027년 제141회)",
-      "written_period": "필기 논술(1~4교시): 매년 1~2월 · 5월 · 8월 (연 3회)",
-      "practical_period": "실기(구술 면접): 필기 합격 후 4월 · 7월 · 11월",
-      "tip": "제120~140회 전 교시 670+20문항의 4단 목차(정의-구조도-비교표-실무제언) 및 교시별 시간 배분 체화"
+      "category": "국가기술자격 (기술사 · Q-Net)",
+      "round": "2027년 제141회 · 제142회 · 제143회",
+      "written_period": "필기 논술(1~4교시): 1.30(141회) · 5.22(142회) · 8월(143회)",
+      "practical_period": "실기(구술 면접): 5.1~5.14(141회) · 7~8월 · 11월",
+      "tip": "제120~140회 전 교시(670+예상 30선)의 4단 목차와 2027~2030 AI 윤리·인공지능기본법·N2SF 심화"
     },
     {
       "cert_name": "빅데이터분석기사",
       "category": "국가기술자격 (기사 · K-Data)",
-      "round": "제12회 · 제13회 (연 2회)",
-      "written_period": "필기 객관식: 4월(상반기) · 9월(하반기)",
-      "practical_period": "실기 작업형(Python/R): 6월(상반기) · 11~12월(하반기)",
-      "tip": "필기 4과목(64문항) + 실기 작업형 제1·2·3유형(46문항) 코드 템플릿 완숙"
+      "round": "2027년 제14회(개정 첫 적용) · 제15회",
+      "written_period": "필기 객관식: 4.10(14회) · 9.4(15회)",
+      "practical_period": "실기 작업형(Python/R): 6.26(14회) · 11.27(15회)",
+      "tip": "필기 4과목(74문항) + 실기 작업형(52문항)으로 기술트렌드·PCA·EDA 강화 범위 대응"
     },
     {
       "cert_name": "SQLD / ADsP",
-      "category": "국가공인 민간자격 (단일시험)",
-      "round": "연 4회 (분기별 1회 시행)",
-      "written_period": "필기 단일시험: 3월 · 5~6월 · 8~9월 · 11월",
-      "practical_period": "실기 없음 (필기 단일 90분으로 최종 합격)",
-      "tip": "SQLD(110문항) 50문항 모의고사와 ADsP(137문항) 3과목 기출복원으로 단기 합격"
+      "category": "국가공인 민간자격 (K-Data)",
+      "round": "SQLD 제64~67회 · ADsP 제52~55회 (연 4회)",
+      "written_period": "SQLD: 3.13 · 5.29 · 8.28 · 11.14(일) / ADsP: 2.27 · 5.15 · 8.14 · 10.31(일)",
+      "practical_period": "실기 없음 (필기 50객관식 단일 90분으로 최종 합격)",
+      "tip": "SQLD(220문항 · 2026 실전 2회)와 ADsP(253문항 · 2026 실전 2회) 전 문항 객관식 체제로 단기 정복"
     },
     {
       "cert_name": "AWS 클라우드 대표 5종",
       "category": "글로벌 클라우드 자격 (Pearson VUE)",
       "round": "연중 상시 응시 (온라인 감독 / 오프라인 센터)",
-      "written_period": "CLF-C02(90분) · SAA-C03/DVA-C02/SOA-C02(130분) · SAP-C02(180분)",
+      "written_period": "CLF-C02(90분) · SAA-C03/DVA-C03/SOA-C03(130분) · SAP-C03(180분)",
       "practical_period": "실기 없음 (시나리오형 객관식 · 1000점 척도 700/720/750점 합격)",
-      "tip": "CLF-C02 ➔ SAA-C03 ➔ DVA/SOA ➔ SAP-C02 순서로 AWS 565문항 RDB를 단계별 정복"
+      "tip": "CLF-C02(155) ➔ SAA-C03(165) ➔ DVA-C03(105)/SOA-C03(120) ➔ SAP-C03(110) 총 655문항 단계별 정복"
     }
   ],
   "community_posts": [

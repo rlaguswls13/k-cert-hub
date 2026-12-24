@@ -912,7 +912,7 @@
     <div class="header-inner">
       <div class="brand-title-wrap">
         <h1 class="brand-h1">☁️ AWS Solutions Architect - Associate (SAA-C03) RDB</h1>
-        <span class="brand-badge" id="headerBadge">Associate · 필기 · 150문항</span>
+        <span class="brand-badge" id="headerBadge">Associate · 필기 · 165문항</span>
       </div>
 
       <div class="header-controls">
@@ -946,8 +946,8 @@
           <span>풀이 진행률</span>
           <span id="hudProgressPct">0%</span>
         </div>
-        <div class="hud-val" id="hudProgressVal">0 / 150문항</div>
-        <progress class="hud-progress" id="hudProgressBar" max="150" value="0">0%</progress>
+        <div class="hud-val" id="hudProgressVal">0 / 165문항</div>
+        <progress class="hud-progress" id="hudProgressBar" max="165" value="0">0%</progress>
       </article>
 
       <article class="hud-card">
@@ -980,7 +980,7 @@
 
     <!-- Tab Bar -->
     <div class="tablist-scroll" role="tablist" aria-label="SAA-C03 학습 메뉴">
-      <button type="button" role="tab" id="tab-questions" aria-selected="true" class="tab-btn">📚 시나리오 문제은행 (150문항)</button>
+      <button type="button" role="tab" id="tab-questions" aria-selected="true" class="tab-btn">📚 시나리오 문제은행 (165문항)</button>
       <button type="button" role="tab" id="tab-analytics" aria-selected="false" class="tab-btn">📊 4대 도메인 비중·키워드 분석표</button>
       <button type="button" role="tab" id="tab-cheatsheet" aria-selected="false" class="tab-btn">🧭 SAA-C03 핵심 아키텍처 치트시트</button>
     </div>
@@ -992,7 +992,7 @@
           <div class="filter-field">
             <label for="filterRound">회차 / 학습 세트</label>
             <select id="filterRound">
-              <option value="ALL">전체 세트 (150문항)</option>
+              <option value="ALL">전체 세트 (165문항)</option>
             </select>
           </div>
           <div class="filter-field">
@@ -1253,7 +1253,7 @@
 
     /* HUD */
     function updateHud() {
-      const total = STATE.data ? STATE.data.questions.length : 150;
+      const total = STATE.data ? STATE.data.questions.length : 165;
       const gradedEntries = Object.values(STATE.graded);
       const solvedCount = gradedEntries.length;
       const correctCount = gradedEntries.filter(g => g.isCorrect).length;

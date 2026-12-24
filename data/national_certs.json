@@ -9,7 +9,8 @@
     "field_count": 26,
     "grade_count": 5,
     "total_items": 245,
-    "live_rdb_items": 245
+    "live_rdb_items": 245,
+    "total_questions": 31334
   },
   "occupational_fields": [
     {
@@ -2283,7 +2284,7 @@
               "label": "필기",
               "format": "객관식 4지선다 80문항 (2027.1.1~ 4과목·120분 / 구 5과목)",
               "url": "./certs/eip-written/index.html",
-              "question_count": 684,
+              "question_count": 901,
               "rdb_status": "live"
             },
             {
@@ -2295,7 +2296,8 @@
               "rdb_status": "live"
             }
           ],
-          "bank_type": "past_exam"
+          "bank_type": "past_exam",
+          "question_count": 1361
         },
         {
           "id": "comp-sys-eng",
@@ -2348,7 +2350,7 @@
               "label": "필기",
               "format": "객관식 4지선다 100문항 (5과목 · 150분 · CBT)",
               "url": "./certs/isec-written/index.html",
-              "question_count": 170,
+              "question_count": 470,
               "rdb_status": "live"
             },
             {
@@ -2360,7 +2362,8 @@
               "rdb_status": "live"
             }
           ],
-          "bank_type": "past_exam"
+          "bank_type": "past_exam",
+          "question_count": 650
         },
         {
           "id": "bda",

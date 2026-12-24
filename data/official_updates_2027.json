@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2.5.0",
-    "audited_at": "2026-12-02",
-    "summary": "2026~2027 Q-Net · KCA · K-Data · AWS 공식 홈페이지 출제기준·시험코드·종목개편 변경점 통합 현황"
+    "version": "2.8.0",
+    "audited_at": "2026-12-25",
+    "summary": "2026~2027 Q-Net · KCA · K-Data · AWS 공식 홈페이지 출제기준·시험코드·2027 시험일정 및 최신 기출복원 통합 현황"
   },
   "updates": [
     {
@@ -67,7 +67,7 @@
         "기존 1과목(SW설계) 핵심 항목이 '제1과목 소프트웨어 개발'로 통합·흡수",
         "과목당 20문항 총 80문항, 과락 40점·평균 60점 기준 동일 (실기 150분 유지)"
       ],
-      "collection_delta": "도타비 Q-Net 실제 필기 4개 회차(2020~2021) 추가 수집 + 2027 4과목 모의모드 지원"
+      "collection_delta": "도타비 8회차 + 모두CBT 2026 1~3회 기출복원 217문항 추가 → 필기 총 901문항 (실기 460)"
     },
     {
       "id": "qnet-itpe-2027",
@@ -115,7 +115,7 @@
         "필기 5과목(100문항)·실기 필답형 틀 유지, 세부 평가항목에 클라우드·컨테이너·API 보안 대거 편입",
         "2026 이전 필기 합격자도 2027 이후 실기 응시 시 개정 출제기준 적용"
       ],
-      "collection_delta": "필기 신설영역 20문항 + 실기 개정 예상 5선 추가 → 필기 170 / 실기 180문항"
+      "collection_delta": "신설영역 20선 + 모두CBT 2026 1·2·4회 기출복원 300문항 추가 → 필기 470 / 실기 180문항"
     },
     {
       "id": "kdata-bda-2027",
@@ -147,7 +147,23 @@
         "ADsP 페이지/카탈로그의 구형 '객관식 40 + 단답형 10' 문구를 50문항 전 문항 객관식 기준으로 정정",
         "SQLD 제52회~ 2과목 개편 및 최신 쿼리/통계 응용 객관식 세트 확충"
       ],
-      "collection_delta": "SQLD +15문항(총 125) · ADsP +20문항(총 157)"
+      "collection_delta": "SQLD 2026 실전 2회(+95 → 총 220) · ADsP 2026 실전 2회(+96 → 총 253) + 2027 일정 달력 연동"
+    },
+    {
+      "id": "aws-clf-saa-2026",
+      "agency": "AWS",
+      "badge": "현행 코드 유지 · GenAI 확장 (2026.12)",
+      "cert_name": "AWS CLF-C02 · SAA-C03",
+      "url": "./certs/aws/index.html",
+      "official_url": "https://aws.amazon.com/certification/",
+      "effective_date": "2026~2027 현행 유효 (코드 변경 없음)",
+      "before": "CLF-C02(140) · SAA-C03(150) 전통 인프라 중심",
+      "after": "CLF-C02(155) · SAA-C03(165) — Amazon Bedrock · Amazon Q · Serverless RAG · VPC Lattice · Air-gapped Backup 반영",
+      "highlights": [
+        "CLF-C02: Bedrock vs SageMaker/Lex/Rekognition, Amazon Q Business/Developer, GenAI 공동 책임 모델·Guardrails 추가",
+        "SAA-C03: PrivateLink Serverless RAG, VPC Lattice, S3 Express One Zone, Aurora Zero-ETL, Karpenter/Graviton4 FinOps 추가"
+      ],
+      "collection_delta": "CLF-C02 +15문항(총 155) · SAA-C03 +15문항(총 165) → AWS 5종 총 655문항"
     }
   ]
 }

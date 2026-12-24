@@ -1,9 +1,9 @@
 {
   "meta": {
     "year": 2027,
-    "source": "고용노동부 · 한국산업인력공단(Q-Net) 2027년도 국가기술자격검정 시행계획 공고 (+KCA · K-Data)",
+    "source": "고용노동부 · 한국산업인력공단(Q-Net) 2027년도 국가기술자격검정 시행계획 공고 (+KCA · K-Data SQLD·ADsP·빅데이터분석기사)",
     "source_url": "https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=",
-    "verified_at": "2026-11-30",
+    "verified_at": "2026-12-25",
     "timezone": "Asia/Seoul",
     "notes": [
       "원서접수 시간은 첫날 10:00부터 마지막 날 18:00까지입니다 (인터넷 접수 전용).",
@@ -14,20 +14,81 @@
     ]
   },
   "schedule_groups": [
-    { "id": "qnet_pe", "name": "Q-Net 기술사 (제141~143회)", "grade_ids": ["pe"] },
-    { "id": "qnet_mc", "name": "Q-Net 기능장 (제81~82회)", "grade_ids": ["mc"] },
-    { "id": "qnet_eng", "name": "Q-Net 정기 기사 (제1~3회)", "grade_ids": ["eng"] },
-    { "id": "qnet_ind", "name": "Q-Net 정기 산업기사 (제1~3회)", "grade_ids": ["ind"] },
-    { "id": "qnet_tech", "name": "Q-Net 정기 기능사 (제1~4회)", "grade_ids": ["tech"] },
-    { "id": "kca_sec", "name": "KCA 위탁 정보보안(산업)기사 (제1·2·4회)", "grade_ids": ["eng", "ind"] },
-    { "id": "kdata_bda", "name": "K-Data 위탁 빅데이터분석기사 (제14·15회)", "grade_ids": ["eng"] }
+    {
+      "id": "qnet_pe",
+      "name": "Q-Net 기술사 (제141~143회)",
+      "grade_ids": [
+        "pe"
+      ]
+    },
+    {
+      "id": "qnet_mc",
+      "name": "Q-Net 기능장 (제81~82회)",
+      "grade_ids": [
+        "mc"
+      ]
+    },
+    {
+      "id": "qnet_eng",
+      "name": "Q-Net 정기 기사 (제1~3회)",
+      "grade_ids": [
+        "eng"
+      ]
+    },
+    {
+      "id": "qnet_ind",
+      "name": "Q-Net 정기 산업기사 (제1~3회)",
+      "grade_ids": [
+        "ind"
+      ]
+    },
+    {
+      "id": "qnet_tech",
+      "name": "Q-Net 정기 기능사 (제1~4회)",
+      "grade_ids": [
+        "tech"
+      ]
+    },
+    {
+      "id": "kca_sec",
+      "name": "KCA 위탁 정보보안(산업)기사 (제1·2·4회)",
+      "grade_ids": [
+        "eng",
+        "ind"
+      ]
+    },
+    {
+      "id": "kdata_bda",
+      "name": "K-Data 위탁 빅데이터분석기사 (제14·15회)",
+      "grade_ids": [
+        "eng"
+      ]
+    },
+    {
+      "id": "kdata_sqld",
+      "name": "K-Data 공인 SQLD (제64~67회)",
+      "grade_ids": [
+        "private"
+      ]
+    },
+    {
+      "id": "kdata_adsp",
+      "name": "K-Data 공인 ADsP (제52~55회)",
+      "grade_ids": [
+        "private"
+      ]
+    }
   ],
   "events": [
     {
       "id": "2027-pe-141-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "필기",
       "event_type": "apply",
@@ -40,8 +101,12 @@
     {
       "id": "2027-pe-141-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "필기",
       "event_type": "exam",
@@ -54,8 +119,12 @@
     {
       "id": "2027-pe-141-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "필기",
       "event_type": "result",
@@ -68,8 +137,12 @@
     {
       "id": "2027-pe-141-i-apply-1",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "면접",
       "event_type": "apply",
@@ -82,8 +155,12 @@
     {
       "id": "2027-pe-141-i-apply-2",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "면접",
       "event_type": "apply",
@@ -96,8 +173,12 @@
     {
       "id": "2027-pe-141-i-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "면접",
       "event_type": "exam",
@@ -110,8 +191,12 @@
     {
       "id": "2027-pe-141-i-result",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제141회 기술사",
       "stage": "면접",
       "event_type": "result",
@@ -124,8 +209,12 @@
     {
       "id": "2027-pe-142-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "필기",
       "event_type": "apply",
@@ -138,8 +227,12 @@
     {
       "id": "2027-pe-142-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "필기",
       "event_type": "exam",
@@ -152,8 +245,12 @@
     {
       "id": "2027-pe-142-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "필기",
       "event_type": "result",
@@ -166,8 +263,12 @@
     {
       "id": "2027-pe-142-i-apply-1",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "면접",
       "event_type": "apply",
@@ -180,8 +281,12 @@
     {
       "id": "2027-pe-142-i-apply-2",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "면접",
       "event_type": "apply",
@@ -194,8 +299,12 @@
     {
       "id": "2027-pe-142-i-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "면접",
       "event_type": "exam",
@@ -208,8 +317,12 @@
     {
       "id": "2027-pe-142-i-result",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제142회 기술사",
       "stage": "면접",
       "event_type": "result",
@@ -222,8 +335,12 @@
     {
       "id": "2027-pe-143-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "필기",
       "event_type": "apply",
@@ -236,8 +353,12 @@
     {
       "id": "2027-pe-143-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "필기",
       "event_type": "exam",
@@ -250,8 +371,12 @@
     {
       "id": "2027-pe-143-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "필기",
       "event_type": "result",
@@ -264,8 +389,12 @@
     {
       "id": "2027-pe-143-i-apply-1",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "면접",
       "event_type": "apply",
@@ -278,8 +407,12 @@
     {
       "id": "2027-pe-143-i-apply-2",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "면접",
       "event_type": "apply",
@@ -292,8 +425,12 @@
     {
       "id": "2027-pe-143-i-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "면접",
       "event_type": "exam",
@@ -306,8 +443,12 @@
     {
       "id": "2027-pe-143-i-result",
       "year": 2027,
-      "schedule_groups": ["qnet_pe"],
-      "grade_ids": ["pe"],
+      "schedule_groups": [
+        "qnet_pe"
+      ],
+      "grade_ids": [
+        "pe"
+      ],
       "round_label": "제143회 기술사",
       "stage": "면접",
       "event_type": "result",
@@ -317,12 +458,15 @@
       "time_note": "09:00 발표",
       "detail_note": "Q-Net 최종 합격 확인"
     },
-
     {
       "id": "2027-mc-81-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제81회 기능장",
       "stage": "필기",
       "event_type": "apply",
@@ -335,8 +479,12 @@
     {
       "id": "2027-mc-81-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제81회 기능장",
       "stage": "필기",
       "event_type": "exam",
@@ -349,8 +497,12 @@
     {
       "id": "2027-mc-81-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제81회 기능장",
       "stage": "필기",
       "event_type": "result",
@@ -363,8 +515,12 @@
     {
       "id": "2027-mc-81-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제81회 기능장",
       "stage": "실기",
       "event_type": "apply",
@@ -377,8 +533,12 @@
     {
       "id": "2027-mc-81-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제81회 기능장",
       "stage": "실기",
       "event_type": "exam",
@@ -391,8 +551,12 @@
     {
       "id": "2027-mc-81-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제81회 기능장",
       "stage": "실기",
       "event_type": "result",
@@ -405,8 +569,12 @@
     {
       "id": "2027-mc-82-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제82회 기능장",
       "stage": "필기",
       "event_type": "apply",
@@ -419,8 +587,12 @@
     {
       "id": "2027-mc-82-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제82회 기능장",
       "stage": "필기",
       "event_type": "exam",
@@ -433,8 +605,12 @@
     {
       "id": "2027-mc-82-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제82회 기능장",
       "stage": "필기",
       "event_type": "result",
@@ -447,8 +623,12 @@
     {
       "id": "2027-mc-82-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제82회 기능장",
       "stage": "실기",
       "event_type": "apply",
@@ -461,8 +641,12 @@
     {
       "id": "2027-mc-82-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제82회 기능장",
       "stage": "실기",
       "event_type": "exam",
@@ -475,8 +659,12 @@
     {
       "id": "2027-mc-82-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_mc"],
-      "grade_ids": ["mc"],
+      "schedule_groups": [
+        "qnet_mc"
+      ],
+      "grade_ids": [
+        "mc"
+      ],
       "round_label": "제82회 기능장",
       "stage": "실기",
       "event_type": "result",
@@ -486,12 +674,17 @@
       "time_note": "09:00 발표 (채점 유형별 9.24 / 9.30 구분)",
       "detail_note": "작업형 9.24 / 복합형·필답형 9.30 구분 발표"
     },
-
     {
       "id": "2027-eng-1-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제1회",
       "stage": "필기",
       "event_type": "apply",
@@ -504,8 +697,14 @@
     {
       "id": "2027-eng-1-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제1회",
       "stage": "필기",
       "event_type": "exam",
@@ -518,8 +717,14 @@
     {
       "id": "2027-eng-1-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제1회",
       "stage": "필기",
       "event_type": "result",
@@ -532,8 +737,14 @@
     {
       "id": "2027-eng-1-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제1회",
       "stage": "실기",
       "event_type": "apply",
@@ -546,8 +757,14 @@
     {
       "id": "2027-eng-1-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제1회",
       "stage": "실기",
       "event_type": "exam",
@@ -560,8 +777,14 @@
     {
       "id": "2027-eng-1-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제1회",
       "stage": "실기",
       "event_type": "result",
@@ -574,8 +797,14 @@
     {
       "id": "2027-eng-2-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제2회",
       "stage": "필기",
       "event_type": "apply",
@@ -588,8 +817,14 @@
     {
       "id": "2027-eng-2-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제2회",
       "stage": "필기",
       "event_type": "exam",
@@ -602,8 +837,14 @@
     {
       "id": "2027-eng-2-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제2회",
       "stage": "필기",
       "event_type": "result",
@@ -616,8 +857,14 @@
     {
       "id": "2027-eng-2-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제2회",
       "stage": "실기",
       "event_type": "apply",
@@ -630,8 +877,14 @@
     {
       "id": "2027-eng-2-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제2회",
       "stage": "실기",
       "event_type": "exam",
@@ -644,8 +897,14 @@
     {
       "id": "2027-eng-2-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제2회",
       "stage": "실기",
       "event_type": "result",
@@ -658,8 +917,14 @@
     {
       "id": "2027-eng-3-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제3회",
       "stage": "필기",
       "event_type": "apply",
@@ -672,8 +937,14 @@
     {
       "id": "2027-eng-3-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제3회",
       "stage": "필기",
       "event_type": "exam",
@@ -686,8 +957,14 @@
     {
       "id": "2027-eng-3-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제3회",
       "stage": "필기",
       "event_type": "result",
@@ -700,8 +977,14 @@
     {
       "id": "2027-eng-3-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제3회",
       "stage": "실기",
       "event_type": "apply",
@@ -714,8 +997,14 @@
     {
       "id": "2027-eng-3-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제3회",
       "stage": "실기",
       "event_type": "exam",
@@ -728,8 +1017,14 @@
     {
       "id": "2027-eng-3-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_eng", "qnet_ind"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "qnet_eng",
+        "qnet_ind"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "정기 기사·산업기사 제3회",
       "stage": "실기",
       "event_type": "result",
@@ -739,12 +1034,15 @@
       "time_note": "09:00 발표 (12.24 / 12.31 분산 발표)",
       "detail_note": "1차(12.24) 및 2차(12.31) 종목별 구분 발표"
     },
-
     {
       "id": "2027-tech-1-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제1회",
       "stage": "필기",
       "event_type": "apply",
@@ -757,8 +1055,12 @@
     {
       "id": "2027-tech-1-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제1회",
       "stage": "필기",
       "event_type": "exam",
@@ -771,8 +1073,12 @@
     {
       "id": "2027-tech-1-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제1회",
       "stage": "필기",
       "event_type": "result",
@@ -785,8 +1091,12 @@
     {
       "id": "2027-tech-1-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제1회",
       "stage": "실기",
       "event_type": "apply",
@@ -799,8 +1109,12 @@
     {
       "id": "2027-tech-1-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제1회",
       "stage": "실기",
       "event_type": "exam",
@@ -813,8 +1127,12 @@
     {
       "id": "2027-tech-1-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제1회",
       "stage": "실기",
       "event_type": "result",
@@ -827,8 +1145,12 @@
     {
       "id": "2027-tech-2-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제2회",
       "stage": "필기",
       "event_type": "apply",
@@ -841,8 +1163,12 @@
     {
       "id": "2027-tech-2-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제2회",
       "stage": "필기",
       "event_type": "exam",
@@ -855,8 +1181,12 @@
     {
       "id": "2027-tech-2-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제2회",
       "stage": "필기",
       "event_type": "result",
@@ -869,8 +1199,12 @@
     {
       "id": "2027-tech-2-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제2회",
       "stage": "실기",
       "event_type": "apply",
@@ -883,8 +1217,12 @@
     {
       "id": "2027-tech-2-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제2회",
       "stage": "실기",
       "event_type": "exam",
@@ -897,8 +1235,12 @@
     {
       "id": "2027-tech-2-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제2회",
       "stage": "실기",
       "event_type": "result",
@@ -911,8 +1253,12 @@
     {
       "id": "2027-tech-3-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제3회",
       "stage": "필기",
       "event_type": "apply",
@@ -925,8 +1271,12 @@
     {
       "id": "2027-tech-3-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제3회",
       "stage": "필기",
       "event_type": "exam",
@@ -939,8 +1289,12 @@
     {
       "id": "2027-tech-3-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제3회",
       "stage": "필기",
       "event_type": "result",
@@ -953,8 +1307,12 @@
     {
       "id": "2027-tech-3-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제3회",
       "stage": "실기",
       "event_type": "apply",
@@ -967,8 +1325,12 @@
     {
       "id": "2027-tech-3-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제3회",
       "stage": "실기",
       "event_type": "exam",
@@ -981,8 +1343,12 @@
     {
       "id": "2027-tech-3-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제3회",
       "stage": "실기",
       "event_type": "result",
@@ -995,8 +1361,12 @@
     {
       "id": "2027-tech-4-w-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제4회",
       "stage": "필기",
       "event_type": "apply",
@@ -1009,8 +1379,12 @@
     {
       "id": "2027-tech-4-w-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제4회",
       "stage": "필기",
       "event_type": "exam",
@@ -1023,8 +1397,12 @@
     {
       "id": "2027-tech-4-w-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제4회",
       "stage": "필기",
       "event_type": "result",
@@ -1037,8 +1415,12 @@
     {
       "id": "2027-tech-4-p-apply",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제4회",
       "stage": "실기",
       "event_type": "apply",
@@ -1051,8 +1433,12 @@
     {
       "id": "2027-tech-4-p-exam",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제4회",
       "stage": "실기",
       "event_type": "exam",
@@ -1065,8 +1451,12 @@
     {
       "id": "2027-tech-4-p-result",
       "year": 2027,
-      "schedule_groups": ["qnet_tech"],
-      "grade_ids": ["tech"],
+      "schedule_groups": [
+        "qnet_tech"
+      ],
+      "grade_ids": [
+        "tech"
+      ],
       "round_label": "정기 기능사 제4회",
       "stage": "실기",
       "event_type": "result",
@@ -1076,12 +1466,16 @@
       "time_note": "09:00 발표 (12.24 / 12.31 구분)",
       "detail_note": "채점 유형별 1·2차 분산 발표"
     },
-
     {
       "id": "2027-kca-1-w-apply",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제1회",
       "stage": "필기",
       "event_type": "apply",
@@ -1094,8 +1488,13 @@
     {
       "id": "2027-kca-1-w-exam",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제1회",
       "stage": "필기",
       "event_type": "exam",
@@ -1108,8 +1507,13 @@
     {
       "id": "2027-kca-1-w-result",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제1회",
       "stage": "필기",
       "event_type": "result",
@@ -1122,8 +1526,13 @@
     {
       "id": "2027-kca-1-p-apply",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제1회",
       "stage": "실기",
       "event_type": "apply",
@@ -1136,8 +1545,13 @@
     {
       "id": "2027-kca-1-p-exam",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제1회",
       "stage": "실기",
       "event_type": "exam",
@@ -1150,8 +1564,13 @@
     {
       "id": "2027-kca-1-p-result",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제1회",
       "stage": "실기",
       "event_type": "result",
@@ -1164,8 +1583,13 @@
     {
       "id": "2027-kca-2-w-apply",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제2회",
       "stage": "필기",
       "event_type": "apply",
@@ -1178,8 +1602,13 @@
     {
       "id": "2027-kca-2-w-exam",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제2회",
       "stage": "필기",
       "event_type": "exam",
@@ -1192,8 +1621,13 @@
     {
       "id": "2027-kca-2-w-result",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제2회",
       "stage": "필기",
       "event_type": "result",
@@ -1206,8 +1640,13 @@
     {
       "id": "2027-kca-2-p-apply",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제2회",
       "stage": "실기",
       "event_type": "apply",
@@ -1220,8 +1659,13 @@
     {
       "id": "2027-kca-2-p-exam",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제2회",
       "stage": "실기",
       "event_type": "exam",
@@ -1234,8 +1678,13 @@
     {
       "id": "2027-kca-2-p-result",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제2회",
       "stage": "실기",
       "event_type": "result",
@@ -1248,8 +1697,13 @@
     {
       "id": "2027-kca-4-w-apply",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제4회",
       "stage": "필기",
       "event_type": "apply",
@@ -1262,8 +1716,13 @@
     {
       "id": "2027-kca-4-w-exam",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제4회",
       "stage": "필기",
       "event_type": "exam",
@@ -1276,8 +1735,13 @@
     {
       "id": "2027-kca-4-w-result",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제4회",
       "stage": "필기",
       "event_type": "result",
@@ -1290,8 +1754,13 @@
     {
       "id": "2027-kca-4-p-apply",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제4회",
       "stage": "실기",
       "event_type": "apply",
@@ -1304,8 +1773,13 @@
     {
       "id": "2027-kca-4-p-exam",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제4회",
       "stage": "실기",
       "event_type": "exam",
@@ -1318,8 +1792,13 @@
     {
       "id": "2027-kca-4-p-result",
       "year": 2027,
-      "schedule_groups": ["kca_sec"],
-      "grade_ids": ["eng", "ind"],
+      "schedule_groups": [
+        "kca_sec"
+      ],
+      "grade_ids": [
+        "eng",
+        "ind"
+      ],
       "round_label": "KCA 정보보안(산업)기사 제4회",
       "stage": "실기",
       "event_type": "result",
@@ -1329,12 +1808,15 @@
       "time_note": "09:00 발표",
       "detail_note": "KCA 최종 합격 확인"
     },
-
     {
       "id": "2027-bda-14-w-apply",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제14회",
       "stage": "필기",
       "event_type": "apply",
@@ -1347,8 +1829,12 @@
     {
       "id": "2027-bda-14-w-exam",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제14회",
       "stage": "필기",
       "event_type": "exam",
@@ -1361,8 +1847,12 @@
     {
       "id": "2027-bda-14-w-result",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제14회",
       "stage": "필기",
       "event_type": "result",
@@ -1375,8 +1865,12 @@
     {
       "id": "2027-bda-14-p-apply",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제14회",
       "stage": "실기",
       "event_type": "apply",
@@ -1389,8 +1883,12 @@
     {
       "id": "2027-bda-14-p-exam",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제14회",
       "stage": "실기",
       "event_type": "exam",
@@ -1403,8 +1901,12 @@
     {
       "id": "2027-bda-14-p-result",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제14회",
       "stage": "실기",
       "event_type": "result",
@@ -1417,8 +1919,12 @@
     {
       "id": "2027-bda-15-w-apply",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제15회",
       "stage": "필기",
       "event_type": "apply",
@@ -1431,8 +1937,12 @@
     {
       "id": "2027-bda-15-w-exam",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제15회",
       "stage": "필기",
       "event_type": "exam",
@@ -1445,8 +1955,12 @@
     {
       "id": "2027-bda-15-w-result",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제15회",
       "stage": "필기",
       "event_type": "result",
@@ -1459,8 +1973,12 @@
     {
       "id": "2027-bda-15-p-apply",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제15회",
       "stage": "실기",
       "event_type": "apply",
@@ -1473,8 +1991,12 @@
     {
       "id": "2027-bda-15-p-exam",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제15회",
       "stage": "실기",
       "event_type": "exam",
@@ -1487,8 +2009,12 @@
     {
       "id": "2027-bda-15-p-result",
       "year": 2027,
-      "schedule_groups": ["kdata_bda"],
-      "grade_ids": ["eng"],
+      "schedule_groups": [
+        "kdata_bda"
+      ],
+      "grade_ids": [
+        "eng"
+      ],
       "round_label": "K-Data 빅데이터분석기사 제15회",
       "stage": "실기",
       "event_type": "result",
@@ -1497,6 +2023,438 @@
       "end_date": "2027-12-17",
       "time_note": "금요일 발표",
       "detail_note": "K-Data 데이터자격검정 확인"
+    },
+    {
+      "id": "2027-sqld-64-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제64회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] SQLD 제64회 원서접수",
+      "start_date": "2027-02-01",
+      "end_date": "2027-02-05",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-sqld-64-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제64회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] SQLD 제64회 필기시험",
+      "start_date": "2027-03-13",
+      "end_date": "2027-03-13",
+      "time_note": "토요일 50문항 객관식 (90분)",
+      "detail_note": "K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-sqld-64-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제64회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] SQLD 제64회 합격자 발표",
+      "start_date": "2027-04-09",
+      "end_date": "2027-04-09",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-sqld-65-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제65회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] SQLD 제65회 원서접수",
+      "start_date": "2027-04-26",
+      "end_date": "2027-04-30",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-sqld-65-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제65회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] SQLD 제65회 필기시험",
+      "start_date": "2027-05-29",
+      "end_date": "2027-05-29",
+      "time_note": "토요일 50문항 객관식 (90분)",
+      "detail_note": "K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-sqld-65-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제65회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] SQLD 제65회 합격자 발표",
+      "start_date": "2027-06-25",
+      "end_date": "2027-06-25",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-sqld-66-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제66회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] SQLD 제66회 원서접수",
+      "start_date": "2027-07-26",
+      "end_date": "2027-07-30",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-sqld-66-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제66회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] SQLD 제66회 필기시험",
+      "start_date": "2027-08-28",
+      "end_date": "2027-08-28",
+      "time_note": "토요일 50문항 객관식 (90분)",
+      "detail_note": "K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-sqld-66-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제66회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] SQLD 제66회 합격자 발표",
+      "start_date": "2027-09-24",
+      "end_date": "2027-09-24",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-sqld-67-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제67회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] SQLD 제67회 원서접수",
+      "start_date": "2027-10-12",
+      "end_date": "2027-10-18",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-sqld-67-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제67회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] SQLD 제67회 필기시험",
+      "start_date": "2027-11-14",
+      "end_date": "2027-11-14",
+      "time_note": "일요일 50문항 객관식 (90분)",
+      "detail_note": "일요일 시행 · K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-sqld-67-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_sqld"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data SQLD 제67회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] SQLD 제67회 합격자 발표",
+      "start_date": "2027-12-10",
+      "end_date": "2027-12-10",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-adsp-52-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제52회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] ADsP 제52회 원서접수",
+      "start_date": "2027-01-25",
+      "end_date": "2027-01-29",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-adsp-52-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제52회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] ADsP 제52회 필기시험",
+      "start_date": "2027-02-27",
+      "end_date": "2027-02-27",
+      "time_note": "토요일 50문항 객관식 (90분)",
+      "detail_note": "K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-adsp-52-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제52회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] ADsP 제52회 합격자 발표",
+      "start_date": "2027-03-26",
+      "end_date": "2027-03-26",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-adsp-53-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제53회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] ADsP 제53회 원서접수",
+      "start_date": "2027-04-12",
+      "end_date": "2027-04-16",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-adsp-53-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제53회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] ADsP 제53회 필기시험",
+      "start_date": "2027-05-15",
+      "end_date": "2027-05-15",
+      "time_note": "토요일 50문항 객관식 (90분)",
+      "detail_note": "K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-adsp-53-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제53회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] ADsP 제53회 합격자 발표",
+      "start_date": "2027-06-11",
+      "end_date": "2027-06-11",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-adsp-54-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제54회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] ADsP 제54회 원서접수",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-adsp-54-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제54회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] ADsP 제54회 필기시험",
+      "start_date": "2027-08-14",
+      "end_date": "2027-08-14",
+      "time_note": "토요일 50문항 객관식 (90분)",
+      "detail_note": "K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-adsp-54-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제54회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] ADsP 제54회 합격자 발표",
+      "start_date": "2027-09-10",
+      "end_date": "2027-09-10",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
+    },
+    {
+      "id": "2027-adsp-55-w-apply",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제55회",
+      "stage": "필기",
+      "event_type": "apply",
+      "title": "[K-Data] ADsP 제55회 원서접수",
+      "start_date": "2027-09-27",
+      "end_date": "2027-10-01",
+      "time_note": "10:00 ~ 18:00 (dataq.or.kr)",
+      "detail_note": "국가공인 민간자격 · 응시자격 제한 없음"
+    },
+    {
+      "id": "2027-adsp-55-w-exam",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제55회",
+      "stage": "필기",
+      "event_type": "exam",
+      "title": "[K-Data] ADsP 제55회 필기시험",
+      "start_date": "2027-10-31",
+      "end_date": "2027-10-31",
+      "time_note": "일요일 50문항 객관식 (90분)",
+      "detail_note": "일요일 시행 · K-Data 지정 고사장"
+    },
+    {
+      "id": "2027-adsp-55-w-result",
+      "year": 2027,
+      "schedule_groups": [
+        "kdata_adsp"
+      ],
+      "grade_ids": [
+        "private"
+      ],
+      "round_label": "K-Data ADsP 제55회",
+      "stage": "필기",
+      "event_type": "result",
+      "title": "[K-Data] ADsP 제55회 합격자 발표",
+      "start_date": "2027-11-26",
+      "end_date": "2027-11-26",
+      "time_note": "금요일 발표",
+      "detail_note": "dataq.or.kr 합격 조회"
     }
   ]
 }
