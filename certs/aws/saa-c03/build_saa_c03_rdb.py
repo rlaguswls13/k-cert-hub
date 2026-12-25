@@ -1,11 +1,15 @@
 import os
 import json
 import sqlite3
+import sys
 from collections import Counter
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
+
+sys.path.insert(0, os.path.join(PROJECT_DIR, "..", "..", "..", "scripts"))
+from rdb_build_guard import ensure_no_question_loss  # noqa: E402
 
 SEED_PATH = os.path.join(DATA_DIR, "saa_c03_seed.json")
 DB_PATH = os.path.join(DATA_DIR, "saa_c03_exam.db")
@@ -113,6 +117,7 @@ def build_database():
     with open(SEED_PATH, "r", encoding="utf-8") as f:
         seed_questions = json.load(f)
 
+    ensure_no_question_loss(JSON_EXPORT_PATH, DB_PATH, len(seed_questions))
     if os.path.exists(DB_PATH):
         os.remove(DB_PATH)
 

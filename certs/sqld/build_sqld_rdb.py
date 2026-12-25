@@ -1,11 +1,15 @@
 import os
 import json
 import sqlite3
+import sys
 from collections import Counter
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_DIR, 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
+
+sys.path.insert(0, os.path.join(PROJECT_DIR, '..', '..', 'scripts'))
+from rdb_build_guard import ensure_no_question_loss  # noqa: E402
 
 DB_PATH = os.path.join(DATA_DIR, 'sqld_exam.db')
 SQL_DUMP_PATH = os.path.join(DATA_DIR, 'schema_and_data.sql')
@@ -2071,6 +2075,7 @@ QUESTIONS_DATA = [
 
 
 def build_database():
+    ensure_no_question_loss(JSON_EXPORT_PATH, DB_PATH, len(QUESTIONS_DATA))
     if os.path.exists(DB_PATH):
         os.remove(DB_PATH)
 
