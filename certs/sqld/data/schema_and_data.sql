@@ -13,12 +13,12 @@ CREATE TABLE categories_subject (subject_id INTEGER PRIMARY KEY, subject_code TE
 INSERT INTO "categories_subject" VALUES(1,'SUBJ_1','1과목: 데이터 모델링의 이해',20,40,'데이터 모델링의 이해, 엔터티·속성·관계·식별자, 정규화와 성능 데이터 모델링 (실제 시험 10문항 / 20점)');
 INSERT INTO "categories_subject" VALUES(2,'SUBJ_2','2과목: SQL 기본 및 활용',80,40,'SQL 기본, DML/DDL/TCL/DCL, 조인·서브쿼리·집합연산자, 그룹·윈도우·계층형 질의, 2024 신유형 (실제 시험 40문항 / 80점)');
 CREATE TABLE domain_analytics (domain_id INTEGER PRIMARY KEY REFERENCES categories_domain(domain_id), subject_id INTEGER NOT NULL, subject_name TEXT NOT NULL, domain_name TEXT NOT NULL, total_questions INTEGER NOT NULL, share_pct REAL NOT NULL, mcq_count INTEGER NOT NULL, short_count INTEGER NOT NULL, round_appearances INTEGER NOT NULL);
-INSERT INTO "domain_analytics" VALUES(1,1,'1과목: 데이터 모델링의 이해','1과목 · 데이터 모델링 · 엔터티 · 식별자',17,13.6,16,1,4);
-INSERT INTO "domain_analytics" VALUES(2,1,'1과목: 데이터 모델링의 이해','1과목 · 정규화 · 반정규화 · 성능 모델링',15,12.0,14,1,5);
-INSERT INTO "domain_analytics" VALUES(3,2,'2과목: SQL 기본 및 활용','2과목 · SQL 기본 · 함수 · 관리구문(DML/DDL/TCL/DCL)',27,21.6,26,1,5);
-INSERT INTO "domain_analytics" VALUES(4,2,'2과목: SQL 기본 및 활용','2과목 · 조인(JOIN) · 서브쿼리 · 집합연산자',23,18.4,21,2,5);
-INSERT INTO "domain_analytics" VALUES(5,2,'2과목: SQL 기본 및 활용','2과목 · 그룹함수 · 윈도우함수 · 계층형 질의',25,20.0,22,3,4);
-INSERT INTO "domain_analytics" VALUES(6,2,'2과목: SQL 기본 및 활용','2과목 · 2024 신유형 (Top-N · PIVOT · 정규표현식)',18,14.4,16,2,3);
+INSERT INTO "domain_analytics" VALUES(1,1,'1과목: 데이터 모델링의 이해','1과목 · 데이터 모델링 · 엔터티 · 식별자',31,14.1,30,1,6);
+INSERT INTO "domain_analytics" VALUES(2,1,'1과목: 데이터 모델링의 이해','1과목 · 정규화 · 반정규화 · 성능 모델링',16,7.3,15,1,6);
+INSERT INTO "domain_analytics" VALUES(3,2,'2과목: SQL 기본 및 활용','2과목 · SQL 기본 · 함수 · 관리구문(DML/DDL/TCL/DCL)',72,32.7,71,1,7);
+INSERT INTO "domain_analytics" VALUES(4,2,'2과목: SQL 기본 및 활용','2과목 · 조인(JOIN) · 서브쿼리 · 집합연산자',34,15.5,32,2,7);
+INSERT INTO "domain_analytics" VALUES(5,2,'2과목: SQL 기본 및 활용','2과목 · 그룹함수 · 윈도우함수 · 계층형 질의',43,19.5,40,3,6);
+INSERT INTO "domain_analytics" VALUES(6,2,'2과목: SQL 기본 및 활용','2과목 · 2024 신유형 (Top-N · PIVOT · 정규표현식)',24,10.9,22,2,5);
 CREATE TABLE exam_rounds (round_id INTEGER PRIMARY KEY, round_title TEXT NOT NULL, exam_year INTEGER NOT NULL, exam_date TEXT NOT NULL, agency TEXT NOT NULL, key_trend TEXT NOT NULL);
 INSERT INTO "exam_rounds" VALUES(1,'2024 신유형 집중 (PIVOT · Top-N · 정규표현식)',2024,'2024-03-09','K-Data 개정기준','제52회~2026년 개정 출제기준 신유형(PIVOT/UNPIVOT, OFFSET/FETCH, REGEXP_*) 완벽 대비');
 INSERT INTO "exam_rounds" VALUES(2,'쪽집게 실전 기출 세트 A (모델링 · SQL 기본)',2023,'2023-06-10','공개 특강·기출복원','엔터티/정규화/식별자, DDL·DML·TCL·DCL, NULL 3값 논리 및 단일행/CASE 함수 핵심');
@@ -26,6 +26,8 @@ INSERT INTO "exam_rounds" VALUES(3,'쪽집게 실전 기출 세트 B (조인 · 
 INSERT INTO "exam_rounds" VALUES(4,'2024~2026 개정 모의고사 (1과목 20% · 2과목 80%)',2025,'2025-05-31','K-Data 출제기준','실제 SQLD 시험(50문항, 1과목 10 + 2과목 40) 출제 비중 및 과락 기준 반영 실전 모의세트');
 INSERT INTO "exam_rounds" VALUES(5,'2026 빈출 함정 & 핵심 단답 마스터',2026,'2026-08-22','K-Data · 통합RDB','K-Cert Hub 핵심 4문항 계승 및 오답률 높은 NULL/반정규화/윈도우프레임/단답형 집중 공략');
 INSERT INTO "exam_rounds" VALUES(6,'2025~2026 최신 출제경향 50객관식 실전 (15선)',2026,'2026-11-21','K-Data · 50문항 객관식 체제','제52회~현행 전 문항 객관식 출제경향 집중: NULL 3값 논리·반정규화·PIVOT/UNPIVOT·OFFSET FETCH·윈도우 프레임(ROWS vs RANGE)·REGEXP');
+INSERT INTO "exam_rounds" VALUES(7,'2026 기출유형 50객관식 실전 1회',2026,'2026-09-01','K-Data (기출유형 모의)','SQLD 50문항 100% 객관식 체제 실전 모의 (47문항, 텍스트 전용)');
+INSERT INTO "exam_rounds" VALUES(8,'2026 기출유형 50객관식 실전 2회',2026,'2026-11-01','K-Data (기출유형 모의)','SQLD 50문항 100% 객관식 체제 실전 모의 (48문항, 텍스트 전용)');
 CREATE TABLE questions (question_id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER NOT NULL REFERENCES exam_rounds(round_id), question_no INTEGER NOT NULL, subject_id INTEGER NOT NULL REFERENCES categories_subject(subject_id), domain_id INTEGER NOT NULL REFERENCES categories_domain(domain_id), qtype_id INTEGER NOT NULL REFERENCES categories_qtype(qtype_id), title TEXT NOT NULL, question_text TEXT NOT NULL, code_or_log TEXT NOT NULL DEFAULT '', choices_json TEXT NOT NULL DEFAULT '[]', answer_index INTEGER NOT NULL DEFAULT -1, answer_text TEXT NOT NULL, acceptable_answers TEXT NOT NULL DEFAULT '', core_keywords TEXT NOT NULL, explanation TEXT NOT NULL, source TEXT NOT NULL, study_tip TEXT NOT NULL);
 INSERT INTO "questions" VALUES(1,2,1,1,1,1,'데이터 모델링의 3가지 핵심 특징','복잡한 현실 세계의 비즈니스 프로세스와 데이터 구조를 일정한 표기법에 의해 표현하는 데이터 모델링의 3가지 핵심 특징으로 가장 올바르게 짝지어진 것은?','','["추상화(Abstraction), 단순화(Simplification), 명확화(Clarity)", "정규화(Normalization), 추상화(Abstraction), 독립화(Independence)", "단순화(Simplification), 무결성(Integrity), 캡슐화(Encapsulation)", "명확화(Clarity), 종속화(Dependency), 다형화(Polymorphism)"]',0,'① 추상화(Abstraction), 단순화(Simplification), 명확화(Clarity)','','데이터 모델링 특징, 추상화, 단순화, 명확화','데이터 모델링의 3대 특징은 ① 추상화(현실 세계를 일정한 형식에 맞추어 간략하게 표현), ② 단순화(복잡한 현실 세계를 약속된 규약에 의해 제한된 표기법이나 언어로 쉽게 이해할 수 있도록 표현), ③ 명확화(애매모호함을 제거하고 누구나 이해하기 쉽게 정확하게 현상을 기술)입니다.','tpdlshdmlrkfmcla/SQLD_SQLP 공개 자료 기반','1과목 첫 단원 필수 암기: 모델링 3특징(추·단·명) vs 3요소(Things·Attributes·Relationships).');
 INSERT INTO "questions" VALUES(2,2,2,1,1,1,'데이터 모델링 시 유의점 3가지 (중복·비유연성·비일관성)','데이터 모델링 시 주의해야 할 3가지 사항 중, 사소한 업무 변화에도 데이터 모델이 수시로 변경되어 유지보수가 어려워지는 현상을 피하기 위해 데이터의 정의를 데이터의 사용 프로세스와 분리해야 한다는 원칙과 관련된 항목은?','','["중복(Duplication)", "비유연성(Inflexibility)", "비일관성(Inconsistency)", "비원자성(Non-Atomicity)"]',1,'② 비유연성(Inflexibility)','','모델링 유의점, 비유연성, 데이터 정의와 프로세스 분리','데이터 모델링의 3대 유의점은 ① 중복(여러 장소에 같은 정보 저장 금지), ② 비유연성(데이터 정의를 프로세스와 분리해 사소한 업무 변화에 잦은 모델 변경 방지), ③ 비일관성(데이터 간 상호 모순 발생 방지, 예: 신용 상태 갱신 시 연관 잔액 정보의 불일치 차단)입니다.','tpdlshdmlrkfmcla/SQLD_SQLP 공개 자료 기반','키워드 매칭: 중복(동일 정보) / 비유연성(프로세스 분리) / 비일관성(모순·상반).');
@@ -585,6 +587,1478 @@ INSERT INTO "questions" VALUES(122,6,122,2,5,1,'윈도우 함수 RANK vs DENSE_R
 INSERT INTO "questions" VALUES(123,6,123,2,5,1,'계층형 질의(CONNECT BY · PRIOR 위치 · ORDER SIBLINGS BY)','Oracle 계층형 질의에서 `START WITH MGR IS NULL CONNECT BY PRIOR EMPNO = MGR`일 때 전개 방향과 동일 부모 아래 형제 노드끼리만 급여 내림차순 정렬하는 절은?','','["순방향 전개(Top-Down) · `ORDER SIBLINGS BY SAL DESC`", "역방향 전개(Bottom-Up) · `ORDER BY SAL DESC`", "순방향 전개 · `GROUP BY SAL DESC`", "레벨 무작위 전개 · `HAVING SAL DESC`"]',0,'① 순방향 전개(Top-Down) · `ORDER SIBLINGS BY SAL DESC`','','CONNECT BY PRIOR, 계층형 질의, ORDER SIBLINGS BY','`PRIOR 자식참조부모키(EMPNO) = 부모컬럼`? 주의! `PRIOR EMPNO = MGR`은 직전 행의 `EMPNO`가 다음 행의 `MGR`인 부하를 찾는 **순방향(Top-Down)**입니다. 계층 트리를 유지하며 정렬하려면 `ORDER SIBLINGS BY`를 사용합니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','PRIOR 내 키 = 다음 MGR → 위에서 아래(순방향)!');
 INSERT INTO "questions" VALUES(124,6,124,2,6,1,'2024~2026 신유형: OFFSET / FETCH NEXT WITH TIES Top-N 페이징','2024년 이후 SQLD 2과목에 추가된 ANSI Top-N 구문 `SELECT ENAME, SAL FROM EMP ORDER BY SAL DESC OFFSET 2 ROWS FETCH NEXT 3 ROWS WITH TIES;` 실행 결과 설명으로 옳은 것은?','','["상위 2행을 건너뛴 뒤 3번째 행부터 3개 행을 가져오며, 마지막 5번째 행과 SAL이 같은 동점자가 있으면 함께 포함해 반환한다", "무조건 처음 3행만 반환하고 OFFSET은 무시한다", "SAL 오름차순으로 마지막 2행만 삭제한다", "Oracle에서만 지원되고 ANSI SQL 표준이 아니다"]',0,'① 상위 2행을 건너뛴 뒤 3번째 행부터 3개 행을 가져오며, 마지막 5번째 행과 SAL이 같은 동점자가 있으면 함께 포함해 반환한다','','OFFSET, FETCH NEXT, WITH TIES, Top-N','`OFFSET n ROWS`는 n행 건너뛰기, `FETCH NEXT m ROWS WITH TIES`는 m번째 행과 ORDER BY 기준 값이 같은 동점 행까지 모두 포함해 반환하는 ANSI 표준입니다.','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','WITH TIES는 ORDER BY 필수!');
 INSERT INTO "questions" VALUES(125,6,125,2,6,1,'2024~2026 신유형: REGEXP_SUBSTR / REGEXP_COUNT 정규표현식 결과','`SELECT REGEXP_SUBSTR(''A12-B345-C6'', ''[0-9]+'', 1, 2), REGEXP_COUNT(''SQLD_2026_52'', ''[0-9]'') FROM DUAL;` 실행 결과로 옳은 것은?','','["`''12''`, `4`", "`''345''`, `6`", "`''345''`, `2`", "`''6''`, `8`"]',1,'② `''345''`, `6`','','REGEXP_SUBSTR, REGEXP_COUNT, 정규표현식','`REGEXP_SUBSTR(..., ''[0-9]+'', 1, 2)`는 1번째 문자부터 탐색해 **2번째** 숫자 덩어리 `''345''`를 추출하며, `REGEXP_COUNT(..., ''[0-9]'')`는 개별 숫자 문자(`2,0,2,6,5,2`) 개수 **6**을 반환합니다!','SQLD 최신 50문항 객관식 출제기준 (2025~2026)','`+`(덩어리) 유무와 occurrence(몇 번째 매치) 인자 정확히 읽기!');
+INSERT INTO "questions" VALUES(126,7,1,1,1,1,'데이터 모델링의 유의점 중 비유연성(Inflexibility)에 해당하는 설명은?','데이터 모델링의 유의점 중 비유연성(Inflexibility)에 해당하는 설명은?','','["수정된 값과 안 된 값이 서로 어긋난다", "복잡한 현실을 핵심 위주로 단순화한다", "작은 업무 변화에도 모델을 크게 고친다", "같은 정보를 여러 엔터티에 반복 저장한다"]',2,'③ 작은 업무 변화에도 모델을 크게 고친다','','Inflexibility','비유연성은 데이터 정의를 프로세스와 분리하지 못해 작은 업무 변화에도 모델을 크게 고쳐야 하는 상태를 말한다.
+모델링 유의점은 중복(Duplication)·비유연성·비일관성(Inconsistency) 세 가지이며, 단순화·추상화·명확화는 모델링의 특징에 해당한다.
+• 같은 정보를 여러 곳에 반복 저장하는 것은 중복이다.
+• 수정된 값과 그렇지 않은 값이 어긋나는 것은 비일관성이다.
+• 현실을 핵심 위주로 단순화하는 것은 유의점이 아니라 모델링의 특징이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(127,7,3,1,1,1,'[주문] 엔터티의 속성을 분류한 것으로 적절하지 않은 것은?','[주문] 엔터티의 속성을 분류한 것으로 적절하지 않은 것은?','','["배송주소 - 더 나눌 수 없는 단일 속성", "주문번호 - 식별용으로 만든 설계 속성", "주문일자 - 업무에서 나온 기본 속성", "총주문금액 - 계산으로 얻는 파생 속성"]',0,'① 배송주소 - 더 나눌 수 없는 단일 속성','','SQLD','시·구·동·상세주소로 나눌 수 있는 배송주소는 복합 속성(Composite Attribute)이므로 단일 속성으로 본 분류가 잘못되었다.
+속성은 특성에 따라 기본·설계·파생 속성으로, 분해 여부에 따라 단일·복합 속성으로, 값의 개수에 따라 단일값·다중값 속성으로 나뉜다.
+• 주문일자는 업무에서 바로 도출되는 기본 속성이다.
+• 일련번호인 주문번호는 식별을 위해 새로 만든 설계 속성이다.
+• 상세 금액을 합산해 얻는 총주문금액은 파생 속성이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(128,7,4,1,1,1,'관계를 ''각각의 고객은 때때로 여러 건의 주문을 한다''처럼 읽을 때, ''때때로''를 결정하는 관계 표기 요소는?','관계를 ''각각의 고객은 때때로 여러 건의 주문을 한다''처럼 읽을 때, ''때때로''를 결정하는 관계 표기 요소는?','','["관계차수", "관계선택사양", "관계명", "식별/비식별 구분"]',1,'② 관계선택사양','','SQLD','''반드시/때때로''는 관계에 참여하는 쪽이 필수인지 선택인지를 나타내는 관계선택사양(Optionality)이 결정한다.
+관계는 관계명(Membership)·관계차수(Cardinality)·관계선택사양으로 표기하며, ''하나 또는 여러''는 차수에, ''반드시·때때로''는 필수(|)·선택(○) 표기에 대응한다.
+• 관계명은 ''주문한다''처럼 관계의 이름을 나타낸다.
+• 관계차수는 1:1·1:M처럼 참여하는 건수를 나타낸다.
+• 식별/비식별 구분은 부모 식별자를 상속하는 방식이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(129,7,6,1,2,1,'제1정규형을 만족하는 엔터티를 제2정규형(2NF)으로 정규화할 때 제거하는 종속은?','제1정규형을 만족하는 엔터티를 제2정규형(2NF)으로 정규화할 때 제거하는 종속은?','','["이행 함수 종속", "조인 종속", "다치 종속", "부분 함수 종속"]',3,'④ 부분 함수 종속','','SQLD','주식별자 일부에만 종속되는 부분 함수 종속을 제거하는 단계는 제2정규형(2NF)이다.
+예를 들어 (주문번호, 상품코드)가 주식별자인데 상품명이 상품코드에만 종속되면, 상품명을 상품 엔터티로 분리해야 한다.
+• 일반 속성 사이의 이행 함수 종속은 제3정규형에서 제거한다.
+• 다치 종속은 제4정규형에서 제거한다.
+• 조인 종속은 제5정규형에서 제거한다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(130,7,8,1,1,1,'주문 1건을 등록할 때 주문과 주문상세가 반드시 함께 생성되어야 한다. 이를 데이터 모델에 표현하는 방법으로 가장 적절한 …','주문 1건을 등록할 때 주문과 주문상세가 반드시 함께 생성되어야 한다. 이를 데이터 모델에 표현하는 방법으로 가장 적절한 것은?','','["상세를 주문의 다중값 속성으로 둔다", "두 엔터티를 별도 트랜잭션으로 나눈다", "주문상세 참여를 선택(○)으로 표기한다", "두 엔터티 관계를 양쪽 필수로 표기한다"]',3,'④ 두 엔터티 관계를 양쪽 필수로 표기한다','','SQLD','주문과 주문상세가 한 단위로 함께 생성되어야 한다면 두 엔터티의 관계를 양쪽 필수로 표기해 하나의 트랜잭션으로 처리됨을 드러낸다.
+이 표기는 주문 없는 상세나 상세 없는 주문이 생기지 않도록 두 INSERT를 한 트랜잭션으로 묶어야 한다는 것을 알려 준다.
+• 주문상세 참여를 선택으로 두면 상세 없는 주문을 허용하는 모델이 된다.
+• 별도 트랜잭션으로 나누면 한쪽만 저장되는 불일치가 생길 수 있다.
+• 상세를 다중값 속성으로 두면 제1정규형을 위반한다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(131,7,9,1,1,1,'다음 [직원] 테이블에 SQL을 실행했을 때 A, B, C, D 값을 순서대로 나열한 것은?','다음 [직원] 테이블에 SQL을 실행했을 때 A, B, C, D 값을 순서대로 나열한 것은?
+[직원]
+사번이름급여수당
+1윤서30060
+2도윤250(null)
+3하준4000
+4시우350(null)
+5지호20030
+SELECT COUNT(*) AS A, COUNT(수당) AS B, AVG(수당) AS C,
+SUM(급여 + 수당) AS D
+FROM 직원;','','["5, 3, 18, 1590", "5, 5, 18, 990", "3, 3, 30, 990", "5, 3, 30, 990"]',3,'④ 5, 3, 30, 990','','COUNT, AVG, SUM','COUNT(수당)·AVG(수당)는 NULL을 제외하고 계산하고, 급여+수당처럼 NULL이 섞인 산술 연산은 결과가 NULL이 되어 SUM에서 빠진다.
+A는 전체 5행, B는 0을 포함해 수당이 있는 3행, C는 (60+0+30)/3=30, D는 360+400+230=990이다.
+• 평균 18은 NULL을 0으로 보고 5행으로 나눈 값이다.
+• 1590은 NULL을 0으로 본 SUM(급여)+SUM(수당)의 값이다.
+• COUNT(*)는 NULL 여부와 관계없이 모든 행을 세므로 3이 아니다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(132,7,10,1,1,1,'본질식별자 대신 인조식별자(일련번호)를 주식별자로 쓸 때의 단점으로 옳은 것은?','본질식별자 대신 인조식별자(일련번호)를 주식별자로 쓸 때의 단점으로 옳은 것은?','','["자식으로 갈수록 PK 속성 수가 늘어난다", "조인 조건이 여러 속성으로 복잡해진다", "업무 규칙이 바뀌면 PK 값을 고쳐야 한다", "같은 업무 데이터의 중복 입력을 막기 어렵다"]',3,'④ 같은 업무 데이터의 중복 입력을 막기 어렵다','','SQLD','인조식별자는 업무와 무관한 일련번호라서 본질 속성에 유니크 제약이 없으면 같은 데이터가 중복 입력될 수 있고, 이를 막으려면 추가 인덱스가 필요하다.
+반대로 본질식별자는 업무 의미를 그대로 담아 정합성 확인에 유리하지만 PK가 길고 복잡해지기 쉽다.
+• 자식으로 내려갈수록 PK 속성이 늘어나는 것은 본질식별자의 단점이다.
+• 복합 PK로 조인 조건이 복잡해지는 것도 본질식별자 쪽 문제이다.
+• 업무 의미가 담긴 PK 값이 바뀌는 위험은 본질식별자에 해당한다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(133,7,11,2,3,1,'SQL 명령어를 종류별로 묶었을 때 DCL(Data Control Language)에 해당하는 것은?','SQL 명령어를 종류별로 묶었을 때 DCL(Data Control Language)에 해당하는 것은?','','["COMMIT, ROLLBACK", "INSERT, MERGE", "GRANT, REVOKE", "CREATE, ALTER"]',2,'③ GRANT, REVOKE','','SQL, DCL, Data, Control, Language','DCL은 사용자에게 권한을 부여하고 회수하는 명령어로 GRANT·REVOKE가 해당한다.
+SQL은 데이터 조작(DML), 구조 정의(DDL), 권한 제어(DCL), 트랜잭션 제어(TCL)로 나뉜다.
+• COMMIT·ROLLBACK은 트랜잭션을 확정·취소하는 TCL이다.
+• CREATE·ALTER는 객체 구조를 정의·변경하는 DDL이다.
+• INSERT·MERGE는 데이터를 조작하는 DML이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(134,7,12,2,3,1,'SELECT 절의 표현에 대한 설명으로 적절하지 않은 것은?','SELECT 절의 표현에 대한 설명으로 적절하지 않은 것은?','','["+, -가 *, /보다 먼저 계산된다", "DISTINCT는 열 조합 전체로 중복을 없앤다", "Oracle은 ||로 문자열을 연결한다", "공백이 든 별칭은 큰따옴표로 감싼다"]',0,'① +, -가 *, /보다 먼저 계산된다','','SQLD','산술 연산은 곱셈·나눗셈이 덧셈·뺄셈보다 먼저 계산되므로, 순서를 바꾸려면 괄호를 써야 한다.
+예를 들어 100 + 20 * 3은 160이고 (100 + 20) * 3은 360이며, 우선순위가 같으면 왼쪽부터 계산한다.
+• DISTINCT는 SELECT 목록 전체 조합이 같은 행만 하나로 줄인다.
+• 공백이나 특수문자가 든 별칭은 큰따옴표로 감싼다.
+• Oracle은 ||, SQL Server는 +로 문자열을 잇는다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(135,7,13,2,3,1,'SELECT 문의 논리적 처리 순서에서 HAVING 절 바로 다음에 처리되는 절은?','SELECT 문의 논리적 처리 순서에서 HAVING 절 바로 다음에 처리되는 절은?','','["GROUP BY 절", "SELECT 절", "ORDER BY 절", "WHERE 절"]',1,'② SELECT 절','','HAVING','논리적 처리 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY이므로 HAVING 다음은 SELECT 절이다.
+SELECT가 ORDER BY보다 먼저 처리되기 때문에 ORDER BY에서는 SELECT 별칭을 쓸 수 있지만 WHERE·HAVING에서는 쓸 수 없다.
+• ORDER BY는 SELECT 다음, 맨 마지막에 처리된다.
+• GROUP BY는 HAVING보다 먼저 행을 그룹으로 묶는다.
+• WHERE는 FROM 직후, 그룹화 전에 행을 거른다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(136,7,14,2,3,1,'Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?','Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?
+[상품]
+상품코드가격
+KR-100115480
+US-229950
+JP-3051205
+SELECT LPAD(상품코드, 6, ''#'') AS 코드,
+ROUND(가격, -2) AS 반올림,
+MOD(가격, 100) AS 나머지
+FROM 상품
+ORDER BY 가격 DESC;','','["코드반올림나머지\nKR-1001540080\n#US-22990050\nJP-30512005", "코드반올림나머지\nKR-1001550080\n#US-221000050\nJP-30512005", "코드반올림나머지\nKR-10011550080\n#US-221000050\nJP-30512005", "코드반올림나머지\nKR-1001550080\nUS-22#1000050\nJP-30512005"]',1,'② 코드반올림나머지
+KR-1001550080
+#US-221000050
+JP-30512005','','Oracle, KR-100115480, US-229950, JP-3051205, LPAD','LPAD는 원본이 지정 길이보다 길면 잘라서 KR-1001이 KR-100이 되고, ROUND(가격, -2)는 십의 자리에서 반올림해 9950을 10000으로 만든다.
+MOD(가격, 100)은 100으로 나눈 나머지라 80·50·5가 되며, 행은 가격 내림차순으로 정렬된다.
+• KR-1001을 그대로 둔 표는 LPAD의 잘림을 놓쳤다.
+• 15400·9900은 반올림이 아니라 TRUNC로 버린 결과이다.
+• US-22#은 오른쪽을 채우는 RPAD의 결과이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(137,7,15,2,3,1,'Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?','Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?
+[예약]
+예약번호인원할인율
+14(null)
+2210
+3(null)0
+435
+SELECT 예약번호, NVL(인원, 1) AS 인원수,
+NVL2(할인율, ''할인'', ''정가'') AS 구분,
+NULLIF(할인율, 0) AS 할인
+FROM 예약
+ORDER BY 예약번호;','','["예약번호인원수구분할인\n14정가(null)\n22할인10\n31할인(null)\n43할인5", "예약번호인원수구분할인\n14정가(null)\n22할인10\n31할인0\n43할인5", "예약번호인원수구분할인\n14정가0\n22할인10\n31할인(null)\n43할인5", "예약번호인원수구분할인\n14정가(null)\n22할인10\n31정가(null)\n43할인5"]',0,'① 예약번호인원수구분할인
+14정가(null)
+22할인10
+31할인(null)
+43할인5','','Oracle, NVL, NVL2, NULLIF, ORDER','NVL2는 0도 NULL이 아닌 값으로 보므로 예약번호 3의 구분은 ''할인''이고, NULLIF(할인율, 0)은 두 값이 같으면 NULL을 돌려주어 그 행의 할인이 NULL이 된다.
+NVL(인원, 1)은 인원이 NULL인 예약번호 3만 1로 바꾸며, 할인율이 NULL인 예약번호 1은 NULLIF 결과도 NULL로 남는다.
+• 예약번호 3을 ''정가''로 둔 표는 0을 NULL로 착각했다.
+• 예약번호 3의 할인을 0으로 둔 표는 NULLIF의 동작을 놓쳤다.
+• 예약번호 1의 할인을 0으로 둔 표는 NULLIF가 NULL을 0으로 바꾼다고 보았다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(138,7,16,2,3,1,'Oracle 기준으로 다음 결과를 얻기 위해 ㉠에 공통으로 들어갈 식으로 옳은 것은?','Oracle 기준으로 다음 결과를 얻기 위해 ㉠에 공통으로 들어갈 식으로 옳은 것은?
+[주문]
+주문번호고객번호주문일자금액
+1102026-03-0530000
+2112026-03-2812000
+3102026-03-3145000
+4122026-04-308000
+5112026-05-0120000
+6132026-05-3115000
+SELECT ( ㉠ ) AS 주문월, COUNT(*) AS 건수, SUM(금액) AS 합계
+FROM 주문
+GROUP BY ( ㉠ )
+ORDER BY 주문월;주문월건수합계
+2026-03387000
+2026-0418000
+2026-05235000','','["TO_DATE(주문일자, ''MM'')", "TO_CHAR(주문일자, ''YYYY-MM'')", "EXTRACT(MONTH FROM 주문일자)", "TRUNC(주문일자, ''MONTH'')"]',1,'② TO_CHAR(주문일자, ''YYYY-MM'')','','Oracle, COUNT, SUM, GROUP, ORDER','결과의 주문월이 ''2026-03'' 같은 문자열이므로 날짜를 지정 형식의 문자로 바꾸는 TO_CHAR(날짜, ''YYYY-MM'')가 들어가야 한다.
+같은 식으로 GROUP BY 하면 3월 3건·4월 1건·5월 2건이 월별로 묶이고 금액이 합산된다.
+• EXTRACT(MONTH ...)는 연도 없이 3 같은 숫자 월만 돌려준다.
+• TRUNC(날짜, ''MONTH'')는 2026-03-01 같은 월초 날짜를 돌려준다.
+• TO_DATE는 문자를 날짜로 바꾸는 함수라 결과가 문자열이 되지 않는다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(139,7,17,2,3,1,'다음 SQL을 실행한 결과로 옳은 것은?','다음 SQL을 실행한 결과로 옳은 것은?
+[도서]
+도서번호분류가격
+1IT18000
+2경제25000
+3IT32000
+4경제15000
+5소설27000
+6IT9000
+7경제20000
+SELECT 도서번호
+FROM 도서
+WHERE 분류 = ''IT'' OR 분류 = ''경제'' AND 가격 >= 20000
+ORDER BY 도서번호;','','["도서번호\n1\n2\n3\n6", "도서번호\n1\n2\n3\n6\n7", "도서번호\n1\n2\n3\n4\n6\n7", "도서번호\n2\n3\n7"]',1,'② 도서번호
+1
+2
+3
+6
+7','','ORDER','AND가 OR보다 먼저 평가되므로 조건은 분류 = ''IT'' OR (분류 = ''경제'' AND 가격 >= 20000)으로 해석된다.
+IT 도서 1·3·6은 가격과 무관하게 모두 나오고, 경제 도서는 가격이 20000 이상인 2·7만 남아 도서번호 1, 2, 3, 6, 7이 조회된다.
+• 2, 3, 7만 남은 표는 OR를 먼저 묶은 (IT OR 경제) AND 가격 조건의 결과이다.
+• 7이 빠진 표는 경계값 20000을 포함하는 >=를 놓쳤다.
+• 4까지 나온 표는 가격 조건을 아예 무시한 결과이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(140,7,18,2,3,1,'WHERE 절 연산자에 대한 설명으로 옳은 것은?','WHERE 절 연산자에 대한 설명으로 옳은 것은?','','["IN 목록의 값들은 AND로 연결된다", "= NULL로 NULL인 행을 찾을 수 있다", "LIKE ''_A%''는 A로 시작하는 값이다", "BETWEEN은 양 끝값을 포함한다"]',3,'④ BETWEEN은 양 끝값을 포함한다','','SQLD','BETWEEN a AND b는 a 이상 b 이하, 즉 양 끝값을 포함하는 범위 조건이다.
+LIKE의 _는 정확히 한 글자, %는 0글자 이상을 뜻하며, NULL 비교는 반드시 IS NULL로 한다.
+• ''_A%''는 두 번째 글자가 A인 값을 찾는다.
+• = NULL 비교는 참이 되지 않아 어떤 행도 반환하지 않는다.
+• IN 목록은 OR로 연결된 등호 조건과 같다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(141,7,19,2,3,1,'Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?','Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?
+[수강]
+학번강의코드점수
+101DB80
+102DB(null)
+103DB100
+101OS(null)
+104OS(null)
+105(null)70
+SELECT 강의코드, COUNT(*) AS 인원, COUNT(점수) AS 응시,
+SUM(점수) AS 합계, AVG(점수) AS 평균
+FROM 수강
+GROUP BY 강의코드
+ORDER BY 강의코드;','','["강의코드인원응시합계평균\nDB3218090\nOS20(null)(null)\n(null)117070", "강의코드인원응시합계평균\nDB3218060\nOS20(null)(null)\n(null)117070", "강의코드인원응시합계평균\nDB3218090\nOS20(null)(null)", "강의코드인원응시합계평균\nDB3218090\nOS2000\n(null)117070"]',0,'① 강의코드인원응시합계평균
+DB3218090
+OS20(null)(null)
+(null)117070','','Oracle, COUNT, SUM, AVG, GROUP','집계 함수는 NULL을 제외하므로 DB의 평균은 180/2=90이고, 점수가 모두 NULL인 OS는 COUNT(점수)가 0, SUM·AVG가 NULL이다.
+그룹 기준 열의 NULL도 하나의 그룹이 되어 강의코드가 NULL인 행이 따로 나오고, Oracle 오름차순에서는 맨 뒤에 정렬된다.
+• DB 평균을 60으로 둔 표는 NULL을 0으로 보고 3으로 나눴다.
+• OS의 합계·평균을 0으로 둔 표는 값이 없는 SUM을 0으로 착각했다.
+• NULL 그룹을 뺀 표는 GROUP BY가 NULL 키도 묶는다는 점을 놓쳤다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(142,7,20,2,3,1,'다음 SQL을 실행한 결과로 옳은 것은?','다음 SQL을 실행한 결과로 옳은 것은?
+[주문]
+주문번호지점금액
+1서울12000
+2대전(null)
+3서울8000
+4(null)5000
+5대전7000
+SELECT COUNT(*) AS 건수, SUM(금액) AS 합계,
+COALESCE(MAX(금액), 0) AS 최대
+FROM 주문
+WHERE 지점 = ''부산'';','','["건수합계최대\n(null)(null)0", "건수합계최대\n000", "건수합계최대", "건수합계최대\n0(null)0"]',3,'④ 건수합계최대
+0(null)0','','COUNT, SUM, COALESCE, MAX','GROUP BY 없이 집계 함수만 쓰면 조건에 맞는 행이 없어도 결과는 항상 1행이며, 이때 COUNT(*)는 0, SUM은 NULL이다.
+MAX도 NULL이지만 COALESCE가 0으로 바꾸어 최대는 0이 되고, 같은 쿼리에 GROUP BY를 붙이면 만들어질 그룹이 없어 0행이 된다.
+• 행이 없는 표는 GROUP BY가 있을 때의 동작이다.
+• 합계를 0으로 둔 표는 빈 집합의 SUM을 0으로 착각했다.
+• 건수를 NULL로 둔 표는 COUNT가 빈 집합에서 0을 돌려준다는 점을 놓쳤다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(143,7,21,2,3,1,'Oracle 기준으로 다음 SQL 중 오류가 발생하는 것을 모두 고른 것은?','Oracle 기준으로 다음 SQL 중 오류가 발생하는 것을 모두 고른 것은?
+[매출]
+지점월금액
+강남1120
+강남280
+잠실160
+판교1200
+판교230
+㉠ SELECT 지점 FROM 매출 GROUP BY 지점 HAVING COUNT(*) >= 2;
+㉡ SELECT 지점, SUM(금액) FROM 매출 WHERE SUM(금액) > 100 GROUP BY 지점;
+㉢ SELECT 지점, 금액 FROM 매출 GROUP BY 지점;
+㉣ SELECT COUNT(*) FROM 매출 HAVING COUNT(*) > 3;','','["㉠, ㉢, ㉣", "㉡", "㉡, ㉢", "㉡, ㉣"]',2,'③ ㉡, ㉢','','Oracle, SQL, GROUP, HAVING, COUNT','집계 함수는 그룹이 만들어진 뒤 평가되므로 WHERE 절에 쓸 수 없고, GROUP BY에 없는 일반 열은 집계 없이 SELECT 절에 올 수 없다.
+따라서 WHERE에 SUM을 쓴 ㉡과 그룹 기준이 아닌 금액을 그대로 조회한 ㉢이 오류를 일으킨다.
+• ㉠은 SELECT에 없는 집계를 HAVING에 써도 되므로 정상 실행된다.
+• ㉣은 GROUP BY 없이 테이블 전체를 한 그룹으로 보고 HAVING을 적용한다.
+• ㉡만 고르면 GROUP BY 열 제약을 어긴 ㉢을 놓친 것이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(144,7,22,2,3,1,'Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?','Oracle 기준으로 다음 SQL을 실행한 결과로 옳은 것은?
+[사원]
+사번이름부서코드급여
+1김민D20300
+2이준D10400
+3박서D20250
+4최유(null)350
+5정하D10380
+6한결D30280
+SELECT 이름, 부서코드 AS 부서, 급여 * 12 AS 연봉
+FROM 사원
+ORDER BY 2 DESC, 연봉;','','["이름부서연봉\n최유(null)4200\n한결D303360\n박서D203000\n김민D203600\n정하D104560\n이준D104800", "이름부서연봉\n최유(null)4200\n한결D303360\n김민D203600\n박서D203000\n이준D104800\n정하D104560", "이름부서연봉\n정하D104560\n이준D104800\n박서D203000\n김민D203600\n한결D303360\n최유(null)4200", "이름부서연봉\n한결D303360\n박서D203000\n김민D203600\n정하D104560\n이준D104800\n최유(null)4200"]',0,'① 이름부서연봉
+최유(null)4200
+한결D303360
+박서D203000
+김민D203600
+정하D104560
+이준D104800','','Oracle, ORDER, DESC','ORDER BY 2 DESC는 두 번째 열인 부서를 내림차순으로 정렬하며, Oracle은 NULL을 가장 큰 값으로 보아 DESC에서 NULL이 맨 앞에 온다.
+DESC는 바로 앞 키에만 적용되므로 같은 부서 안에서는 별칭 연봉 기준 오름차순이 되어 D20은 박서·김민, D10은 정하·이준 순이다.
+• 최유를 맨 뒤에 둔 표는 NULL을 가장 작은 값으로 보았다.
+• 같은 부서에서 연봉이 큰 사원을 먼저 둔 표는 DESC가 모든 키에 적용된다고 보았다.
+• D10부터 나열한 표는 부서를 오름차순으로 정렬했다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(145,7,23,2,4,1,'다음 SQL을 실행한 결과로 옳은 것은?','다음 SQL을 실행한 결과로 옳은 것은?
+[고객]
+고객번호고객명누적금액
+1가람50000
+2나무100000
+3다솜299999
+4라온300000
+5마음(null)
+6보람1200000
+[등급]
+등급명하한상한
+일반0100000
+실버100000300000
+골드3000001000000
+SELECT C.고객명, G.등급명
+FROM 고객 C
+JOIN 등급 G
+ON C.누적금액 BETWEEN G.하한 AND G.상한
+ORDER BY C.고객번호, G.하한;','','["고객명등급명\n가람일반\n나무실버\n다솜실버\n라온골드", "고객명등급명\n가람일반\n나무일반\n나무실버\n다솜실버\n라온실버\n라온골드", "고객명등급명\n가람일반\n나무일반\n다솜실버\n라온실버", "고객명등급명\n가람일반\n나무일반\n나무실버\n다솜실버\n라온실버\n라온골드\n마음(null)\n보람(null)"]',1,'② 고객명등급명
+가람일반
+나무일반
+나무실버
+다솜실버
+라온실버
+라온골드','','JOIN, BETWEEN, ORDER','비등가 조인(Non-Equi Join)은 BETWEEN 조건을 만족하는 등급마다 행을 만들므로, 경계값 100000과 300000은 두 등급에 동시에 걸려 각각 2행이 된다.
+50000·299999는 1행씩이고, 누적금액이 NULL인 마음과 범위를 벗어난 보람은 조건이 참이 아니어서 빠지므로 2+2+1+1=6행이다.
+• 나무를 실버에만 둔 표는 BETWEEN이 하한만 포함한다고 보았다.
+• 라온을 실버에만 둔 표는 BETWEEN이 상한만 포함한다고 보았다.
+• 마음·보람이 있는 표는 OUTER JOIN처럼 짝 없는 행을 남겼다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(146,7,24,2,3,1,'[고객] 테이블이 5행, [상품] 테이블이 8행일 때 다음 SQL의 결과 행 수는?','[고객] 테이블이 5행, [상품] 테이블이 8행일 때 다음 SQL의 결과 행 수는?
+SELECT 고객.고객명, 상품.상품명
+FROM 고객, 상품;','','["8행", "13행", "40행", "5행"]',2,'③ 40행','','SQLD','FROM 절에 두 테이블을 나열하고 조인 조건을 주지 않으면 모든 행이 서로 짝지어지는 카티션 곱(Cartesian Product)이 되어 5×8=40행이 나온다.
+ANSI 표준의 CROSS JOIN과 같은 결과이며, 조인 조건을 빠뜨리면 의도치 않게 행이 크게 늘어나므로 주의해야 한다.
+• 5행은 고객 테이블만 조회한 행 수이다.
+• 8행은 상품 테이블만 조회한 행 수이다.
+• 13행은 두 테이블을 UNION ALL로 이어 붙인 경우의 행 수이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(147,7,25,2,4,1,'다음 SQL을 실행한 결과로 옳은 것은?','다음 SQL을 실행한 결과로 옳은 것은?
+[부서]
+부서코드부서명
+D1기획
+D2영업
+D3개발
+D4총무
+[사원]
+사번이름부서코드직급
+1가윤D1대리
+2나래D1과장
+3다온D2과장
+4라희D3대리
+5마루D3대리
+6사랑(null)대리
+SELECT D.부서명, E.이름
+FROM 부서 D
+LEFT OUTER JOIN 사원 E
+ON D.부서코드 = E.부서코드
+AND E.직급 = ''대리''
+ORDER BY D.부서코드, E.사번;','','["부서명이름\n기획가윤\n영업(null)\n개발라희\n개발마루\n총무(null)", "부서명이름\n기획가윤\n영업(null)\n개발라희\n개발마루\n총무(null)\n(null)사랑", "부서명이름\n기획가윤\n개발라희\n개발마루", "부서명이름\n기획가윤\n기획나래\n영업다온\n개발라희\n개발마루\n총무(null)"]',0,'① 부서명이름
+기획가윤
+영업(null)
+개발라희
+개발마루
+총무(null)','','LEFT, OUTER, JOIN, ORDER','ON 절의 직급 조건은 조인 대상만 제한하므로 LEFT OUTER JOIN의 왼쪽인 부서 4개는 모두 남고, 대리가 없는 영업·총무는 이름이 NULL로 나온다.
+기획에는 대리인 가윤만, 개발에는 라희·마루가 붙어 모두 5행이며, 부서코드가 없는 사랑은 왼쪽 테이블에 짝이 없어 나오지 않는다.
+• 3행 표는 직급 조건을 WHERE에 둔 것처럼 NULL 행을 지웠다.
+• 나래·다온이 붙은 표는 ON 절의 직급 조건을 무시했다.
+• 부서명이 NULL인 행이 있는 표는 FULL OUTER JOIN의 결과이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(148,7,26,2,4,1,'다음 SQL을 실행했을 때 결과 행 수와, 그중 주문번호가 NULL인 행의 수를 순서대로 나열한 것은?','다음 SQL을 실행했을 때 결과 행 수와, 그중 주문번호가 NULL인 행의 수를 순서대로 나열한 것은?
+[고객]
+고객번호고객명
+1김하늘
+2박도윤
+3이서준
+4최유나
+[주문]
+주문번호고객번호금액상태
+101130000완료
+102115000취소
+103220000취소
+104312000완료
+10538000완료
+106(null)5000완료
+SELECT C.고객명, O.주문번호
+FROM 고객 C LEFT OUTER JOIN 주문 O
+ON C.고객번호 = O.고객번호
+AND O.상태 = ''완료''
+ORDER BY C.고객명, O.주문번호;','','["3, 0", "4, 1", "5, 2", "6, 1"]',2,'③ 5, 2','','LEFT, OUTER, JOIN, ORDER','ON 절의 상태 조건은 조인 매칭 조건으로만 쓰이므로, 완료 주문이 없는 고객도 LEFT OUTER JOIN에 의해 주문번호 NULL 행으로 남아 5행이 된다.
+김하늘 101, 이서준 104·105가 매칭되고 취소 주문만 있는 박도윤과 주문이 없는 최유나는 NULL 로 1행씩 보존된다. 고객번호가 NULL 인 106 주문은 기준 테이블에 짝이 없어 나오지 않는다.
+• 상태 조건을 WHERE 절에 둔 경우라야 NULL 행이 걸러져 3행이 된다.
+• 상태 조건을 무시하면 취소 주문까지 붙어 6행이 된다.
+• 박도윤을 빼는 것은 매칭 실패 행을 보존하는 외부 조인 규칙에 어긋난다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(149,7,27,2,3,1,'다음 [결과]가 나오도록 SQL의 ( ㉠ )에 들어갈 구문으로 옳은 것은?','다음 [결과]가 나오도록 SQL의 ( ㉠ )에 들어갈 구문으로 옳은 것은?
+[사원]
+사원번호사원명부서코드지역
+1강민서D1서울
+2윤재희D2부산
+3서도현D1부산
+4임채원D3서울
+5조하린(null)서울
+[부서]
+부서코드부서명지역
+D1영업서울
+D2개발부산
+D3인사대전
+SELECT 부서코드, E.사원명, D.부서명
+FROM 사원 E ( ㉠ )
+ORDER BY 부서코드, E.사원명;[결과]
+부서코드사원명부서명
+D1강민서영업
+D1서도현영업
+D2윤재희개발
+D3임채원인사','','["NATURAL JOIN 부서 D", "CROSS JOIN 부서 D", "JOIN 부서 D ON E.부서코드 = D.부서코드", "JOIN 부서 D USING (부서코드)"]',3,'④ JOIN 부서 D USING (부서코드)','','ORDER','USING (부서코드)는 지정한 열만 등가 조인하고 그 열을 하나로 합쳐 주므로, 접두어 없는 부서코드를 SELECT·ORDER BY 에 쓸 수 있다.
+부서코드만으로 묶이면 서도현(부산)도 D1 영업과 연결되어 4행이 된다. 부서코드가 NULL 인 조하린은 등가 조건을 만족하지 못해 빠진다.
+• NATURAL JOIN 은 동명 열인 지역까지 비교해 강민서·윤재희 2행만 남는다.
+• ON 조인은 양쪽 부서코드가 모두 남아 접두어 없는 부서코드가 모호하다는 오류가 난다.
+• CROSS JOIN 도 부서코드가 두 테이블에 있어 같은 모호성 오류가 난다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(150,7,28,2,3,1,'다음 SQL의 실행 결과에서 건수와 최저가를 순서대로 나열한 것은?','다음 SQL의 실행 결과에서 건수와 최저가를 순서대로 나열한 것은?
+[상품]
+상품코드분류가격
+P1A3000
+P2A5000
+P3B2000
+P4B4000
+P5C4500
+P6C1500
+SELECT COUNT(*) AS 건수, MIN(가격) AS 최저가
+FROM 상품
+WHERE 가격 > ALL (SELECT 가격
+FROM 상품
+WHERE 분류 = ''B'');','','["3, 4000", "2, 4500", "2, 2000", "4, 3000"]',1,'② 2, 4500','','P1A3000, P2A5000, P3B2000, P4B4000, P5C4500','> ALL은 서브쿼리가 돌려준 모든 값보다 커야 하므로 B 분류 가격 2000·4000 중 최댓값 4000을 넘는 행만 남는다.
+4000을 넘는 상품은 P2(5000)와 P5(4500) 두 행이므로 건수는 2, 최저가는 4500이다.
+• 4건·3000은 최솟값 2000만 넘으면 되는 ANY 로 읽은 결과다.
+• 3건·4000은 같은 값도 포함하는 >= ALL 로 읽은 결과다.
+• 2건·2000은 서브쿼리 값과 같은 행을 고르는 IN 의 결과다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(151,7,29,2,3,1,'각 강의에서 그 강의 평균 점수를 넘는 수강 행만 다음 [결과]처럼 조회하려 한다. ( ㉠ )에 들어갈 조건으로 옳은 것은…','각 강의에서 그 강의 평균 점수를 넘는 수강 행만 다음 [결과]처럼 조회하려 한다. ( ㉠ )에 들어갈 조건으로 옳은 것은?
+[수강]
+학생번호강의코드점수
+S1DB80
+S2DB60
+S3DB70
+S1OS90
+S2OS50
+S4OS85
+S3NW62
+S4NW58
+SELECT A.학생번호, A.강의코드, A.점수
+FROM 수강 A
+WHERE A.점수 > (SELECT AVG(B.점수)
+FROM 수강 B
+WHERE ( ㉠ ))
+ORDER BY A.강의코드, A.학생번호;[결과]
+학생번호강의코드점수
+S1DB80
+S3NW62
+S1OS90
+S4OS85','','["B.학생번호 = A.학생번호", "A.강의코드 IS NOT NULL", "B.강의코드 = A.강의코드", "B.점수 >= A.점수"]',2,'③ B.강의코드 = A.강의코드','','S1DB80, S2DB60, S3DB70, S1OS90, S2OS50','바깥 행의 강의코드로 서브쿼리를 묶는 연관 서브쿼리 조건 B.강의코드 = A.강의코드를 써야 행마다 그 강의의 평균과 비교한다.
+DB 평균 70, OS 평균 75, NW 평균 60이므로 S1(DB 80), S3(NW 62), S1(OS 90), S4(OS 85) 4행이 남고 평균과 같은 S3(DB 70)은 빠진다.
+• 학생번호 로 묶으면 학생별 평균과 비교해 S2 의 DB 60 같은 행이 섞인다.
+• 자기 점수 이상인 점수의 평균은 자기 점수 미만일 수 없어 결과가 0행이다.
+• 바깥 열의 NULL 여부만 보면 전체 평균 69.375 와 비교하게 되어 S3 의 DB 70 이 들어온다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(152,7,30,2,4,1,'서브쿼리와 뷰(View)에 대한 설명으로 적절하지 않은 것은?','서브쿼리와 뷰(View)에 대한 설명으로 적절하지 않은 것은?','','["인라인 뷰는 FROM 절에 쓰는 서브쿼리다", "스칼라 서브쿼리는 값 하나만 반환해야 한다", "뷰는 조회 결과 데이터를 따로 저장한다", "뷰로 테이블 구조 변경의 영향을 줄인다"]',2,'③ 뷰는 조회 결과 데이터를 따로 저장한다','','View','뷰는 SELECT 문 정의만 저장하는 가상 테이블이고, 조회할 때마다 기반 테이블에서 데이터를 가져오므로 결과를 따로 저장하지 않는다.
+결과를 물리적으로 저장하는 것은 구체화 뷰(Materialized View) 같은 별도 객체의 특징이다.
+• 스칼라 서브쿼리는 한 행 한 열의 값 하나를 돌려주어야 한다.
+• FROM 절 서브쿼리를 인라인 뷰라 부른다.
+• 뷰는 논리적 독립성을 주어 기반 구조 변경의 영향을 줄인다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(153,7,31,2,4,1,'다음 ㉠, ㉡ SQL의 결과 행 수를 순서대로 나열한 것은?','다음 ㉠, ㉡ SQL의 결과 행 수를 순서대로 나열한 것은?
+[온라인주문]
+고객번호
+1
+2
+2
+3
+(null)
+[매장주문]
+고객번호
+3
+4
+4
+(null)
+㉠ SELECT 고객번호 FROM 온라인주문
+UNION
+SELECT 고객번호 FROM 매장주문;
+㉡ SELECT 고객번호 FROM 온라인주문
+UNION ALL
+SELECT 고객번호 FROM 매장주문;','','["5, 9", "7, 9", "4, 7", "4, 9"]',0,'① 5, 9','','UNION','UNION은 두 결과를 합친 뒤 전체 중복을 제거하므로 1, 2, 3, 4, NULL 의 5행이고, UNION ALL 은 중복을 그대로 두어 5+4=9행이다.
+집합 연산의 중복 판정에서 NULL 은 서로 같은 값으로 취급되어 한 행으로 남는다.
+• 4행은 NULL 을 결과에서 빼 버린 계산이다.
+• 7행은 두 테이블에 걸친 중복만 지우고 한 테이블 안의 2·4 중복을 남긴 계산이다.
+• UNION ALL 도 NULL 행을 지우지 않으므로 7행이 될 수 없다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(154,7,32,2,4,1,'다음 SQL의 [집합 연산자] 자리에 연산자를 바꿔 넣어 실행한 결과에 대한 설명으로 옳은 것은? (MINUS 는 Orac…','다음 SQL의 [집합 연산자] 자리에 연산자를 바꿔 넣어 실행한 결과에 대한 설명으로 옳은 것은? (MINUS 는 Oracle 의 차집합 연산자로 EXCEPT 와 같다)
+[봄학기]
+학번
+10
+20
+20
+30
+(null)
+[가을학기]
+학번
+20
+40
+(null)
+SELECT 학번 FROM 봄학기
+[집합 연산자]
+SELECT 학번 FROM 가을학기;','','["MINUS 결과는 3행이다", "INTERSECT 결과는 2행이다", "UNION 결과에 NULL 행은 없다", "UNION ALL 결과는 7행이다"]',1,'② INTERSECT 결과는 2행이다','','MINUS, Oracle, EXCEPT','INTERSECT는 양쪽에 모두 있는 값을 중복 없이 돌려주는데, 집합 연산은 NULL 을 같은 값으로 비교하므로 20과 NULL 의 2행이 된다.
+MINUS 는 봄학기에만 있는 10, 30을 중복 제거해 돌려준다.
+• MINUS 결과는 20의 중복과 무관하게 10·30 의 2행이다.
+• UNION 결과에는 NULL 이 한 행 포함된다.
+• UNION ALL 은 5행과 3행을 그대로 이어 8행이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(155,7,33,2,5,1,'다음 SQL의 결과 행 수는?','다음 SQL의 결과 행 수는?
+[매출]
+지점분기금액
+강남Q1100
+강남Q2200
+강남Q150
+판교Q1300
+성수Q280
+성수Q3120
+SELECT 지점, 분기, SUM(금액) AS 합계
+FROM 매출
+GROUP BY ROLLUP(지점, 분기)
+ORDER BY 지점, 분기;','','["9행", "6행", "12행", "8행"]',0,'① 9행','','SUM, GROUP, ROLLUP, ORDER','ROLLUP(지점, 분기)는 (지점, 분기) 그룹, 지점별 소계, 전체 총계를 차례로 만든다.
+(지점, 분기) 조합은 강남 Q1·Q2, 판교 Q1, 성수 Q2·Q3 의 5행이고 강남 Q1 두 건은 한 행으로 합쳐진다. 여기에 지점 소계 3행과 총계 1행을 더해 9행이다.
+• 8행은 마지막 총계 행을 빠뜨린 계산이다.
+• 12행은 분기별 소계까지 만드는 CUBE 의 결과다.
+• 6행은 지점 소계 없이 총계만 더한 계산이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(156,7,34,2,5,1,'다음 SQL의 결과에서 객실유형 열이 NULL 로 표시되는 행은 모두 몇 개인가?','다음 SQL의 결과에서 객실유형 열이 NULL 로 표시되는 행은 모두 몇 개인가?
+[예약]
+지점객실유형인원
+서울스탠다드2
+서울디럭스3
+서울스탠다드1
+부산디럭스2
+부산(null)4
+제주스탠다드2
+SELECT 지점, 객실유형, SUM(인원) AS 합계
+FROM 예약
+GROUP BY CUBE(지점, 객실유형);','','["4개", "6개", "3개", "5개"]',1,'② 6개','','SUM, GROUP, CUBE','CUBE는 (지점, 객실유형)·지점·객실유형·전체의 네 수준을 모두 만들며, 객실유형이 NULL 로 보이는 행은 지점 소계, 총계, 그리고 원래 NULL 값을 가진 그룹이다.
+지점 소계 3행과 총계 1행에 원본 NULL 인 부산 상세 행 1행, 객실유형별 소계 중 NULL 그룹 1행이 더해져 6개다.
+• 4개는 원본 데이터의 NULL 그룹 두 행을 모두 놓친 계산이다.
+• 5개는 객실유형별 소계에도 NULL 그룹이 생기는 점을 놓친 계산이다.
+• 3개는 지점 소계만 센 계산으로 총계를 빠뜨렸다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(157,7,35,2,5,1,'다음 [결과]가 나오도록 ( ㉠ )에 들어갈 구문으로 옳은 것은?','다음 [결과]가 나오도록 ( ㉠ )에 들어갈 구문으로 옳은 것은?
+[판매]
+지점상품수량
+강남커피3
+강남라떼2
+판교커피4
+판교(null)1
+성수라떼6
+SELECT 지점, 상품,
+GROUPING(지점) AS G1,
+GROUPING(상품) AS G2,
+SUM(수량) AS 합계
+FROM 판매
+GROUP BY ( ㉠ )
+ORDER BY G1, 지점, 상품;[결과]
+지점상품G1G2합계
+강남(null)015
+성수(null)016
+판교(null)015
+(null)라떼108
+(null)커피107
+(null)(null)101','','["ROLLUP (지점, 상품)", "지점, 상품", "GROUPING SETS (지점, 상품)", "CUBE (지점, 상품)"]',2,'③ GROUPING SETS (지점, 상품)','','GROUPING, SUM, GROUP, ORDER','결과에는 지점별 합계와 상품별 합계만 있고 상세 행과 총계가 없으므로 GROUPING SETS (지점, 상품)이다.
+상품별 집계에서 지점이 집계로 사라진 행은 G1=1 이고, 판교의 원본 NULL 상품 그룹은 GROUPING 값이 0이라 집계 NULL 과 구분된다.
+• ROLLUP 은 지점·상품 상세 행과 총계를 함께 만든다.
+• CUBE 는 상세 행, 두 소계, 총계를 모두 만든다.
+• 단순 GROUP BY 는 상세 행만 만들고 G1·G2 가 모두 0이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(158,7,36,2,5,1,'다음 SQL의 결과로 나오는 RNK, DRNK, RN 값을 순서대로 나열한 것은?','다음 SQL의 결과로 나오는 RNK, DRNK, RN 값을 순서대로 나열한 것은?
+[게시글]
+글번호조회수
+A190
+A2120
+A390
+A4150
+A5120
+A660
+SELECT RNK, DRNK, RN
+FROM (SELECT 글번호,
+RANK() OVER (ORDER BY 조회수 DESC) AS RNK,
+DENSE_RANK() OVER (ORDER BY 조회수 DESC) AS DRNK,
+ROW_NUMBER() OVER (ORDER BY 조회수 DESC, 글번호) AS RN
+FROM 게시글) T
+WHERE 글번호 = ''A3''
+ORDER BY RN;','','["3, 3, 5", "4, 3, 4", "4, 4, 5", "4, 3, 5"]',3,'④ 4, 3, 5','','RNK, DRNK, A190, A2120, A390','조회수 내림차순은 150, 120, 120, 90, 90, 60 이고 A3 은 90 동점 그룹이므로 RANK는 앞선 3행을 건너뛴 4, DENSE_RANK는 세 번째 값이라 3이다.
+ROW_NUMBER 는 동점을 글번호로 다시 정렬해 A1 이 4, A3 이 5를 받는다.
+• RANK 를 3으로 보는 것은 DENSE_RANK 처럼 순위를 이어 붙인 것이다.
+• DRNK 를 4로 보는 것은 DENSE_RANK 도 순위를 건너뛴다고 본 것이다.
+• RN 을 4로 보는 것은 동점 안 정렬 기준인 글번호를 무시한 것이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(159,7,37,2,5,1,'다음 SQL의 결과에서 누적 열 값을 위에서부터 차례로 나열한 것은?','다음 SQL의 결과에서 누적 열 값을 위에서부터 차례로 나열한 것은?
+[일매출]
+지점일자금액
+강남2026-03-0110
+강남2026-03-0220
+강남2026-03-025
+강남2026-03-037
+판교2026-03-0130
+판교2026-03-0310
+SELECT 지점, 일자, 금액,
+SUM(금액) OVER (PARTITION BY 지점
+ORDER BY 일자) AS 누적
+FROM 일매출
+ORDER BY 지점, 일자, 금액;','','["10, 35, 35, 42, 30, 40", "10, 15, 35, 42, 30, 40", "10, 35, 35, 42, 72, 82", "40, 65, 65, 82, 40, 82"]',0,'① 10, 35, 35, 42, 30, 40','','SUM, OVER, PARTITION, ORDER','윈도우 절 없이 ORDER BY 만 주면 기본 프레임이 RANGE UNBOUNDED PRECEDING이라, 강남 3월 2일 두 행은 같은 일자 전체를 포함한 35를 함께 받는다.
+강남은 10, 35, 35, 42 로 누적되고 PARTITION BY 지점 때문에 판교에서 다시 시작해 30, 40 이 된다.
+• 10, 15 로 이어지는 값은 행 단위 ROWS 프레임으로 계산한 것이다.
+• 40, 65 로 시작하는 값은 지점 구분 없이 일자로만 누적한 것이다.
+• 판교가 72, 82 가 되는 것은 파티션에서 누적이 초기화되는 점을 놓친 것이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(160,7,38,2,5,1,'다음 [결과]가 나오도록 ( ㉠ )에 들어갈 함수로 옳은 것은?','다음 [결과]가 나오도록 ( ㉠ )에 들어갈 함수로 옳은 것은?
+[지점주문]
+지점일자금액
+강남2026-04-01100
+강남2026-04-02300
+강남2026-04-03200
+판교2026-04-01500
+판교2026-04-02400
+SELECT 지점, 일자, 금액,
+( ㉠ ) OVER (PARTITION BY 지점
+ORDER BY 일자) AS 비교값
+FROM 지점주문
+ORDER BY 지점, 일자;[결과]
+지점일자금액비교값
+강남2026-04-01100(null)
+강남2026-04-02300100
+강남2026-04-03200300
+판교2026-04-01500(null)
+판교2026-04-02400500','','["LEAD(금액, 1, 0)", "LAG(금액)", "FIRST_VALUE(금액)", "MAX(금액)"]',1,'② LAG(금액)','','OVER, PARTITION, ORDER','결과의 비교값은 같은 지점에서 바로 앞 일자의 금액이고 지점별 첫 행이 NULL 이므로 LAG(금액)이다.
+강남은 NULL, 100, 300, 판교는 NULL, 500 이 되어 PARTITION BY 경계에서 이전 값이 끊긴다.
+• LEAD 는 다음 행 값을 가져와 강남이 300, 200, 0 이 된다.
+• FIRST_VALUE 는 기본 프레임의 첫 행이라 강남이 모두 100 이다.
+• MAX 는 누적 최댓값이라 강남이 100, 300, 300 이 된다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(161,7,39,2,5,1,'다음 SQL의 결과로 나오는 조와 백분위 값을 순서대로 나열한 것은?','다음 SQL의 결과로 나오는 조와 백분위 값을 순서대로 나열한 것은?
+[영업실적]
+사원명실적
+가람95
+나래88
+다온81
+라희74
+마루67
+바다60
+SELECT 조, 백분위
+FROM (SELECT 사원명,
+NTILE(4) OVER (ORDER BY 실적 DESC) AS 조,
+PERCENT_RANK() OVER (ORDER BY 실적 DESC) AS 백분위
+FROM 영업실적) T
+WHERE 사원명 = ''마루''
+ORDER BY 조;','','["4, 0.8", "3, 0.8", "4, 0.83", "3, 0.83"]',1,'② 3, 0.8','','NTILE, OVER, ORDER, DESC, PERCENT_RANK','6행을 NTILE(4)로 나누면 나머지 2행을 앞 그룹부터 1개씩 더 주어 2, 2, 1, 1행이 되므로 다섯 번째인 마루는 3조다.
+PERCENT_RANK는 (순위-1)/(전체 행 수-1)이므로 순위 5인 마루는 4/5 = 0.8 이다.
+• 4조는 나머지 행을 뒤쪽 그룹에 몰아 1, 1, 2, 3, 4, 4 로 나눈 것이다.
+• 0.83 은 순위를 전체 행 수로 나눈 CUME_DIST 식 계산이다.
+• 4조와 0.83 은 두 계산을 모두 잘못 적용한 값이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(162,7,40,2,6,1,'Oracle 에서 다음 SQL을 실행했을 때 결과의 상품명을 출력 순서대로 나열한 것은? (상품판매 테이블은 표의 순서대로…','Oracle 에서 다음 SQL을 실행했을 때 결과의 상품명을 출력 순서대로 나열한 것은? (상품판매 테이블은 표의 순서대로 입력되었다)
+[상품판매]
+상품명판매량
+노트북120
+스피커180
+키보드(null)
+마우스300
+책상90
+모니터250
+SELECT 상품명, 판매량
+FROM (SELECT 상품명, 판매량
+FROM 상품판매
+ORDER BY 판매량 DESC, 상품명)
+WHERE ROWNUM <= 3;','','["노트북, 스피커, 키보드", "책상, 노트북, 스피커", "마우스, 모니터, 스피커", "키보드, 마우스, 모니터"]',3,'④ 키보드, 마우스, 모니터','','Oracle, ORDER, DESC, ROWNUM','인라인 뷰에서 먼저 정렬한 뒤 ROWNUM을 매기므로 정렬 순서의 앞 3행이 나오는데, Oracle 은 NULL 을 최댓값으로 취급해 DESC 정렬 맨 앞에 둔다.
+그래서 판매량이 NULL 인 키보드가 첫 행이 되고 마우스(300), 모니터(250)가 뒤따른다.
+• 마우스부터 시작하는 것은 DESC 에서도 NULL 이 뒤로 간다고 본 것이다.
+• 입력 순서 앞 3건이 나오는 것은 정렬 전에 ROWNUM 을 매기는 경우다.
+• 책상부터 시작하는 것은 오름차순 정렬로 잘못 읽은 것이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(163,7,41,2,3,1,'SQL Server 에서 실행할 때 오류가 발생하는 SQL은? (상품 테이블에 상품명, 판매량 열이 있다)','SQL Server 에서 실행할 때 오류가 발생하는 SQL은? (상품 테이블에 상품명, 판매량 열이 있다)','','["SELECT TOP(50) PERCENT 상품명 FROM 상품", "SELECT 상품명 FROM 상품 ORDER BY 1 OFFSET 2 ROWS", "SELECT TOP(2) 상품명 FROM 상품 ORDER BY 판매량 DESC", "SELECT TOP(3) WITH TIES 상품명, 판매량 FROM 상품"]',3,'④ SELECT TOP(3) WITH TIES 상품명, 판매량 FROM 상품','','SQL, Server','WITH TIES는 마지막 순위와 같은 값을 가진 행을 함께 돌려주는 옵션이라 동점 기준이 되는 ORDER BY 절이 반드시 있어야 하며, 없으면 오류가 난다.
+TOP 만 단독으로 쓰거나 PERCENT 를 붙인 경우는 ORDER BY 없이도 실행되며 다만 어떤 행이 나올지 보장되지 않는다.
+• TOP(2)와 ORDER BY 를 함께 쓴 상위 2건 조회는 정상이다.
+• TOP(50) PERCENT 는 전체의 절반 행을 돌려주는 정상 구문이다.
+• ORDER BY 뒤 OFFSET 만 쓴 구문은 앞 2행을 건너뛰는 정상 구문이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(164,7,42,2,5,1,'Oracle 에서 다음 SQL을 실행했을 때 결과의 이름을 단계 순서대로 나열한 것은?','Oracle 에서 다음 SQL을 실행했을 때 결과의 이름을 단계 순서대로 나열한 것은?
+[직원]
+사번이름상사사번
+1한서진(null)
+2오지훈1
+3정다인1
+4배수아2
+5노태윤4
+6문가은4
+7유하람3
+SELECT LEVEL AS 단계, 이름
+FROM 직원
+START WITH 사번 = 4
+CONNECT BY PRIOR 상사사번 = 사번
+ORDER BY 단계;','','["배수아, 노태윤, 문가은", "배수아, 오지훈", "배수아, 오지훈, 한서진", "한서진, 오지훈, 배수아"]',2,'③ 배수아, 오지훈, 한서진','','Oracle, LEVEL, START, CONNECT, PRIOR','PRIOR 상사사번 = 사번은 이전 행의 상사사번을 사번으로 갖는 행, 곧 상사 쪽으로 올라가는 역방향 전개다.
+시작 행 배수아가 LEVEL 1이고 그 상사 오지훈이 2, 루트 한서진이 3이 되며, 루트의 상사사번이 NULL 이라 전개가 끝난다.
+• 부하 노태윤·문가은으로 내려가는 것은 PRIOR 사번 = 상사사번 인 순방향이다.
+• 한서진을 1단계로 보는 것은 LEVEL 이 시작 행에서 1부터 매겨지는 점을 놓친 것이다.
+• 루트도 연결 조건을 만족해 포함되므로 오지훈에서 끝나지 않는다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(165,7,43,2,5,1,'Oracle 에서 다음 SQL을 실행한 결과에 대한 설명으로 옳은 것은?','Oracle 에서 다음 SQL을 실행한 결과에 대한 설명으로 옳은 것은?
+[카테고리]
+코드이름상위코드
+C1가전(null)
+C2컴퓨터C1
+C3노트북C2
+C4주방C1
+C5도서(null)
+SELECT 이름,
+CONNECT_BY_ROOT 이름 AS 루트,
+CONNECT_BY_ISLEAF AS 리프,
+SYS_CONNECT_BY_PATH(이름, ''/'') AS 경로
+FROM 카테고리
+START WITH 상위코드 IS NULL
+CONNECT BY PRIOR 코드 = 상위코드;','','["도서 행의 경로 값은 /도서 이다", "노트북 행의 루트 값은 컴퓨터이다", "주방 행의 리프 값은 0이다", "컴퓨터 행의 리프 값은 1이다"]',0,'① 도서 행의 경로 값은 /도서 이다','','Oracle, CONNECT_BY_ROOT, CONNECT_BY_ISLEAF, SYS_CONNECT_BY_PATH, START','SYS_CONNECT_BY_PATH는 루트부터 현재 행까지 값을 구분자로 이어 붙이되 맨 앞에도 구분자를 두므로, 단독 루트인 도서 행의 경로는 /도서 이다.
+CONNECT_BY_ROOT는 그 행이 속한 트리의 루트 값을, CONNECT_BY_ISLEAF 는 자식이 없으면 1, 있으면 0을 돌려준다.
+• 노트북의 루트는 시작 행인 가전이며 컴퓨터는 바로 위 상위일 뿐이다.
+• 주방은 하위 행이 없는 말단이라 리프 값이 1이다.
+• 컴퓨터는 하위에 노트북이 있어 리프 값이 0이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(166,7,44,2,6,1,'Oracle 에서 [예약] 테이블에 다음 SQL 을 실행한 결과로 옳은 것은?','Oracle 에서 [예약] 테이블에 다음 SQL 을 실행한 결과로 옳은 것은?
+[예약]
+예약번호객실요일인원
+1A토2
+2A일3
+3A토1
+4B토4
+5C금2
+6C금3
+7D일2
+SELECT *
+FROM (SELECT 객실, 요일, 인원 FROM 예약)
+PIVOT (SUM(인원)
+FOR 요일 IN (''토'' AS 토, ''일'' AS 일))
+ORDER BY 객실;','','["객실토일\nA33\nB4(null)\nD(null)2", "객실토일\nA33\nB40\nC00\nD02", "객실토일금\nA33(null)\nB4(null)(null)\nC(null)(null)5\nD(null)2(null)", "객실토일\nA33\nB4(null)\nC(null)(null)\nD(null)2"]',3,'④ 객실토일
+A33
+B4(null)
+C(null)(null)
+D(null)2','','Oracle, SQL, PIVOT, SUM, ORDER','PIVOT은 IN 목록에 적은 ''토''·''일''만 열로 만들고, 인라인 뷰에 남은 객실로 묶으므로 객실 A·B·C·D 네 행이 나온다.
+객실 C 는 금요일 예약뿐이라 두 피벗 열이 모두 NULL 인 행으로 남고, 값이 없는 칸은 SUM 대상이 없어 0 이 아닌 NULL 로 표시된다.
+• 객실 C 가 빠진 표는 IN 목록 밖 값만 가진 그룹이 사라진다고 본 것이다.
+• 빈 칸을 0 으로 채운 표는 집계 대상이 없는 SUM 이 0 을 돌려준다고 본 것이다.
+• 금 열이 생긴 표는 IN 목록에 없는 값도 열로 펼쳐진다고 본 것이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(167,7,45,2,6,1,'Oracle 에서 다음 SQL을 실행했을 때 결과에 포함되는 아이디는? (대소문자 구분은 기본 설정을 따른다)','Oracle 에서 다음 SQL을 실행했을 때 결과에 포함되는 아이디는? (대소문자 구분은 기본 설정을 따른다)
+[회원]
+아이디가입일
+kim012026-01-05
+lee72026-01-09
+park1232026-02-11
+Choi222026-02-20
+han_092026-03-02
+yoon992026-03-15
+jo12x2026-03-28
+SELECT 아이디
+FROM 회원
+WHERE REGEXP_LIKE(아이디, ''^[a-z]+[0-9]{2}$'')
+ORDER BY 아이디;','','["han_09", "park123", "yoon99", "Choi22"]',2,'③ yoon99','','Oracle, kim012026-01-05, lee72026-01-09, park1232026-02-11, Choi222026-02-20','패턴은 처음부터 소문자 1개 이상, 이어서 숫자 정확히 2개로 끝나야 하므로 yoon99 가 일치하고 결과는 kim01, yoon99 두 행이다.
+REGEXP_LIKE 는 기본 설정에서 대소문자를 구분하며 ^ 와 $ 가 문자열 전체를 감싸 중간 일치를 허용하지 않는다.
+• park123 은 숫자가 3개라 $ 앞의 {2} 를 만족하지 못한다.
+• Choi22 는 첫 글자 C 가 대문자라 [a-z] 에 맞지 않는다.
+• han_09 는 밑줄이 문자 클래스에 없어 일치하지 않는다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(168,7,46,2,3,1,'다음 UPDATE 문을 실행했을 때 수정되는 행의 수는?','다음 UPDATE 문을 실행했을 때 수정되는 행의 수는?
+[재고]
+상품코드수량
+A5
+B20
+C(null)
+D15
+E30
+UPDATE 재고
+SET 수량 = 수량 + 10
+WHERE 수량 < 20;','','["1건", "3건", "2건", "4건"]',2,'③ 2건','','UPDATE, B20, D15, E30, SET','UPDATE 는 WHERE 조건이 참인 행만 바꾸며, 수량이 NULL 인 C 는 비교 결과가 UNKNOWN이라 대상에서 빠진다.
+조건을 만족하는 행은 A(5)와 D(15)뿐이므로 2건이 수정되고, 20인 B 는 미만 조건의 경계라 제외된다.
+• 3건은 NULL 인 C 까지 조건을 만족한다고 본 계산이다.
+• 4건은 경계값 20과 NULL 을 모두 포함한 계산이다.
+• 1건은 A 만 조건에 맞는다고 본 계산으로 D 를 놓쳤다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(169,7,47,2,3,1,'빈 예약 테이블에 대해 Oracle 에서 다음 문장을 차례로 실행했다. 마지막 SELECT 결과로 나오는 예약번호는?','빈 예약 테이블에 대해 Oracle 에서 다음 문장을 차례로 실행했다. 마지막 SELECT 결과로 나오는 예약번호는?
+INSERT INTO 예약 VALUES (10, ''하윤'');
+SAVEPOINT SP1;
+INSERT INTO 예약 VALUES (20, ''시우'');
+SAVEPOINT SP2;
+DELETE FROM 예약 WHERE 예약번호 = 10;
+ROLLBACK TO SAVEPOINT SP1;
+INSERT INTO 예약 VALUES (30, ''지아'');
+COMMIT;
+SELECT 예약번호 FROM 예약 ORDER BY 예약번호;','','["10, 20, 30", "30", "10, 30", "20, 30"]',2,'③ 10, 30','','Oracle, INSERT, VALUES, SAVEPOINT, SP1','ROLLBACK TO SAVEPOINT SP1은 SP1 이후의 작업만 취소하므로 20 입력과 10 삭제가 모두 되돌려지고, SP1 이전의 10 입력은 남는다.
+이어서 30을 입력하고 COMMIT으로 확정하므로 10과 30이 남는다.
+• 10, 20, 30이 남는 것은 SP2 까지만 되돌려 20 입력이 살아 있다고 본 결과다.
+• 30만 남는 것은 20 입력은 취소되고 10 삭제는 그대로라고 본 것이다.
+• 20과 30이 남는 것은 롤백이 10 삭제를 되돌리지 않는다고 본 것이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(170,7,48,2,3,1,'다음 테이블을 만든 뒤 ㉠~㉣을 각각 실행할 때 제약조건 위반으로 실패하는 것은?','다음 테이블을 만든 뒤 ㉠~㉣을 각각 실행할 때 제약조건 위반으로 실패하는 것은?
+CREATE TABLE 회원 (
+회원번호 INT PRIMARY KEY,
+이메일 VARCHAR(50) UNIQUE,
+이름 VARCHAR(20) NOT NULL,
+나이 INT CHECK (나이 >= 14)
+);
+INSERT INTO 회원 VALUES (1, ''a@mail.com'', ''서윤'', 20);
+㉠ INSERT INTO 회원 VALUES (2, NULL, ''도하'', 30);
+㉡ INSERT INTO 회원 VALUES (3, ''b@mail.com'', ''이안'', 14);
+㉢ INSERT INTO 회원 VALUES (4, ''c@mail.com'', NULL, 25);
+㉣ INSERT INTO 회원 VALUES (5, ''d@mail.com'', ''나린'', NULL);','','["㉠", "㉢", "㉡", "㉣"]',1,'② ㉢','','CREATE, TABLE, INT, PRIMARY, KEY','이름 열에 NOT NULL 제약이 있으므로 이름에 NULL 을 넣는 ㉢은 실패한다.
+UNIQUE 열에는 NULL 을 넣을 수 있고, CHECK 조건은 결과가 거짓일 때만 거부하므로 NULL 처럼 판단할 수 없는 값은 통과한다.
+• ㉠은 이메일이 NULL 이지만 UNIQUE 는 NULL 입력을 막지 않는다.
+• ㉡은 나이 14가 이상 조건의 경계값이라 CHECK 를 만족한다.
+• ㉣은 나이가 NULL 이라 CHECK 결과가 UNKNOWN 으로 통과된다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(171,7,49,2,3,1,'Oracle 에서 상품 테이블(상품명, 단가, 비고 열 보유)에 실행할 때 문법 오류가 발생하는 것은?','Oracle 에서 상품 테이블(상품명, 단가, 비고 열 보유)에 실행할 때 문법 오류가 발생하는 것은?','','["ALTER TABLE 상품 DROP COLUMN 비고", "ALTER TABLE 상품 ADD (원산지 VARCHAR2(20))", "ALTER TABLE 상품 MODIFY (상품명 VARCHAR2(100))", "ALTER TABLE 상품 RENAME 단가 TO 판매가"]',3,'④ ALTER TABLE 상품 RENAME 단가 TO 판매가','','Oracle','Oracle 에서 열 이름을 바꾸려면 ALTER TABLE 상품 RENAME COLUMN 단가 TO 판매가처럼 RENAME COLUMN 키워드가 있어야 하므로 COLUMN 을 빠뜨린 구문은 오류다.
+테이블 이름 변경은 RENAME 옛이름 TO 새이름 또는 ALTER TABLE … RENAME TO 로 쓴다.
+• ADD 는 괄호 안에 새 열 정의를 적어 열을 추가하는 정상 구문이다.
+• MODIFY 는 기존 열의 길이·타입을 바꾸는 Oracle 정상 구문이다.
+• DROP COLUMN 은 지정한 열을 삭제하는 정상 구문이다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(172,7,50,2,3,1,'Oracle 에서 다음 문장을 차례로 실행한 뒤의 상태로 옳은 것은?','Oracle 에서 다음 문장을 차례로 실행한 뒤의 상태로 옳은 것은?
+-- 관리자
+GRANT SELECT ON 주문 TO U1 WITH GRANT OPTION;
+-- U1
+GRANT SELECT ON 주문 TO U2;
+-- 관리자
+REVOKE SELECT ON 주문 FROM U1;','','["U1, U2 모두 권한을 잃는다", "어느 쪽 권한도 회수되지 않는다", "U2 때문에 REVOKE 가 실패한다", "U1 만 권한을 잃는다"]',0,'① U1, U2 모두 권한을 잃는다','','Oracle, GRANT, OPTION, REVOKE','WITH GRANT OPTION으로 받은 객체 권한을 회수하면 그 사용자가 다른 사용자에게 넘겨준 권한까지 연쇄적으로 회수되므로 U1 과 U2 모두 SELECT 권한을 잃는다.
+연쇄 회수가 일어나지 않는 것은 시스템 권한을 WITH ADMIN OPTION 으로 넘긴 경우다.
+• U1 만 잃는 것은 WITH ADMIN OPTION 의 동작과 혼동한 것이다.
+• 재부여한 권한이 있어도 REVOKE 는 실패하지 않는다.
+• REVOKE 를 실행했으므로 U1 의 권한은 확실히 회수된다.','모두CBT SQLD 기출유형 (exam=111926)','');
+INSERT INTO "questions" VALUES(173,8,1,1,1,1,'데이터 모델링 단계 중 논리적 모델링에서 수행하는 작업으로 가장 적절한 것은?','데이터 모델링 단계 중 논리적 모델링에서 수행하는 작업으로 가장 적절한 것은?','','["DBMS별 데이터 타입과 용량을 정한다", "정규화로 속성과 관계를 정제한다", "테이블스페이스와 인덱스를 정의한다", "핵심 엔터티만 추려 전사 관점을 잡는다"]',1,'② 정규화로 속성과 관계를 정제한다','','SQLD','논리적 모델링은 개념 모델을 업무 규칙에 맞게 구체화하며 정규화로 속성과 관계를 정제하는 단계이다.
+특정 DBMS 와 무관하게 키·속성·관계를 확정하므로 재사용성이 가장 높은 산출물이 나온다.
+• 테이블스페이스·인덱스 정의는 물리적 모델링에서 한다.
+• 핵심 엔터티로 전사 관점을 잡는 일은 개념적 모델링이다.
+• DBMS별 데이터 타입·용량 결정도 물리적 모델링이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(174,8,3,1,1,1,'속성(Attribute)에 대한 설명으로 가장 적절한 것은?','속성(Attribute)에 대한 설명으로 가장 적절한 것은?','','["하나의 속성에 여러 값을 묶어 저장한다", "한 인스턴스는 속성마다 값을 하나 가진다", "한 속성은 여러 엔터티에 동시에 속한다", "속성은 엔터티 없이 단독으로 존재한다"]',1,'② 한 인스턴스는 속성마다 값을 하나 가진다','','Attribute','속성은 엔터티를 설명하는 더 이상 쪼갤 수 없는 단위이며, 한 인스턴스는 각 속성에 대해 하나의 값만 가진다.
+값이 여러 개라면 별도 엔터티로 분리하거나 속성을 나누어 원자성을 지켜야 한다.
+• 여러 값을 한 속성에 묶으면 제1정규형을 위반한다.
+• 속성은 반드시 어떤 엔터티에 소속되어야 의미를 가진다.
+• 하나의 속성은 하나의 엔터티에만 소속된다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(175,8,4,1,1,1,'도서관에서 한 회원은 여러 도서를 대출하고, 한 도서도 여러 회원에게 대출된다. 이 관계를 논리 모델에서 처리하는 방법으로…','도서관에서 한 회원은 여러 도서를 대출하고, 한 도서도 여러 회원에게 대출된다. 이 관계를 논리 모델에서 처리하는 방법으로 가장 적절한 것은?','','["도서에 회원번호 속성 하나를 추가한다", "회원에 도서번호를 반복 속성으로 둔다", "대출 엔터티를 두어 1:M 둘로 푼다", "두 엔터티를 하나로 통합해 관리한다"]',2,'③ 대출 엔터티를 두어 1:M 둘로 푼다','','SQLD','회원과 도서는 M:N 관계이므로 논리 모델에서는 대출이라는 교차 엔터티를 두어 회원–대출, 도서–대출의 1:M 관계 둘로 해소한다.
+대출에는 회원번호·도서번호가 FK 로 상속되고 대출일·반납일 같은 관계 고유 속성이 함께 놓인다.
+• 도서에 회원번호 하나만 두면 여러 회원의 대출 이력을 담지 못한다.
+• 회원에 도서번호를 반복해 두면 제1정규형을 어긴다.
+• 두 엔터티를 통합하면 회원·도서 정보가 중복된다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(176,8,5,1,1,1,'주식별자의 특성에 대한 설명으로 적절하지 않은 것은?','주식별자의 특성에 대한 설명으로 적절하지 않은 것은?','','["유일성: 인스턴스를 유일하게 구분한다", "최소성: 여유 있게 속성을 더 포함한다", "존재성: 지정되면 반드시 값이 있다", "불변성: 지정된 값이 자주 바뀌지 않는다"]',1,'② 최소성: 여유 있게 속성을 더 포함한다','','SQLD','최소성은 유일성을 만족하는 데 필요한 최소한의 속성으로만 주식별자를 구성해야 한다는 뜻이므로, 속성을 여유 있게 더 넣는 것은 반대 방향이다.
+예를 들어 환자번호만으로 유일하다면 환자번호+환자명은 최소성을 어긴 식별자가 된다.
+• 유일성은 주식별자로 모든 인스턴스를 유일하게 구분하는 특성이다.
+• 불변성은 한번 지정된 값이 자주 변하지 않아야 한다는 특성이다.
+• 존재성은 주식별자에 반드시 값이 들어가 NULL 이 없다는 특성이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(177,8,6,1,1,1,'BCNF(Boyce-Codd 정규형)를 만족하는 조건으로 옳은 것은?','BCNF(Boyce-Codd 정규형)를 만족하는 조건으로 옳은 것은?','','["키가 아닌 속성 사이 종속만 없애면 된다", "모든 속성 값이 원자값이면 된다", "기본키에 대한 부분 종속을 없애면 된다", "모든 결정자가 후보키가 되어야 한다"]',3,'④ 모든 결정자가 후보키가 되어야 한다','','BCNF, Boyce-Codd','BCNF 는 함수 종속의 모든 결정자가 후보키여야 한다는 조건으로, 제3정규형보다 강한 정규형이다.
+후보키가 아닌 속성이 다른 속성을 결정하면 3NF 를 만족해도 BCNF 위반이므로 그 결정자를 기준으로 테이블을 분해한다.
+• 모든 속성 값이 원자값인 것은 제1정규형 조건이다.
+• 기본키에 대한 부분 종속 제거는 제2정규형 조건이다.
+• 키가 아닌 속성 사이의 이행 종속 제거는 제3정규형 조건이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(178,8,8,1,1,1,'숙박 예약 모델의 다음 관계 중 두 엔터티의 인스턴스를 반드시 하나의 트랜잭션으로 함께 입력해야 하는 구조는?','숙박 예약 모델의 다음 관계 중 두 엔터티의 인스턴스를 반드시 하나의 트랜잭션으로 함께 입력해야 하는 구조는?','','["리뷰는 예약이 있을 때만 작성된다", "예약과 결제가 서로 필수로 참여한다", "회원은 예약 없이도 존재할 수 있다", "객실은 예약과 무관하게 등록된다"]',1,'② 예약과 결제가 서로 필수로 참여한다','','SQLD','예약과 결제가 서로 필수 참여라면 어느 한쪽만 저장된 상태는 업무 규칙 위반이므로 두 인스턴스를 하나의 트랜잭션으로 함께 입력·커밋해야 한다.
+한쪽만 필수인 관계는 부모를 먼저 입력해 두고 자식을 나중에 별도 트랜잭션으로 넣어도 정합성이 깨지지 않는다.
+• 예약이 없는 회원은 단독으로 입력할 수 있다.
+• 객실은 예약과 별개로 먼저 등록해 둘 수 있다.
+• 리뷰는 예약이 이미 있으면 나중에 따로 입력해도 된다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(179,8,9,1,1,1,'진료 엔터티의 속성 중 NULL 허용으로 설계하는 것이 가장 타당한 것은?','진료 엔터티의 속성 중 NULL 허용으로 설계하는 것이 가장 타당한 것은?','','["환자번호(필수 관계의 FK)", "진료번호(주식별자)", "재진예약일(다음 방문 날짜)", "진료일시(진료 시작 시각)"]',2,'③ 재진예약일(다음 방문 날짜)','','SQLD','재진예약일은 다음 방문이 정해지지 않은 진료에서는 값이 없을 수 있으므로 NULL 허용이 업무 규칙에 맞다.
+반대로 식별자·필수 관계의 FK·업무상 반드시 생기는 값은 NOT NULL로 두어야 데이터 누락을 막는다.
+• 진료번호는 주식별자라 존재성에 따라 NULL 이 될 수 없다.
+• 진료일시는 진료가 생기는 순간 반드시 정해지는 값이다.
+• 필수 관계의 FK 인 환자번호가 NULL 이면 관계가 깨진다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(180,8,10,1,1,1,'다음 수강신청 테이블은 시퀀스로 부여한 인조식별자 신청ID 를 기본키로 쓴다. 한 학생은 같은 강좌를 한 번만 신청할 수 …','다음 수강신청 테이블은 시퀀스로 부여한 인조식별자 신청ID 를 기본키로 쓴다. 한 학생은 같은 강좌를 한 번만 신청할 수 있을 때, 이 설계를 보완하는 방법으로 가장 적절한 것은?
+수강신청
+신청ID학번강좌코드신청일
+12026001C102026-03-02
+22026002C102026-03-02
+32026001C202026-03-03
+42026001C102026-03-04','','["학번+강좌코드에 유니크 제약을 둔다", "신청ID 에 NOT NULL 제약을 추가한다", "신청일을 기본키로 바꾸어 사용한다", "학번 단독으로 유니크 제약을 건다"]',0,'① 학번+강좌코드에 유니크 제약을 둔다','','SQLD','인조식별자만 기본키로 두면 같은 학생의 같은 강좌 신청이 신청ID 만 달리해 중복 입력되며, 실제로 2026001·C10 신청이 두 행 저장되었다.
+본질식별자인 (학번, 강좌코드)에 유니크 제약을 걸면 인조식별자를 유지하면서도 업무상 중복을 막을 수 있다.
+• 신청일은 여러 신청이 같은 날 생기므로 유일성이 없다.
+• 신청ID 는 기본키라 이미 NOT NULL 이며 중복을 막지 못한다.
+• 학번 단독 유니크는 한 학생의 여러 강좌 신청까지 막는다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(181,8,11,2,3,1,'관계형 데이터베이스의 테이블에 대한 설명으로 적절하지 않은 것은?','관계형 데이터베이스의 테이블에 대한 설명으로 적절하지 않은 것은?','','["기본키로 각 행을 유일하게 식별한다", "하나의 행은 하나의 인스턴스를 뜻한다", "행 저장 순서가 조회 순서를 보장한다", "같은 열의 값은 같은 도메인을 갖는다"]',2,'③ 행 저장 순서가 조회 순서를 보장한다','','SQLD','관계형 모델에서 테이블의 행은 순서 개념이 없는 집합이므로 저장된 순서대로 조회된다는 보장이 없고, 순서가 필요하면 ORDER BY를 써야 한다.
+열은 하나의 속성으로 같은 도메인의 값을 갖고, 행은 하나의 인스턴스를 나타내며 기본키로 구분된다.
+• 같은 열의 값이 같은 도메인을 갖는 것은 테이블의 기본 성질이다.
+• 기본키는 각 행을 유일하게 식별하는 열 집합이다.
+• 행 하나는 엔터티의 인스턴스 하나에 대응한다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(182,8,12,2,3,1,'다음 SQL 에서 네 번째로 처리되는 절은?','다음 SQL 에서 네 번째로 처리되는 절은?
+SELECT 회원번호, COUNT(*) AS 대출건수
+FROM 대출
+WHERE 반납일 IS NULL
+GROUP BY 회원번호
+HAVING COUNT(*) >= 2
+ORDER BY 대출건수 DESC;','','["GROUP BY 절", "HAVING 절", "SELECT 절", "WHERE 절"]',1,'② HAVING 절','','SQL, COUNT, GROUP, HAVING, ORDER','SELECT 문은 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순으로 처리되므로 네 번째는 HAVING 절이다.
+그래서 SELECT 절의 별칭 대출건수는 HAVING 에서 쓸 수 없고 마지막에 처리되는 ORDER BY 에서만 쓸 수 있다.
+• WHERE 절은 FROM 다음 두 번째로 처리된다.
+• GROUP BY 절은 세 번째로 처리된다.
+• SELECT 절은 HAVING 다음 다섯 번째로 처리된다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(183,8,13,2,3,1,'진료비 테이블에 대해 다음 SQL 을 실행한 결과로 옳은 것은?','진료비 테이블에 대해 다음 SQL 을 실행한 결과로 옳은 것은?
+진료비
+진료번호기본료검사료
+1100005000
+28000(null)
+3(null)3000
+4120002000
+59000(null)
+SELECT SUM(기본료 + 검사료) AS A,
+SUM(기본료) + SUM(검사료) AS B,
+COUNT(검사료) AS C
+FROM 진료비;','','["ABC\n49000490003", "ABC\n29000290003", "ABC\n29000490005", "ABC\n29000490003"]',3,'④ ABC
+29000490003','','SQL, SUM, COUNT','행 단위 덧셈은 한쪽이 NULL 이면 결과가 NULL이 되어 SUM 에서 빠지므로 A 는 두 값이 모두 있는 행의 합 15000+14000=29000이다.
+B 는 열마다 NULL 을 제외하고 먼저 합한 39000+10000=49000이고, COUNT(열)은 NULL 이 아닌 3건만 센다.
+• A 를 49000으로 본 것은 NULL 을 0처럼 더한 오해다.
+• B 를 29000으로 본 것은 열별 집계가 NULL 을 먼저 제외한다는 점을 놓쳤다.
+• C 를 5로 본 것은 COUNT(*)와 COUNT(열)을 혼동한 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(184,8,14,2,3,1,'예약 테이블에 대해 다음 SQL 을 실행한 결과로 옳은 것은?','예약 테이블에 대해 다음 SQL 을 실행한 결과로 옳은 것은?
+예약
+예약번호인원확정인원메모
+144창가
+23(null)(null)
+3(null)(null)(null)
+452유아
+SELECT 예약번호,
+COALESCE(확정인원, 인원, 0) AS P,
+NULLIF(인원, 확정인원) AS Q,
+CASE WHEN 메모 IS NULL THEN ''N'' ELSE ''Y'' END AS R
+FROM 예약
+ORDER BY 예약번호;','','["예약번호PQR\n14(null)Y\n233N\n30(null)N\n425Y", "예약번호PQR\n14(null)Y\n23(null)N\n30(null)N\n425Y", "예약번호PQR\n14(null)Y\n233N\n30(null)N\n455Y", "예약번호PQR\n144Y\n233N\n30(null)N\n425Y"]',0,'① 예약번호PQR
+14(null)Y
+233N
+30(null)N
+425Y','','SQL, COALESCE, NULLIF, CASE, WHEN','COALESCE는 왼쪽부터 처음 만나는 NULL 아닌 값을 돌려주어 예약번호 4 행은 확정인원 2, 두 값이 모두 NULL 인 예약번호 3 행은 0이 된다.
+NULLIF(a, b)는 두 값이 같을 때만 NULL 이고 다르면 a 를 돌려주므로 4와 4가 같은 첫 행만 NULL, 확정인원이 NULL 인 둘째 행은 3이다.
+• 첫 행의 Q 를 4로 본 것은 같을 때 NULL 이 된다는 규칙을 뒤집은 것이다.
+• 둘째 행의 Q 를 NULL 로 본 것은 NULL 과의 비교를 같음으로 오해한 것이다.
+• 마지막 행의 P 를 5로 본 것은 COALESCE 인자 순서를 놓친 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(185,8,15,2,3,1,'Oracle 기준으로, 대출일로부터 14일 뒤의 반납예정일을 다음 결과처럼 ''YYYY-MM-DD'' 형식 문자열로 출력하려 …','Oracle 기준으로, 대출일로부터 14일 뒤의 반납예정일을 다음 결과처럼 ''YYYY-MM-DD'' 형식 문자열로 출력하려 한다. ( ㉠ )에 들어갈 식으로 옳은 것은?
+대출
+대출번호회원번호대출일
+1112026-03-02
+2122026-03-20
+3112026-04-25
+SELECT 대출번호,
+( ㉠ ) AS 반납예정일
+FROM 대출
+ORDER BY 대출번호;대출번호반납예정일
+12026-03-16
+22026-04-03
+32026-05-09','','["ADD_MONTHS(대출일, 14)", "TO_CHAR(대출일, ''YYYY-MM'') || ''-14''", "TO_CHAR(대출일 + 14, ''YYYY-MM-DD'')", "TO_NUMBER(대출일) + 14"]',2,'③ TO_CHAR(대출일 + 14, ''YYYY-MM-DD'')','','Oracle, YYYY-MM-DD, ORDER','Oracle 에서 DATE + 숫자는 그 일수만큼 더한 날짜이므로 대출일 + 14 로 14일 뒤를 구한 다음 TO_CHAR로 ''YYYY-MM-DD'' 문자열을 만든다.
+3월 20일은 4월 3일, 4월 25일은 5월 9일처럼 월이 바뀌는 경우도 날짜 연산이 자동으로 처리한다.
+• ADD_MONTHS 는 일이 아니라 개월 수를 더하며 결과도 문자열이 아니다.
+• 월 뒤에 ''-14''를 붙이면 대출일과 무관하게 모든 행이 14일이 된다.
+• DATE 를 TO_NUMBER 로 바로 바꿀 수 없어 형변환 오류가 난다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(186,8,16,2,3,1,'Oracle 기준으로 다음 SQL 을 실행한 결과로 옳은 것은?','Oracle 기준으로 다음 SQL 을 실행한 결과로 옳은 것은?
+수강
+학번강좌코드등급
+2026101K1A
+2026102K1B
+2026103K1(null)
+2026104K1C
+2026105K1B
+SELECT 학번,
+DECODE(등급, ''A'', ''우수'', ''B'', ''보통'', ''미흡'') AS 평가
+FROM 수강
+ORDER BY 학번;','','["학번평가\n2026101우수\n2026102보통\n2026103미흡\n2026104미흡\n2026105보통", "학번평가\n2026101우수\n2026102보통\n2026103(null)\n2026104(null)\n2026105보통", "학번평가\n2026101우수\n2026102보통\n2026103미흡\n2026104(null)\n2026105보통", "학번평가\n2026101우수\n2026102보통\n2026103(null)\n2026104미흡\n2026105보통"]',0,'① 학번평가
+2026101우수
+2026102보통
+2026103미흡
+2026104미흡
+2026105보통','','Oracle, SQL, DECODE, ORDER','DECODE는 등급을 검색값과 차례로 비교해 일치하는 결과를 돌려주고, 어느 것과도 일치하지 않으면 마지막 기본값 ''미흡''을 돌려준다.
+등급이 C 인 행과 NULL 인 행은 ''A''·''B'' 어느 쪽과도 일치하지 않으므로 둘 다 ''미흡''이 된다.
+• NULL 행만 NULL 로 둔 것은 기본값이 NULL 에도 적용된다는 점을 놓쳤다.
+• C 행만 NULL 로 둔 것은 기본값을 NULL 전용으로 오해했다.
+• 두 행 모두 NULL 로 둔 것은 기본값 인자를 무시했다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(187,8,17,2,3,1,'WHERE 절 조건에 대한 설명으로 적절하지 않은 것은?','WHERE 절 조건에 대한 설명으로 적절하지 않은 것은?','','["= 비교에서 % 는 일반 문자로 본다", "ESCAPE 로 % 문자 자체를 찾을 수 있다", "IS NOT NULL 은 값이 있는 행을 찾는다", "NOT BETWEEN 은 양 끝값을 포함한다"]',3,'④ NOT BETWEEN 은 양 끝값을 포함한다','','SQLD','NOT BETWEEN a AND b는 BETWEEN 의 부정이므로 a 미만이거나 b 초과인 행만 찾고, 양 끝값 a·b 는 결과에서 빠진다.
+와일드카드 % 와 _ 는 LIKE 에서만 패턴으로 해석되며, 그 문자 자체를 찾을 때는 ESCAPE 로 지정한 문자를 앞에 붙인다.
+• LIKE ''%10\%%'' ESCAPE ''\'' 처럼 쓰면 % 기호 자체를 검색한다.
+• IS NOT NULL 은 NULL 이 아닌, 값이 들어 있는 행을 고른다.
+• = 연산자는 패턴 비교가 아니어서 % 를 글자 그대로 비교한다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(188,8,18,2,3,1,'[회원] 테이블에 다음 SQL 을 실행했을 때 조회되는 결과는?','[회원] 테이블에 다음 SQL 을 실행했을 때 조회되는 결과는?
+[회원]
+회원번호등급포인트
+1VIP300
+2일반450
+3(null)200
+4일반(null)
+5(null)800
+6VIP100
+7일반500
+8(null)(null)
+SELECT 회원번호, 등급
+FROM 회원
+WHERE COALESCE(등급, ''일반'') <> ''VIP''
+AND 포인트 < 500
+ORDER BY 회원번호;','','["회원번호등급\n2일반\n3(null)", "회원번호등급\n2일반\n3일반", "회원번호등급\n2일반\n3(null)\n4일반\n8(null)", "회원번호등급\n2일반"]',0,'① 회원번호등급
+2일반
+3(null)','','SQL, COALESCE, VIP, ORDER','등급이 NULL 인 행은 COALESCE 로 ''일반''이 되어 첫 조건이 참이지만, 포인트가 NULL 이면 UNKNOWN 이라 AND 결과가 참이 되지 않아 회원 2·3 만 남는다.
+회원 4·8 은 포인트 비교가 UNKNOWN 이라 빠지고 회원 5·7 은 포인트가 500 이상이며, SELECT 의 등급은 바꾸지 않았으므로 회원 3 의 등급은 NULL 그대로 출력된다.
+• 회원 3 의 등급을 ''일반''으로 보인 표는 WHERE 의 COALESCE 가 출력값까지 바꾼다고 본 것이다.
+• 회원 2 만 남긴 표는 등급 NULL 행을 COALESCE 없이 비교한 결과다.
+• 회원 4·8 까지 넣은 표는 NULL 과의 비교를 참으로 계산한 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(189,8,19,2,3,1,'대출 테이블에 대해 다음 SQL 을 실행한 결과로 옳은 것은?','대출 테이블에 대해 다음 SQL 을 실행한 결과로 옳은 것은?
+대출
+대출번호회원번호연체일반납일
+11102026-03-10
+212352026-03-20
+31310(null)
+411(null)(null)
+51425(null)
+SELECT COUNT(*) AS CNT, SUM(연체일) AS S, MAX(연체일) AS M
+FROM 대출
+WHERE 반납일 IS NULL
+AND 연체일 > 30;','','["CNTSM\n000", "CNTSM\n13535", "CNTSM\n0(null)(null)", "CNTSM"]',2,'③ CNTSM
+0(null)(null)','','SQL, COUNT, CNT, SUM, MAX','GROUP BY 가 없는 집계 쿼리는 조건을 만족하는 행이 없어도 항상 한 행을 돌려주며, 이때 COUNT(*)는 0, SUM·MAX 는 NULL이다.
+반납일이 NULL 인 대출은 연체일이 10, NULL, 25뿐이라 30 초과가 없고, 연체일 35인 대출은 이미 반납되어 WHERE 에서 제외된다.
+• 결과 행이 없다고 본 것은 GROUP BY 가 있을 때의 동작과 혼동한 것이다.
+• SUM·MAX 를 0으로 본 것은 빈 집합의 집계가 NULL 이라는 점을 놓쳤다.
+• 연체일 35인 행을 센 것은 반납일 조건을 빠뜨린 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(190,8,20,2,3,1,'수강(학번, 강좌코드, 점수) 테이블에 대해 다음 SQL 을 실행할 때 오류가 발생하는 것을 모두 고른 것은?','수강(학번, 강좌코드, 점수) 테이블에 대해 다음 SQL 을 실행할 때 오류가 발생하는 것을 모두 고른 것은?
+㉠ SELECT 강좌코드, AVG(점수) FROM 수강
+GROUP BY 강좌코드 HAVING AVG(점수) >= 80;
+㉡ SELECT 강좌코드, COUNT(*) FROM 수강
+WHERE COUNT(*) >= 2 GROUP BY 강좌코드;
+㉢ SELECT 강좌코드 FROM 수강 WHERE 점수 >= 60
+GROUP BY 강좌코드 HAVING COUNT(*) >= 2;
+㉣ SELECT 학번, MAX(점수) FROM 수강
+GROUP BY 강좌코드;','','["㉡", "㉡, ㉣", "㉢, ㉣", "㉠, ㉡"]',1,'② ㉡, ㉣','','SQL, AVG, GROUP, HAVING, COUNT','WHERE 절은 그룹이 만들어지기 전에 행 단위로 처리되므로 집계 함수를 WHERE 에 쓸 수 없어 ㉡은 오류이며, 집계 조건은 HAVING 에 써야 한다.
+㉣은 GROUP BY 에 없는 학번을 집계 없이 SELECT 해 그룹당 한 값을 정할 수 없으므로 오류가 난다.
+• ㉠은 집계 조건을 HAVING 에 둔 올바른 구문이다.
+• ㉢은 행 조건은 WHERE, 그룹 조건은 HAVING 에 둔 정상 구문이다.
+• ㉡만 고르면 GROUP BY 열 규칙을 어긴 ㉣을 놓친다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(191,8,21,2,3,1,'예약 테이블에 대해 다음 SQL 을 실행했을 때 결과 행 수는?','예약 테이블에 대해 다음 SQL 을 실행했을 때 결과 행 수는?
+예약
+예약번호지점객실유형예약일
+1강남디럭스2026-03-02
+2강남디럭스2026-03-05
+3강남(null)2026-03-07
+4강남(null)2026-03-09
+5홍대스탠다드2026-02-27
+6홍대스탠다드2026-03-03
+7홍대디럭스2026-03-04
+8(null)디럭스2026-03-06
+9홍대(null)2026-02-20
+SELECT 지점, 객실유형, COUNT(*) AS 건수
+FROM 예약
+WHERE 예약일 >= DATE ''2026-03-01''
+GROUP BY 지점, 객실유형
+ORDER BY 지점, 객실유형;','','["4행", "5행", "6행", "3행"]',1,'② 5행','','SQL, COUNT, DATE, GROUP, ORDER','WHERE 로 3월 1일 이전 예약 두 건을 먼저 제외한 뒤 (지점, 객실유형) 조합으로 묶으며, GROUP BY 는 NULL 도 하나의 그룹으로 만든다.
+남는 그룹은 (강남, 디럭스), (강남, NULL), (홍대, 스탠다드), (홍대, 디럭스), (NULL, 디럭스)로 5개이다.
+• 4개는 NULL 그룹 하나를 빠뜨린 계산이다.
+• 3개는 NULL 이 들어간 그룹을 모두 제외한 계산이다.
+• 6개는 WHERE 를 무시해 (홍대, NULL) 그룹까지 센 계산이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(192,8,22,2,3,1,'NULL 값의 정렬 위치에 대한 설명으로 옳은 것은?','NULL 값의 정렬 위치에 대한 설명으로 옳은 것은?','','["DESC 정렬에서도 NULL 은 항상 마지막이다", "Oracle 오름차순은 NULL 이 맨 뒤다", "NULLS FIRST 는 DESC 에만 쓴다", "SQL Server 는 NULL 을 최댓값으로 본다"]',1,'② Oracle 오름차순은 NULL 이 맨 뒤다','','SQLD','Oracle 은 NULL 을 가장 큰 값처럼 다루어 오름차순이면 맨 뒤, 내림차순이면 맨 앞에 둔다.
+SQL Server 는 반대로 NULL 을 가장 작은 값으로 보아 오름차순에서 맨 앞에 오며, Oracle 은 NULLS FIRST/LAST로 위치를 직접 정할 수 있다.
+• SQL Server 는 NULL 을 최솟값으로 취급한다.
+• NULLS FIRST 는 오름차순·내림차순 모두에 쓸 수 있다.
+• Oracle 내림차순에서는 NULL 이 맨 앞에 온다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(193,8,23,2,4,1,'등가 조인(EQUI JOIN)에 대한 설명으로 옳은 것은?','등가 조인(EQUI JOIN)에 대한 설명으로 옳은 것은?','','["= 연산자로 두 테이블의 값을 비교한다", "BETWEEN 으로 범위를 비교한다", "PK 와 FK 사이에서만 조인할 수 있다", "조인 키가 NULL 인 행도 결과에 남는다"]',0,'① = 연산자로 두 테이블의 값을 비교한다','','EQUI, JOIN','등가 조인은 두 테이블의 조인 열을 = 연산자로 비교해 값이 같은 행끼리만 결합하는 방식이다.
+NULL 은 어떤 값과도 같지 않으므로 조인 키가 NULL 인 행은 짝을 찾지 못해 결과에서 빠진다.
+• 조인 키가 NULL 인 행을 남기려면 OUTER JOIN 을 써야 한다.
+• 값만 비교할 수 있으면 PK·FK 관계가 없어도 조인할 수 있다.
+• BETWEEN 처럼 범위로 비교하는 것은 비등가 조인이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(194,8,24,2,3,1,'다음 SQL 은 세 테이블을 조인하면서 대출과 도서 사이의 조인 조건을 빠뜨렸다. 실행 결과의 행 수는?','다음 SQL 은 세 테이블을 조인하면서 대출과 도서 사이의 조인 조건을 빠뜨렸다. 실행 결과의 행 수는?
+회원
+회원번호이름
+1한지수
+2오민재
+3서가은
+대출
+대출번호회원번호도서번호
+1011B1
+1021B2
+1032B3
+1043B1
+1059B4
+도서
+도서번호제목분류
+B1SQL 입문IT
+B2봄날소설
+B3파이썬 기초IT
+B4고려사역사
+SELECT M.이름, B.제목
+FROM 회원 M, 대출 L, 도서 B
+WHERE M.회원번호 = L.회원번호
+AND B.분류 = ''IT''
+ORDER BY M.이름, B.제목;','','["16행", "10행", "3행", "8행"]',3,'④ 8행','','SQL, B1SQL, ORDER','세 테이블 조인에는 조인 조건이 최소 2개(N−1) 필요한데 대출–도서 조건이 빠져 도서와는 카티션 곱이 생긴다.
+회원과 짝이 맞는 대출은 회원번호 9 를 뺀 4건이고, 이 4건이 IT 도서 2권과 모두 짝지어 4 × 2 = 8행이 된다.
+• 3행은 대출–도서 조건까지 있을 때의 정상 조인 결과이다.
+• 10행은 회원이 없는 대출까지 IT 도서 2권과 곱한 값이다.
+• 16행은 분류 조건을 무시하고 도서 4권과 곱한 값이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(195,8,25,2,4,1,'다음 SQL 의 실행 결과로 옳은 것은?','다음 SQL 의 실행 결과로 옳은 것은?
+강좌
+강좌코드강좌명
+K1SQL기초
+K2모델링
+K3튜닝
+K4파이썬
+수강
+학번강좌코드상태
+S1K1승인
+S2K1대기
+S3K1승인
+S1K2대기
+S4K3승인
+S2K3취소
+SELECT C.강좌코드, COUNT(E.학번) AS 인원
+FROM 강좌 C
+LEFT OUTER JOIN 수강 E
+ON C.강좌코드 = E.강좌코드
+AND E.상태 = ''승인''
+GROUP BY C.강좌코드
+ORDER BY C.강좌코드;','','["강좌코드인원\nK12\nK20\nK31\nK40", "강좌코드인원\nK13\nK21\nK32\nK40", "강좌코드인원\nK12\nK21\nK31\nK41", "강좌코드인원\nK12\nK31"]',0,'① 강좌코드인원
+K12
+K20
+K31
+K40','','SQL, COUNT, LEFT, OUTER, JOIN','LEFT OUTER JOIN 에서 ON 절에 둔 상태 조건은 조인할 수강 행만 거를 뿐 왼쪽 강좌 행은 모두 남기므로 K2·K4 도 결과에 나타난다.
+K2·K4 는 짝이 없어 수강 열이 NULL 이 되고, COUNT(E.학번)은 NULL 을 세지 않아 인원이 0이다.
+• K1·K3 만 남은 표는 상태 조건을 WHERE 에 둔 결과이다.
+• K2·K4 가 1인 표는 COUNT(*)로 NULL 행까지 센 결과이다.
+• K1 이 3인 표는 승인 조건 없이 모든 수강을 센 결과이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(196,8,26,2,3,1,'다음 [결과]를 얻기 위해 ( ㉠ )에 들어갈 구문으로 옳은 것은?','다음 [결과]를 얻기 위해 ( ㉠ )에 들어갈 구문으로 옳은 것은?
+[강의]
+강의코드강의명강의실
+C1자료구조A101
+C2운영체제B201
+C3네트워크A102
+[시험]
+강의코드강의실시험일
+C1A1012026-06-15
+C2B3012026-06-16
+C3A1022026-06-17
+C4A1012026-06-18
+SELECT 강의코드, 강의명, 시험일
+FROM 강의 ( ㉠ )
+ORDER BY 강의코드;[결과]
+강의코드강의명시험일
+C1자료구조2026-06-15
+C2운영체제2026-06-16
+C3네트워크2026-06-17','','["JOIN 시험 USING (강의코드)", "CROSS JOIN 시험", "NATURAL JOIN 시험", "JOIN 시험 ON 강의.강의실 = 시험.강의실"]',0,'① JOIN 시험 USING (강의코드)','','C1A1012026-06-15, C2B3012026-06-16, C3A1022026-06-17, C4A1012026-06-18, ORDER','결과에 C2(시험 강의실 B301)까지 시험일과 함께 나오려면 강의코드만 조인 조건으로 써야 하므로 USING (강의코드)가 맞다.
+NATURAL JOIN은 이름이 같은 강의코드·강의실 두 열을 모두 같게 비교해 강의실이 다른 C2를 버린다. USING 에 쓴 열은 하나로 합쳐져 접두어 없이 조회한다.
+• NATURAL JOIN 시험: C2가 빠져 2행이 된다.
+• 강의실로 ON 조인: 강의코드가 양쪽 열로 남아 모호하다는 오류가 난다.
+• CROSS JOIN 시험: 조인 조건이 없고 강의코드도 모호해 오류가 난다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(197,8,27,2,3,1,'Oracle 에서 다음 SQL 을 실행한 결과로 옳은 것은?','Oracle 에서 다음 SQL 을 실행한 결과로 옳은 것은?
+[도서]
+도서번호제목
+B1데이터베이스 입문
+B2SQL 활용
+B3모델링 기초
+B4통계 개론
+[대출]
+대출번호도서번호대출일
+1B12026-02-20
+2B12026-03-05
+3B22026-02-10
+4B32026-03-02
+5B32026-03-15
+6B32026-03-20
+SELECT B.도서번호, COUNT(L.대출번호) AS 대출건수
+FROM 도서 B, 대출 L
+WHERE B.도서번호 = L.도서번호(+)
+AND L.대출일(+) >= DATE ''2026-03-01''
+GROUP BY B.도서번호
+ORDER BY B.도서번호;','','["도서번호대출건수\nB11\nB21\nB33\nB41", "도서번호대출건수\nB11\nB20\nB33\nB40", "도서번호대출건수\nB11\nB33", "도서번호대출건수\nB12\nB21\nB33\nB40"]',1,'② 도서번호대출건수
+B11
+B20
+B33
+B40','','Oracle, SQL, B2SQL, COUNT, DATE','대출일 조건에도 (+)가 붙어 있어 이 조건은 ANSI 의 LEFT OUTER JOIN … ON 안 조건과 같고, 도서 4권이 모두 남는다.
+3월 이후 대출만 짝지어져 B1은 1건, B3은 3건이고 B2·B4는 NULL 확장 행이라 COUNT(열)이 0을 센다.
+• B1·B3 두 행만 있는 표는 대출일 조건의 (+)를 빼 WHERE 필터가 된 경우다.
+• B2·B4가 1인 표는 NULL 확장 행까지 세는 COUNT(*)의 결과다.
+• B1이 2인 표는 날짜 조건을 무시하고 모든 대출을 센 경우다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(198,8,28,2,3,1,'각 의사의 평균 진료비보다 진료비가 큰 진료만 조회해 다음 [결과]를 얻으려 한다. ( ㉠ )에 들어갈 조건으로 옳은 것은…','각 의사의 평균 진료비보다 진료비가 큰 진료만 조회해 다음 [결과]를 얻으려 한다. ( ㉠ )에 들어갈 조건으로 옳은 것은?
+[진료]
+진료번호의사번호환자번호진료비
+1D1P130000
+2D1P250000
+3D1P340000
+4D2P120000
+5D2P426000
+6D3P270000
+7D3P590000
+SELECT A.진료번호, A.의사번호, A.진료비
+FROM 진료 A
+WHERE A.진료비 > (SELECT AVG(B.진료비)
+FROM 진료 B
+WHERE ( ㉠ ))
+ORDER BY A.진료번호;[결과]
+진료번호의사번호진료비
+2D150000
+5D226000
+7D390000','','["B.진료번호 = A.진료번호", "B.환자번호 = A.환자번호", "B.의사번호 = A.의사번호", "A.의사번호 IS NOT NULL"]',2,'③ B.의사번호 = A.의사번호','','AVG, ORDER','바깥 행의 의사번호를 안쪽에서 참조해야 행마다 같은 의사의 평균이 계산되므로 B.의사번호 = A.의사번호가 맞다.
+연관 서브쿼리는 메인쿼리 행마다 다시 실행되어 D1 평균 40000, D2 23000, D3 80000과 비교하고 2·5·7번만 남는다.
+• 환자번호 상관: 환자별 평균과 비교해 1·6번이 나온다.
+• 진료번호 상관: 자기 자신의 평균과 같아 0행이다.
+• A.의사번호 IS NOT NULL: 전체 평균(약 46571)과 비교해 2·6·7번이 나온다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(199,8,29,2,4,1,'서브쿼리(Subquery)와 뷰에 대한 설명으로 옳은 것은?','서브쿼리(Subquery)와 뷰에 대한 설명으로 옳은 것은?','','["인라인 뷰는 WHERE 절에만 쓰는 서브쿼리다", "스칼라 서브쿼리는 한 행 한 열만 반환한다", "뷰를 만들면 데이터가 별도로 복제된다", "연관 서브쿼리는 메인쿼리 전 한 번 돈다"]',1,'② 스칼라 서브쿼리는 한 행 한 열만 반환한다','','Subquery','스칼라 서브쿼리는 SELECT 절 등에서 값 하나처럼 쓰이므로 한 행 한 열만 돌려줘야 하고, 여러 행이면 오류가 난다.
+인라인 뷰는 FROM 절에 두어 테이블처럼 쓰는 서브쿼리이고, 뷰는 SQL 정의만 저장하는 가상 테이블이다.
+• 인라인 뷰는 WHERE 절이 아니라 FROM 절에 쓰는 서브쿼리다.
+• 뷰는 정의(SQL)만 저장하는 가상 테이블이라 데이터를 복제하지 않는다.
+• 연관 서브쿼리는 메인쿼리 행마다 반복 실행된다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(200,8,30,2,4,1,'다음 두 SQL 의 결과 행 수를 (㉠, ㉡) 순서로 바르게 나열한 것은?','다음 두 SQL 의 결과 행 수를 (㉠, ㉡) 순서로 바르게 나열한 것은?
+[직원]
+직원번호이름지점코드
+101김하늘S1
+102이도윤S1
+103박서연S2
+104최민준S2
+105정예린S3
+[지점]
+지점코드지점명관리자번호
+S1강남101
+S2판교103
+S3분당(null)
+㉠ SELECT 이름 FROM 직원
+WHERE 직원번호 NOT IN (SELECT 관리자번호 FROM 지점);
+㉡ SELECT 이름 FROM 직원 E
+WHERE NOT EXISTS (SELECT 1 FROM 지점 J
+WHERE J.관리자번호 = E.직원번호);','','["3, 3", "3, 0", "0, 3", "0, 0"]',2,'③ 0, 3','','SQL, EXISTS','㉠은 목록에 NULL이 섞여 직원번호 <> NULL이 UNKNOWN이 되므로 어떤 행도 참이 되지 않아 0행이다.
+㉡의 NOT EXISTS는 짝이 되는 행의 존재만 따지고 NULL 관리자번호는 어느 직원과도 같지 않아 102·104·105번 3행이 나온다.
+• 둘 다 3행이라 보면 NOT IN의 NULL 비교를 놓친 것이다.
+• ㉠ 3행·㉡ 0행은 두 연산의 NULL 처리를 뒤바꾼 것이다.
+• 둘 다 0행이라 보면 NOT EXISTS도 NULL에 막힌다고 오해한 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(201,8,31,2,3,1,'다음 두 테이블에 집합 연산자를 적용한 결과 행 수로 옳은 것은? (각 연산은 SELECT 과목 FROM 상반기수강 ○ S…','다음 두 테이블에 집합 연산자를 적용한 결과 행 수로 옳은 것은? (각 연산은 SELECT 과목 FROM 상반기수강 ○ SELECT 과목 FROM 하반기수강 형태)
+[상반기수강]
+과목
+DB
+DB
+통계
+파이썬
+(null)
+[하반기수강]
+과목
+통계
+(null)
+자바','','["UNION: 4행", "UNION ALL: 7행", "EXCEPT: 3행", "INTERSECT: 2행"]',3,'④ INTERSECT: 2행','','SQLD','집합 연산자는 중복을 비교할 때 NULL끼리 같은 값으로 보므로 INTERSECT 결과는 통계와 NULL, 2행이다.
+UNION·INTERSECT·EXCEPT(MINUS)는 중복을 제거하고 UNION ALL만 모든 행을 그대로 이어 붙인다.
+• UNION은 DB·통계·파이썬·NULL·자바로 5행이다.
+• EXCEPT는 DB 중복이 제거돼 DB·파이썬 2행이다.
+• UNION ALL은 NULL 행도 포함해 5+3=8행이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(202,8,32,2,4,1,'다음 SQL 의 실행 결과로 옳은 것은?','다음 SQL 의 실행 결과로 옳은 것은?
+[정회원]
+회원번호이름등급
+1한지우A
+2서준호B
+3윤채원A
+[준회원]
+회원번호이름등급
+11서준호B
+12강다은C
+13윤채원B
+SELECT 이름 AS 성명, 등급 FROM 정회원
+UNION
+SELECT 이름, 등급 FROM 준회원
+ORDER BY 성명, 등급;','','["성명등급\n강다은C\n서준호B\n서준호B\n윤채원A\n윤채원B\n한지우A", "성명등급\n강다은C\n서준호B\n윤채원A\n윤채원B\n한지우A", "성명등급\n한지우A\n서준호B\n윤채원A\n강다은C\n윤채원B", "성명등급\n강다은C\n서준호B\n윤채원A\n한지우A"]',1,'② 성명등급
+강다은C
+서준호B
+윤채원A
+윤채원B
+한지우A','','SQL, UNION, ORDER','UNION은 이름과 등급이 모두 같은 행만 하나로 합치므로 서준호 B는 한 번, 등급이 다른 윤채원은 두 행으로 남아 5행이다.
+결과 열 이름은 첫 SELECT의 별칭 성명을 따르고, 맨 끝 ORDER BY는 합쳐진 전체 결과를 정렬한다.
+• 윤채원이 한 행인 표는 이름만으로 중복을 판단한 경우다.
+• 정렬되지 않은 표는 ORDER BY가 마지막 SELECT에만 적용된다고 본 것이다.
+• 서준호 B가 두 번인 표는 UNION ALL의 결과다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(203,8,33,2,5,1,'다음 SQL 결과에서 채널이 NULL 이고 결제수단이 ''카드''인 행의 합계는?','다음 SQL 결과에서 채널이 NULL 이고 결제수단이 ''카드''인 행의 합계는?
+[주문]
+주문번호채널결제수단금액
+1앱카드100
+2앱현금40
+3웹카드70
+4웹카드30
+5매장현금50
+6매장카드(null)
+SELECT 채널, 결제수단, SUM(금액) AS 합계
+FROM 주문
+GROUP BY CUBE(채널, 결제수단)
+ORDER BY 채널, 결제수단;','','["100", "140", "200", "290"]',2,'③ 200','','SQL, SUM, GROUP, CUBE, ORDER','CUBE(채널, 결제수단)는 채널별 소계뿐 아니라 채널을 NULL 로 둔 결제수단별 소계도 만들므로, 카드 소계는 100+70+30=200 이다.
+매장의 카드 주문은 금액이 NULL 이라 SUM 에서 제외되며, 채널과 결제수단이 모두 NULL 인 총계 행은 290 이다.
+• 140 은 결제수단이 NULL 인 앱 채널 소계와 혼동한 값이다.
+• 290 은 두 열이 모두 NULL 인 총계 행의 값이다.
+• 100 은 앱 채널의 카드 상세 행 값이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(204,8,34,2,5,1,'다음 [결과]를 얻기 위해 ( ㉠ )에 들어갈 구문으로 옳은 것은?','다음 [결과]를 얻기 위해 ( ㉠ )에 들어갈 구문으로 옳은 것은?
+[학생]
+학번학과학년
+1경영1
+2경영2
+3컴공1
+4컴공1
+5컴공3
+6통계2
+SELECT 학과, 학년, GROUPING(학과) AS G, COUNT(*) AS 인원
+FROM 학생
+GROUP BY ( ㉠ )
+ORDER BY 3, 1, 2;[결과]
+학과학년G인원
+경영(null)02
+컴공(null)03
+통계(null)01
+(null)113
+(null)212
+(null)311
+(null)(null)16','','["GROUPING SETS (학과, 학년, ())", "학과, 학년", "CUBE (학과, 학년)", "ROLLUP (학과, 학년)"]',0,'① GROUPING SETS (학과, 학년, ())','','GROUPING, COUNT, GROUP, ORDER','결과에 학과별 소계, 학년별 소계, 총계만 있고 학과·학년 상세 행이 없으므로 GROUPING SETS (학과, 학년, ())가 맞다.
+GROUPING(학과)는 학과가 집계로 생긴 NULL일 때 1이어서 학년 소계와 총계 행에서 1, 학과 소계 행에서 0이다.
+• ROLLUP은 학과·학년 상세 행이 생기고 학년별 소계가 없다.
+• CUBE는 원하는 소계 외에 상세 행까지 만든다.
+• 일반 GROUP BY 학과, 학년은 상세 행만 만들고 소계가 없다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(205,8,35,2,5,1,'다음 SQL 의 실행 결과로 옳은 것은? (오름차순 정렬에서 NULL 은 마지막)','다음 SQL 의 실행 결과로 옳은 것은? (오름차순 정렬에서 NULL 은 마지막)
+[진료실적]
+월진료과건수
+3내과10
+3외과20
+4내과30
+SELECT 월, 진료과, SUM(건수) AS 합계
+FROM 진료실적
+GROUP BY ROLLUP(월, 진료과)
+ORDER BY 월, 진료과;','','["월진료과합계\n3내과10\n3외과20\n3(null)30\n4내과30\n4(null)30", "월진료과합계\n3내과10\n3외과20\n3(null)30\n4내과30\n4(null)30\n(null)내과40\n(null)외과20\n(null)(null)60", "월진료과합계\n3내과10\n3외과20\n4내과30\n(null)내과40\n(null)외과20\n(null)(null)60", "월진료과합계\n3내과10\n3외과20\n3(null)30\n4내과30\n4(null)30\n(null)(null)60"]',3,'④ 월진료과합계
+3내과10
+3외과20
+3(null)30
+4내과30
+4(null)30
+(null)(null)60','','SQL, SUM, GROUP, ROLLUP, ORDER','ROLLUP(월, 진료과)는 (월, 진료과)·(월)·() 세 단계만 만들어 월별 소계 2행과 총계 1행이 상세 3행에 더해진 6행이다.
+인수 순서가 계층이 되므로 앞 열인 월 기준 소계만 생기고 진료과별 소계는 나오지 않는다.
+• 진료과 소계가 있고 월 소계가 없는 표는 인수 순서를 뒤집은 ROLLUP(진료과, 월)의 결과다.
+• 총계가 없는 표는 마지막 () 단계를 빠뜨린 것이다.
+• 양쪽 소계가 다 있는 8행 표는 CUBE의 결과다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(206,8,36,2,5,1,'다음 SQL 의 실행 결과로 옳은 것은?','다음 SQL 의 실행 결과로 옳은 것은?
+[배송]
+기사배송일건수
+K12026-04-015
+K12026-04-023
+K12026-04-034
+K22026-04-016
+K22026-04-022
+SELECT 기사, 배송일, 건수,
+SUM(건수) OVER (PARTITION BY 기사
+ORDER BY 배송일) AS 누적
+FROM 배송
+ORDER BY 기사, 배송일;','','["기사배송일건수누적\nK12026-04-0155\nK12026-04-0238\nK12026-04-03412\nK22026-04-01618\nK22026-04-02220", "기사배송일건수누적\nK12026-04-01512\nK12026-04-02312\nK12026-04-03412\nK22026-04-0168\nK22026-04-0228", "기사배송일건수누적\nK12026-04-0155\nK12026-04-0238\nK12026-04-03412\nK22026-04-0166\nK22026-04-0228", "기사배송일건수누적\nK12026-04-01512\nK12026-04-0237\nK12026-04-0344\nK22026-04-0168\nK22026-04-0222"]',2,'③ 기사배송일건수누적
+K12026-04-0155
+K12026-04-0238
+K12026-04-03412
+K22026-04-0166
+K22026-04-0228','','SQL, K12026-04-015, K12026-04-023, K12026-04-034, K22026-04-016','PARTITION BY 기사로 기사마다 따로, ORDER BY 배송일 순으로 처음부터 현재 행까지 더하는 누적 합이라 K1은 5·8·12, K2는 6·8이다.
+ORDER BY가 있으면 기본 프레임이 파티션 처음부터 현재 행까지여서 파티션이 바뀌는 K2 첫 행에서 다시 시작한다.
+• 18·20으로 이어지는 표는 PARTITION BY를 무시하고 전체를 누적한 것이다.
+• 12·8이 반복되는 표는 ORDER BY 없는 파티션 전체 합이다.
+• 12·7·4로 줄어드는 표는 배송일 역순으로 누적한 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(207,8,37,2,5,1,'객실마다 가장 늦은 예약일의 금액을 모든 행에 붙여 다음 [결과]를 얻으려 한다. ( ㉠ )에 들어갈 식으로 옳은 것은?','객실마다 가장 늦은 예약일의 금액을 모든 행에 붙여 다음 [결과]를 얻으려 한다. ( ㉠ )에 들어갈 식으로 옳은 것은?
+[예약]
+예약번호객실예약일금액
+1R12026-05-01120
+2R12026-05-03150
+3R12026-05-07130
+4R22026-05-02200
+5R22026-05-06180
+SELECT 예약번호, 객실, 금액, ( ㉠ ) AS 마지막금액
+FROM 예약
+ORDER BY 예약번호;[결과]
+예약번호객실금액마지막금액
+1R1120130
+2R1150130
+3R1130130
+4R2200180
+5R2180180
+[후보]
+(가) LEAD(금액) OVER (PARTITION BY 객실 ORDER BY 예약일)
+(나) LAST_VALUE(금액) OVER (PARTITION BY 객실 ORDER BY 예약일)
+(다) LAST_VALUE(금액) OVER (PARTITION BY 객실 ORDER BY 예약일
+ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING)
+(라) FIRST_VALUE(금액) OVER (PARTITION BY 객실 ORDER BY 예약일 DESC)','','["(다)", "(가)", "(나)", "(라)"]',3,'④ (라)','','ORDER, LEAD, OVER, PARTITION, LAST_VALUE','예약일 내림차순 파티션의 첫 값이 곧 가장 늦은 예약 금액이므로 FIRST_VALUE … ORDER BY 예약일 DESC가 R1 모든 행에 130, R2 모든 행에 180을 붙인다.
+ORDER BY만 둔 윈도우의 기본 프레임은 현재 행까지라서 LAST_VALUE를 그대로 쓰면 자기 금액이 나온다.
+• LEAD는 다음 예약 금액을 돌려주고 마지막 행은 NULL이다.
+• 기본 프레임의 LAST_VALUE는 현재 행 금액과 같다.
+• 1 FOLLOWING까지인 프레임은 다음 행 금액이라 예약번호 1·4가 150·180이 된다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(208,8,38,2,5,1,'다음 SQL 의 실행 결과로 옳은 것은?','다음 SQL 의 실행 결과로 옳은 것은?
+[강의평가]
+강의평점
+SQL기초95
+데이터분석88
+모델링88
+파이썬80
+통계72
+SELECT 강의, 평점,
+NTILE(2) OVER (ORDER BY 평점 DESC, 강의) AS 조,
+PERCENT_RANK() OVER (ORDER BY 평점 DESC) AS 백분위
+FROM 강의평가
+ORDER BY 평점 DESC, 강의;','','["강의평점조백분위\nSQL기초9510\n데이터분석8810.25\n모델링8810.25\n파이썬8020.75\n통계7221", "강의평점조백분위\nSQL기초9510\n데이터분석8810.25\n모델링8810.25\n파이썬8020.5\n통계7220.75", "강의평점조백분위\nSQL기초9510\n데이터분석8810.25\n모델링8820.25\n파이썬8020.75\n통계7221", "강의평점조백분위\nSQL기초9510.2\n데이터분석8810.6\n모델링8810.6\n파이썬8020.8\n통계7221"]',0,'① 강의평점조백분위
+SQL기초9510
+데이터분석8810.25
+모델링8810.25
+파이썬8020.75
+통계7221','','SQL, NTILE, OVER, ORDER, DESC','5행을 NTILE(2)로 나누면 나머지 1행이 앞 조에 붙어 3행·2행이 되고, PERCENT_RANK는 (RANK−1)/(5−1)이라 0·0.25·0.25·0.75·1이다.
+평점 88 동점 두 강의는 RANK가 모두 2이고 다음 파이썬은 RANK 4라서 0.75가 된다.
+• 조가 1·1·2·2·2인 표는 나머지를 뒤 조에 준 것이다.
+• 0.5·0.75로 끝나는 표는 DENSE_RANK처럼 순위를 건너뛰지 않은 경우다.
+• 0.2·0.6으로 시작하는 표는 CUME_DIST의 값이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(209,8,39,2,5,1,'다음 세 SQL 의 결과 행 수를 (㉠, ㉡, ㉢) 순서로 바르게 나열한 것은?','다음 세 SQL 의 결과 행 수를 (㉠, ㉡, ㉢) 순서로 바르게 나열한 것은?
+[게시글]
+글번호게시판작성자
+1공지관리자
+2공지관리자
+3자유민서
+4자유도현
+5자유민서
+6질문하린
+7질문도현
+8(null)하린
+㉠ SELECT 게시판, COUNT(*) FROM 게시글 GROUP BY 게시판;
+㉡ SELECT 게시판, COUNT(*) OVER (PARTITION BY 게시판)
+FROM 게시글;
+㉢ SELECT DISTINCT 게시판,
+COUNT(*) OVER (PARTITION BY 게시판)
+FROM 게시글;','','["4, 4, 4", "4, 8, 8", "3, 8, 3", "4, 8, 4"]',3,'④ 4, 8, 4','','SQL, COUNT, GROUP, OVER, PARTITION','GROUP BY는 그룹당 한 행으로 줄이지만 윈도우 함수는 원래 행을 그대로 두고 값만 붙이므로 ㉠ 4행, ㉡ 8행, ㉢ 4행이다.
+게시판이 NULL인 글도 GROUP BY와 PARTITION BY에서 하나의 그룹이 되어 공지·자유·질문과 함께 4개로 묶이고, ㉢은 DISTINCT로 같은 행을 줄인다.
+• 3으로 센 것은 NULL 게시판을 그룹에서 뺀 경우다.
+• ㉡을 4행으로 본 것은 윈도우 함수가 행을 줄인다고 오해한 것이다.
+• ㉢을 8행으로 본 것은 DISTINCT의 중복 제거를 놓친 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(210,8,40,2,6,1,'SQL Server 에서 [랭킹] 테이블에 ㉠~㉣ 을 실행할 때 오류가 발생하는 것은?','SQL Server 에서 [랭킹] 테이블에 ㉠~㉣ 을 실행할 때 오류가 발생하는 것은?
+[랭킹]
+선수기록
+하늘95
+바다88
+구름88
+들꽃72
+별빛60
+㉠ SELECT 선수, 기록 FROM 랭킹
+ORDER BY 기록 DESC
+OFFSET 0 ROWS FETCH NEXT 3 ROWS ONLY;
+㉡ SELECT 선수, 기록 FROM 랭킹
+ORDER BY 기록 DESC
+FETCH NEXT 3 ROWS ONLY;
+㉢ SELECT TOP (3) 선수, 기록 FROM 랭킹
+ORDER BY 기록 DESC;
+㉣ SELECT 선수, 기록 FROM 랭킹
+ORDER BY 2 DESC
+OFFSET 1 ROW FETCH FIRST 2 ROWS ONLY;','','["㉠", "㉢", "㉡", "㉣"]',2,'③ ㉡','','SQL, Server, ORDER, DESC, OFFSET','SQL Server 에서 FETCH 는 ORDER BY 뒤의 OFFSET 절에 딸린 선택 구문이라, OFFSET 없이 FETCH 만 쓰면 구문 오류가 난다.
+처음부터 n 건을 가져오려면 OFFSET 0 ROWS 를 함께 적거나 TOP 을 쓴다.
+• OFFSET 0 ROWS 뒤에 FETCH NEXT 를 붙인 구문은 상위 3건을 가져온다.
+• TOP (3) 과 ORDER BY 를 함께 쓴 구문은 정상 실행된다.
+• FIRST·NEXT 와 ROW·ROWS 는 같은 뜻이라 열 번호 정렬과 함께 써도 정상이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(211,8,41,2,5,1,'다음 SQL 의 실행 결과로 옳은 것은?','다음 SQL 의 실행 결과로 옳은 것은?
+[실적]
+사번지점매출
+1강남500
+2강남700
+3강남500
+4강남300
+5판교400
+6판교900
+7판교650
+SELECT 지점, 사번, 매출
+FROM (SELECT 지점, 사번, 매출,
+ROW_NUMBER() OVER (PARTITION BY 지점
+ORDER BY 매출 DESC, 사번) AS RN
+FROM 실적) T
+WHERE RN <= 2
+ORDER BY 지점, RN;','','["지점사번매출\n강남2700\n판교6900", "지점사번매출\n강남2700\n강남1500\n강남3500\n판교6900\n판교7650", "지점사번매출\n강남4300\n강남1500\n판교5400\n판교7650", "지점사번매출\n강남2700\n강남1500\n판교6900\n판교7650"]',3,'④ 지점사번매출
+강남2700
+강남1500
+판교6900
+판교7650','','SQL, ROW_NUMBER, OVER, PARTITION, ORDER','ROW_NUMBER는 동점이어도 1, 2, 3처럼 고유 순번을 주므로 지점별로 정확히 2행씩, 강남 사번 2·1과 판교 사번 6·7이 나온다.
+강남의 500 동점 두 명은 ORDER BY의 두 번째 기준인 사번 순으로 사번 1이 2위, 사번 3이 3위가 되어 사번 3은 빠진다.
+• 강남 사번 3까지 나온 표는 동점을 같은 순위로 주는 RANK를 쓴 경우다.
+• 매출이 낮은 사원이 나온 표는 오름차순으로 정렬한 경우다.
+• 2행뿐인 표는 PARTITION BY 없이 전체 상위 2명을 뽑은 경우다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(212,8,42,2,3,1,'Oracle 계층형 질의(Hierarchical Query)에서 루트부터 현재 행까지의 경로를 구분자로 이어 문자열로 돌려…','Oracle 계층형 질의(Hierarchical Query)에서 루트부터 현재 행까지의 경로를 구분자로 이어 문자열로 돌려주는 것은?','','["SYS_CONNECT_BY_PATH", "CONNECT_BY_ISCYCLE", "CONNECT_BY_ROOT", "LISTAGG WITHIN GROUP"]',0,'① SYS_CONNECT_BY_PATH','','Oracle, Hierarchical, Query','SYS_CONNECT_BY_PATH(열, 구분자)는 루트에서 현재 행까지 거쳐 온 값을 구분자로 이어 붙인 경로 문자열을 돌려준다.
+예를 들어 /본사/개발본부/데이터 처럼 계층 위치를 한 열로 보여 줄 때 쓰며 CONNECT BY 절과 함께만 쓸 수 있다.
+• CONNECT_BY_ROOT는 현재 행이 속한 루트 행의 값을 돌려준다.
+• CONNECT_BY_ISCYCLE은 NOCYCLE 사용 시 순환 여부를 1과 0으로 표시한다.
+• LISTAGG는 그룹 안의 값을 이어 붙이는 집계 함수로 계층 경로와 무관하다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(213,8,43,2,5,1,'Oracle 에서 다음 SQL 을 실행한 결과로 옳은 것은?','Oracle 에서 다음 SQL 을 실행한 결과로 옳은 것은?
+[부서]
+부서코드부서명상위부서
+D1본사(null)
+D2영업본부D1
+D3개발본부D1
+D4국내영업D2
+D5해외영업D2
+D6백엔드D3
+D7데이터D3
+SELECT LEVEL, 부서명
+FROM 부서
+START WITH 상위부서 IS NULL
+CONNECT BY PRIOR 부서코드 = 상위부서
+ORDER SIBLINGS BY 부서명;','','["LEVEL부서명\n2개발본부\n3국내영업\n3데이터\n3백엔드\n1본사\n2영업본부\n3해외영업", "LEVEL부서명\n1본사\n2영업본부\n3국내영업\n3해외영업\n2개발본부\n3백엔드\n3데이터", "LEVEL부서명\n1본사\n2개발본부\n2영업본부\n3국내영업\n3데이터\n3백엔드\n3해외영업", "LEVEL부서명\n1본사\n2개발본부\n3데이터\n3백엔드\n2영업본부\n3국내영업\n3해외영업"]',3,'④ LEVEL부서명
+1본사
+2개발본부
+3데이터
+3백엔드
+2영업본부
+3국내영업
+3해외영업','','Oracle, SQL, LEVEL, START, CONNECT','ORDER SIBLINGS BY는 부모 아래 자식이 바로 이어지는 계층 순서를 지키면서 같은 부모를 둔 형제끼리만 부서명 순으로 정렬한다.
+본사 아래 개발본부가 영업본부보다 앞서고, 개발본부의 자식은 데이터·백엔드, 영업본부의 자식은 국내영업·해외영업 순으로 따라온다.
+• 부서명만으로 전부 섞인 표는 일반 ORDER BY 부서명의 결과다.
+• LEVEL별로 모은 표는 너비 우선 순서로 계층 전개를 오해한 것이다.
+• 영업본부가 먼저인 표는 형제 정렬을 무시하고 부서코드 순으로 본 것이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(214,8,44,2,6,1,'Oracle 에서 다음 SQL 을 실행한 결과 행 수는?','Oracle 에서 다음 SQL 을 실행한 결과 행 수는?
+[분기실적]
+지점Q1Q2Q3
+강남1020(null)
+판교(null)(null)(null)
+분당5(null)15
+일산789
+SELECT 지점, 분기, 실적
+FROM 분기실적
+UNPIVOT (실적 FOR 분기 IN (Q1, Q2, Q3))
+ORDER BY 지점, 분기;','','["7", "12", "4", "9"]',0,'① 7','','Oracle, SQL, UNPIVOT, ORDER','UNPIVOT은 열 Q1~Q3을 행으로 펼치되 기본값이 EXCLUDE NULLS라서 실적이 NULL인 칸은 행으로 만들지 않아 2+0+2+3=7행이다.
+세 분기가 모두 NULL인 판교는 결과에서 아예 사라진다.
+• 4행은 원본 행 수로, 열을 행으로 펼친다는 점을 놓친 값이다.
+• 9행은 판교만 빼고 나머지 NULL 칸은 남긴다고 본 값이다.
+• 12행은 INCLUDE NULLS를 지정했을 때의 행 수다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(215,8,45,2,6,1,'Oracle 에서 다음 SQL 을 실행한 결과로 옳은 것은?','Oracle 에서 다음 SQL 을 실행한 결과로 옳은 것은?
+[회원]
+회원ID연락처
+m01010-1234-5678
+m0202-987-6543
+m03031-55-0909
+SELECT 회원ID,
+REGEXP_SUBSTR(연락처, ''[0-9]+'', 1, 2) AS 중간,
+REGEXP_INSTR(연락처, ''-'', 1, 2) AS 위치
+FROM 회원
+ORDER BY 회원ID;','','["회원ID중간위치\nm0112349\nm029877\nm03557", "회원ID중간위치\nm0112348\nm029876\nm03556", "회원ID중간위치\nm0112344\nm029873\nm03554", "회원ID중간위치\nm01109\nm0227\nm03317"]',0,'① 회원ID중간위치
+m0112349
+m029877
+m03557','','Oracle, SQL, m01010-1234-5678, m0202-987-6543, m03031-55-0909','세 번째 인수 1은 시작 위치, 네 번째 인수 2는 두 번째 일치를 뜻하므로 숫자 묶음은 1234·987·55, 두 번째 하이픈 위치는 9·7·7이다.
+REGEXP_INSTR는 문자열 첫 글자를 1로 세며, 010-1234-5678에서 두 번째 하이픈은 9번째 글자다.
+• 10·2·31이 나온 표는 2를 시작 위치로 오해해 둘째 글자부터 첫 묶음을 자른 것이다.
+• 8·6·6은 위치를 0부터 센 값이다.
+• 4·3·4는 첫 번째 하이픈의 위치다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(216,8,46,2,3,1,'DELETE, TRUNCATE, DROP 에 대한 설명으로 옳은 것은? (Oracle 기준)','DELETE, TRUNCATE, DROP 에 대한 설명으로 옳은 것은? (Oracle 기준)','','["DROP은 WHERE로 일부 행만 지운다", "TRUNCATE 후에도 테이블 구조는 남는다", "TRUNCATE는 ROLLBACK으로 되돌린다", "DELETE는 테이블 구조까지 제거한다"]',1,'② TRUNCATE 후에도 테이블 구조는 남는다','','DELETE, TRUNCATE, DROP, Oracle','TRUNCATE는 테이블의 모든 행을 지우고 저장 공간을 정리하지만 테이블 정의(구조)는 남겨 바로 다시 입력할 수 있다.
+Oracle 에서 TRUNCATE·DROP은 DDL이라 자동 커밋되어 ROLLBACK으로 되돌릴 수 없고, DELETE는 DML이라 커밋 전 되돌릴 수 있다.
+• DELETE는 행만 지우고 구조는 그대로 둔다.
+• DROP은 테이블 자체를 없애며 WHERE 절을 쓸 수 없다.
+• TRUNCATE는 실행과 동시에 커밋돼 롤백 대상이 아니다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(217,8,47,2,3,1,'Oracle 의 한 세션에서 다음 문장을 차례로 실행했을 때 마지막 SELECT 의 결과는?','Oracle 의 한 세션에서 다음 문장을 차례로 실행했을 때 마지막 SELECT 의 결과는?
+-- 대출 테이블에는 COMMIT 된 행이 2개 있다
+INSERT INTO 대출 VALUES (3, ''B2'', SYSDATE);
+CREATE TABLE 대출백업 (대출번호 NUMBER);
+INSERT INTO 대출 VALUES (4, ''B3'', SYSDATE);
+ROLLBACK;
+SELECT COUNT(*) FROM 대출;','','["4", "3", "2", "0"]',1,'② 3','','Oracle, COMMIT, INSERT, VALUES, SYSDATE','Oracle 은 DDL을 실행하면 그 앞의 트랜잭션을 암시적으로 COMMIT하므로 대출번호 3 INSERT는 CREATE TABLE 시점에 확정된다.
+그 뒤 대출번호 4 INSERT만 새 트랜잭션에 남아 ROLLBACK으로 취소되어 행 수는 3이다.
+• 2는 DDL의 자동 커밋을 모르고 두 INSERT가 모두 취소된다고 본 값이다.
+• 4는 ROLLBACK이 아무것도 되돌리지 못한다고 본 값이다.
+• 0은 ROLLBACK이 이미 커밋된 행까지 지운다고 오해한 값이다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(218,8,48,2,3,1,'Oracle 에서 행 3개가 들어 있는 다음 [도서] 테이블에 실행했을 때 오류가 발생하는 문장은?','Oracle 에서 행 3개가 들어 있는 다음 [도서] 테이블에 실행했을 때 오류가 발생하는 문장은?
+[도서] 제목 VARCHAR2(50)
+도서번호제목저자쪽수
+B1데이터베이스 입문오세린320
+B2SQL 활용문태오280
+B3모델링 기초오세린(null)','','["ALTER TABLE 도서 MODIFY (제목 VARCHAR2(80))", "ALTER TABLE 도서 DROP COLUMN 쪽수", "ALTER TABLE 도서 ADD (분류 CHAR(2) NOT NULL)", "ALTER TABLE 도서 RENAME COLUMN 저자 TO 지은이"]',2,'③ ALTER TABLE 도서 ADD (분류 CHAR(2) NOT NULL)','','Oracle, VARCHAR2, B2SQL','이미 행이 있는 테이블에 DEFAULT 없이 NOT NULL 열을 추가하면 기존 행의 새 열이 NULL이 되어 제약을 어기므로 오류가 난다.
+이때는 DEFAULT 값을 함께 주거나 NULL 허용으로 추가한 뒤 값을 채우고 제약을 건다.
+• 열 길이를 늘리는 MODIFY는 기존 데이터와 충돌하지 않는다.
+• RENAME COLUMN은 열 이름만 바꾸는 정상 구문이다.
+• DROP COLUMN은 NULL이 섞인 열도 문제없이 삭제한다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(219,8,49,2,3,1,'다음 문장을 실행한 뒤 [진료] 테이블의 (전체 행 수, 환자번호가 NULL 인 행 수)로 옳은 것은?','다음 문장을 실행한 뒤 [진료] 테이블의 (전체 행 수, 환자번호가 NULL 인 행 수)로 옳은 것은?
+CREATE TABLE 환자 (환자번호 INT PRIMARY KEY, 이름 VARCHAR(10));
+CREATE TABLE 진료 (
+진료번호 INT PRIMARY KEY,
+환자번호 INT REFERENCES 환자(환자번호)
+ON DELETE SET NULL,
+진료과 VARCHAR(10));
+-- 환자: 1, 2, 3 / 진료(진료번호, 환자번호): (1,1) (2,2) (3,2) (4,3) (5,NULL)
+DELETE FROM 환자 WHERE 환자번호 = 2;','','["5, 1", "3, 1", "5, 2", "5, 3"]',3,'④ 5, 3','','CREATE, TABLE, INT, PRIMARY, KEY','ON DELETE SET NULL은 부모 행이 지워질 때 참조하던 자식 행을 지우지 않고 외래키 값만 NULL로 바꾸므로 진료는 5행 그대로다.
+환자 2를 참조하던 진료번호 2·3이 NULL이 되고 원래 NULL이던 진료번호 5까지 더해 NULL 3행이다.
+• NULL 2행은 원래 NULL이던 진료번호 5를 빠뜨린 값이다.
+• 3행·NULL 1행은 자식까지 지우는 ON DELETE CASCADE의 결과다.
+• 5행·NULL 1행은 아무 변화가 없는 경우로, RESTRICT라면 DELETE 자체가 오류다.','모두CBT SQLD 기출유형 (exam=111927)','');
+INSERT INTO "questions" VALUES(220,8,50,2,3,1,'DCL 에서 사용하는 롤(ROLE)에 대한 설명으로 옳은 것은?','DCL 에서 사용하는 롤(ROLE)에 대한 설명으로 옳은 것은?','','["롤은 다른 롤에게 부여할 수 없다", "롤을 회수해도 그 권한은 남는다", "시스템 권한은 롤에 담을 수 없다", "여러 권한을 묶어 한 번에 부여한다"]',3,'④ 여러 권한을 묶어 한 번에 부여한다','','DCL, ROLE','롤(ROLE)은 여러 권한을 하나로 묶은 이름으로, GRANT 롤 TO 사용자 한 번으로 묶인 권한을 모두 줄 수 있어 권한 관리가 쉬워진다.
+롤에는 CREATE SESSION 같은 시스템 권한과 객체 권한을 모두 담을 수 있다.
+• CONNECT·RESOURCE 롤처럼 시스템 권한을 담는 것이 일반적이다.
+• 롤은 다른 롤에 부여해 계층적으로 묶을 수 있다.
+• 롤을 REVOKE하면 그 롤로 받은 권한도 함께 사라진다.','모두CBT SQLD 기출유형 (exam=111927)','');
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('questions',125);
+INSERT INTO "sqlite_sequence" VALUES('questions',220);
 COMMIT;

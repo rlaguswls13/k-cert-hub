@@ -34,7 +34,7 @@ INSERT INTO "cert_metadata" VALUES('passing_score','720');
 INSERT INTO "cert_metadata" VALUES('score_scale','100-1000');
 INSERT INTO "cert_metadata" VALUES('exam_question_count','65');
 INSERT INTO "cert_metadata" VALUES('exam_duration_minutes','130');
-INSERT INTO "cert_metadata" VALUES('updated_at','2026-11-26');
+INSERT INTO "cert_metadata" VALUES('updated_at','2026-12-25');
 CREATE TABLE domain_analytics (
         domain_id INTEGER PRIMARY KEY,
         domain_code TEXT NOT NULL,
@@ -50,10 +50,10 @@ CREATE TABLE domain_analytics (
         top_keywords TEXT NOT NULL,
         FOREIGN KEY (domain_id) REFERENCES categories_domain(domain_id)
     );
-INSERT INTO "domain_analytics" VALUES(1,'D1_SECURE','Domain 1: 안전한 아키텍처 설계','Design Secure Architectures',30.0,45,30.0,36,9,3,42,'Amazon S3, AWS KMS, AWS WAF, AWS CloudTrail, Application Load Balancer (ALB), Amazon VPC');
-INSERT INTO "domain_analytics" VALUES(2,'D2_RESILIENT','Domain 2: 복원력이 뛰어난 아키텍처 설계','Design Resilient Architectures',26.0,39,26.0,32,7,3,36,'Amazon SQS, EC2 Auto Scaling, Multi-AZ, High Availability, Amazon RDS, Application Load Balancer (ALB)');
-INSERT INTO "domain_analytics" VALUES(3,'D3_PERFORMANT','Domain 3: 고성능 아키텍처 설계','Design High-Performing Architectures',24.0,36,24.0,30,6,2,34,'Multi-AZ, Amazon Aurora, Read Scaling, Amazon CloudFront, Amazon DynamoDB, Amazon EC2');
-INSERT INTO "domain_analytics" VALUES(4,'D4_COST','Domain 4: 비용 최적화 아키텍처 설계','Design Cost-Optimized Architectures',20.0,30,20.0,25,5,2,28,'Cost Optimization, Amazon EC2, Spot Instances, Amazon S3, Amazon DynamoDB, FinOps');
+INSERT INTO "domain_analytics" VALUES(1,'D1_SECURE','Domain 1: 안전한 아키텍처 설계','Design Secure Architectures',30.0,50,30.3,40,10,3,47,'Amazon S3, AWS KMS, AWS WAF, AWS CloudTrail, Application Load Balancer (ALB), Amazon VPC');
+INSERT INTO "domain_analytics" VALUES(2,'D2_RESILIENT','Domain 2: 복원력이 뛰어난 아키텍처 설계','Design Resilient Architectures',26.0,43,26.1,36,7,3,40,'Amazon SQS, EC2 Auto Scaling, Multi-AZ, High Availability, Amazon RDS, Application Load Balancer (ALB)');
+INSERT INTO "domain_analytics" VALUES(3,'D3_PERFORMANT','Domain 3: 고성능 아키텍처 설계','Design High-Performing Architectures',24.0,39,23.6,33,6,2,37,'Multi-AZ, Amazon Aurora, Read Scaling, Amazon CloudFront, Amazon DynamoDB, Amazon EC2');
+INSERT INTO "domain_analytics" VALUES(4,'D4_COST','Domain 4: 비용 최적화 아키텍처 설계','Design Cost-Optimized Architectures',20.0,33,20.0,27,6,2,31,'Cost Optimization, Amazon EC2, Spot Instances, Amazon S3, Amazon DynamoDB, FinOps');
 CREATE TABLE exam_rounds (
         round_id INTEGER PRIMARY KEY,
         round_code TEXT NOT NULL UNIQUE,
@@ -66,6 +66,7 @@ INSERT INTO "exam_rounds" VALUES(1,'OFFICIAL_SAMPLE','공식 샘플 10선 (AWS O
 INSERT INTO "exam_rounds" VALUES(2,'CLOUDCERTPREP','핵심 기초 20선 (CloudCertPrep MIT)','CloudCertPrep (MIT)',20,'CloudCertPrep MIT 오픈소스 4대 도메인 기초 시나리오 20문항 (영문 원문 + 한국어 아키텍처 핵심 해설)');
 INSERT INTO "exam_rounds" VALUES(3,'MOCK_SET_1','실전 모의고사 1회 (공식 비율 60문항)','Power-xc/aws-saa-cert-quiz (MIT)',60,'공식 시험 도메인 가중치(30/26/24/20%)를 그대로 반영한 한국어 실전 시나리오 60문항 (단일·복수 선택 혼합)');
 INSERT INTO "exam_rounds" VALUES(4,'MOCK_SET_2','실전 모의고사 2회 (심화 시나리오 60문항)','Power-xc/aws-saa-cert-quiz (MIT)',60,'보안·고복원력·고성능·FinOps 심화 아키텍처 트레이드오프 60문항 (도메인 비율 30/26/24/20% 유지)');
+INSERT INTO "exam_rounds" VALUES(5,'SAA_C03_2026_MODERN','2026~2027 최신 아키텍처·GenAI RAG 심화 (15선)','AWS SAA-C03 Official Guide (2026)',15,'Serverless RAG(Bedrock+OpenSearch Serverless), VPC Lattice, S3 Express One Zone, Aurora Zero-ETL, EventBridge Pipes, Route 53 ARC, Air-gapped Backup, Graviton4 FinOps 심화 15문항');
 CREATE TABLE question_choices (
         choice_id INTEGER PRIMARY KEY AUTOINCREMENT,
         question_id INTEGER NOT NULL,
@@ -702,6 +703,68 @@ INSERT INTO "question_choices" VALUES(624,150,0,'A','Transit Gateway에 두 VPC�
 INSERT INTO "question_choices" VALUES(625,150,1,'B','인터넷 게이트웨이를 통해 퍼블릭 IP로 통신한다',0);
 INSERT INTO "question_choices" VALUES(626,150,2,'C','NLB 뒤에 서비스를 두고 PrivateLink 엔드포인트로 연결한다',0);
 INSERT INTO "question_choices" VALUES(627,150,3,'D','VPC peering 연결을 구성한다',1);
+INSERT INTO "question_choices" VALUES(628,151,0,'A','Amazon Bedrock Knowledge Bases에 S3 문서 버킷과 Amazon OpenSearch Serverless 벡터 스토어를 연결한다.',1);
+INSERT INTO "question_choices" VALUES(629,151,1,'B','Bedrock Runtime용 VPC Interface Endpoint(PrivateLink)를 구성해 프라이빗 서브넷에서 호출한다.',1);
+INSERT INTO "question_choices" VALUES(630,151,2,'C','모든 문서를 퍼블릭 S3 버킷에 업로드하고 NAT Gateway를 통해 외부 API를 호출한다.',0);
+INSERT INTO "question_choices" VALUES(631,151,3,'D','EC2 GPU 클러스터를 수동으로 24시간 상시 구동하고 오픈소스 DB를 직접 패치한다.',0);
+INSERT INTO "question_choices" VALUES(632,151,4,'E','IAM 루트 액세스 키를 Lambda 환경변수에 하드코딩한다.',0);
+INSERT INTO "question_choices" VALUES(633,152,0,'A','Bedrock Guardrails(PII 마스킹/차단) + SSE-KMS(CMK) 암호화 + Model Invocation Logging(CloudWatch/S3) 활성화',1);
+INSERT INTO "question_choices" VALUES(634,152,1,'B','퍼블릭 ALB 뒤에 자체 HTTP 프록시만 배치하고 암호화 해제',0);
+INSERT INTO "question_choices" VALUES(635,152,2,'C','CloudTrail을 비활성화하고 IAM *:* 관리자 권한 부여',0);
+INSERT INTO "question_choices" VALUES(636,152,3,'D','프롬프트 로그를 이메일로 담당자에게 매시간 전송',0);
+INSERT INTO "question_choices" VALUES(637,153,0,'A','Amazon VPC Lattice 서비스 네트워크 및 IAM Auth Policy 적용',1);
+INSERT INTO "question_choices" VALUES(638,153,1,'B','모든 서비스에 퍼블릭 IPv4와 0.0.0.0/0 보안그룹 허용',0);
+INSERT INTO "question_choices" VALUES(639,153,2,'C','VPC마다 ClassicLink 활성화',0);
+INSERT INTO "question_choices" VALUES(640,153,3,'D','DNS 라운드 로빈만으로 인증 처리',0);
+INSERT INTO "question_choices" VALUES(641,154,0,'A','IAM Access Analyzer 정책 생성 기능을 사용해 CloudTrail 최근 활동 기반 최소 권한 정책 초안 생성',1);
+INSERT INTO "question_choices" VALUES(642,154,1,'B','보안팀이 수작업으로 6개월치 모든 CloudTrail JSON을 엑셀로 분류',0);
+INSERT INTO "question_choices" VALUES(643,154,2,'C','AdministratorAccess를 그대로 유지하고 SCP만 제거',0);
+INSERT INTO "question_choices" VALUES(644,154,3,'D','모든 역할을 단일 공유 IAM User 액세스 키로 통합',0);
+INSERT INTO "question_choices" VALUES(645,155,0,'A','CloudFront OAC(SigV4) 구성 + S3 버킷 정책 및 KMS 키 정책에 cloudfront.amazonaws.com 서비스 주체 허용',1);
+INSERT INTO "question_choices" VALUES(646,155,1,'B','S3 버킷에 퍼블릭 읽기 권한 부여 후 KMS 암호화 해제',0);
+INSERT INTO "question_choices" VALUES(647,155,2,'C','CloudFront OAI로 SSE-KMS 버킷 직접 연결',0);
+INSERT INTO "question_choices" VALUES(648,155,3,'D','모든 사용자에게 AWS 콘솔 읽기 전용 계정 발급',0);
+INSERT INTO "question_choices" VALUES(649,156,0,'A','AWS Backup Logically Air-Gapped Vault 구성 및 AWS RAM을 통한 복구 계정 공유',1);
+INSERT INTO "question_choices" VALUES(650,156,1,'B','동일 계정의 표준 EBS 스냅샷만 주간 보관',0);
+INSERT INTO "question_choices" VALUES(651,156,2,'C','EC2 인스턴스 스토어에 로컬 rsync 백업',0);
+INSERT INTO "question_choices" VALUES(652,156,3,'D','S3 버킷에 버전 관리 없이 단일 복사본 저장',0);
+INSERT INTO "question_choices" VALUES(653,157,0,'A','Amazon Route 53 Application Recovery Controller (ARC) Zonal Shift 및 Zonal Autoshift 활성화',1);
+INSERT INTO "question_choices" VALUES(654,157,1,'B','수동으로 매시간 Route 53 A 레코드 TTL을 86400초로 변경',0);
+INSERT INTO "question_choices" VALUES(655,157,2,'C','모든 리소스를 단일 AZ에 몰아 배치',0);
+INSERT INTO "question_choices" VALUES(656,157,3,'D','S3 정적 리다이렉트로 동적 API 트래픽 전환',0);
+INSERT INTO "question_choices" VALUES(657,158,0,'A','Amazon EventBridge Pipes (Source: SQS → Filter → Enrichment: Lambda → Target: Step Functions)',1);
+INSERT INTO "question_choices" VALUES(658,158,1,'B','EC2에 상시 Python while True 폴링 데몬 배포',0);
+INSERT INTO "question_choices" VALUES(659,158,2,'C','S3 정적 이벤트로 직접 Step Functions 호출 불가하므로 crontab 사용',0);
+INSERT INTO "question_choices" VALUES(660,158,3,'D','SNS SMS 토픽으로 JSON 페이로드 전체 브로드캐스트',0);
+INSERT INTO "question_choices" VALUES(661,159,0,'A','Amazon RDS Proxy를 Lambda와 Aurora 사이에 배치해 커넥션 풀링 및 빠른 Failover 지원',1);
+INSERT INTO "question_choices" VALUES(662,159,1,'B','Lambda 최대 동시성을 1로 제한',0);
+INSERT INTO "question_choices" VALUES(663,159,2,'C','Aurora 인스턴스에 퍼블릭 IP를 부여해 외부 NAT 경유 연결',0);
+INSERT INTO "question_choices" VALUES(664,159,3,'D','매 Lambda 호출마다 새 Read Replica 생성',0);
+INSERT INTO "question_choices" VALUES(665,160,0,'A','동일 AZ에 배치된 S3 Express One Zone (Directory Bucket) 사용',1);
+INSERT INTO "question_choices" VALUES(666,160,1,'B','S3 Glacier Flexible Retrieval 사용',0);
+INSERT INTO "question_choices" VALUES(667,160,2,'C','CloudFront 오리진을 NFS로 마운트',0);
+INSERT INTO "question_choices" VALUES(668,160,3,'D','EBS gp2 볼륨에 매일 수동 복사',0);
+INSERT INTO "question_choices" VALUES(669,161,0,'A','Amazon Aurora Zero-ETL integration with Amazon Redshift 구성',1);
+INSERT INTO "question_choices" VALUES(670,161,1,'B','매일 자정 mysqldump를 크론으로 S3 업로드 후 수동 COPY',0);
+INSERT INTO "question_choices" VALUES(671,161,2,'C','Lambda로 행 단위 INSERT마다 Redshift 직접 동기 호출',0);
+INSERT INTO "question_choices" VALUES(672,161,3,'D','EC2에 자체 Kafka + Debezium 클러스터 수동 운영',0);
+INSERT INTO "question_choices" VALUES(673,162,0,'A','CloudFront Origin Shield 활성화 (단일 중앙 캐시 계층 추가)',1);
+INSERT INTO "question_choices" VALUES(674,162,1,'B','TTL을 0초로 설정',0);
+INSERT INTO "question_choices" VALUES(675,162,2,'C','모든 엣지 로케이션 비활성화',0);
+INSERT INTO "question_choices" VALUES(676,162,3,'D','Lambda@Edge로 모든 요청을 직접 오리진으로 포워딩',0);
+INSERT INTO "question_choices" VALUES(677,163,0,'A','Karpenter(또는 EKS Auto Mode)를 도입해 Pod 기반 동적 노드 프로비저닝과 유휴 노드 통합(Consolidation)을 적용한다.',1);
+INSERT INTO "question_choices" VALUES(678,163,1,'B','상태 비저장 워크로드를 ARM64(AWS Graviton) 및 Spot 인스턴스 풀로 다중화해 실행한다.',1);
+INSERT INTO "question_choices" VALUES(679,163,2,'C','모든 Pod에 과도한 CPU/메모리 requests를 고정하고 1년 내내 최대치로 유지한다.',0);
+INSERT INTO "question_choices" VALUES(680,163,3,'D','Cluster Autoscaler를 끄고 수동으로 m5.24xlarge 노드를 상시 배치한다.',0);
+INSERT INTO "question_choices" VALUES(681,163,4,'E','로그 출력을 모두 S3 Glacier 대신 고가 EBS io2로 장기 보관한다.',0);
+INSERT INTO "question_choices" VALUES(682,164,0,'A','프라이빗 서브넷으로 워크로드 이동 + S3/DynamoDB Gateway VPC Endpoint + 필요 시 IPv6/egress-only IGW 전환',1);
+INSERT INTO "question_choices" VALUES(683,164,1,'B','모든 서브넷에 퍼블릭 IPv4 자동 할당 유지',0);
+INSERT INTO "question_choices" VALUES(684,164,2,'C','VPC마다 추가 NAT Gateway 5개씩 분산 배치',0);
+INSERT INTO "question_choices" VALUES(685,164,3,'D','EBS 스냅샷을 삭제해 IPv4 비용 상쇄',0);
+INSERT INTO "question_choices" VALUES(686,165,0,'A','S3 Intelligent-Tiering(모니터링 수수료만, 검색 수수료 없음) + S3 Storage Lens 조직 대시보드 활성화',1);
+INSERT INTO "question_choices" VALUES(687,165,1,'B','모든 객체를 수동으로 S3 Glacier Deep Archive로 즉시 이동',0);
+INSERT INTO "question_choices" VALUES(688,165,2,'C','모든 버킷을 S3 Express One Zone으로 일괄 복사',0);
+INSERT INTO "question_choices" VALUES(689,165,3,'D','CloudTrail 데이터 이벤트를 매일 수작업 집계',0);
 CREATE TABLE question_keywords (
         kw_id INTEGER PRIMARY KEY AUTOINCREMENT,
         question_id INTEGER NOT NULL,
@@ -1458,6 +1521,64 @@ INSERT INTO "question_keywords" VALUES(747,150,'AWS Transit Gateway');
 INSERT INTO "question_keywords" VALUES(748,150,'Data Transfer Cost');
 INSERT INTO "question_keywords" VALUES(749,150,'Inter-VPC Networking');
 INSERT INTO "question_keywords" VALUES(750,150,'Cost Optimization');
+INSERT INTO "question_keywords" VALUES(751,151,'Amazon Bedrock');
+INSERT INTO "question_keywords" VALUES(752,151,'OpenSearch Serverless');
+INSERT INTO "question_keywords" VALUES(753,151,'PrivateLink');
+INSERT INTO "question_keywords" VALUES(754,151,'Serverless RAG');
+INSERT INTO "question_keywords" VALUES(755,152,'Bedrock Guardrails');
+INSERT INTO "question_keywords" VALUES(756,152,'AWS KMS');
+INSERT INTO "question_keywords" VALUES(757,152,'Model Invocation Logging');
+INSERT INTO "question_keywords" VALUES(758,152,'HIPAA');
+INSERT INTO "question_keywords" VALUES(759,153,'VPC Lattice');
+INSERT INTO "question_keywords" VALUES(760,153,'Zero Trust');
+INSERT INTO "question_keywords" VALUES(761,153,'IAM Auth Policy');
+INSERT INTO "question_keywords" VALUES(762,153,'Service-to-Service');
+INSERT INTO "question_keywords" VALUES(763,154,'IAM Access Analyzer');
+INSERT INTO "question_keywords" VALUES(764,154,'Least Privilege');
+INSERT INTO "question_keywords" VALUES(765,154,'CloudTrail');
+INSERT INTO "question_keywords" VALUES(766,154,'Policy Generation');
+INSERT INTO "question_keywords" VALUES(767,155,'CloudFront OAC');
+INSERT INTO "question_keywords" VALUES(768,155,'SSE-KMS');
+INSERT INTO "question_keywords" VALUES(769,155,'Amazon S3');
+INSERT INTO "question_keywords" VALUES(770,155,'SigV4');
+INSERT INTO "question_keywords" VALUES(771,156,'AWS Backup');
+INSERT INTO "question_keywords" VALUES(772,156,'Logically Air-Gapped Vault');
+INSERT INTO "question_keywords" VALUES(773,156,'AWS RAM');
+INSERT INTO "question_keywords" VALUES(774,156,'Ransomware');
+INSERT INTO "question_keywords" VALUES(775,157,'Route 53 ARC');
+INSERT INTO "question_keywords" VALUES(776,157,'Zonal Shift');
+INSERT INTO "question_keywords" VALUES(777,157,'Zonal Autoshift');
+INSERT INTO "question_keywords" VALUES(778,157,'Multi-AZ');
+INSERT INTO "question_keywords" VALUES(779,158,'EventBridge Pipes');
+INSERT INTO "question_keywords" VALUES(780,158,'SQS');
+INSERT INTO "question_keywords" VALUES(781,158,'Step Functions');
+INSERT INTO "question_keywords" VALUES(782,158,'Decoupling');
+INSERT INTO "question_keywords" VALUES(783,159,'Amazon RDS Proxy');
+INSERT INTO "question_keywords" VALUES(784,159,'AWS Lambda');
+INSERT INTO "question_keywords" VALUES(785,159,'Aurora');
+INSERT INTO "question_keywords" VALUES(786,159,'Connection Pooling');
+INSERT INTO "question_keywords" VALUES(787,160,'S3 Express One Zone');
+INSERT INTO "question_keywords" VALUES(788,160,'Directory Bucket');
+INSERT INTO "question_keywords" VALUES(789,160,'ML Training');
+INSERT INTO "question_keywords" VALUES(790,160,'Low Latency');
+INSERT INTO "question_keywords" VALUES(791,161,'Aurora Zero-ETL');
+INSERT INTO "question_keywords" VALUES(792,161,'Amazon Redshift');
+INSERT INTO "question_keywords" VALUES(793,161,'Near Real-Time Analytics');
+INSERT INTO "question_keywords" VALUES(794,162,'CloudFront Origin Shield');
+INSERT INTO "question_keywords" VALUES(795,162,'Cache Hit Ratio');
+INSERT INTO "question_keywords" VALUES(796,162,'Origin Offload');
+INSERT INTO "question_keywords" VALUES(797,163,'Amazon EKS');
+INSERT INTO "question_keywords" VALUES(798,163,'Karpenter');
+INSERT INTO "question_keywords" VALUES(799,163,'Graviton');
+INSERT INTO "question_keywords" VALUES(800,163,'Spot Instances');
+INSERT INTO "question_keywords" VALUES(801,163,'FinOps');
+INSERT INTO "question_keywords" VALUES(802,164,'Public IPv4 Cost');
+INSERT INTO "question_keywords" VALUES(803,164,'VPC Gateway Endpoint');
+INSERT INTO "question_keywords" VALUES(804,164,'IPv6');
+INSERT INTO "question_keywords" VALUES(805,164,'FinOps');
+INSERT INTO "question_keywords" VALUES(806,165,'S3 Intelligent-Tiering');
+INSERT INTO "question_keywords" VALUES(807,165,'S3 Storage Lens');
+INSERT INTO "question_keywords" VALUES(808,165,'Cost Optimization');
 CREATE TABLE questions (
         question_id INTEGER PRIMARY KEY,
         round_id INTEGER NOT NULL,
@@ -2011,6 +2132,21 @@ INSERT INTO "questions" VALUES(149,4,59,4,1,'SINGLE','Power-xc/aws-saa-cert-quiz
 INSERT INTO "questions" VALUES(150,4,60,4,1,'SINGLE','Power-xc/aws-saa-cert-quiz (MIT)','pxc-d4-075','ko','동일 리전 2개 VPC 월 100TB 무과금 데이터 교환 연결 (VPC Peering)','네트워크 팀은 두 VPC의 연결 방식에 대한 설계 검토를 진행 중입니다. 한 회사의 두 VPC(분석용 VPC와 데이터용 VPC)가 같은 리전에서 월 100TB 이상의 데이터를 교환합니다. 다른 VPC와의 연결 계획은 없고 두 VPC의 CIDR는 겹치지 않습니다. 네트워크 비용을 최소화하는 연결 방식은 무엇입니까?','[{"key": "A", "text": "Transit Gateway에 두 VPC를 연결한다"}, {"key": "B", "text": "인터넷 게이트웨이를 통해 퍼블릭 IP로 통신한다"}, {"key": "C", "text": "NLB 뒤에 서비스를 두고 PrivateLink 엔드포인트로 연결한다"}, {"key": "D", "text": "VPC peering 연결을 구성한다"}]',3,'[3]','D','D — D) VPC peering 연결을 구성한다','["VPC Peering", "AWS Transit Gateway", "Data Transfer Cost", "Inter-VPC Networking", "Cost Optimization"]','VPC Peering, AWS Transit Gateway, Data Transfer Cost, Inter-VPC Networking, Cost Optimization','VPC peering은 시간당 연결 요금과 GB당 처리 요금이 없고 AZ 간·리전 간 데이터 전송 요금만 부과되어 대용량 단순 연결에 가장 저렴합니다(D). Transit Gateway(A)는 attachment 시간당 요금과 GB당 처리 요금이 있고, 인터넷 경유(B)는 퍼블릭 IP 전송 요금이 발생하며, PrivateLink(C)는 엔드포인트 시간당 요금과 GB 처리 요금이 있습니다.
 
 [핵심 아키텍처 포인트] VPC Peering은 연결 시간당 요금과 GB당 처리 요금이 없어 동일 리전·비중복 CIDR의 2개 VPC 간 100TB 이상 대량 트래픽 교환 시 Transit Gateway나 PrivateLink 대비 가장 저렴합니다.');
+INSERT INTO "questions" VALUES(151,5,1,1,2,'MULTI','AWS SAA-C03 Official Guide (2026)','saa26-01','ko','[SAA-C03 #1] 프라이빗 VPC 내 서버리스 RAG 아키텍처 (2개 선택)','금융회사가 인터넷 노출 없이 사내 PDF 문서를 기반으로 생성형 AI RAG 시스템을 구축하려 합니다. 벡터 저장소와 Bedrock 호출 트래픽을 모두 AWS 백본망 내부로만 유지하고 운영 오버헤드를 최소화할 조합 2가지는?','[{"key": "A", "text": "Amazon Bedrock Knowledge Bases에 S3 문서 버킷과 Amazon OpenSearch Serverless 벡터 스토어를 연결한다."}, {"key": "B", "text": "Bedrock Runtime용 VPC Interface Endpoint(PrivateLink)를 구성해 프라이빗 서브넷에서 호출한다."}, {"key": "C", "text": "모든 문서를 퍼블릭 S3 버킷에 업로드하고 NAT Gateway를 통해 외부 API를 호출한다."}, {"key": "D", "text": "EC2 GPU 클러스터를 수동으로 24시간 상시 구동하고 오픈소스 DB를 직접 패치한다."}, {"key": "E", "text": "IAM 루트 액세스 키를 Lambda 환경변수에 하드코딩한다."}]',NULL,'[0, 1]','A, B','A, B — A) Amazon Bedrock Knowledge Bases에 S3 문서 버킷과 Amazon OpenSearch Serverless 벡터 스토어를 연결한다. / B) Bedrock Runtime용 VPC Interface Endpoint(PrivateLink)를 구성해 프라이빗 서브넷에서 호출한다.','["Amazon Bedrock", "OpenSearch Serverless", "PrivateLink", "Serverless RAG"]','Amazon Bedrock, OpenSearch Serverless, PrivateLink, Serverless RAG','정답: A, B — S3 + Bedrock Knowledge Bases + OpenSearch Serverless는 운영 부담이 없는 서버리스 RAG 구성이며, PrivateLink(VPC Interface Endpoint)로 인터넷 노출 없이 안전하게 호출합니다.');
+INSERT INTO "questions" VALUES(152,5,2,1,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-02','ko','[SAA-C03 #2] Bedrock Guardrails + KMS CMK 기반 규제 준수','헬스케어 기업이 Amazon Bedrock 호출 시 환자 개인건강정보(PHI) 노출을 차단하고, 고객 관리형 키(CMK)로 모델 커스터마이징 데이터와 호출 로그를 암호화하며 감사 추적을 남겨야 합니다. 가장 적절한 설계는?','[{"key": "A", "text": "Bedrock Guardrails(PII 마스킹/차단) + SSE-KMS(CMK) 암호화 + Model Invocation Logging(CloudWatch/S3) 활성화"}, {"key": "B", "text": "퍼블릭 ALB 뒤에 자체 HTTP 프록시만 배치하고 암호화 해제"}, {"key": "C", "text": "CloudTrail을 비활성화하고 IAM *:* 관리자 권한 부여"}, {"key": "D", "text": "프롬프트 로그를 이메일로 담당자에게 매시간 전송"}]',0,'[0]','A','A — A) Bedrock Guardrails(PII 마스킹/차단) + SSE-KMS(CMK) 암호화 + Model Invocation Logging(CloudWatch/S3) 활성화','["Bedrock Guardrails", "AWS KMS", "Model Invocation Logging", "HIPAA"]','Bedrock Guardrails, AWS KMS, Model Invocation Logging, HIPAA','정답: A — Bedrock Guardrails는 실시간 입출력 안전/PII 제어를 제공하고, KMS CMK와 Invocation Logging으로 데이터 보호·감사 요건을 충족합니다.');
+INSERT INTO "questions" VALUES(153,5,3,1,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-03','ko','[SAA-C03 #3] Amazon VPC Lattice 제로트러스트 서비스 간 통신','서로 다른 AWS 계정과 중복되지 않는 여러 VPC(EKS, ECS, Lambda 혼재)에 배포된 마이크로서비스들이 복잡한 Transit Gateway/Peering 라우팅이나 사이드카 프록시 없이 mTLS·IAM AuthPolicy 기반 서비스 간 인증과 트래픽 가중치 라우팅을 구현하려면?','[{"key": "A", "text": "Amazon VPC Lattice 서비스 네트워크 및 IAM Auth Policy 적용"}, {"key": "B", "text": "모든 서비스에 퍼블릭 IPv4와 0.0.0.0/0 보안그룹 허용"}, {"key": "C", "text": "VPC마다 ClassicLink 활성화"}, {"key": "D", "text": "DNS 라운드 로빈만으로 인증 처리"}]',0,'[0]','A','A — A) Amazon VPC Lattice 서비스 네트워크 및 IAM Auth Policy 적용','["VPC Lattice", "Zero Trust", "IAM Auth Policy", "Service-to-Service"]','VPC Lattice, Zero Trust, IAM Auth Policy, Service-to-Service','정답: A — VPC Lattice는 L7 수준에서 다중 VPC/계정·이종 컴퓨팅(EKS/ECS/Lambda/EC2) 간 서비스 디스커버리, mTLS, IAM 인증/인가 및 카나리 라우팅을 중앙 관리합니다.');
+INSERT INTO "questions" VALUES(154,5,4,1,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-04','ko','[SAA-C03 #4] IAM Access Analyzer 기반 최소 권한 정책 자동 생성','개발팀이 초기 테스트 동안 넓은 권한으로 동작하던 EC2/ECS 작업 역할을 프로덕션 배포 전 실제 호출 이력(CloudTrail)에 근거해 최소 권한 IAM 정책으로 축소하려 합니다. 가장 운영 효율적인 방법은?','[{"key": "A", "text": "IAM Access Analyzer 정책 생성 기능을 사용해 CloudTrail 최근 활동 기반 최소 권한 정책 초안 생성"}, {"key": "B", "text": "보안팀이 수작업으로 6개월치 모든 CloudTrail JSON을 엑셀로 분류"}, {"key": "C", "text": "AdministratorAccess를 그대로 유지하고 SCP만 제거"}, {"key": "D", "text": "모든 역할을 단일 공유 IAM User 액세스 키로 통합"}]',0,'[0]','A','A — A) IAM Access Analyzer 정책 생성 기능을 사용해 CloudTrail 최근 활동 기반 최소 권한 정책 초안 생성','["IAM Access Analyzer", "Least Privilege", "CloudTrail", "Policy Generation"]','IAM Access Analyzer, Least Privilege, CloudTrail, Policy Generation','정답: A — IAM Access Analyzer는 최대 90일 CloudTrail 이벤트를 분석해 실제로 사용된 액션만 포함한 최소 권한 IAM 정책을 자동 생성합니다.');
+INSERT INTO "questions" VALUES(155,5,5,1,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-05','ko','[SAA-C03 #5] CloudFront Origin Access Control(OAC) + SSE-KMS S3','민감 리포트를 SSE-KMS 고객 관리형 키로 암호화해 S3에 저장하고 CloudFront로 전 세계 권한 사용자에게만 제공해야 합니다. 기존 OAI 대신 권장되는 아키텍처는?','[{"key": "A", "text": "CloudFront OAC(SigV4) 구성 + S3 버킷 정책 및 KMS 키 정책에 cloudfront.amazonaws.com 서비스 주체 허용"}, {"key": "B", "text": "S3 버킷에 퍼블릭 읽기 권한 부여 후 KMS 암호화 해제"}, {"key": "C", "text": "CloudFront OAI로 SSE-KMS 버킷 직접 연결"}, {"key": "D", "text": "모든 사용자에게 AWS 콘솔 읽기 전용 계정 발급"}]',0,'[0]','A','A — A) CloudFront OAC(SigV4) 구성 + S3 버킷 정책 및 KMS 키 정책에 cloudfront.amazonaws.com 서비스 주체 허용','["CloudFront OAC", "SSE-KMS", "Amazon S3", "SigV4"]','CloudFront OAC, SSE-KMS, Amazon S3, SigV4','정답: A — OAC는 SigV4 서명을 지원하므로 기존 OAI와 달리 SSE-KMS 암호화 S3 오리진과 원활하게 연동됩니다.');
+INSERT INTO "questions" VALUES(156,5,6,2,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-06','ko','[SAA-C03 #6] AWS Backup Logically Air-Gapped Vault 랜섬웨어 복원력','운영 계정 관리자 자격증명이 탈취되어도 백업이 영구 삭제되지 않도록 AWS 소유 KMS 키로 격리된 불변(WORM) 볼트에 백업을 보관하고, 사고 발생 시 별도 클린룸 계정으로 즉시 복구할 수 있는 설계는?','[{"key": "A", "text": "AWS Backup Logically Air-Gapped Vault 구성 및 AWS RAM을 통한 복구 계정 공유"}, {"key": "B", "text": "동일 계정의 표준 EBS 스냅샷만 주간 보관"}, {"key": "C", "text": "EC2 인스턴스 스토어에 로컬 rsync 백업"}, {"key": "D", "text": "S3 버킷에 버전 관리 없이 단일 복사본 저장"}]',0,'[0]','A','A — A) AWS Backup Logically Air-Gapped Vault 구성 및 AWS RAM을 통한 복구 계정 공유','["AWS Backup", "Logically Air-Gapped Vault", "AWS RAM", "Ransomware"]','AWS Backup, Logically Air-Gapped Vault, AWS RAM, Ransomware','정답: A — Logically Air-Gapped Vault는 기본 불변성과 AWS 관리 키 격리로 침해 계정에서도 백업을 지킬 수 있으며 RAM 공유로 안전한 복구를 지원합니다.');
+INSERT INTO "questions" VALUES(157,5,7,2,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-07','ko','[SAA-C03 #7] Route 53 ARC Zonal Shift / Zonal Autoshift','단일 가용 영역(AZ)에 일시적 네트워크 저하·전원 이상이 발생했을 때, 애플리케이션 재배포 없이 AWS가 또는 운영자가 신속히 문제 AZ에서 정상 AZ로 ALB/NLB 트래픽을 우회하고 회복 시 자동 복귀하도록 구성하려면?','[{"key": "A", "text": "Amazon Route 53 Application Recovery Controller (ARC) Zonal Shift 및 Zonal Autoshift 활성화"}, {"key": "B", "text": "수동으로 매시간 Route 53 A 레코드 TTL을 86400초로 변경"}, {"key": "C", "text": "모든 리소스를 단일 AZ에 몰아 배치"}, {"key": "D", "text": "S3 정적 리다이렉트로 동적 API 트래픽 전환"}]',0,'[0]','A','A — A) Amazon Route 53 Application Recovery Controller (ARC) Zonal Shift 및 Zonal Autoshift 활성화','["Route 53 ARC", "Zonal Shift", "Zonal Autoshift", "Multi-AZ"]','Route 53 ARC, Zonal Shift, Zonal Autoshift, Multi-AZ','정답: A — Route 53 ARC의 Zonal Shift/Autoshift는 AZ 장애 징후 감지 시 몇 초 내에 문제 AZ의 트래픽을 건강한 AZ로 자동 우회시켜 가용성을 지킵니다.');
+INSERT INTO "questions" VALUES(158,5,8,2,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-08','ko','[SAA-C03 #8] EventBridge Pipes 기반 무서버리스 점대점 통합','SQS 큐에 적재된 주문 이벤트를 필터링하고 Lambda로 경량 변환한 뒤 Step Functions 워크플로우를 실행하려 합니다. 폴링·재시도·배치 처리용 글루(Glue) 코드를 직접 작성하지 않고 구현하려면?','[{"key": "A", "text": "Amazon EventBridge Pipes (Source: SQS → Filter → Enrichment: Lambda → Target: Step Functions)"}, {"key": "B", "text": "EC2에 상시 Python while True 폴링 데몬 배포"}, {"key": "C", "text": "S3 정적 이벤트로 직접 Step Functions 호출 불가하므로 crontab 사용"}, {"key": "D", "text": "SNS SMS 토픽으로 JSON 페이로드 전체 브로드캐스트"}]',0,'[0]','A','A — A) Amazon EventBridge Pipes (Source: SQS → Filter → Enrichment: Lambda → Target: Step Functions)','["EventBridge Pipes", "SQS", "Step Functions", "Decoupling"]','EventBridge Pipes, SQS, Step Functions, Decoupling','정답: A — EventBridge Pipes는 SQS/Kinesis/DynamoDB Streams 등에서 타깃으로 연결하는 포인트-투-포인트 통합을 필터링·강화(Enrichment)와 함께 관리형으로 제공합니다.');
+INSERT INTO "questions" VALUES(159,5,9,2,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-09','ko','[SAA-C03 #9] RDS Proxy + Multi-AZ Failover 커넥션 급증 방어','수백 개의 AWS Lambda 동시 실행이 Aurora PostgreSQL에 직접 연결하면서 DB 커넥션 고갈이 발생하고, 장애 조치(Failover) 시 수십 초간 애플리케이션 오류가 이어집니다. 가장 효과적인 해결책은?','[{"key": "A", "text": "Amazon RDS Proxy를 Lambda와 Aurora 사이에 배치해 커넥션 풀링 및 빠른 Failover 지원"}, {"key": "B", "text": "Lambda 최대 동시성을 1로 제한"}, {"key": "C", "text": "Aurora 인스턴스에 퍼블릭 IP를 부여해 외부 NAT 경유 연결"}, {"key": "D", "text": "매 Lambda 호출마다 새 Read Replica 생성"}]',0,'[0]','A','A — A) Amazon RDS Proxy를 Lambda와 Aurora 사이에 배치해 커넥션 풀링 및 빠른 Failover 지원','["Amazon RDS Proxy", "AWS Lambda", "Aurora", "Connection Pooling"]','Amazon RDS Proxy, AWS Lambda, Aurora, Connection Pooling','정답: A — RDS Proxy는 서버리스 연결을 재사용(풀링)해 DB 메모리/커넥션 부하를 줄이고, 장애 조치 시 대기 노드로의 전환 시간을 최대 66%까지 단축합니다.');
+INSERT INTO "questions" VALUES(160,5,10,3,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-10','ko','[SAA-C03 #10] S3 Express One Zone 기반 초저지연 ML 학습 스토리지','수백 대의 GPU 노드가 수억 개의 작은 학습 샤드 파일을 반복 읽는 분산 ML 작업에서 S3 Standard 대비 한 자릿수 밀리초(1~2ms) 지연시간과 높은 요청 처리량을 최소 변경으로 달성하려면?','[{"key": "A", "text": "동일 AZ에 배치된 S3 Express One Zone (Directory Bucket) 사용"}, {"key": "B", "text": "S3 Glacier Flexible Retrieval 사용"}, {"key": "C", "text": "CloudFront 오리진을 NFS로 마운트"}, {"key": "D", "text": "EBS gp2 볼륨에 매일 수동 복사"}]',0,'[0]','A','A — A) 동일 AZ에 배치된 S3 Express One Zone (Directory Bucket) 사용','["S3 Express One Zone", "Directory Bucket", "ML Training", "Low Latency"]','S3 Express One Zone, Directory Bucket, ML Training, Low Latency','정답: A — S3 Express One Zone은 컴퓨트와 동일 AZ에 데이터를 배치해 기존 S3 API와 호환되면서 한 자릿수 ms 지연시간과 10배 빠른 요청 속도를 제공합니다.');
+INSERT INTO "questions" VALUES(161,5,11,3,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-11','ko','[SAA-C03 #11] Aurora Zero-ETL integration with Amazon Redshift','운영 중인 Amazon Aurora MySQL의 트랜잭션 변경 데이터를 별도 Glue/DMS ETL 파이프라인 작성·유지보수 없이 수 초 이내에 Amazon Redshift 데이터 웨어하우스로 거의 실시간 복제해 분석하려면?','[{"key": "A", "text": "Amazon Aurora Zero-ETL integration with Amazon Redshift 구성"}, {"key": "B", "text": "매일 자정 mysqldump를 크론으로 S3 업로드 후 수동 COPY"}, {"key": "C", "text": "Lambda로 행 단위 INSERT마다 Redshift 직접 동기 호출"}, {"key": "D", "text": "EC2에 자체 Kafka + Debezium 클러스터 수동 운영"}]',0,'[0]','A','A — A) Amazon Aurora Zero-ETL integration with Amazon Redshift 구성','["Aurora Zero-ETL", "Amazon Redshift", "Near Real-Time Analytics"]','Aurora Zero-ETL, Amazon Redshift, Near Real-Time Analytics','정답: A — Aurora Zero-ETL 통합은 별도 ETL 파이프라인 코드 없이 변경 데이터를 수 초 내에 Redshift로 자동 복제하여 운영 부담을 제거합니다.');
+INSERT INTO "questions" VALUES(162,5,12,3,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-12','ko','[SAA-C03 #12] CloudFront Origin Shield 캐시 적중률 극대화','여러 지역 엣지 캐시가 미스 발생 시 동시에 온프레미스 오리진 서버로 대량 요청을 보내 병목이 발생합니다. 글로벌 오리진 부하를 최소화하고 캐시 히트율을 극대화할 CloudFront 기능은?','[{"key": "A", "text": "CloudFront Origin Shield 활성화 (단일 중앙 캐시 계층 추가)"}, {"key": "B", "text": "TTL을 0초로 설정"}, {"key": "C", "text": "모든 엣지 로케이션 비활성화"}, {"key": "D", "text": "Lambda@Edge로 모든 요청을 직접 오리진으로 포워딩"}]',0,'[0]','A','A — A) CloudFront Origin Shield 활성화 (단일 중앙 캐시 계층 추가)','["CloudFront Origin Shield", "Cache Hit Ratio", "Origin Offload"]','CloudFront Origin Shield, Cache Hit Ratio, Origin Offload','정답: A — Origin Shield는 지역 엣지 캐시와 오리진 사이에 단일 중앙 집중식 캐싱 계층을 두어 중복 오리진 요청(Request Collapsing)을 크게 줄입니다.');
+INSERT INTO "questions" VALUES(163,5,13,4,2,'MULTI','AWS SAA-C03 Official Guide (2026)','saa26-13','ko','[SAA-C03 #13] Amazon EKS FinOps — Karpenter + Graviton4 + Spot (2개 선택)','Amazon EKS 마이크로서비스 클러스터의 컴퓨팅 비용을 최대 60% 절감하면서 트래픽 급증 시 수십 초 내에 Pod 요구 리소스에 맞는 최적 노드를 자동 프로비저닝·통합(Consolidation)하려는 조합 2가지는?','[{"key": "A", "text": "Karpenter(또는 EKS Auto Mode)를 도입해 Pod 기반 동적 노드 프로비저닝과 유휴 노드 통합(Consolidation)을 적용한다."}, {"key": "B", "text": "상태 비저장 워크로드를 ARM64(AWS Graviton) 및 Spot 인스턴스 풀로 다중화해 실행한다."}, {"key": "C", "text": "모든 Pod에 과도한 CPU/메모리 requests를 고정하고 1년 내내 최대치로 유지한다."}, {"key": "D", "text": "Cluster Autoscaler를 끄고 수동으로 m5.24xlarge 노드를 상시 배치한다."}, {"key": "E", "text": "로그 출력을 모두 S3 Glacier 대신 고가 EBS io2로 장기 보관한다."}]',NULL,'[0, 1]','A, B','A, B — A) Karpenter(또는 EKS Auto Mode)를 도입해 Pod 기반 동적 노드 프로비저닝과 유휴 노드 통합(Consolidation)을 적용한다. / B) 상태 비저장 워크로드를 ARM64(AWS Graviton) 및 Spot 인스턴스 풀로 다중화해 실행한다.','["Amazon EKS", "Karpenter", "Graviton", "Spot Instances", "FinOps"]','Amazon EKS, Karpenter, Graviton, Spot Instances, FinOps','정답: A, B — Karpenter/EKS Auto Mode의 실시간 빈패킹·통합과 Graviton(arm64) + Spot 조합이 EKS 비용 최적화의 핵심 정석입니다.');
+INSERT INTO "questions" VALUES(164,5,14,4,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-14','ko','[SAA-C03 #14] 퍼블릭 IPv4 과금 절감 및 VPC IPAM 설계','수천 대의 내부 배치 EC2·NAT·Fargate 태스크가 불필요하게 할당된 퍼블릭 IPv4 주소로 인해 월별 네트워크 비용이 급증했습니다. 보안과 비용을 동시에 개선하는 최적 설계는?','[{"key": "A", "text": "프라이빗 서브넷으로 워크로드 이동 + S3/DynamoDB Gateway VPC Endpoint + 필요 시 IPv6/egress-only IGW 전환"}, {"key": "B", "text": "모든 서브넷에 퍼블릭 IPv4 자동 할당 유지"}, {"key": "C", "text": "VPC마다 추가 NAT Gateway 5개씩 분산 배치"}, {"key": "D", "text": "EBS 스냅샷을 삭제해 IPv4 비용 상쇄"}]',0,'[0]','A','A — A) 프라이빗 서브넷으로 워크로드 이동 + S3/DynamoDB Gateway VPC Endpoint + 필요 시 IPv6/egress-only IGW 전환','["Public IPv4 Cost", "VPC Gateway Endpoint", "IPv6", "FinOps"]','Public IPv4 Cost, VPC Gateway Endpoint, IPv6, FinOps','정답: A — 퍼블릭 IPv4 시간당 과금을 줄이려면 불필요한 퍼블릭 IP를 제거하고, S3/DynamoDB는 무료 Gateway VPC Endpoint를 사용하며, 아웃바운드 전용 통신은 IPv6 + Egress-Only IGW를 활용합니다.');
+INSERT INTO "questions" VALUES(165,5,15,4,1,'SINGLE','AWS SAA-C03 Official Guide (2026)','saa26-15','ko','[SAA-C03 #15] S3 Storage Lens + Intelligent-Tiering 자동 비용 최적화','수백 개 버킷에 수 페타바이트의 객체가 저장되어 있으며 어떤 접두사가 액세스되지 않는지 예측할 수 없습니다. 수동 분석 없이 검색 오버헤드 없는 자동 계층 이동과 조직 전체 스토리지 가시화를 동시에 달성하려면?','[{"key": "A", "text": "S3 Intelligent-Tiering(모니터링 수수료만, 검색 수수료 없음) + S3 Storage Lens 조직 대시보드 활성화"}, {"key": "B", "text": "모든 객체를 수동으로 S3 Glacier Deep Archive로 즉시 이동"}, {"key": "C", "text": "모든 버킷을 S3 Express One Zone으로 일괄 복사"}, {"key": "D", "text": "CloudTrail 데이터 이벤트를 매일 수작업 집계"}]',0,'[0]','A','A — A) S3 Intelligent-Tiering(모니터링 수수료만, 검색 수수료 없음) + S3 Storage Lens 조직 대시보드 활성화','["S3 Intelligent-Tiering", "S3 Storage Lens", "Cost Optimization"]','S3 Intelligent-Tiering, S3 Storage Lens, Cost Optimization','정답: A — 예측 불가능한 액세스 패턴에는 검색 수수료 없는 S3 Intelligent-Tiering이 최적이며, S3 Storage Lens로 계정·버킷·접두사 단위 사용량·비용 지표를 통합 가시화합니다.');
 CREATE INDEX idx_questions_round ON questions(round_id, question_no);
 CREATE INDEX idx_questions_domain ON questions(domain_id);
 CREATE INDEX idx_questions_qtype ON questions(qtype_id);
@@ -2074,6 +2210,6 @@ CREATE VIEW v_source_summary AS
     GROUP BY source
     ORDER BY question_count DESC;
 DELETE FROM "sqlite_sequence";
-INSERT INTO "sqlite_sequence" VALUES('question_choices',627);
-INSERT INTO "sqlite_sequence" VALUES('question_keywords',750);
+INSERT INTO "sqlite_sequence" VALUES('question_choices',689);
+INSERT INTO "sqlite_sequence" VALUES('question_keywords',808);
 COMMIT;
