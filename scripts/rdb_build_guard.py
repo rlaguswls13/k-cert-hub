@@ -10,7 +10,10 @@ import sqlite3
 import sys
 
 
-def ensure_no_question_loss(json_path, db_path, new_count):
+SEED_HINT = "새 문항을 시드에 먼저 추가하세요. 일부러 줄이려면 위 파일을 백업해 옮긴 뒤 다시 실행하세요."
+
+
+def ensure_no_question_loss(json_path, db_path, new_count, hint=SEED_HINT):
     """Exit without writing if new_count is below what the JSON export or DB holds."""
     current = {}
     try:
@@ -32,5 +35,5 @@ def ensure_no_question_loss(json_path, db_path, new_count):
         sys.exit(
             f"빌드 중단: 이 스크립트가 만들 문항은 {new_count}개로 기존보다 적어 아무것도 쓰지 않았습니다.\n"
             f"{detail}\n"
-            "새 문항을 시드에 먼저 추가하세요. 일부러 줄이려면 위 파일을 백업해 옮긴 뒤 다시 실행하세요."
+            f"{hint}"
         )

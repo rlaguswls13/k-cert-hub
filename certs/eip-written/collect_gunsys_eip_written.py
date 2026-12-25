@@ -10,12 +10,16 @@ import html as htmllib
 import json
 import re
 import sqlite3
+import sys
 import time
 import urllib.request
 from collections import Counter
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR.parents[1] / "scripts"))
+from rdb_build_guard import ensure_no_question_loss  # noqa: E402
+
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "eip_written_exam.db"
 SQL_DUMP_PATH = DATA_DIR / "schema_and_data.sql"
@@ -172,6 +176,14 @@ def main() -> None:
         )
         all_qs.extend(new_items)
         print(f"  Fetched round {rid} {rtitle}: {len(new_items)} text questions")
+
+    # Only rounds 1-8 are rebuilt here; later rounds (e.g. v2.8.0) would be dropped
+    ensure_no_question_loss(
+        JSON_EXPORT_PATH,
+        DB_PATH,
+        len(all_qs),
+        hint="이 스크립트는 1~8회차만 다시 만듭니다. 이후 회차가 있는 데이터에는 실행하지 마세요.",
+    )
 
     # Sort chronologically by exam_date, round_id, question_no and assign clean sequential question_id
     round_dates = {r["round_id"]: r["exam_date"] for r in all_rounds}
